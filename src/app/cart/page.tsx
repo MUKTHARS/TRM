@@ -1,0 +1,237 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { Minus, Plus, Trash2, ShoppingBag, ArrowRight, Shield, Truck } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import MainLayout from '@/components/layout/main-layout';
+import ErrorBoundary from '@/components/shared/ErrorBoundary';
+import { formatCurrency } from '@/lib/utils';
+import { useCartStore } from '@/store/cart';
+import { toast } from 'react-hot-toast';
+
+export default function CartPage() {
+  require('@/lib/useAuthGuard').useAuthGuard();
+  const { items, updateCartItem, removeFromCart, summary, clearCart } = useCartStore();
+
+  const totalPrice = summary?.estimatedTotal || 0;
+  const totalItems = summary?.itemCount || 0;
+  const shippingCost = totalPrice > 1000 ? 0 : 25; // Free shipping over $1000
+  const finalTotal = totalPrice + shippingCost;
+
+  const handleQuantityChange = (id: string, newQuantity: number) => {
+    if (newQuantity < 1) {
+      removeFromCart(id);
+      toast.success('Item removed from cart');
+      return;
+    }
+    updateCartItem(id, newQuantity);
+  };
+
+  const handleRemoveItem = (id: string, name: string) => {
+    removeFromCart(id);
+    toast.success(`${name} removed from cart`);
+  };
+
+  const handleClearCart = () => {
+    clearCart();
+    toast.success('Cart cleared');
+  };
+
+  if (items.length === 0) {
+    return (
+      <ErrorBoundary>
+        <MainLayout>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div className="text-center">
+              <ShoppingBag className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+              <h1 className="text-2xl font-bold text-slate-800 mb-2">Your cart is empty</h1>
+              <p className="text-gray-600 mb-8">
+                Looks like you haven't added any precious metals to your cart yet.
+              </p>
+              <Button variant="gold" size="lg" asChild>
+                <Link href="/products">
+                  Start Shopping
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </MainLayout>
+      </ErrorBoundary>
+    );
+  }
+
+  return (
+    <ErrorBoundary>
+      <MainLayout>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Header */}
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h1 className="text-3xl font-bold text-slate-800">Shopping Cart</h1>
+              <p className="text-gray-600 mt-1">
+                {totalItems} {totalItems === 1 ? 'item' : 'items'} in your cart
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleClearCart}
+              className="text-red-600 border-red-200 hover:bg-red-50"
+            >
+              <Trash2 className="w-4 h-4 mr-2" />
+              Clear Cart
+            </Button>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Cart Items */}
+            <div className="lg:col-span-2">
+              <div className="bg-white rounded-lg shadow-sm border">
+                <div className="p-6">
+                  <h2 className="text-lg font-semibold text-slate-800 mb-4">Cart Items</h2>
+                  <div className="space-y-6">
+                    {items.map((item) => (
+                      <div key={item.id} className="flex items-center space-x-4 pb-6 border-b border-gray-200 last:border-b-0 last:pb-0">
+                        {/* Product Image */}
+                        <div className="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <span className="text-2xl">
+                            {item.product.metalType === 'GOLD' ? '🥇' : 
+                              item.product.metalType === 'SILVER' ? '🥈' : 
+                              item.product.metalType === 'PLATINUM' ? '🏅' : '⚪'}
+                          </span>
+                        </div>
+                        {/* Product Details */}
+                        <div className="flex-1 min-w-0">
+                          <h3 className="text-lg font-medium text-slate-800 truncate">
+                            {item.product.name}
+                          </h3>
+                          <div className="flex items-center space-x-4 mt-1">
+                            <span className={`px-2 py-1 text-xs font-medium rounded-full ${
+                              item.product.metalType === 'GOLD' ? 'bg-gold-100 text-gold-800' :
+                              item.product.metalType === 'SILVER' ? 'bg-silver-100 text-silver-800' :
+                              item.product.metalType === 'PLATINUM' ? 'bg-platinum-100 text-platinum-800' :
+                              'bg-gray-100 text-gray-800'
+                            }`}>
+                              {item.product.metalType}
+                            </span>
+                            <span className="text-sm text-gray-500">{item.product.weight} oz</span>
+                          </div>
+                          <div className="text-lg font-semibold text-slate-800 mt-2">
+                            {formatCurrency(item.product.price)}
+                          </div>
+                        </div>
+                        {/* Quantity Controls */}
+                        <div className="flex items-center space-x-3">
+                          <div className="flex items-center border rounded-lg">
+                            <button
+                              className="p-2 hover:bg-gray-50 disabled:opacity-50"
+                              onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
+                              disabled={item.quantity <= 1}
+                              title="Decrease quantity"
+                            >
+                              <Minus className="w-4 h-4" />
+                            </button>
+                            <span className="px-4 py-2 font-medium">{item.quantity}</span>
+                            <button
+                              className="p-2 hover:bg-gray-50"
+                              onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
+                              title="Increase quantity"
+                            >
+                              <Plus className="w-4 h-4" />
+                            </button>
+                          </div>
+                          <button
+                            className="p-2 text-red-600 hover:bg-red-50 rounded-lg"
+                            onClick={() => handleRemoveItem(item.id, item.product.name)}
+                            title="Remove item"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                        {/* Item Total */}
+                        <div className="text-right">
+                          <div className="text-lg font-semibold text-slate-800">
+                            {formatCurrency(item.product.price * item.quantity)}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+            {/* Order Summary */}
+            <div className="lg:col-span-1">
+              <div className="bg-white rounded-lg shadow-sm border p-6 sticky top-8">
+                <h2 className="text-lg font-semibold text-slate-800 mb-4">Order Summary</h2>
+                <div className="space-y-3 mb-6">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Subtotal ({totalItems} items)</span>
+                    <span className="font-medium">{formatCurrency(totalPrice)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Shipping</span>
+                    <span className="font-medium">
+                      {shippingCost === 0 ? (
+                        <span className="text-green-600">Free</span>
+                      ) : (
+                        formatCurrency(shippingCost)
+                      )}
+                    </span>
+                  </div>
+                  {shippingCost === 0 && (
+                    <div className="flex items-center text-sm text-green-600">
+                      <Truck className="w-4 h-4 mr-1" />
+                      Free shipping on orders over $1,000
+                    </div>
+                  )}
+                  <div className="border-t pt-3">
+                    <div className="flex justify-between text-lg font-semibold">
+                      <span>Total</span>
+                      <span>{formatCurrency(finalTotal)}</span>
+                    </div>
+                  </div>
+                </div>
+                <Button className="w-full mb-4" variant="gold" size="lg" asChild>
+                  <Link href="/checkout">
+                    Proceed to Checkout
+                    <ArrowRight className="ml-2 w-5 h-5" />
+                  </Link>
+                </Button>
+                <Button className="w-full" variant="outline" asChild>
+                  <Link href="/products">
+                    Continue Shopping
+                  </Link>
+                </Button>
+                {/* Security Features */}
+                <div className="mt-6 pt-6 border-t">
+                  <div className="flex items-center text-sm text-gray-600 mb-2">
+                    <Shield className="w-4 h-4 mr-2 text-green-500" />
+                    Secure SSL Encryption
+                  </div>
+                  <div className="flex items-center text-sm text-gray-600">
+                    <Truck className="w-4 h-4 mr-2 text-blue-500" />
+                    Insured Shipping Available
+                  </div>
+                </div>
+              </div>
+            </div>
+            {/* Recommendations */}
+            <div className="mt-12">
+              <h2 className="text-2xl font-bold text-slate-800 mb-6">You might also like</h2>
+              <div className="bg-white rounded-lg shadow-sm border p-6">
+                <div className="text-center text-gray-500">
+                  <p>Product recommendations will appear here based on your cart items.</p>
+                  <Button variant="outline" className="mt-4" asChild>
+                    <Link href="/products">Browse All Products</Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </MainLayout>
+    </ErrorBoundary>
+  );
+}

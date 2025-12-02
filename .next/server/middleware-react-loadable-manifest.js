@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST='{"components\\\\layout\\\\main-layout.tsx -> ./footer":{"id":2143,"files":["static/chunks/2143.3f746280baea0e73.js"]}}';

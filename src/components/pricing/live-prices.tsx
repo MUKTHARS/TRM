@@ -1,0 +1,396 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { TrendingUp, TrendingDown, RefreshCw, Clock, BarChart3, Activity } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { formatCurrency } from '@/lib/utils';
+
+interface PriceData {
+  metal: string;
+  price: number;
+  change: number;
+  changePercent: number;
+  high24h: number;
+  low24h: number;
+  volume: number;
+  lastUpdate: Date;
+  symbol: string;
+  icon: string;
+}
+
+// Enhanced mock data with more realistic pricing
+const initialPriceData: PriceData[] = [
+  {
+    metal: 'Gold',
+    price: 2050.25,
+    change: 15.30,
+    changePercent: 0.75,
+    high24h: 2065.50,
+    low24h: 2035.00,
+    volume: 125000,
+    lastUpdate: new Date(),
+    symbol: 'XAU/USD',
+    icon: '🥇'
+  },
+  {
+    metal: 'Silver',
+    price: 25.45,
+    change: -0.85,
+    changePercent: -3.23,
+    high24h: 26.50,
+    low24h: 25.20,
+    volume: 89000,
+    lastUpdate: new Date(),
+    symbol: 'XAG/USD',
+    icon: '🥈'
+  },
+  {
+    metal: 'Platinum',
+    price: 1020.50,
+    change: 8.75,
+    changePercent: 0.86,
+    high24h: 1025.00,
+    low24h: 1010.25,
+    volume: 45000,
+    lastUpdate: new Date(),
+    symbol: 'XPT/USD',
+    icon: '🏅'
+  },
+  {
+    metal: 'Palladium',
+    price: 1250.00,
+    change: -12.50,
+    changePercent: -0.99,
+    high24h: 1265.00,
+    low24h: 1245.00,
+    volume: 23000,
+    lastUpdate: new Date(),
+    symbol: 'XPD/USD',
+    icon: '⚪'
+  }
+];
+
+interface LivePricesProps {
+  variant?: 'hero' | 'section' | 'compact';
+  showChart?: boolean;
+  autoRefresh?: boolean;
+  refreshInterval?: number;
+  useApi?: boolean;
+}
+
+export function LivePrices({ 
+  variant = 'section', 
+  showChart = false, 
+  autoRefresh = true,
+  refreshInterval = 30000,
+  useApi = false
+}: LivePricesProps) {
+  const [priceData, setPriceData] = useState<PriceData[]>(initialPriceData);
+  const [isLoading, setIsLoading] = useState(false);
+  const [lastUpdate, setLastUpdate] = useState(new Date());
+  const [selectedMetal, setSelectedMetal] = useState(0);
+
+  // Fetch prices from API or simulate updates
+  const updatePrices = async () => {
+    if (useApi) {
+      try {
+        const response = await fetch('/api/prices');
+        const result = await response.json();
+        if (result.success) {
+          setPriceData(result.data);
+          setLastUpdate(new Date());
+        }
+      } catch (error) {
+        console.error('Failed to fetch prices:', error);
+        // Fall back to simulation
+        simulatePriceUpdates();
+      }
+    } else {
+      simulatePriceUpdates();
+    }
+  };
+
+  // Simulate real-time price updates
+  const simulatePriceUpdates = () => {
+    setPriceData(prevData => 
+      prevData.map(item => {
+        const volatility = item.metal === 'Gold' ? 0.5 : 
+                          item.metal === 'Silver' ? 1.2 : 
+                          item.metal === 'Platinum' ? 0.8 : 1.0;
+        
+        const randomChange = (Math.random() - 0.5) * volatility;
+        const newPrice = Math.max(0, item.price + randomChange);
+        const change = newPrice - (item.price - item.change); // Calculate from original price
+        const changePercent = (change / (item.price - item.change)) * 100;
+        
+        return {
+          ...item,
+          price: newPrice,
+          change: change,
+          changePercent: changePercent,
+          lastUpdate: new Date()
+        };
+      })
+    );
+    setLastUpdate(new Date());
+  };
+
+  const refreshPrices = async () => {
+    setIsLoading(true);
+    // Simulate API call delay
+    setTimeout(async () => {
+      await updatePrices();
+      setIsLoading(false);
+    }, 1000);
+  };
+
+  useEffect(() => {
+    if (autoRefresh) {
+      const interval = setInterval(updatePrices, refreshInterval);
+      return () => clearInterval(interval);
+    }
+    return undefined;
+  }, [autoRefresh, refreshInterval]);
+
+  // Auto-rotate selected metal for hero variant
+  useEffect(() => {
+    if (variant === 'hero') {
+      const interval = setInterval(() => {
+        setSelectedMetal(prev => (prev + 1) % priceData.length);
+      }, 3000);
+      return () => clearInterval(interval);
+    }
+    return undefined;
+  }, [variant, priceData.length]);
+
+  if (variant === 'hero') {
+    return (
+      <div className="bg-white bg-opacity-10 backdrop-blur-lg rounded-3xl p-8 border border-white border-opacity-20 shadow-2xl hover:shadow-gold-500/10 transition-all duration-500 group">
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-xl font-semibold text-white">Live Market Prices</h3>
+          <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+              <span className="text-sm text-gray-300">Live</span>
+            </div>
+            <button
+              type="button"
+              onClick={refreshPrices}
+              disabled={isLoading}
+              className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
+            >
+              <RefreshCw className={`w-4 h-4 text-white ${isLoading ? 'animate-spin' : ''}`} />
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          {priceData.map((item, index) => {
+            const isHighlighted = index === selectedMetal;
+            const isPositive = item.change >= 0;
+            
+            return (
+              <div
+                key={item.metal}
+                className={`flex items-center justify-between p-4 rounded-xl transition-all duration-500 cursor-pointer hover:scale-105 ${
+                  isHighlighted 
+                    ? 'bg-gold-500 bg-opacity-20 scale-105 shadow-lg' 
+                    : 'hover:bg-white hover:bg-opacity-5'
+                }`}
+                onClick={() => setSelectedMetal(index)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    setSelectedMetal(index);
+                  }
+                }}
+              >
+                <div className="flex items-center space-x-4">
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+                    item.metal === 'Gold' ? 'bg-gold-500' :
+                    item.metal === 'Silver' ? 'bg-gray-400' :
+                    item.metal === 'Platinum' ? 'bg-gray-300' : 'bg-gray-500'
+                  } bg-opacity-20 ${isHighlighted ? 'scale-110' : ''}`}>
+                    <span className="text-xl">{item.icon}</span>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-white">{item.metal}</div>
+                    <div className="text-sm text-gray-400">{item.symbol}</div>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-xl font-bold text-white">{formatCurrency(item.price)}</div>
+                  <div className={`text-sm flex items-center ${
+                    isPositive ? 'text-green-400' : 'text-red-400'
+                  }`}>
+                    {isPositive ? <TrendingUp className="w-3 h-3 mr-1" /> : <TrendingDown className="w-3 h-3 mr-1" />}
+                    {isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-6 pt-6 border-t border-white border-opacity-20">
+          <Button variant="outline" className="w-full border-white text-white hover:bg-white hover:text-slate-800 group" asChild>
+            <a href="/pricing">
+              View Detailed Charts
+              <BarChart3 className="ml-2 w-4 h-4 group-hover:scale-110 transition-transform" />
+            </a>
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'compact') {
+    return (
+      <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-semibold text-slate-800">Live Prices</h3>
+          <div className="flex items-center space-x-2 text-sm text-slate-500">
+            <Activity className="w-4 h-4" />
+            <span>Live</span>
+          </div>
+        </div>
+        
+        <div className="grid grid-cols-2 gap-4">
+          {priceData.slice(0, 4).map((item) => {
+            const isPositive = item.change >= 0;
+            return (
+              <div key={item.metal} className="text-center p-3 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors">
+                <div className="text-lg font-bold text-slate-800">{formatCurrency(item.price)}</div>
+                <div className="text-sm text-slate-600">{item.metal}</div>
+                <div className={`text-xs ${isPositive ? 'text-green-600' : 'text-red-600'}`}>
+                  {isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  // Default section variant
+  return (
+    <section className="py-16 bg-gradient-to-br from-slate-50 via-white to-slate-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary-100 to-accent-100 rounded-full mb-6 hover:from-primary-200 hover:to-accent-200 transition-all duration-300 cursor-pointer shadow-lg">
+            <Activity className="w-5 h-5 mr-3 text-primary-600" />
+            <span className="text-sm font-semibold text-slate-800 uppercase tracking-wider">Live Market Data</span>
+          </div>
+          <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6 font-serif">
+            Real-Time
+            <span className="block bg-gradient-to-r from-accent-400 via-primary-500 to-accent-600 bg-clip-text text-transparent">
+              BRM Metal Prices
+            </span>
+          </h2>
+          <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+            Stay ahead of the market with live pricing data updated every 30 seconds from major global exchanges.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          {priceData.map((item, index) => {
+            const isPositive = item.change >= 0;
+            
+            return (
+              <div
+                key={item.metal}
+                className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group cursor-pointer"
+                onClick={() => setSelectedMetal(index)}
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center space-x-3">
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform ${
+                      item.metal === 'Gold' ? 'bg-gradient-to-br from-accent-400 to-accent-600' :
+                      item.metal === 'Silver' ? 'bg-gradient-to-br from-slate-400 to-slate-600' :
+                      item.metal === 'Platinum' ? 'bg-gradient-to-br from-primary-400 to-primary-600' :
+                      'bg-gradient-to-br from-slate-500 to-slate-700'
+                    }`}>
+                      <span className="text-xl">{item.icon}</span>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-slate-800 group-hover:text-primary-600 transition-colors">
+                        {item.metal}
+                      </h3>
+                      <p className="text-sm text-slate-500">{item.symbol}</p>
+                    </div>
+                  </div>
+                  {isPositive ? (
+                    <TrendingUp className="w-6 h-6 text-green-500 group-hover:scale-110 transition-transform" />
+                  ) : (
+                    <TrendingDown className="w-6 h-6 text-red-500 group-hover:scale-110 transition-transform" />
+                  )}
+                </div>
+                
+                <div className="space-y-3">
+                  <div className="text-3xl font-bold text-slate-800 group-hover:text-primary-700 transition-colors">
+                    {formatCurrency(item.price)}
+                    <span className="text-sm font-normal text-slate-500 ml-1">/oz</span>
+                  </div>
+                  
+                  <div className={`flex items-center space-x-2 text-sm font-medium ${
+                    isPositive ? 'text-green-600' : 'text-red-600'
+                  }`}>
+                    <span>{isPositive ? '+' : ''}{formatCurrency(item.change)}</span>
+                    <span>({isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%)</span>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-2 text-xs text-slate-500">
+                    <div className="bg-slate-50 rounded-lg p-2">
+                      <div className="font-medium">High</div>
+                      <div>{formatCurrency(item.high24h)}</div>
+                    </div>
+                    <div className="bg-slate-50 rounded-lg p-2">
+                      <div className="font-medium">Low</div>
+                      <div>{formatCurrency(item.low24h)}</div>
+                    </div>
+                  </div>
+                  
+                  <div className="text-xs text-slate-400 flex items-center justify-between">
+                    <span>Vol: {item.volume.toLocaleString()}</span>
+                    <span className="flex items-center">
+                      <Clock className="w-3 h-3 mr-1" />
+                      {item.lastUpdate.toLocaleTimeString()}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="text-center">
+          <div className="flex items-center justify-center space-x-4 mb-6">
+            <div className="text-sm text-slate-500 flex items-center">
+              <Clock className="w-4 h-4 mr-2" />
+              Last updated: {lastUpdate.toLocaleTimeString()}
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={refreshPrices}
+              disabled={isLoading}
+              className="hover:bg-primary-50 hover:border-primary-300"
+            >
+              <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
+              Refresh
+            </Button>
+          </div>
+          
+          <Button variant="premium" size="lg" asChild>
+            <a href="/pricing">
+              <BarChart3 className="mr-2 w-5 h-5" />
+              View Advanced Charts & Analysis
+            </a>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
