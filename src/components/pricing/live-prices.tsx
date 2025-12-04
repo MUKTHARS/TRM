@@ -165,13 +165,13 @@ export function LivePrices({
 
   if (variant === 'hero') {
     return (
-      <div className="bg-white bg-opacity-10 backdrop-blur-lg rounded-3xl p-8 border border-white border-opacity-20 shadow-2xl hover:shadow-gold-500/10 transition-all duration-500 group">
+      <div className="bg-white bg-opacity-10 backdrop-blur-lg rounded-3xl p-8 border border-white border-opacity-20 shadow-2xl hover:shadow-#ffffff0/10 transition-all duration-500 group">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-xl font-semibold text-white">Live Market Prices</h3>
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
-              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-              <span className="text-sm text-gray-300">Live</span>
+              <div className="w-2 h-2 bg-black rounded-full animate-pulse"></div>
+              <span className="text-sm text-white">Live</span>
             </div>
             <button
               type="button"
@@ -194,7 +194,7 @@ export function LivePrices({
                 key={item.metal}
                 className={`flex items-center justify-between p-4 rounded-xl transition-all duration-500 cursor-pointer hover:scale-105 ${
                   isHighlighted 
-                    ? 'bg-gold-500 bg-opacity-20 scale-105 shadow-lg' 
+                    ? 'bg-white0 bg-opacity-20 scale-105 shadow-lg' 
                     : 'hover:bg-white hover:bg-opacity-5'
                 }`}
                 onClick={() => setSelectedMetal(index)}
@@ -208,21 +208,21 @@ export function LivePrices({
               >
                 <div className="flex items-center space-x-4">
                   <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
-                    item.metal === 'Gold' ? 'bg-gold-500' :
-                    item.metal === 'Silver' ? 'bg-gray-400' :
-                    item.metal === 'Platinum' ? 'bg-gray-300' : 'bg-gray-500'
+                    item.metal === 'Gold' ? 'bg-white0' :
+                    item.metal === 'Silver' ? 'bg-black' :
+                    item.metal === 'Platinum' ? 'bg-white' : 'bg-white0'
                   } bg-opacity-20 ${isHighlighted ? 'scale-110' : ''}`}>
                     <span className="text-xl">{item.icon}</span>
                   </div>
                   <div>
                     <div className="font-semibold text-white">{item.metal}</div>
-                    <div className="text-sm text-gray-400">{item.symbol}</div>
+                    <div className="text-sm text-white">{item.symbol}</div>
                   </div>
                 </div>
                 <div className="text-right">
                   <div className="text-xl font-bold text-white">{formatCurrency(item.price)}</div>
                   <div className={`text-sm flex items-center ${
-                    isPositive ? 'text-green-400' : 'text-red-400'
+                    isPositive ? 'text-white' : 'text-black0'
                   }`}>
                     {isPositive ? <TrendingUp className="w-3 h-3 mr-1" /> : <TrendingDown className="w-3 h-3 mr-1" />}
                     {isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%
@@ -234,7 +234,7 @@ export function LivePrices({
         </div>
 
         <div className="mt-6 pt-6 border-t border-white border-opacity-20">
-          <Button variant="outline" className="w-full border-white text-white hover:bg-white hover:text-slate-800 group" asChild>
+          <Button variant="outline" className="w-full border-white text-white hover:bg-white hover:text-black group" asChild>
             <a href="/pricing">
               View Detailed Charts
               <BarChart3 className="ml-2 w-4 h-4 group-hover:scale-110 transition-transform" />
@@ -247,10 +247,10 @@ export function LivePrices({
 
   if (variant === 'compact') {
     return (
-      <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
+      <div className="bg-white rounded-xl shadow-lg border border-white p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-slate-800">Live Prices</h3>
-          <div className="flex items-center space-x-2 text-sm text-slate-500">
+          <h3 className="text-lg font-semibold text-black">Live Prices</h3>
+          <div className="flex items-center space-x-2 text-sm text-white">
             <Activity className="w-4 h-4" />
             <span>Live</span>
           </div>
@@ -260,10 +260,10 @@ export function LivePrices({
           {priceData.slice(0, 4).map((item) => {
             const isPositive = item.change >= 0;
             return (
-              <div key={item.metal} className="text-center p-3 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors">
-                <div className="text-lg font-bold text-slate-800">{formatCurrency(item.price)}</div>
-                <div className="text-sm text-slate-600">{item.metal}</div>
-                <div className={`text-xs ${isPositive ? 'text-green-600' : 'text-red-600'}`}>
+              <div key={item.metal} className="text-center p-3 rounded-lg bg-white hover:bg-white transition-colors">
+                <div className="text-lg font-bold text-black">{formatCurrency(item.price)}</div>
+                <div className="text-sm text-white">{item.metal}</div>
+                <div className={`text-xs ${isPositive ? 'text-black' : 'text-black'}`}>
                   {isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%
                 </div>
               </div>
@@ -276,20 +276,20 @@ export function LivePrices({
 
   // Default section variant
   return (
-    <section className="py-16 bg-gradient-to-br from-slate-50 via-white to-slate-100">
+    <section className="py-16 bg-gradient-to-br from-white via-white to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <div className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary-100 to-accent-100 rounded-full mb-6 hover:from-primary-200 hover:to-accent-200 transition-all duration-300 cursor-pointer shadow-lg">
             <Activity className="w-5 h-5 mr-3 text-primary-600" />
-            <span className="text-sm font-semibold text-slate-800 uppercase tracking-wider">Live Market Data</span>
+            <span className="text-sm font-semibold text-black uppercase tracking-wider">Live Market Data</span>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6 font-serif">
+          <h2 className="text-4xl lg:text-5xl font-bold text-black mb-6 font-serif">
             Real-Time
             <span className="block bg-gradient-to-r from-accent-400 via-primary-500 to-accent-600 bg-clip-text text-transparent">
               BRM Metal Prices
             </span>
           </h2>
-          <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-white max-w-3xl mx-auto leading-relaxed">
             Stay ahead of the market with live pricing data updated every 30 seconds from major global exchanges.
           </p>
         </div>
@@ -301,58 +301,58 @@ export function LivePrices({
             return (
               <div
                 key={item.metal}
-                className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group cursor-pointer"
+                className="bg-white rounded-2xl shadow-lg border border-white p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group cursor-pointer"
                 onClick={() => setSelectedMetal(index)}
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center space-x-3">
                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform ${
                       item.metal === 'Gold' ? 'bg-gradient-to-br from-accent-400 to-accent-600' :
-                      item.metal === 'Silver' ? 'bg-gradient-to-br from-slate-400 to-slate-600' :
+                      item.metal === 'Silver' ? 'bg-gradient-to-br from-black to-black' :
                       item.metal === 'Platinum' ? 'bg-gradient-to-br from-primary-400 to-primary-600' :
-                      'bg-gradient-to-br from-slate-500 to-slate-700'
+                      'bg-gradient-to-br from-white0 to-black'
                     }`}>
                       <span className="text-xl">{item.icon}</span>
                     </div>
                     <div>
-                      <h3 className="font-bold text-slate-800 group-hover:text-primary-600 transition-colors">
+                      <h3 className="font-bold text-black group-hover:text-primary-600 transition-colors">
                         {item.metal}
                       </h3>
-                      <p className="text-sm text-slate-500">{item.symbol}</p>
+                      <p className="text-sm text-white">{item.symbol}</p>
                     </div>
                   </div>
                   {isPositive ? (
-                    <TrendingUp className="w-6 h-6 text-green-500 group-hover:scale-110 transition-transform" />
+                    <TrendingUp className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
                   ) : (
-                    <TrendingDown className="w-6 h-6 text-red-500 group-hover:scale-110 transition-transform" />
+                    <TrendingDown className="w-6 h-6 text-black0 group-hover:scale-110 transition-transform" />
                   )}
                 </div>
                 
                 <div className="space-y-3">
-                  <div className="text-3xl font-bold text-slate-800 group-hover:text-primary-700 transition-colors">
+                  <div className="text-3xl font-bold text-black group-hover:text-primary-700 transition-colors">
                     {formatCurrency(item.price)}
-                    <span className="text-sm font-normal text-slate-500 ml-1">/oz</span>
+                    <span className="text-sm font-normal text-white ml-1">/oz</span>
                   </div>
                   
                   <div className={`flex items-center space-x-2 text-sm font-medium ${
-                    isPositive ? 'text-green-600' : 'text-red-600'
+                    isPositive ? 'text-black' : 'text-black'
                   }`}>
                     <span>{isPositive ? '+' : ''}{formatCurrency(item.change)}</span>
                     <span>({isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%)</span>
                   </div>
                   
-                  <div className="grid grid-cols-2 gap-2 text-xs text-slate-500">
-                    <div className="bg-slate-50 rounded-lg p-2">
+                  <div className="grid grid-cols-2 gap-2 text-xs text-white">
+                    <div className="bg-white rounded-lg p-2">
                       <div className="font-medium">High</div>
                       <div>{formatCurrency(item.high24h)}</div>
                     </div>
-                    <div className="bg-slate-50 rounded-lg p-2">
+                    <div className="bg-white rounded-lg p-2">
                       <div className="font-medium">Low</div>
                       <div>{formatCurrency(item.low24h)}</div>
                     </div>
                   </div>
                   
-                  <div className="text-xs text-slate-400 flex items-center justify-between">
+                  <div className="text-xs text-white flex items-center justify-between">
                     <span>Vol: {item.volume.toLocaleString()}</span>
                     <span className="flex items-center">
                       <Clock className="w-3 h-3 mr-1" />
@@ -367,7 +367,7 @@ export function LivePrices({
 
         <div className="text-center">
           <div className="flex items-center justify-center space-x-4 mb-6">
-            <div className="text-sm text-slate-500 flex items-center">
+            <div className="text-sm text-white flex items-center">
               <Clock className="w-4 h-4 mr-2" />
               Last updated: {lastUpdate.toLocaleTimeString()}
             </div>

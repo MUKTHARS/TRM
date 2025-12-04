@@ -79,7 +79,7 @@ const metals = [
     key: 'gold', 
     name: 'Gold', 
     symbol: 'XAU/EUR', 
-    color: 'gold',
+    color: 'slate',
     icon: '🥇',
     unit: 'oz'
   },
@@ -87,7 +87,7 @@ const metals = [
     key: 'silver', 
     name: 'Silver', 
     symbol: 'XAG/EUR', 
-    color: 'silver',
+    color: 'slate',
     icon: '🥈',
     unit: 'oz'
   },
@@ -95,7 +95,7 @@ const metals = [
     key: 'platinum', 
     name: 'Platinum', 
     symbol: 'XPT/EUR', 
-    color: 'platinum',
+    color: 'slate',
     icon: '🏅',
     unit: 'oz'
   },
@@ -103,7 +103,7 @@ const metals = [
     key: 'palladium', 
     name: 'Palladium', 
     symbol: 'XPD/EUR', 
-    color: 'gray',
+    color: 'slate',
     icon: '⚪',
     unit: 'oz'
   }
@@ -157,16 +157,16 @@ export default function PricingPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-slate-800 mb-2">
+            <h1 className="text-3xl font-bold text-black mb-2">
               Live BRM Metal Prices
             </h1>
-            <p className="text-gray-600">
+            <p className="text-white">
               Real-time market prices updated every 30 seconds
             </p>
           </div>
           
           <div className="flex items-center space-x-4">
-            <div className="text-sm text-gray-500 flex items-center">
+            <div className="text-sm text-black0 flex items-center">
               <Clock className="w-4 h-4 mr-1" />
               Last updated: {lastUpdate.toLocaleTimeString()}
             </div>
@@ -190,39 +190,39 @@ export default function PricingPage() {
             
             return (
               <div
-                key={metal.key}
-                className={`bg-white rounded-lg shadow-md p-6 cursor-pointer transition-all duration-200 ${
-                  selectedMetal === metal.key 
-                    ? `ring-2 ring-${metal.color}-400 shadow-lg` 
-                    : 'hover:shadow-lg'
-                }`}
-                onClick={() => setSelectedMetal(metal.key)}
-              >
+                 key={metal.key}
+                 className={`bg-white rounded-lg shadow-md p-6 cursor-pointer transition-all duration-200 ${
+                   selectedMetal === metal.key 
+                     ? `ring-2 ring-gray-400 shadow-lg` 
+                     : 'hover:shadow-lg'
+                 }`}
+                 onClick={() => setSelectedMetal(metal.key)}
+               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center space-x-3">
                     <span className="text-2xl">{metal.icon}</span>
                     <div>
-                      <h3 className="font-semibold text-slate-800">{metal.name}</h3>
-                      <p className="text-sm text-gray-500">{metal.symbol}</p>
+                      <h3 className="font-semibold text-black">{metal.name}</h3>
+                      <p className="text-sm text-black0">{metal.symbol}</p>
                     </div>
                   </div>
                   {isPositive ? (
-                    <TrendingUp className="w-5 h-5 text-green-500" />
+                    <TrendingUp className="w-5 h-5 text-white" />
                   ) : (
-                    <TrendingDown className="w-5 h-5 text-red-500" />
+                    <TrendingDown className="w-5 h-5 text-black0" />
                   )}
                 </div>
                 
                 <div className="space-y-2">
-                  <div className="text-2xl font-bold text-slate-800">
+                  <div className="text-2xl font-bold text-black">
                     {formatPrice(data.current)}
-                    <span className="text-sm font-normal text-gray-500 ml-1">
+                    <span className="text-sm font-normal text-black0 ml-1">
                       /{metal.unit}
                     </span>
                   </div>
                   
                   <div className={`flex items-center space-x-2 text-sm ${
-                    isPositive ? 'text-green-600' : 'text-red-600'
+                    isPositive ? 'text-black' : 'text-black'
                   }`}>
                     <span>
                       {isPositive ? '+' : ''}{formatPrice(data.change)}
@@ -232,7 +232,7 @@ export default function PricingPage() {
                     </span>
                   </div>
                   
-                  <div className="text-xs text-gray-500 space-y-1">
+                  <div className="text-xs text-black0 space-y-1">
                     <div>High: {formatPrice(data.high24h)}</div>
                     <div>Low: {formatPrice(data.low24h)}</div>
                   </div>
@@ -245,12 +245,12 @@ export default function PricingPage() {
         {/* Detailed View */}
         <div className="bg-white rounded-lg shadow-md p-6 mb-8">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-semibold text-slate-800">
+            <h2 className="text-xl font-semibold text-black">
               {metals.find(m => m.key === selectedMetal)?.name} Price Details
             </h2>
             <div className="flex items-center space-x-2">
-              <BarChart3 className="w-5 h-5 text-gray-400" />
-              <span className="text-sm text-gray-500">24H Chart</span>
+              <BarChart3 className="w-5 h-5 text-white" />
+              <span className="text-sm text-black0">24H Chart</span>
             </div>
           </div>
           
@@ -258,52 +258,52 @@ export default function PricingPage() {
             {/* Price Stats */}
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
-                <div className="bg-gray-50 rounded-lg p-4">
-                  <div className="text-sm text-gray-500 mb-1">Current Price</div>
-                  <div className="text-2xl font-bold text-slate-800">
+                <div className="bg-white rounded-lg p-4">
+                  <div className="text-sm text-black0 mb-1">Current Price</div>
+                  <div className="text-2xl font-bold text-black">
                     {formatPrice(selectedMetalData.current)}
                   </div>
                 </div>
                 
-                <div className="bg-gray-50 rounded-lg p-4">
-                  <div className="text-sm text-gray-500 mb-1">24H Change</div>
+                <div className="bg-white rounded-lg p-4">
+                  <div className="text-sm text-black0 mb-1">24H Change</div>
                   <div className={`text-2xl font-bold ${
-                    selectedMetalData.change >= 0 ? 'text-green-600' : 'text-red-600'
+                    selectedMetalData.change >= 0 ? 'text-black' : 'text-black'
                   }`}>
                     {selectedMetalData.change >= 0 ? '+' : ''}{selectedMetalData.changePercent.toFixed(2)}%
                   </div>
                 </div>
                 
-                <div className="bg-gray-50 rounded-lg p-4">
-                  <div className="text-sm text-gray-500 mb-1">24H High</div>
-                  <div className="text-xl font-semibold text-slate-800">
+                <div className="bg-white rounded-lg p-4">
+                  <div className="text-sm text-black0 mb-1">24H High</div>
+                  <div className="text-xl font-semibold text-black">
                     {formatPrice(selectedMetalData.high24h)}
                   </div>
                 </div>
                 
-                <div className="bg-gray-50 rounded-lg p-4">
-                  <div className="text-sm text-gray-500 mb-1">24H Low</div>
-                  <div className="text-xl font-semibold text-slate-800">
+                <div className="bg-white rounded-lg p-4">
+                  <div className="text-sm text-black0 mb-1">24H Low</div>
+                  <div className="text-xl font-semibold text-black">
                     {formatPrice(selectedMetalData.low24h)}
                   </div>
                 </div>
               </div>
               
-              <div className="bg-gray-50 rounded-lg p-4">
-                <div className="text-sm text-gray-500 mb-1">24H Volume</div>
-                <div className="text-xl font-semibold text-slate-800">
+              <div className="bg-white rounded-lg p-4">
+                <div className="text-sm text-black0 mb-1">24H Volume</div>
+                <div className="text-xl font-semibold text-black">
                   {selectedMetalData.volume.toLocaleString()} oz
                 </div>
               </div>
             </div>
             
             {/* Simple Price Chart */}
-            <div className="bg-gray-50 rounded-lg p-4">
-              <div className="text-sm text-gray-500 mb-4">Price Movement (Last 5 Hours)</div>
+            <div className="bg-white rounded-lg p-4">
+              <div className="text-sm text-black0 mb-4">Price Movement (Last 5 Hours)</div>
               <div className="space-y-2">
                 {selectedMetalData.history.map((point, index) => (
                   <div key={index} className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">{point.time}</span>
+                    <span className="text-sm text-white">{point.time}</span>
                     <span className="font-medium">{formatPrice(point.price)}</span>
                   </div>
                 ))}
@@ -314,14 +314,14 @@ export default function PricingPage() {
 
         {/* Market Analysis */}
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-xl font-semibold text-slate-800 mb-4">
+          <h2 className="text-xl font-semibold text-black mb-4">
             Market Analysis
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h3 className="font-medium text-slate-800 mb-2">Market Trends</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
+              <h3 className="font-medium text-black mb-2">Market Trends</h3>
+              <ul className="space-y-2 text-sm text-white">
                 <li>• Gold prices showing bullish momentum amid economic uncertainty</li>
                 <li>• Silver demand increasing from industrial applications</li>
                 <li>• Platinum supply constraints supporting higher prices</li>
@@ -330,8 +330,8 @@ export default function PricingPage() {
             </div>
             
             <div>
-              <h3 className="font-medium text-slate-800 mb-2">Key Factors</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
+              <h3 className="font-medium text-black mb-2">Key Factors</h3>
+              <ul className="space-y-2 text-sm text-white">
                 <li>• Federal Reserve monetary policy decisions</li>
                 <li>• Global inflation rates and currency fluctuations</li>
                 <li>• Geopolitical tensions affecting safe-haven demand</li>

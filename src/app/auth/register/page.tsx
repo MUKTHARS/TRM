@@ -86,7 +86,7 @@ export default function RegisterPage() {
     if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) strength++;
     
     const labels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
-    const colors = ['bg-red-500', 'bg-orange-500', 'bg-yellow-500', 'bg-blue-500', 'bg-green-500'];
+    const colors = ['bg-white0', 'bg-black', 'bg-black', 'bg-black', 'bg-black'];
     
     return {
       strength,
@@ -98,23 +98,23 @@ export default function RegisterPage() {
   const passwordStrength = getPasswordStrength(password || '');
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-white flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Logo */}
         <Link href="/" className="flex items-center justify-center space-x-2 mb-8">
-          <div className="w-10 h-10 bg-gradient-to-r from-gold-400 to-gold-600 rounded-full flex items-center justify-center">
+          <div className="w-10 h-10 bg-gradient-to-r from-black to-black rounded-full flex items-center justify-center">
             <span className="text-white font-bold text-lg">PM</span>
           </div>
-          <span className="text-2xl font-bold text-slate-800">
+          <span className="text-2xl font-bold text-black">
             Precious Metals
           </span>
         </Link>
 
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-slate-800">
+          <h2 className="text-3xl font-bold text-black">
             Create Your Account
           </h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-sm text-white">
             Join thousands of investors trading precious metals
           </p>
         </div>
@@ -137,7 +137,7 @@ export default function RegisterPage() {
                     className="form-input pl-10"
                     placeholder="First name"
                   />
-                  <User className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                  <User className="absolute left-3 top-2.5 h-5 w-5 text-white" />
                 </div>
                 {errors.firstName && (
                   <p className="form-error">{errors.firstName.message}</p>
@@ -156,7 +156,7 @@ export default function RegisterPage() {
                     className="form-input pl-10"
                     placeholder="Last name"
                   />
-                  <User className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                  <User className="absolute left-3 top-2.5 h-5 w-5 text-white" />
                 </div>
                 {errors.lastName && (
                   <p className="form-error">{errors.lastName.message}</p>
@@ -177,7 +177,7 @@ export default function RegisterPage() {
                   className="form-input pl-10"
                   placeholder="Enter your email"
                 />
-                <Mail className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                <Mail className="absolute left-3 top-2.5 h-5 w-5 text-white" />
               </div>
               {errors.email && (
                 <p className="form-error">{errors.email.message}</p>
@@ -197,7 +197,7 @@ export default function RegisterPage() {
                   className="form-input pl-10"
                   placeholder="Enter your phone number"
                 />
-                <Phone className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                <Phone className="absolute left-3 top-2.5 h-5 w-5 text-white" />
               </div>
               {errors.phoneNumber && (
                 <p className="form-error">{errors.phoneNumber.message}</p>
@@ -215,7 +215,7 @@ export default function RegisterPage() {
                   type="date"
                   className="form-input pl-10"
                 />
-                <Calendar className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                <Calendar className="absolute left-3 top-2.5 h-5 w-5 text-white" />
               </div>
               {errors.dateOfBirth && (
                 <p className="form-error">{errors.dateOfBirth.message}</p>
@@ -235,10 +235,10 @@ export default function RegisterPage() {
                   className="form-input pl-10 pr-10"
                   placeholder="Create a password"
                 />
-                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-white" />
                 <button
                   type="button"
-                  className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-2.5 text-white hover:text-white"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
@@ -253,13 +253,13 @@ export default function RegisterPage() {
               {password && (
                 <div className="mt-2">
                   <div className="flex items-center space-x-2">
-                    <div className="flex-1 bg-gray-200 rounded-full h-2">
+                    <div className="flex-1 bg-white rounded-full h-2">
                       <div
                         className={`h-2 rounded-full transition-all duration-300 ${passwordStrength.color}`}
                         style={{ width: `${(passwordStrength.strength / 5) * 100}%` }}
                       />
                     </div>
-                    <span className="text-xs text-gray-600">{passwordStrength.label}</span>
+                    <span className="text-xs text-white">{passwordStrength.label}</span>
                   </div>
                 </div>
               )}
@@ -282,10 +282,10 @@ export default function RegisterPage() {
                   className="form-input pl-10 pr-10"
                   placeholder="Confirm your password"
                 />
-                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-white" />
                 <button
                   type="button"
-                  className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-2.5 text-white hover:text-white"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                 >
                   {showConfirmPassword ? (
@@ -306,15 +306,15 @@ export default function RegisterPage() {
                 <input
                   {...register('agreeToTerms')}
                   type="checkbox"
-                  className="h-4 w-4 text-gold-600 focus:ring-gold-500 border-gray-300 rounded mt-1"
+                  className="h-4 w-4 text-black focus:ring-white border-white rounded mt-1"
                 />
-                <label htmlFor="agreeToTerms" className="ml-2 block text-sm text-slate-800">
+                <label htmlFor="agreeToTerms" className="ml-2 block text-sm text-black">
                   I agree to the{' '}
-                  <Link href="/legal/terms" className="text-gold-600 hover:text-gold-500">
+                  <Link href="/legal/terms" className="text-black hover:text-#ffffff0">
                     Terms and Conditions
                   </Link>{' '}
                   and{' '}
-                  <Link href="/legal/privacy" className="text-gold-600 hover:text-gold-500">
+                  <Link href="/legal/privacy" className="text-black hover:text-#ffffff0">
                     Privacy Policy
                   </Link>
                 </label>
@@ -327,9 +327,9 @@ export default function RegisterPage() {
                 <input
                   {...register('subscribeNewsletter')}
                   type="checkbox"
-                  className="h-4 w-4 text-gold-600 focus:ring-gold-500 border-gray-300 rounded mt-1"
+                  className="h-4 w-4 text-black focus:ring-white border-white rounded mt-1"
                 />
-                <label htmlFor="subscribeNewsletter" className="ml-2 block text-sm text-slate-800">
+                <label htmlFor="subscribeNewsletter" className="ml-2 block text-sm text-black">
                   Subscribe to our newsletter for market updates and exclusive offers
                 </label>
               </div>
@@ -337,8 +337,8 @@ export default function RegisterPage() {
 
             {/* Error message */}
             {error && (
-              <div className="bg-red-50 border border-red-200 rounded-md p-3">
-                <p className="text-sm text-red-600">{error}</p>
+              <div className="bg-white border border-white rounded-md p-3">
+                <p className="text-sm text-black">{error}</p>
               </div>
             )}
 
@@ -361,10 +361,10 @@ export default function RegisterPage() {
           <div className="mt-6">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-300" />
+                <div className="w-full border-t border-white" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">Or</span>
+                <span className="px-2 bg-white text-black0">Or</span>
               </div>
             </div>
           </div>
@@ -401,11 +401,11 @@ export default function RegisterPage() {
 
           {/* Sign in link */}
           <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-white">
               Already have an account?{' '}
               <Link
                 href="/auth/login"
-                className="font-medium text-gold-600 hover:text-gold-500"
+                className="font-medium text-black hover:text-#ffffff0"
               >
                 Sign in here
               </Link>

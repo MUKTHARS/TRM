@@ -43,8 +43,8 @@ export default function CheckoutPage() {
         <MainLayout>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div className="text-center">
-              <h1 className="text-2xl font-bold text-slate-800 mb-4">Your cart is empty</h1>
-              <p className="text-gray-600 mb-8">Add some items to your cart before checking out.</p>
+              <h1 className="text-2xl font-bold text-black mb-4">Your cart is empty</h1>
+              <p className="text-white mb-8">Add some items to your cart before checking out.</p>
               <Button variant="gold" asChild>
                 <Link href="/products">Continue Shopping</Link>
               </Button>
@@ -56,14 +56,14 @@ export default function CheckoutPage() {
   }
 
   const OrderSummary = () => (
-    <div className="bg-gray-50 rounded-lg p-6">
-      <h3 className="text-lg font-semibold text-slate-800 mb-4">Order Summary</h3>
+    <div className="bg-white rounded-lg p-6">
+      <h3 className="text-lg font-semibold text-black mb-4">Order Summary</h3>
       
       <div className="space-y-4 mb-6">
         {items.map((item) => (
           <div key={item.id} className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
                 <span className="text-lg">
                   {item.product.metalType === 'GOLD' ? '🥇' : 
                    item.product.metalType === 'SILVER' ? '🥈' : 
@@ -71,8 +71,8 @@ export default function CheckoutPage() {
                 </span>
               </div>
               <div>
-                <h4 className="font-medium text-slate-800 text-sm">{item.product.name}</h4>
-                <p className="text-sm text-gray-600">Qty: {item.quantity}</p>
+                <h4 className="font-medium text-black text-sm">{item.product.name}</h4>
+                <p className="text-sm text-white">Qty: {item.quantity}</p>
               </div>
             </div>
             <span className="font-medium">{formatCurrency(item.product.price * item.quantity)}</span>
@@ -82,15 +82,15 @@ export default function CheckoutPage() {
       
       <div className="space-y-2 border-t pt-4">
         <div className="flex justify-between">
-          <span className="text-gray-600">Subtotal</span>
+          <span className="text-white">Subtotal</span>
           <span>{formatCurrency(totalPrice)}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-gray-600">Shipping</span>
+          <span className="text-white">Shipping</span>
           <span>{shippingCost === 0 ? 'Free' : formatCurrency(shippingCost)}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-gray-600">Tax</span>
+          <span className="text-white">Tax</span>
           <span>{formatCurrency(tax)}</span>
         </div>
         <div className="flex justify-between text-lg font-semibold border-t pt-2">
@@ -106,25 +106,25 @@ export default function CheckoutPage() {
       <MainLayout>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="text-center">
-            <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-            <h1 className="text-3xl font-bold text-slate-800 mb-2">Order Confirmed!</h1>
-            <p className="text-gray-600 mb-8">
+            <CheckCircle className="w-16 h-16 text-white mx-auto mb-4" />
+            <h1 className="text-3xl font-bold text-black mb-2">Order Confirmed!</h1>
+            <p className="text-white mb-8">
               Thank you for your purchase. Your order has been received and is being processed.
             </p>
             
             <div className="bg-white rounded-lg shadow-sm border p-6 mb-8">
-              <h2 className="text-lg font-semibold text-slate-800 mb-4">Order Details</h2>
+              <h2 className="text-lg font-semibold text-black mb-4">Order Details</h2>
               <div className="text-left space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Order Number:</span>
+                  <span className="text-white">Order Number:</span>
                   <span className="font-medium">#PM{Date.now().toString().slice(-6)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Total Amount:</span>
+                  <span className="text-white">Total Amount:</span>
                   <span className="font-medium">{formatCurrency(finalTotal)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Items:</span>
+                  <span className="text-white">Items:</span>
                   <span className="font-medium">{totalItems}</span>
                 </div>
               </div>
@@ -160,27 +160,27 @@ export default function CheckoutPage() {
         {/* Progress Steps */}
         <div className="flex items-center justify-center mb-8">
           <div className="flex items-center space-x-4">
-            <div className={`flex items-center ${step >= 1 ? 'text-gold-600' : 'text-gray-400'}`}>
+            <div className={`flex items-center ${step >= 1 ? 'text-black' : 'text-white'}`}>
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                step >= 1 ? 'bg-gold-600 text-white' : 'bg-gray-200'
+                step >= 1 ? 'bg-black text-white' : 'bg-white'
               }`}>
                 1
               </div>
               <span className="ml-2 font-medium">Shipping</span>
             </div>
-            <div className={`w-16 h-0.5 ${step >= 2 ? 'bg-gold-600' : 'bg-gray-200'}`}></div>
-            <div className={`flex items-center ${step >= 2 ? 'text-gold-600' : 'text-gray-400'}`}>
+            <div className={`w-16 h-0.5 ${step >= 2 ? 'bg-black' : 'bg-white'}`}></div>
+            <div className={`flex items-center ${step >= 2 ? 'text-black' : 'text-white'}`}>
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                step >= 2 ? 'bg-gold-600 text-white' : 'bg-gray-200'
+                step >= 2 ? 'bg-black text-white' : 'bg-white'
               }`}>
                 2
               </div>
               <span className="ml-2 font-medium">Payment</span>
             </div>
-            <div className={`w-16 h-0.5 ${step >= 3 ? 'bg-gold-600' : 'bg-gray-200'}`}></div>
-            <div className={`flex items-center ${step >= 3 ? 'text-gold-600' : 'text-gray-400'}`}>
+            <div className={`w-16 h-0.5 ${step >= 3 ? 'bg-black' : 'bg-white'}`}></div>
+            <div className={`flex items-center ${step >= 3 ? 'text-black' : 'text-white'}`}>
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                step >= 3 ? 'bg-gold-600 text-white' : 'bg-gray-200'
+                step >= 3 ? 'bg-black text-white' : 'bg-white'
               }`}>
                 3
               </div>
@@ -194,7 +194,7 @@ export default function CheckoutPage() {
           <div className="lg:col-span-2">
             {step === 1 && (
               <div className="bg-white rounded-lg shadow-sm border p-6">
-                <h2 className="text-xl font-semibold text-slate-800 mb-6">Shipping Information</h2>
+                <h2 className="text-xl font-semibold text-black mb-6">Shipping Information</h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
@@ -241,7 +241,7 @@ export default function CheckoutPage() {
 
             {step === 2 && (
               <div className="bg-white rounded-lg shadow-sm border p-6">
-                <h2 className="text-xl font-semibold text-slate-800 mb-6">Payment Information</h2>
+                <h2 className="text-xl font-semibold text-black mb-6">Payment Information</h2>
                 
                 <div className="space-y-6">
                   <div>
@@ -252,7 +252,7 @@ export default function CheckoutPage() {
                         className="form-input pl-10" 
                         placeholder="1234 5678 9012 3456" 
                       />
-                      <CreditCard className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                      <CreditCard className="absolute left-3 top-2.5 h-5 w-5 text-white" />
                     </div>
                   </div>
                   
@@ -295,18 +295,18 @@ export default function CheckoutPage() {
             
             {/* Security Features */}
             <div className="mt-6 bg-white rounded-lg shadow-sm border p-6">
-              <h3 className="text-lg font-semibold text-slate-800 mb-4">Secure Checkout</h3>
+              <h3 className="text-lg font-semibold text-black mb-4">Secure Checkout</h3>
               <div className="space-y-3">
-                <div className="flex items-center text-sm text-gray-600">
-                  <Shield className="w-4 h-4 mr-2 text-green-500" />
+                <div className="flex items-center text-sm text-white">
+                  <Shield className="w-4 h-4 mr-2 text-white" />
                   SSL Encrypted Transaction
                 </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <Truck className="w-4 h-4 mr-2 text-blue-500" />
+                <div className="flex items-center text-sm text-white">
+                  <Truck className="w-4 h-4 mr-2 text-black" />
                   Insured Shipping Available
                 </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <CheckCircle className="w-4 h-4 mr-2 text-green-500" />
+                <div className="flex items-center text-sm text-white">
+                  <CheckCircle className="w-4 h-4 mr-2 text-white" />
                   30-Day Return Policy
                 </div>
               </div>

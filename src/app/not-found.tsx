@@ -11,14 +11,14 @@ export default function NotFound() {
       <div className="min-h-[60vh] flex items-center justify-center px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <div className="mb-8">
-            <h1 className="text-9xl font-bold text-gold-400">404</h1>
+            <h1 className="text-9xl font-bold text-white">404</h1>
           </div>
           
-          <h2 className="text-3xl font-bold text-slate-800 mb-4">
+          <h2 className="text-3xl font-bold text-black mb-4">
             Page Not Found
           </h2>
           
-          <p className="text-lg text-gray-600 mb-8 max-w-md mx-auto">
+          <p className="text-lg text-white mb-8 max-w-md mx-auto">
             Sorry, we couldn't find the page you're looking for. 
             The page might have been moved or doesn't exist.
           </p>

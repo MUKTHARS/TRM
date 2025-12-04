@@ -11,21 +11,21 @@ export default function BlogPage() {
     <MainLayout>
       {/* Hero Section */}
       <section
-        className="hero-section"
+        className="relative text-white overflow-hidden min-h-[55vh] flex items-center bg-gradient-to-br from-black via-black to-black"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 via-transparent to-blue-900/25"></div>
-        <div className="absolute inset-0 bg-gradient-to-tr from-gold-900/15 via-transparent to-blue-900/10"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-black/40 via-transparent to-black/30"></div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-black/15"></div>
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
               <span className="text-white block mb-2 drop-shadow-lg">Investment</span>
-              <span className="block bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 bg-clip-text text-transparent font-serif">
+              <span className="block bg-gradient-to-r from-white via-white to-white bg-clip-text text-transparent font-serif">
                 Insights Blog
               </span>
             </h1>
             
-            <p className="text-xl lg:text-2xl text-slate-200 leading-relaxed max-w-4xl mx-auto mb-8">
+            <p className="text-xl lg:text-2xl text-white leading-relaxed max-w-4xl mx-auto mb-8">
               Expert insights, market analysis, and investment strategies from the BRM Metal team. 
               Stay ahead with professional precious metals knowledge.
             </p>
@@ -51,26 +51,26 @@ export default function BlogPage() {
       </section>
 
       {/* Featured Article */}
-      <section className="py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-24 bg-gradient-to-b from-white to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-6">Featured Article</h2>
+            <h2 className="text-4xl font-bold text-black mb-6">Featured Article</h2>
           </div>
 
-          <div className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl border border-gray-100 mb-16">
+          <div className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl border border-white mb-16">
             <div className="flex items-center gap-4 mb-6">
-              <span className="px-4 py-2 bg-gold-100 text-gold-800 rounded-full text-sm font-medium">
+              <span className="px-4 py-2 bg-white text-black rounded-full text-sm font-medium">
                 Featured
               </span>
-              <span className="text-gray-500 text-sm">January 22, 2024</span>
-              <span className="text-gray-500 text-sm">• 12 min read</span>
+              <span className="text-black0 text-sm">January 22, 2024</span>
+              <span className="text-black0 text-sm">• 12 min read</span>
             </div>
             
-            <h3 className="text-4xl font-bold text-gray-900 mb-6">
+            <h3 className="text-4xl font-bold text-black mb-6">
               The Complete Guide to Precious Metals Portfolio Diversification in 2024
             </h3>
             
-            <p className="text-xl text-gray-600 leading-relaxed mb-8">
+            <p className="text-xl text-white leading-relaxed mb-8">
               As we navigate an increasingly complex economic landscape, precious metals continue to play a crucial role 
               in portfolio diversification. This comprehensive guide explores optimal allocation strategies, risk management 
               techniques, and the latest market trends that every serious investor should understand.
@@ -78,12 +78,12 @@ export default function BlogPage() {
             
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center">
-                  <User className="w-6 h-6 text-white" />
-                </div>
+                <div className="w-12 h-12 bg-gradient-to-br from-black to-black rounded-full flex items-center justify-center">
+                    <User className="w-6 h-6 text-white" />
+                  </div>
                 <div>
-                  <p className="font-semibold text-gray-900">Rajesh Kumar</p>
-                  <p className="text-sm text-gray-600">Chief Investment Officer</p>
+                  <p className="font-semibold text-black">Rajesh Kumar</p>
+                  <p className="text-sm text-white">Chief Investment Officer</p>
                 </div>
               </div>
               <Button variant="premium" size="lg" asChild>
@@ -101,7 +101,7 @@ export default function BlogPage() {
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-6">Browse by Category</h2>
+            <h2 className="text-4xl font-bold text-black mb-6">Browse by Category</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -131,18 +131,13 @@ export default function BlogPage() {
                 color: 'purple'
               }
             ].map((category, index) => (
-              <div key={index} className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group cursor-pointer">
-                <div className={`w-16 h-16 bg-gradient-to-br ${
-                  category.color === 'blue' ? 'from-blue-400 to-blue-600' :
-                  category.color === 'gold' ? 'from-gold-400 to-gold-600' :
-                  category.color === 'green' ? 'from-green-400 to-green-600' :
-                  'from-purple-400 to-purple-600'
-                } rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                  <BookOpen className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 text-center">{category.title}</h3>
-                <p className="text-gold-600 font-semibold text-center mb-3">{category.count}</p>
-                <p className="text-gray-600 text-center text-sm">{category.description}</p>
+              <div key={index} className="bg-gradient-to-br from-white to-white rounded-2xl p-6 shadow-lg border border-white hover:shadow-xl transition-all duration-300 group cursor-pointer">
+                <div className={`w-16 h-16 bg-gradient-to-br from-black to-black rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                    <BookOpen className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-black mb-2 text-center">{category.title}</h3>
+                  <p className="text-black font-semibold text-center mb-3">{category.count}</p>
+                <p className="text-white text-center text-sm">{category.description}</p>
               </div>
             ))}
           </div>
@@ -150,10 +145,10 @@ export default function BlogPage() {
       </section>
 
       {/* Recent Posts */}
-      <section className="py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-24 bg-gradient-to-b from-white to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-6">Recent Posts</h2>
+            <h2 className="text-4xl font-bold text-black mb-6">Recent Posts</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -191,27 +186,27 @@ export default function BlogPage() {
                 readTime: '7 min read'
               }
             ].map((post, index) => (
-              <div key={index} className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 group">
+              <div key={index} className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-white group">
                 <div className="flex items-center gap-4 mb-4">
-                  <span className="px-3 py-1 bg-gold-100 text-gold-800 rounded-full text-xs font-medium">
+                  <span className="px-3 py-1 bg-white text-black rounded-full text-xs font-medium">
                     {post.category}
                   </span>
-                  <span className="text-gray-500 text-sm">{post.readTime}</span>
+                  <span className="text-black0 text-sm">{post.readTime}</span>
                 </div>
                 
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-gold-600 transition-colors">
+                <h3 className="text-2xl font-bold text-black mb-4 group-hover:text-black transition-colors">
                   {post.title}
                 </h3>
-                <p className="text-gray-600 leading-relaxed mb-6">{post.excerpt}</p>
+                <p className="text-white leading-relaxed mb-6">{post.excerpt}</p>
                 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center">
+                    <div className="w-10 h-10 bg-gradient-to-br from-black to-black rounded-full flex items-center justify-center">
                       <User className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-900 text-sm">{post.author}</p>
-                      <p className="text-xs text-gray-500">{post.date}</p>
+                      <p className="font-semibold text-black text-sm">{post.author}</p>
+                      <p className="text-xs text-black0">{post.date}</p>
                     </div>
                   </div>
                   <Button variant="outline" size="sm" asChild>
@@ -229,9 +224,9 @@ export default function BlogPage() {
 
       {/* CTA Section */}
       <section
-        className="cta-section"
+        className="py-32 relative text-white overflow-hidden bg-gradient-to-br from-black via-black to-black"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 via-transparent to-blue-900/25"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-black/40 via-transparent to-black/30"></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -243,7 +238,7 @@ export default function BlogPage() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <Button size="xl" variant="secondary" className="bg-white text-gold-600 hover:bg-gray-100 shadow-lg" asChild>
+              <Button size="xl" variant="secondary" className="bg-white text-black hover:bg-white shadow-lg" asChild>
                 <Link href="/auth/register">
                   <TrendingUp className="mr-2 w-5 h-5" />
                   Start Trading Now
@@ -251,7 +246,7 @@ export default function BlogPage() {
                 </Link>
               </Button>
               
-              <Button size="xl" variant="outline" className="border-white text-white hover:bg-white hover:text-gold-600" asChild>
+              <Button size="xl" variant="outline" className="border-white text-white hover:bg-white hover:text-black" asChild>
                 <Link href="/services/consultation">
                   <BookOpen className="mr-2 w-5 h-5" />
                   Get Expert Consultation

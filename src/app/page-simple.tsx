@@ -16,36 +16,36 @@ export default function HomePage() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-8">
-              <div className="inline-flex items-center px-4 py-2 bg-yellow-500 bg-opacity-20 rounded-full border border-yellow-500 border-opacity-30">
-                <Star className="w-4 h-4 mr-2 text-yellow-400" />
-                <span className="text-sm font-medium text-yellow-300">Trusted by 50,000+ Investors</span>
+              <div className="inline-flex items-center px-4 py-2 bg-black bg-opacity-20 rounded-full border border-black border-opacity-30">
+                <Star className="w-4 h-4 mr-2 text-black0" />
+                <span className="text-sm font-medium text-white">Trusted by 50,000+ Investors</span>
               </div>
 
               <h1 className="text-4xl lg:text-7xl font-bold leading-tight">
                 Your Gateway to
-                <span className="block bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-500 bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-white0 via-white to-black bg-clip-text text-transparent">
                   Raja Metals
                 </span>
                 Investment
               </h1>
               
-              <p className="text-xl lg:text-2xl text-gray-300 leading-relaxed max-w-2xl">
+              <p className="text-xl lg:text-2xl text-white leading-relaxed max-w-2xl">
                 Build wealth with confidence through our secure, professional-grade precious metals trading platform. 
                 Real-time pricing, expert insights, and institutional-level security.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-6">
                 <div className="flex items-center space-x-2">
-                  <CheckCircle className="w-5 h-5 text-green-400" />
-                  <span className="text-sm text-gray-300">Bank-Level Security</span>
+                  <CheckCircle className="w-5 h-5 text-white" />
+                  <span className="text-sm text-white">Bank-Level Security</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <CheckCircle className="w-5 h-5 text-green-400" />
-                  <span className="text-sm text-gray-300">Real-Time Pricing</span>
+                  <CheckCircle className="w-5 h-5 text-white" />
+                  <span className="text-sm text-white">Real-Time Pricing</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <CheckCircle className="w-5 h-5 text-green-400" />
-                  <span className="text-sm text-gray-300">Expert Support</span>
+                  <CheckCircle className="w-5 h-5 text-white" />
+                  <span className="text-sm text-white">Expert Support</span>
                 </div>
               </div>
 
@@ -72,25 +72,25 @@ export default function HomePage() {
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="text-xl font-semibold">Live Market Prices</h3>
                   <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                    <span className="text-sm text-gray-300">Live</span>
+                    <div className="w-2 h-2 bg-black rounded-full animate-pulse"></div>
+                    <span className="text-sm text-white">Live</span>
                   </div>
                 </div>
                 
                 <div className="space-y-6">
-                  <div className="flex items-center justify-between p-4 rounded-xl bg-gold-500 bg-opacity-20">
+                  <div className="flex items-center justify-between p-4 rounded-xl bg-white0 bg-opacity-20">
                     <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center bg-gold-500 bg-opacity-20">
+                      <div className="w-12 h-12 rounded-full flex items-center justify-center bg-white0 bg-opacity-20">
                         <span className="text-xl">🥇</span>
                       </div>
                       <div>
                         <div className="font-semibold text-white">Gold</div>
-                        <div className="text-sm text-gray-400">Per Troy Ounce</div>
+                        <div className="text-sm text-white">Per Troy Ounce</div>
                       </div>
                     </div>
                     <div className="text-right">
                       <div className="text-xl font-bold text-white">$2,050.25</div>
-                      <div className="text-sm flex items-center text-green-400">
+                      <div className="text-sm flex items-center text-white">
                         <TrendingUp className="w-3 h-3 mr-1" />
                         +0.75%
                       </div>
@@ -99,17 +99,17 @@ export default function HomePage() {
                   
                   <div className="flex items-center justify-between p-4 rounded-xl hover:bg-white hover:bg-opacity-5">
                     <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center bg-gray-400 bg-opacity-20">
+                      <div className="w-12 h-12 rounded-full flex items-center justify-center bg-black bg-opacity-20">
                         <span className="text-xl">🥈</span>
                       </div>
                       <div>
                         <div className="font-semibold text-white">Silver</div>
-                        <div className="text-sm text-gray-400">Per Troy Ounce</div>
+                        <div className="text-sm text-white">Per Troy Ounce</div>
                       </div>
                     </div>
                     <div className="text-right">
                       <div className="text-xl font-bold text-white">$25.45</div>
-                      <div className="text-sm flex items-center text-red-400">
+                      <div className="text-sm flex items-center text-black0">
                         <TrendingUp className="w-3 h-3 mr-1 rotate-180" />
                         -3.23%
                       </div>
@@ -132,13 +132,13 @@ export default function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section className="py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-24 bg-gradient-to-b from-white to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
             <h2 className="text-4xl lg:text-5xl font-bold text-brand-900 mb-6">
               Built for Serious Investors
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-white max-w-3xl mx-auto leading-relaxed">
               Our platform combines cutting-edge technology with decades of precious metals expertise 
               to deliver an unparalleled investment experience.
             </p>
@@ -168,12 +168,12 @@ export default function HomePage() {
               },
             ].map((feature, index) => (
               <div key={index} className="group">
-                <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 border border-gray-100">
-                  <div className="w-16 h-16 bg-gradient-to-br from-gold-400 to-gold-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 border border-white">
+                  <div className="w-16 h-16 bg-gradient-to-br from-black to-black rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                     <feature.icon className="w-8 h-8 text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-brand-900 mb-3 text-center">{feature.title}</h3>
-                  <p className="text-gray-600 text-center leading-relaxed">{feature.description}</p>
+                  <p className="text-white text-center leading-relaxed">{feature.description}</p>
                 </div>
               </div>
             ))}
@@ -182,7 +182,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-gold-500 via-gold-600 to-gold-700 text-white">
+      <section className="py-24 bg-gradient-to-br from-white via-black to-black text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
@@ -196,7 +196,7 @@ export default function HomePage() {
           </div>
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-            <Button size="xl" variant="secondary" className="bg-white text-gold-600 hover:bg-gray-100 shadow-lg" asChild>
+            <Button size="xl" variant="secondary" className="bg-white text-black hover:bg-white shadow-lg" asChild>
               <Link href="/auth/register">
                 <Users className="mr-2 w-5 h-5" />
                 Start Investing Now
@@ -204,7 +204,7 @@ export default function HomePage() {
               </Link>
             </Button>
             
-            <Button size="xl" variant="outline" className="border-white text-white hover:bg-white hover:text-gold-600" asChild>
+            <Button size="xl" variant="outline" className="border-white text-white hover:bg-white hover:text-black" asChild>
               <Link href="/pricing">
                 <BarChart3 className="mr-2 w-5 h-5" />
                 View Live Prices

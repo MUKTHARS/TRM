@@ -30,8 +30,8 @@ export default class ErrorBoundary extends React.Component<ErrorBoundaryProps, E
     if (this.state.hasError) {
       return this.props.fallback || (
         <div className="p-8 text-center">
-          <h2 className="text-2xl font-bold text-red-600 mb-4">Something went wrong</h2>
-          <p className="text-gray-700">Please refresh the page or try again later.</p>
+          <h2 className="text-2xl font-bold text-black mb-4">Something went wrong</h2>
+          <p className="text-black">Please refresh the page or try again later.</p>
         </div>
       );
     }

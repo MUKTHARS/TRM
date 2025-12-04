@@ -156,16 +156,16 @@ export function PriceDashboard({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-slate-800 mb-2">
+          <h1 className="text-3xl font-bold text-black mb-2">
             Live BRM Metal Prices
           </h1>
-          <p className="text-slate-600">
+          <p className="text-white">
             Real-time market data from global exchanges
           </p>
         </div>
         
         <div className="flex items-center space-x-4">
-          <div className="text-sm text-slate-500 flex items-center">
+          <div className="text-sm text-white flex items-center">
             <Clock className="w-4 h-4 mr-1" />
             Last updated: {lastUpdate.toLocaleTimeString()}
           </div>
@@ -201,50 +201,50 @@ export function PriceDashboard({
                 <div className="flex items-center space-x-3">
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-lg ${
                     item.metal === 'Gold' ? 'bg-gradient-to-br from-accent-400 to-accent-600' :
-                    item.metal === 'Silver' ? 'bg-gradient-to-br from-slate-400 to-slate-600' :
+                    item.metal === 'Silver' ? 'bg-gradient-to-br from-black to-black' :
                     item.metal === 'Platinum' ? 'bg-gradient-to-br from-primary-400 to-primary-600' :
-                    'bg-gradient-to-br from-slate-500 to-slate-700'
+                    'bg-gradient-to-br from-white0 to-black'
                   }`}>
                     <span className="text-xl">{item.icon}</span>
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-800">{item.metal}</h3>
-                    <p className="text-sm text-slate-500">{item.symbol}</p>
+                    <h3 className="font-bold text-black">{item.metal}</h3>
+                    <p className="text-sm text-white">{item.symbol}</p>
                   </div>
                 </div>
                 {isPositive ? (
-                  <TrendingUp className="w-6 h-6 text-green-500" />
+                  <TrendingUp className="w-6 h-6 text-white" />
                 ) : (
-                  <TrendingDown className="w-6 h-6 text-red-500" />
+                  <TrendingDown className="w-6 h-6 text-black0" />
                 )}
               </div>
               
               <div className="space-y-3">
-                <div className="text-3xl font-bold text-slate-800">
+                <div className="text-3xl font-bold text-black">
                   {formatCurrency(item.price)}
-                  <span className="text-sm font-normal text-slate-500 ml-1">/oz</span>
+                  <span className="text-sm font-normal text-white ml-1">/oz</span>
                 </div>
                 
                 <div className={`flex items-center space-x-2 text-sm font-medium ${
-                  isPositive ? 'text-green-600' : 'text-red-600'
+                  isPositive ? 'text-black' : 'text-black'
                 }`}>
                   <span>{isPositive ? '+' : ''}{formatCurrency(item.change)}</span>
                   <span>({isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%)</span>
                 </div>
                 
-                <div className="grid grid-cols-2 gap-2 text-xs text-slate-500">
-                  <div className="bg-slate-50 rounded-lg p-2">
+                <div className="grid grid-cols-2 gap-2 text-xs text-white">
+                  <div className="bg-white rounded-lg p-2">
                     <div className="font-medium">High</div>
                     <div>{formatCurrency(item.high24h)}</div>
                   </div>
-                  <div className="bg-slate-50 rounded-lg p-2">
+                  <div className="bg-white rounded-lg p-2">
                     <div className="font-medium">Low</div>
                     <div>{formatCurrency(item.low24h)}</div>
                   </div>
                 </div>
                 
                 {showAdvancedMetrics && (
-                  <div className="text-xs text-slate-400 space-y-1">
+                  <div className="text-xs text-white space-y-1">
                     <div className="flex justify-between">
                       <span>Volume:</span>
                       <span>{item.volume.toLocaleString()} oz</span>
@@ -268,42 +268,42 @@ export function PriceDashboard({
         {/* Selected Metal Details */}
         <div className="lg:col-span-2 bg-white rounded-2xl shadow-lg p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-slate-800">
+            <h2 className="text-2xl font-bold text-black">
               {selectedMetalData.metal} Price Analysis
             </h2>
             <div className="flex items-center space-x-2">
-              <Activity className="w-5 h-5 text-green-500" />
-              <span className="text-sm text-slate-500">Live Data</span>
+              <Activity className="w-5 h-5 text-white" />
+              <span className="text-sm text-white">Live Data</span>
             </div>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            <div className="bg-slate-50 rounded-xl p-4">
-              <div className="text-sm text-slate-500 mb-1">Current Price</div>
-              <div className="text-2xl font-bold text-slate-800">
+            <div className="bg-white rounded-xl p-4">
+              <div className="text-sm text-white mb-1">Current Price</div>
+              <div className="text-2xl font-bold text-black">
                 {formatCurrency(selectedMetalData.price)}
               </div>
             </div>
             
-            <div className="bg-slate-50 rounded-xl p-4">
-              <div className="text-sm text-slate-500 mb-1">24H Change</div>
+            <div className="bg-white rounded-xl p-4">
+              <div className="text-sm text-white mb-1">24H Change</div>
               <div className={`text-2xl font-bold ${
-                selectedMetalData.change >= 0 ? 'text-green-600' : 'text-red-600'
+                selectedMetalData.change >= 0 ? 'text-black' : 'text-black'
               }`}>
                 {selectedMetalData.change >= 0 ? '+' : ''}{selectedMetalData.changePercent.toFixed(2)}%
               </div>
             </div>
             
-            <div className="bg-slate-50 rounded-xl p-4">
-              <div className="text-sm text-slate-500 mb-1">24H High</div>
-              <div className="text-xl font-semibold text-slate-800">
+            <div className="bg-white rounded-xl p-4">
+              <div className="text-sm text-white mb-1">24H High</div>
+              <div className="text-xl font-semibold text-black">
                 {formatCurrency(selectedMetalData.high24h)}
               </div>
             </div>
             
-            <div className="bg-slate-50 rounded-xl p-4">
-              <div className="text-sm text-slate-500 mb-1">24H Low</div>
-              <div className="text-xl font-semibold text-slate-800">
+            <div className="bg-white rounded-xl p-4">
+              <div className="text-sm text-white mb-1">24H Low</div>
+              <div className="text-xl font-semibold text-black">
                 {formatCurrency(selectedMetalData.low24h)}
               </div>
             </div>
@@ -311,17 +311,17 @@ export function PriceDashboard({
 
           {showAdvancedMetrics && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-slate-50 rounded-xl p-4">
-                <div className="text-sm text-slate-500 mb-1">24H Volume</div>
-                <div className="text-xl font-semibold text-slate-800">
+              <div className="bg-white rounded-xl p-4">
+                <div className="text-sm text-white mb-1">24H Volume</div>
+                <div className="text-xl font-semibold text-black">
                   {selectedMetalData.volume.toLocaleString()} oz
                 </div>
               </div>
               
               {selectedMetalData.marketCap && (
-                <div className="bg-slate-50 rounded-xl p-4">
-                  <div className="text-sm text-slate-500 mb-1">Market Cap</div>
-                  <div className="text-xl font-semibold text-slate-800">
+                <div className="bg-white rounded-xl p-4">
+                  <div className="text-sm text-white mb-1">Market Cap</div>
+                  <div className="text-xl font-semibold text-black">
                     ${(selectedMetalData.marketCap / 1000000000).toFixed(1)}B
                   </div>
                 </div>
@@ -334,26 +334,26 @@ export function PriceDashboard({
         <div className="space-y-6">
           {showAlerts && (
             <div className="bg-white rounded-2xl shadow-lg p-6">
-              <h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center">
                 <AlertCircle className="w-5 h-5 mr-2 text-primary-600" />
                 Price Alerts
               </h3>
               
               <div className="space-y-3">
-                <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-white rounded-lg">
                   <div>
-                    <div className="font-medium text-slate-800">Gold Alert</div>
-                    <div className="text-sm text-slate-500">Above $2,100</div>
+                    <div className="font-medium text-black">Gold Alert</div>
+                    <div className="text-sm text-white">Above $2,100</div>
                   </div>
-                  <div className="w-2 h-2 bg-green-400 rounded-full"></div>
+                  <div className="w-2 h-2 bg-black rounded-full"></div>
                 </div>
                 
-                <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-white rounded-lg">
                   <div>
-                    <div className="font-medium text-slate-800">Silver Alert</div>
-                    <div className="text-sm text-slate-500">Below $24.00</div>
+                    <div className="font-medium text-black">Silver Alert</div>
+                    <div className="text-sm text-white">Below $24.00</div>
                   </div>
-                  <div className="w-2 h-2 bg-red-400 rounded-full"></div>
+                  <div className="w-2 h-2 bg-white0 rounded-full"></div>
                 </div>
               </div>
               
@@ -365,7 +365,7 @@ export function PriceDashboard({
           )}
 
           <div className="bg-white rounded-2xl shadow-lg p-6">
-            <h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center">
+            <h3 className="text-lg font-bold text-black mb-4 flex items-center">
               <DollarSign className="w-5 h-5 mr-2 text-primary-600" />
               Quick Tools
             </h3>

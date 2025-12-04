@@ -185,20 +185,20 @@ export default function SellProcessPage() {
   return (
     <MainLayout>
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-tr from-gold-900/20 via-transparent to-blue-900/20"></div>
+      <section className="relative bg-gradient-to-br from-black via-black to-black text-white overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-black/20"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               How It Works
             </h1>
-            <p className="text-xl lg:text-2xl text-slate-200 mb-8 leading-relaxed">
+            <p className="text-xl lg:text-2xl text-white mb-8 leading-relaxed">
               Selling your precious metals is simple, secure, and fast. Follow these easy steps to get the best value for your items.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-gold-600 to-gold-700 hover:from-gold-700 hover:to-gold-800 text-white shadow-lg"
+                className="bg-gradient-to-r from-black to-black hover:from-black hover:to-black text-white shadow-lg"
                 onClick={() => router.push('/sell')}
               >
                 Start Selling Now
@@ -219,13 +219,13 @@ export default function SellProcessPage() {
       </section>
 
       {/* Process Steps */}
-      <section className="py-16 lg:py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-16 lg:py-24 bg-gradient-to-b from-white to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl lg:text-4xl font-bold text-black mb-4">
               Simple 6-Step Process
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-white max-w-2xl mx-auto">
               From quote to payment, we make selling your precious metals straightforward and transparent
             </p>
           </div>
@@ -238,34 +238,34 @@ export default function SellProcessPage() {
               >
                 {/* Connector Line */}
                 {index < processSteps.length - 1 && (
-                  <div className="hidden lg:block absolute left-8 top-20 bottom-0 w-0.5 bg-gradient-to-b from-gold-400 to-gold-600 opacity-30"></div>
+                  <div className="hidden lg:block absolute left-8 top-20 bottom-0 w-0.5 bg-gradient-to-b from-black to-black opacity-30"></div>
                 )}
 
                 <div className="flex flex-col lg:flex-row gap-8 items-start">
                   {/* Step Number & Icon */}
                   <div className="flex-shrink-0">
                     <div className="relative">
-                      <div className="w-16 h-16 bg-gradient-to-br from-gold-500 to-gold-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
+                      <div className="w-16 h-16 bg-gradient-to-br from-white to-black rounded-2xl flex items-center justify-center text-white shadow-lg">
                         <step.icon className="w-6 h-6" />
                       </div>
-                      <div className="absolute -top-2 -right-2 w-8 h-8 bg-gold-400 rounded-full flex items-center justify-center text-white font-bold text-sm shadow-md">
+                      <div className="absolute -top-2 -right-2 w-8 h-8 bg-black rounded-full flex items-center justify-center text-white font-bold text-sm shadow-md">
                         {step.number}
                       </div>
                     </div>
                   </div>
 
                   {/* Step Content */}
-                  <div className="flex-1 bg-white rounded-xl shadow-lg border border-gray-200 p-8 hover:shadow-xl transition-shadow">
+                  <div className="flex-1 bg-white rounded-xl shadow-lg border border-white p-8 hover:shadow-xl transition-shadow">
                     <div className="flex items-start justify-between mb-4">
                       <div>
-                        <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                        <h3 className="text-2xl font-bold text-black mb-2">
                           {step.title}
                         </h3>
-                        <p className="text-gray-600 text-lg mb-4">
+                        <p className="text-white text-lg mb-4">
                           {step.description}
                         </p>
                       </div>
-                      <div className="flex items-center space-x-2 text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                      <div className="flex items-center space-x-2 text-sm text-black0 bg-white px-3 py-1 rounded-full">
                         <Clock className="w-4 h-4" />
                         <span>{step.estimatedTime}</span>
                       </div>
@@ -274,8 +274,8 @@ export default function SellProcessPage() {
                     <ul className="space-y-3 mb-6">
                       {step.details.map((detail, detailIndex) => (
                         <li key={detailIndex} className="flex items-start">
-                          <CheckCircle className="w-5 h-5 text-gold-600 mr-3 mt-0.5 flex-shrink-0" />
-                          <span className="text-gray-700">{detail}</span>
+                          <CheckCircle className="w-5 h-5 text-black mr-3 mt-0.5 flex-shrink-0" />
+                          <span className="text-black">{detail}</span>
                         </li>
                       ))}
                     </ul>
@@ -294,7 +294,7 @@ export default function SellProcessPage() {
                     {step.number === 2 && (
                       <Button
                         size="sm"
-                        className="mt-4 bg-gradient-to-r from-gold-600 to-gold-700 hover:from-gold-700 hover:to-gold-800 text-white"
+                        className="mt-4 bg-gradient-to-r from-black to-black hover:from-black hover:to-black text-white"
                         onClick={() => router.push('/sell')}
                       >
                         Start Selling
@@ -313,10 +313,10 @@ export default function SellProcessPage() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl lg:text-4xl font-bold text-black mb-4">
               Why Choose BRM Metal?
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-white max-w-2xl mx-auto">
               We make selling your precious metals safe, simple, and profitable
             </p>
           </div>
@@ -325,15 +325,15 @@ export default function SellProcessPage() {
             {benefits.map((benefit, index) => (
               <div
                 key={index}
-                className="bg-gradient-to-br from-gray-50 to-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                className="bg-gradient-to-br from-white to-white rounded-xl p-6 border border-white hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
               >
-                <div className="w-12 h-12 bg-gradient-to-br from-gold-500 to-gold-600 rounded-lg flex items-center justify-center text-white mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-white to-black rounded-lg flex items-center justify-center text-white mb-4">
                   <benefit.icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                <h3 className="text-xl font-semibold text-black mb-2">
                   {benefit.title}
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-white">
                   {benefit.description}
                 </p>
               </div>
@@ -343,75 +343,75 @@ export default function SellProcessPage() {
       </section>
 
       {/* Timeline Summary */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-gold-50 to-gold-100">
+      <section className="py-16 lg:py-24 bg-gradient-to-br from-white to-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-2xl shadow-xl p-8 lg:p-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
+            <h2 className="text-3xl font-bold text-black mb-8 text-center">
               Typical Timeline
             </h2>
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center">
-                  <span className="text-gold-600 font-bold">1</span>
+                <div className="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                  <span className="text-black font-bold">1</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-gray-900">Get Quote & Submit Request</span>
-                    <span className="text-sm text-gray-500">5-10 minutes</span>
+                    <span className="font-semibold text-black">Get Quote & Submit Request</span>
+                    <span className="text-sm text-black0">5-10 minutes</span>
                   </div>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center">
-                  <span className="text-gold-600 font-bold">2</span>
+                <div className="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                  <span className="text-black font-bold">2</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-gray-900">Receive Courier Kit (if requested)</span>
-                    <span className="text-sm text-gray-500">2-3 business days</span>
+                    <span className="font-semibold text-black">Receive Courier Kit (if requested)</span>
+                    <span className="text-sm text-black0">2-3 business days</span>
                   </div>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center">
-                  <span className="text-gold-600 font-bold">3</span>
+                <div className="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                  <span className="text-black font-bold">3</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-gray-900">Ship Your Items</span>
-                    <span className="text-sm text-gray-500">1 day</span>
+                    <span className="font-semibold text-black">Ship Your Items</span>
+                    <span className="text-sm text-black0">1 day</span>
                   </div>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center">
-                  <span className="text-gold-600 font-bold">4</span>
+                <div className="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                  <span className="text-black font-bold">4</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-gray-900">Professional Evaluation</span>
-                    <span className="text-sm text-gray-500">1-2 business days</span>
+                    <span className="font-semibold text-black">Professional Evaluation</span>
+                    <span className="text-sm text-black0">1-2 business days</span>
                   </div>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-gold-600 rounded-full flex items-center justify-center">
+                <div className="flex-shrink-0 w-12 h-12 bg-black rounded-full flex items-center justify-center">
                   <CheckCircle className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-gray-900">Receive Payment</span>
-                    <span className="text-sm text-gray-500">1-2 business days</span>
+                    <span className="font-semibold text-black">Receive Payment</span>
+                    <span className="text-sm text-black0">1-2 business days</span>
                   </div>
                 </div>
               </div>
             </div>
-            <div className="mt-8 pt-8 border-t border-gray-200">
+            <div className="mt-8 pt-8 border-t border-white">
               <div className="text-center">
-                <p className="text-lg font-semibold text-gray-900 mb-2">
-                  Total Time: <span className="text-gold-600">5-10 Business Days</span>
+                <p className="text-lg font-semibold text-black mb-2">
+                  Total Time: <span className="text-black">5-10 Business Days</span>
                 </p>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-white">
                   From submission to payment in your account
                 </p>
               </div>
@@ -424,10 +424,10 @@ export default function SellProcessPage() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl lg:text-4xl font-bold text-black mb-4">
               Frequently Asked Questions
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-white">
               Everything you need to know about selling with BRM Metal
             </p>
           </div>
@@ -436,24 +436,24 @@ export default function SellProcessPage() {
             {faqs.map((faq, index) => (
               <div
                 key={index}
-                className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow"
+                className="bg-white border border-white rounded-lg overflow-hidden hover:shadow-md transition-shadow"
               >
                 <button
                   onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-white transition-colors"
                 >
-                  <span className="font-semibold text-gray-900 pr-4">
+                  <span className="font-semibold text-black pr-4">
                     {faq.question}
                   </span>
                   {expandedFaq === index ? (
-                    <ChevronUp className="w-5 h-5 text-gray-500 flex-shrink-0" />
+                    <ChevronUp className="w-5 h-5 text-black0 flex-shrink-0" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-gray-500 flex-shrink-0" />
+                    <ChevronDown className="w-5 h-5 text-black0 flex-shrink-0" />
                   )}
                 </button>
                 {expandedFaq === index && (
-                  <div className="px-6 py-4 border-t border-gray-200 bg-gray-50">
-                    <p className="text-gray-700 leading-relaxed">
+                  <div className="px-6 py-4 border-t border-white bg-white">
+                    <p className="text-black leading-relaxed">
                       {faq.answer}
                     </p>
                   </div>
@@ -465,19 +465,19 @@ export default function SellProcessPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+      <section className="py-16 lg:py-24 bg-gradient-to-br from-black via-black to-black text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Sparkles className="w-16 h-16 mx-auto mb-6 text-gold-400" />
+          <Sparkles className="w-16 h-16 mx-auto mb-6 text-white" />
           <h2 className="text-3xl lg:text-4xl font-bold mb-4">
             Ready to Sell Your Precious Metals?
           </h2>
-          <p className="text-xl text-slate-200 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-white mb-8 max-w-2xl mx-auto">
             Get started today and receive the best value for your items. Our process is simple, secure, and fast.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
-              className="bg-gradient-to-r from-gold-600 to-gold-700 hover:from-gold-700 hover:to-gold-800 text-white shadow-lg"
+              className="bg-gradient-to-r from-black to-black hover:from-black hover:to-black text-white shadow-lg"
               onClick={() => router.push('/sell')}
             >
               Start Selling Now
@@ -497,41 +497,41 @@ export default function SellProcessPage() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-xl shadow-lg p-8 lg:p-12">
             <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              <h2 className="text-3xl font-bold text-black mb-4">
                 Need Help?
               </h2>
-              <p className="text-gray-600">
+              <p className="text-white">
                 Our team is here to assist you with any questions about the selling process
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="text-center">
-                <div className="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Phone className="w-8 h-8 text-gold-600" />
+                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Phone className="w-8 h-8 text-black" />
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Phone</h3>
-                <p className="text-gray-600">+1 (555) 123-4567</p>
-                <p className="text-sm text-gray-500">Mon-Fri, 9am-6pm EST</p>
+                <h3 className="font-semibold text-black mb-2">Phone</h3>
+                <p className="text-white">+1 (555) 123-4567</p>
+                <p className="text-sm text-black0">Mon-Fri, 9am-6pm EST</p>
               </div>
               <div className="text-center">
-                <div className="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Mail className="w-8 h-8 text-gold-600" />
+                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Mail className="w-8 h-8 text-black" />
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Email</h3>
-                <p className="text-gray-600">support@brmmetal.com</p>
-                <p className="text-sm text-gray-500">24/7 support</p>
+                <h3 className="font-semibold text-black mb-2">Email</h3>
+                <p className="text-white">support@brmmetal.com</p>
+                <p className="text-sm text-black0">24/7 support</p>
               </div>
               <div className="text-center">
-                <div className="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <MapPin className="w-8 h-8 text-gold-600" />
+                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
+                  <MapPin className="w-8 h-8 text-black" />
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Address</h3>
-                <p className="text-gray-600">123 Trading Street</p>
-                <p className="text-sm text-gray-500">Financial District, NY 10001</p>
+                <h3 className="font-semibold text-black mb-2">Address</h3>
+                <p className="text-white">123 Trading Street</p>
+                <p className="text-sm text-black0">Financial District, NY 10001</p>
               </div>
             </div>
           </div>

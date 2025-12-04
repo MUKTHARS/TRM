@@ -81,23 +81,23 @@ export function Header() {
   };
 
   return (
-    <header className="bg-white/95 backdrop-blur-xl shadow-lg border-b border-slate-200/60 sticky top-0 z-50 transition-all duration-300">
+    <header className="bg-white/95 backdrop-blur-xl shadow-lg border-b border-white/60 sticky top-0 z-50 transition-all duration-300">
       {/* Top bar */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white">
+      <div className="bg-gradient-to-r from-black via-black to-black text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-10 text-sm">
             <div className="flex items-center space-x-6">
-              <span className="flex items-center space-x-2 text-slate-300 hover:text-white transition-colors">
+              <span className="flex items-center space-x-2 text-white hover:text-white transition-colors">
                 <span className="text-accent-400">📞</span>
                 <span className="hover:text-accent-400 transition-colors">+1 (555) 123-4567</span>
               </span>
-              <span className="flex items-center space-x-2 text-slate-300 hover:text-white transition-colors">
+              <span className="flex items-center space-x-2 text-white hover:text-white transition-colors">
                 <span className="text-accent-400">📧</span>
                 <span className="hover:text-accent-400 transition-colors">support@brmmetal.com</span>
               </span>
             </div>
             <div className="hidden sm:flex items-center space-x-4 text-xs font-medium">
-              <span className="text-slate-400">24/7 Customer Support</span>
+              <span className="text-white">24/7 Customer Support</span>
               <span className="px-2 py-1 rounded-full bg-accent-500/20 text-accent-400 border border-accent-500/20">
                 Live Metal Prices Updated Every 60s
               </span>
@@ -112,16 +112,16 @@ export function Header() {
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-3 group">
-              <div className="w-12 h-12 bg-gradient-to-br from-gold-500 via-gold-600 to-gold-700 rounded-2xl flex items-center justify-center shadow-xl group-hover:shadow-2xl group-hover:shadow-gold-500/25 group-hover:scale-105 transition-all duration-300">
+              <div className="w-12 h-12 bg-gradient-to-br from-white via-black to-black rounded-2xl flex items-center justify-center shadow-xl group-hover:shadow-2xl group-hover:shadow-#ffffff0/25 group-hover:scale-105 transition-all duration-300">
                 <div className="bg-gradient-to-br from-white/90 to-white/40 rounded-xl p-2">
-                  <Coins className="w-6 h-6 text-gold-600 drop-shadow-lg" />
+                  <Coins className="w-6 h-6 text-black drop-shadow-lg" />
                 </div>
               </div>
               <div className="flex flex-col">
-                <span className="text-2xl font-bold text-slate-900 font-serif group-hover:text-gold-600 transition-colors tracking-tight">
+                <span className="text-2xl font-bold text-black font-serif group-hover:text-black transition-colors tracking-tight">
                   BRM Metal
                 </span>
-                <span className="text-xs font-medium text-slate-500 tracking-wider"></span>
+                <span className="text-xs font-medium text-white tracking-wider"></span>
               </div>
             </Link>
           </div>
@@ -132,20 +132,20 @@ export function Header() {
               <div key={item.name} className="relative group px-3">
                 <Link
                   href={item.href}
-                  className="flex items-center space-x-1.5 text-slate-700 hover:text-primary-600 transition-all duration-300 font-medium py-2"
+                  className="flex items-center space-x-1.5 text-black hover:text-primary-600 transition-all duration-300 font-medium py-2"
                 >
                   <span className="text-sm tracking-wide">{item.name}</span>
-                  {item.children && <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-primary-600 transition-colors" />}
+                  {item.children && <ChevronDown className="w-4 h-4 text-white group-hover:text-primary-600 transition-colors" />}
                 </Link>
                 
                 {item.children && (
-                  <div className="absolute top-full left-0 mt-1 w-56 bg-white/95 rounded-xl shadow-xl border border-slate-200/60 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 backdrop-blur-sm">
+                  <div className="absolute top-full left-0 mt-1 w-56 bg-white/95 rounded-xl shadow-xl border border-white/60 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 backdrop-blur-sm">
                     <div className="py-2">
                       {item.children.map((child) => (
                         <Link
                           key={child.name}
                           href={child.href}
-                          className="flex items-center px-4 py-2 text-sm text-slate-700 hover:bg-slate-50/80 hover:text-primary-600 transition-all duration-200"
+                          className="flex items-center px-4 py-2 text-sm text-black hover:bg-white/80 hover:text-primary-600 transition-all duration-200"
                         >
                           {child.name}
                         </Link>
@@ -166,9 +166,9 @@ export function Header() {
                   placeholder="Search metals, bars, coins..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-200"
+                  className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-white rounded-xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-200"
                 />
-                <Search className="absolute left-3 top-2.5 h-5 w-5 text-slate-400 group-hover:text-primary-500 transition-colors" />
+                <Search className="absolute left-3 top-2.5 h-5 w-5 text-white group-hover:text-primary-500 transition-colors" />
               </div>
             </form>
           </div>
@@ -179,7 +179,7 @@ export function Header() {
             <div className="relative">
               <button
                 onClick={() => setCurrencyMenuOpen(!currencyMenuOpen)}
-                className="flex items-center space-x-2 p-2 text-slate-700 hover:text-primary-600 transition-colors group"
+                className="flex items-center space-x-2 p-2 text-black hover:text-primary-600 transition-colors group"
               >
                 <Globe className="w-5 h-5" />
                 <span className="text-sm font-medium">{currentCurrency.code}</span>
@@ -190,7 +190,7 @@ export function Header() {
               {/* Currency Dropdown */}
               {currencyMenuOpen && (
                 <>
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-200/60 overflow-hidden z-50 backdrop-blur-sm">
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-white/60 overflow-hidden z-50 backdrop-blur-sm">
                     <div className="py-2">
                       {currencies.map((currency) => (
                         <button
@@ -199,10 +199,10 @@ export function Header() {
                             setCurrency(currency);
                             setCurrencyMenuOpen(false);
                           }}
-                          className={`w-full px-4 py-2 text-sm flex items-center justify-between hover:bg-slate-50 transition-colors ${
+                          className={`w-full px-4 py-2 text-sm flex items-center justify-between hover:bg-white transition-colors ${
                             currentCurrency.code === currency.code
                               ? 'text-primary-600 bg-primary-50'
-                              : 'text-slate-700'
+                              : 'text-black'
                           }`}
                         >
                           <span className="flex items-center space-x-2">
@@ -228,7 +228,7 @@ export function Header() {
             {/* Cart */}
             <Link 
               href="/cart" 
-              className="relative p-2 text-slate-700 hover:text-primary-600 transition-colors group"
+              className="relative p-2 text-black hover:text-primary-600 transition-colors group"
             >
               <div className="relative">
                 <ShoppingCart className="w-6 h-6" />
@@ -246,7 +246,7 @@ export function Header() {
               <div className="relative">
                 <button
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center space-x-2 p-2 text-gray-700 hover:text-primary-600 transition-colors"
+                  className="flex items-center space-x-2 p-2 text-black hover:text-primary-600 transition-colors"
                 >
                   <div className="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center">
                     <span className="text-white text-sm font-medium">
@@ -257,18 +257,18 @@ export function Header() {
                 </button>
 
                 {userMenuOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
+                  <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-md shadow-lg border border-white z-50">
                     <div className="py-2">
-                      <div className="px-4 py-2 border-b border-gray-100">
-                        <p className="text-sm font-medium text-slate-800">
+                      <div className="px-4 py-2 border-b border-white">
+                        <p className="text-sm font-medium text-black">
                           {user?.firstName} {user?.lastName}
                         </p>
-                        <p className="text-xs text-gray-500">{user?.email}</p>
+                        <p className="text-xs text-black0">{user?.email}</p>
                       </div>
                       
                       <Link
                         href="/account/profile"
-                        className="flex items-center space-x-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                        className="flex items-center space-x-2 px-4 py-2 text-sm text-black hover:bg-white transition-colors"
                         onClick={() => setUserMenuOpen(false)}
                       >
                         <User className="w-4 h-4" />
@@ -277,17 +277,17 @@ export function Header() {
                       
                       <Link
                         href="/account/orders"
-                        className="flex items-center space-x-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                        className="flex items-center space-x-2 px-4 py-2 text-sm text-black hover:bg-white transition-colors"
                         onClick={() => setUserMenuOpen(false)}
                       >
                         <Package className="w-4 h-4" />
                         <span>Orders</span>
                       </Link>
                       
-                      <div className="border-t border-gray-100 mt-2 pt-2">
+                      <div className="border-t border-white mt-2 pt-2">
                         <button
                           onClick={handleLogout}
-                          className="flex items-center space-x-2 w-full px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                          className="flex items-center space-x-2 w-full px-4 py-2 text-sm text-black hover:bg-white transition-colors"
                         >
                           <LogOut className="w-4 h-4" />
                           <span>Logout</span>
@@ -299,10 +299,10 @@ export function Header() {
               </div>
             ) : (
               <div className="hidden lg:flex items-center space-x-3">
-                <Button variant="ghost" className="text-slate-700 hover:text-primary-600 px-6" asChild>
+                <Button variant="ghost" className="text-black hover:text-primary-600 px-6" asChild>
                   <Link href="/login">Login</Link>
                 </Button>
-                <Button variant="premium" className="bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 hover:from-gold-700 hover:via-gold-600 hover:to-gold-700 text-white shadow-lg hover:shadow-gold-500/25 px-6 border border-gold-400/20" asChild>
+                <Button variant="premium" className="bg-gradient-to-r from-black via-white to-black hover:from-black hover:via-black hover:to-black text-white shadow-lg hover:shadow-#ffffff0/25 px-6 border border-white/20" asChild>
                   <Link href="/register" className="flex items-center space-x-2">
                     <User className="w-4 h-4" />
                     <span className="font-semibold">Register Now</span>
@@ -314,7 +314,7 @@ export function Header() {
             {/* Mobile menu button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-gray-700 hover:text-gold-600 transition-colors"
+              className="lg:hidden p-2 text-black hover:text-black transition-colors"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -324,7 +324,7 @@ export function Header() {
 
       {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-gray-200">
+        <div className="lg:hidden bg-white border-t border-white">
           <div className="px-4 py-4 space-y-4">
             {/* Mobile search */}
             <form onSubmit={handleSearch} className="md:hidden">
@@ -334,15 +334,15 @@ export function Header() {
                   placeholder="Search products..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-gold-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-2 border border-white rounded-md focus:ring-2 focus:ring-white focus:border-transparent"
                 />
-                <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                <Search className="absolute left-3 top-2.5 h-5 w-5 text-white" />
               </div>
             </form>
 
             {/* Currency Selector for Mobile */}
             <div className="mb-4">
-              <div className="text-sm font-medium text-slate-500 mb-2">Select Currency</div>
+              <div className="text-sm font-medium text-white mb-2">Select Currency</div>
               <div className="grid grid-cols-3 gap-2">
                 {currencies.map((currency) => (
                   <button
@@ -354,7 +354,7 @@ export function Header() {
                     className={`px-3 py-2 rounded-lg text-sm flex items-center justify-center space-x-1
                       ${currentCurrency.code === currency.code
                         ? 'bg-primary-500 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        : 'bg-white text-black hover:bg-white'
                       } transition-colors`}
                   >
                     <span>{currency.symbol}</span>
@@ -370,7 +370,7 @@ export function Header() {
                 <div key={item.name}>
                   <Link
                     href={item.href}
-                    className="block py-2 text-gray-700 hover:text-gold-600 transition-colors font-medium"
+                    className="block py-2 text-black hover:text-black transition-colors font-medium"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {item.name}
@@ -381,7 +381,7 @@ export function Header() {
                         <Link
                           key={child.name}
                           href={child.href}
-                          className="block py-1 text-sm text-gray-600 hover:text-gold-600 transition-colors"
+                          className="block py-1 text-sm text-white hover:text-black transition-colors"
                           onClick={() => setMobileMenuOpen(false)}
                         >
                           {child.name}
@@ -395,13 +395,13 @@ export function Header() {
 
             {/* Mobile auth buttons */}
             {!isAuthenticated && (
-              <div className="flex space-x-3 pt-4 border-t border-gray-200">
-                <Button variant="ghost" className="flex-1 text-slate-700 hover:text-primary-600" asChild>
+              <div className="flex space-x-3 pt-4 border-t border-white">
+                <Button variant="ghost" className="flex-1 text-black hover:text-primary-600" asChild>
                   <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
                     Login
                   </Link>
                 </Button>
-                <Button variant="premium" className="flex-1 bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 hover:from-gold-700 hover:via-gold-600 hover:to-gold-700 text-white shadow-lg hover:shadow-gold-500/25 border border-gold-400/20" asChild>
+                <Button variant="premium" className="flex-1 bg-gradient-to-r from-black via-white to-black hover:from-black hover:via-black hover:to-black text-white shadow-lg hover:shadow-#ffffff0/25 border border-white/20" asChild>
                   <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center space-x-2">
                     <User className="w-4 h-4" />
                     <span className="font-semibold">Register Now</span>

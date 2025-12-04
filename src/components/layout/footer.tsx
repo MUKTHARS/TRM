@@ -80,26 +80,26 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white relative">
+    <footer className="bg-gradient-to-br from-black via-black to-black text-white relative">
       {/* Subtle background pattern */}
-      <div className="absolute inset-0 bg-gradient-to-r from-gold-600/5 to-primary-600/5"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-black/5 to-primary-600/5"></div>
       
       {/* Features section */}
-      <div className="border-b border-slate-700/50 relative">
+      <div className="border-b border-black/50 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature) => (
               <div key={feature.title} className="flex items-center space-x-4 group">
                 <div className="flex-shrink-0">
-                  <div className="w-14 h-14 bg-gradient-to-br from-gold-500/20 to-gold-600/20 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                    <feature.icon className="w-6 h-6 text-gold-400 group-hover:text-gold-300 transition-colors" />
+                  <div className="w-14 h-14 bg-gradient-to-br from-white/20 to-black/20 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                    <feature.icon className="w-6 h-6 text-white group-hover:text-#ffffff transition-colors" />
                   </div>
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-white/90 group-hover:text-white transition-colors">
                     {feature.title}
                   </h3>
-                  <p className="text-slate-400 text-sm mt-1 group-hover:text-slate-300 transition-colors">
+                  <p className="text-white text-sm mt-1 group-hover:text-white transition-colors">
                     {feature.description}
                   </p>
                 </div>
@@ -115,20 +115,20 @@ export function Footer() {
           {/* Company info */}
           <div className="lg:col-span-2">
             <div className="flex items-center space-x-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-to-br from-gold-500 via-gold-600 to-gold-700 rounded-2xl flex items-center justify-center shadow-xl group-hover:shadow-2xl group-hover:shadow-gold-500/25 transition-all duration-300">
+              <div className="w-12 h-12 bg-gradient-to-br from-white via-black to-black rounded-2xl flex items-center justify-center shadow-xl group-hover:shadow-2xl group-hover:shadow-#ffffff0/25 transition-all duration-300">
                 <div className="bg-gradient-to-br from-white/90 to-white/40 rounded-xl p-2">
-                  <span className="text-gold-600 font-bold text-lg">RM</span>
+                  <span className="text-black font-bold text-lg">RM</span>
                 </div>
               </div>
               <div className="flex flex-col">
                 <span className="text-2xl font-bold text-white/95 font-serif">
                   BRM Metal
                 </span>
-                <span className="text-sm text-slate-400 tracking-wider">PRECIOUS METALS TRADING</span>
+                <span className="text-sm text-white tracking-wider">PRECIOUS METALS TRADING</span>
               </div>
             </div>
             
-            <p className="text-slate-300 mb-8 max-w-md leading-relaxed">
+            <p className="text-white mb-8 max-w-md leading-relaxed">
               Your trusted partner in metals trading. BRM Metal provides secure, 
               transparent, and professional services for investors worldwide.
             </p>
@@ -136,26 +136,26 @@ export function Footer() {
             {/* Contact info */}
             <div className="space-y-4">
               <div className="flex items-center space-x-3 group">
-                <div className="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center group-hover:bg-gold-500/10 transition-colors">
-                  <Phone className="w-5 h-5 text-gold-400" />
+                <div className="w-10 h-10 bg-black/50 rounded-lg flex items-center justify-center group-hover:bg-white0/10 transition-colors">
+                  <Phone className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-slate-300 group-hover:text-white transition-colors">
+                <span className="text-white group-hover:text-white transition-colors">
                   {process.env.NEXT_PUBLIC_CONTACT_PHONE}
                 </span>
               </div>
               <div className="flex items-center space-x-3 group">
-                <div className="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center group-hover:bg-gold-500/10 transition-colors">
-                  <Mail className="w-5 h-5 text-gold-400" />
+                <div className="w-10 h-10 bg-black/50 rounded-lg flex items-center justify-center group-hover:bg-white0/10 transition-colors">
+                  <Mail className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-slate-300 group-hover:text-white transition-colors">
+                <span className="text-white group-hover:text-white transition-colors">
                   {process.env.NEXT_PUBLIC_CONTACT_EMAIL}
                 </span>
               </div>
               <div className="flex items-start space-x-3 group">
-                <div className="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center group-hover:bg-gold-500/10 transition-colors">
-                  <MapPin className="w-5 h-5 text-gold-400" />
+                <div className="w-10 h-10 bg-black/50 rounded-lg flex items-center justify-center group-hover:bg-white0/10 transition-colors">
+                  <MapPin className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-slate-300 group-hover:text-white transition-colors">
+                <span className="text-white group-hover:text-white transition-colors">
                   {process.env.NEXT_PUBLIC_CONTACT_ADDRESS}
                 </span>
               </div>
@@ -166,16 +166,16 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-semibold text-white mb-6 relative inline-block">
               Products
-              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-gold-500/50"></span>
+              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-white0/50"></span>
             </h3>
             <ul className="space-y-3">
               {footerLinks.products.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 hover:text-gold-400 transition-colors text-sm flex items-center group w-full py-1 cursor-pointer relative z-10"
+                    className="text-white hover:text-white transition-colors text-sm flex items-center group w-full py-1 cursor-pointer relative z-10"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-600/40 mr-2 group-hover:bg-gold-500 transition-colors"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-black/40 mr-2 group-hover:bg-white0 transition-colors"></span>
                     {link.name}
                   </Link>
                 </li>
@@ -187,16 +187,16 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-semibold text-white mb-6 relative inline-block">
               Services
-              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-gold-500/50"></span>
+              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-white0/50"></span>
             </h3>
             <ul className="space-y-3">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 hover:text-gold-400 transition-colors text-sm flex items-center group w-full py-1 cursor-pointer relative z-10"
+                    className="text-white hover:text-white transition-colors text-sm flex items-center group w-full py-1 cursor-pointer relative z-10"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-600/40 mr-2 group-hover:bg-gold-500 transition-colors"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-black/40 mr-2 group-hover:bg-white0 transition-colors"></span>
                     {link.name}
                   </Link>
                 </li>
@@ -208,16 +208,16 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-semibold text-white mb-6 relative inline-block">
               Education
-              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-gold-500/50"></span>
+              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-white0/50"></span>
             </h3>
             <ul className="space-y-3">
               {footerLinks.education.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 hover:text-gold-400 transition-colors text-sm flex items-center group w-full py-1 cursor-pointer relative z-10"
+                    className="text-white hover:text-white transition-colors text-sm flex items-center group w-full py-1 cursor-pointer relative z-10"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-600/40 mr-2 group-hover:bg-gold-500 transition-colors"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-black/40 mr-2 group-hover:bg-white0 transition-colors"></span>
                     {link.name}
                   </Link>
                 </li>
@@ -229,16 +229,16 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-semibold text-white mb-6 relative inline-block">
               Company
-              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-gold-500/50"></span>
+              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-white0/50"></span>
             </h3>
             <ul className="space-y-3 mb-8">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 hover:text-gold-400 transition-colors text-sm flex items-center group w-full py-1 cursor-pointer relative z-10"
+                    className="text-white hover:text-white transition-colors text-sm flex items-center group w-full py-1 cursor-pointer relative z-10"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-600/40 mr-2 group-hover:bg-gold-500 transition-colors"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-black/40 mr-2 group-hover:bg-white0 transition-colors"></span>
                     {link.name}
                   </Link>
                 </li>
@@ -249,40 +249,40 @@ export function Footer() {
             <div>
               <h4 className="text-sm font-semibold text-white mb-4 relative inline-block">
                 Follow Us
-                <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-gold-500/50"></span>
+                <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-white0/50"></span>
               </h4>
               <div className="flex space-x-3">
                 <a
                   href="#"
-                  className="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center hover:bg-gold-500/10 transition-colors group"
+                  className="w-10 h-10 bg-black/50 rounded-lg flex items-center justify-center hover:bg-white0/10 transition-colors group"
                   title="Follow us on Facebook"
                   aria-label="Facebook"
                 >
-                  <Facebook className="w-5 h-5 text-slate-400 group-hover:text-gold-400 transition-colors" />
+                  <Facebook className="w-5 h-5 text-white group-hover:text-white transition-colors" />
                 </a>
                 <a
                   href="#"
-                  className="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center hover:bg-gold-500/10 transition-colors group"
+                  className="w-10 h-10 bg-black/50 rounded-lg flex items-center justify-center hover:bg-white0/10 transition-colors group"
                   title="Follow us on Twitter"
                   aria-label="Twitter"
                 >
-                  <Twitter className="w-5 h-5 text-slate-400 group-hover:text-gold-400 transition-colors" />
+                  <Twitter className="w-5 h-5 text-white group-hover:text-white transition-colors" />
                 </a>
                 <a
                   href="#"
-                  className="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center hover:bg-gold-500/10 transition-colors group"
+                  className="w-10 h-10 bg-black/50 rounded-lg flex items-center justify-center hover:bg-white0/10 transition-colors group"
                   title="Follow us on Instagram"
                   aria-label="Instagram"
                 >
-                  <Instagram className="w-5 h-5 text-slate-400 group-hover:text-gold-400 transition-colors" />
+                  <Instagram className="w-5 h-5 text-white group-hover:text-white transition-colors" />
                 </a>
                 <a
                   href="#"
-                  className="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center hover:bg-gold-500/10 transition-colors group"
+                  className="w-10 h-10 bg-black/50 rounded-lg flex items-center justify-center hover:bg-white0/10 transition-colors group"
                   title="Follow us on LinkedIn"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin className="w-5 h-5 text-slate-400 group-hover:text-gold-400 transition-colors" />
+                  <Linkedin className="w-5 h-5 text-white group-hover:text-white transition-colors" />
                 </a>
               </div>
             </div>
@@ -292,11 +292,11 @@ export function Footer() {
 
       {/* Bottom section */}
       <div className="relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-gold-600/5 via-transparent to-gold-600/5"></div>
-        <div className="border-t border-slate-800">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/5 via-transparent to-black/5"></div>
+        <div className="border-t border-black">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-              <div className="text-slate-400 text-sm">
+              <div className="text-white text-sm">
                 © {currentYear} <span className="text-white font-medium">BRM Metal Trading Platform</span>. All rights reserved.
               </div>
               
@@ -305,10 +305,10 @@ export function Footer() {
                   <Link
                     key={link.name}
                     href={link.href}
-                    className="text-slate-400 hover:text-gold-400 transition-colors text-sm relative group"
+                    className="text-white hover:text-white transition-colors text-sm relative group"
                   >
                     {link.name}
-                    <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-gold-400 group-hover:w-full transition-all duration-300"></span>
+                    <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
                   </Link>
                 ))}
               </div>

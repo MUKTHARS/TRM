@@ -12,42 +12,42 @@
     --card-foreground: 0 0% 0%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 0%;
-    --primary: 0 0% 20%;
+    --primary: 0 0% 0%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 93%;
+    --secondary: 0 0% 100%;
     --secondary-foreground: 0 0% 0%;
-    --muted: 0 0% 93%;
-    --muted-foreground: 0 0% 40%;
-    --accent: 0 0% 30%;
+    --muted: 0 0% 100%;
+    --muted-foreground: 0 0% 0%;
+    --accent: 0 0% 0%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 0% 35%;
+    --destructive: 0 0% 0%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 93%;
-    --input: 0 0% 93%;
-    --ring: 0 0% 20%;
+    --border: 0 0% 0%;
+    --input: 0 0% 100%;
+    --ring: 0 0% 0%;
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 0 0% 10%;
-    --foreground: 0 0% 95%;
-    --card: 0 0% 10%;
-    --card-foreground: 0 0% 95%;
-    --popover: 0 0% 10%;
-    --popover-foreground: 0 0% 95%;
-    --primary: 0 0% 80%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
     --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 95%;
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 65%;
-    --accent: 0 0% 70%;
+    --secondary: 0 0% 0%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 0%;
+    --muted-foreground: 0 0% 100%;
+    --accent: 0 0% 100%;
     --accent-foreground: 0 0% 0%;
-    --destructive: 0 0% 65%;
-    --destructive-foreground: 0 0% 95%;
-    --border: 0 0% 10%;
-    --input: 0 0% 10%;
-    --ring: 0 0% 80%;
+    --destructive: 0 0% 100%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 0 0% 100%;
+    --input: 0 0% 0%;
+    --ring: 0 0% 100%;
   }
 
   * {
@@ -59,63 +59,63 @@
   }
 
 @layer utilities {
-  .text-shimmer {
-    background-image: linear-gradient(to right, #b3b3b3, #808080, #4d4d4d);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shimmer 2s infinite;
+    .text-shimmer {
+      background-image: linear-gradient(to right, #ffffff, #000000, #ffffff);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 2s infinite;
+    }
+
+    .text-glow {
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .gradient-text {
+      background-image: linear-gradient(to right, #ffffff, #000000, #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
   }
 
-  .text-glow {
-    text-shadow: 0 0 10px rgba(77, 77, 77, 0.5);
-  }
-
-  @keyframes shimmer {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  .gradient-text {
-    background-image: linear-gradient(to right, #b3b3b3, #000000, #4d4d4d);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-
-  .gradient-text {
-    background-image: linear-gradient(to right, #b3b3b3, #000000, #4d4d4d);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+    .gradient-text {
+      background-image: linear-gradient(to right, #ffffff, #000000, #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
 
 @layer components {
   .status-professional-success {
-    background-color: rgb(230 230 230);
-    color: rgb(51 51 51);
-    border-color: rgb(179 179 179);
+    background-color: rgb(255 255 255);
+    color: rgb(0 0 0);
+    border-color: rgb(0 0 0);
   }
 
   .status-professional-warning {
-    background-color: rgb(245 245 245);
-    color: rgb(80 80 80);
-    border-color: rgb(217 217 217);
+    background-color: rgb(255 255 255);
+    color: rgb(0 0 0);
+    border-color: rgb(0 0 0);
   }
 
   .status-professional-error {
-    background-color: rgb(242 242 242);
-    color: rgb(100 100 100);
-    border-color: rgb(204 204 204);
+    background-color: rgb(255 255 255);
+    color: rgb(0 0 0);
+    border-color: rgb(0 0 0);
   }
 
   .status-professional-info {
-    background-color: rgb(240 240 240);
-    color: rgb(30 30 30);
-    border-color: rgb(191 191 191);
+    background-color: rgb(255 255 255);
+    color: rgb(0 0 0);
+    border-color: rgb(0 0 0);
   }
 
   .focus-ring {
@@ -130,8 +130,8 @@
 
   .cta-section-bg {
     background:
-      linear-gradient(135deg, #0f0f0f 0%, #262626 20%, #4d4d4d 40%, #666666 60%, #262626 80%, #0f0f0f 100%),
-      radial-gradient(ellipse at top right, rgba(77, 77, 77, 0.25) 0%, transparent 50%),
+      linear-gradient(135deg, #000000 0%, #000000 20%, #000000 40%, #000000 60%, #000000 80%, #000000 100%),
+      radial-gradient(ellipse at top right, rgba(0, 0, 0, 0.25) 0%, transparent 50%),
       radial-gradient(ellipse at bottom left, rgba(0, 0, 0, 0.2) 0%, transparent 50%);
   }
 }

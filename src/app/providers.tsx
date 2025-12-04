@@ -16,21 +16,21 @@ export function Providers({ children }: ProvidersProps) {
         toastOptions={{
           duration: 4000,
           style: {
-            background: '#363636',
-            color: '#fff',
+            background: '#ffffff',
+            color: '#000000',
           },
           success: {
             duration: 3000,
             iconTheme: {
-              primary: '#10B981',
-              secondary: '#fff',
+              primary: '#000000',
+              secondary: '#ffffff',
             },
           },
           error: {
             duration: 5000,
             iconTheme: {
-              primary: '#EF4444',
-              secondary: '#fff',
+              primary: '#000000',
+              secondary: '#ffffff',
             },
           },
         }}

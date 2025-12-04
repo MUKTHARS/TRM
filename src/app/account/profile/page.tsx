@@ -26,13 +26,13 @@ export default function ProfilePage() {
       <MainLayout>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="animate-pulse">
-            <div className="h-8 bg-gray-200 rounded w-1/4 mb-4"></div>
-            <div className="h-4 bg-gray-200 rounded w-1/2 mb-8"></div>
+            <div className="h-8 bg-white rounded w-1/4 mb-4"></div>
+            <div className="h-4 bg-white rounded w-1/2 mb-8"></div>
             <div className="bg-white rounded-lg shadow-sm border p-6">
               <div className="space-y-4">
-                <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-                <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-                <div className="h-4 bg-gray-200 rounded w-2/3"></div>
+                <div className="h-4 bg-white rounded w-3/4"></div>
+                <div className="h-4 bg-white rounded w-1/2"></div>
+                <div className="h-4 bg-white rounded w-2/3"></div>
               </div>
             </div>
           </div>
@@ -44,7 +44,7 @@ export default function ProfilePage() {
   const ProfileTab = () => (
     <div className="space-y-6">
       <div className="bg-white rounded-lg shadow-sm border p-6">
-        <h3 className="text-lg font-semibold text-slate-800 mb-4">Personal Information</h3>
+        <h3 className="text-lg font-semibold text-black mb-4">Personal Information</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
@@ -57,7 +57,7 @@ export default function ProfilePage() {
                 placeholder="Enter your first name"
                 title="First Name"
               />
-              <User className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+              <User className="absolute left-3 top-2.5 h-5 w-5 text-white" />
             </div>
           </div>
           
@@ -71,7 +71,7 @@ export default function ProfilePage() {
                 placeholder="Enter your last name"
                 title="Last Name"
               />
-              <User className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+              <User className="absolute left-3 top-2.5 h-5 w-5 text-white" />
             </div>
           </div>
           
@@ -85,7 +85,7 @@ export default function ProfilePage() {
                 placeholder="Enter your email"
                 title="Email Address"
               />
-              <Mail className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+              <Mail className="absolute left-3 top-2.5 h-5 w-5 text-white" />
             </div>
           </div>
           
@@ -99,7 +99,7 @@ export default function ProfilePage() {
                 placeholder="Enter your phone number"
                 title="Phone Number"
               />
-              <Phone className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+              <Phone className="absolute left-3 top-2.5 h-5 w-5 text-white" />
             </div>
           </div>
           
@@ -113,7 +113,7 @@ export default function ProfilePage() {
                 title="Date of Birth"
                 placeholder="Select your date of birth"
               />
-              <Calendar className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+              <Calendar className="absolute left-3 top-2.5 h-5 w-5 text-white" />
             </div>
           </div>
           
@@ -126,7 +126,7 @@ export default function ProfilePage() {
                 placeholder="Enter your address"
                 title="Address"
               />
-              <MapPin className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+              <MapPin className="absolute left-3 top-2.5 h-5 w-5 text-white" />
             </div>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function ProfilePage() {
   const SecurityTab = () => (
     <div className="space-y-6">
       <div className="bg-white rounded-lg shadow-sm border p-6">
-        <h3 className="text-lg font-semibold text-slate-800 mb-4">Change Password</h3>
+        <h3 className="text-lg font-semibold text-black mb-4">Change Password</h3>
         
         <div className="space-y-4">
           <div>
@@ -191,8 +191,8 @@ export default function ProfilePage() {
       </div>
       
       <div className="bg-white rounded-lg shadow-sm border p-6">
-        <h3 className="text-lg font-semibold text-slate-800 mb-4">Two-Factor Authentication</h3>
-        <p className="text-gray-600 mb-4">
+        <h3 className="text-lg font-semibold text-black mb-4">Two-Factor Authentication</h3>
+        <p className="text-white mb-4">
           Add an extra layer of security to your account by enabling two-factor authentication.
         </p>
         
@@ -209,31 +209,31 @@ export default function ProfilePage() {
   const NotificationsTab = () => (
     <div className="space-y-6">
       <div className="bg-white rounded-lg shadow-sm border p-6">
-        <h3 className="text-lg font-semibold text-slate-800 mb-4">Email Notifications</h3>
+        <h3 className="text-lg font-semibold text-black mb-4">Email Notifications</h3>
         
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="font-medium text-slate-800">Price Alerts</h4>
-              <p className="text-sm text-gray-600">Get notified when prices change significantly</p>
+              <h4 className="font-medium text-black">Price Alerts</h4>
+              <p className="text-sm text-white">Get notified when prices change significantly</p>
             </div>
-            <input type="checkbox" className="h-4 w-4 text-gold-600 focus:ring-gold-500 border-gray-300 rounded" defaultChecked title="Price Alerts" />
+            <input type="checkbox" className="h-4 w-4 text-black focus:ring-white border-white rounded" defaultChecked title="Price Alerts" />
           </div>
           
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="font-medium text-slate-800">Order Updates</h4>
-              <p className="text-sm text-gray-600">Receive updates about your orders</p>
+              <h4 className="font-medium text-black">Order Updates</h4>
+              <p className="text-sm text-white">Receive updates about your orders</p>
             </div>
-            <input type="checkbox" className="h-4 w-4 text-gold-600 focus:ring-gold-500 border-gray-300 rounded" defaultChecked title="Order Updates" />
+            <input type="checkbox" className="h-4 w-4 text-black focus:ring-white border-white rounded" defaultChecked title="Order Updates" />
           </div>
           
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="font-medium text-slate-800">Newsletter</h4>
-              <p className="text-sm text-gray-600">Weekly market insights and news</p>
+              <h4 className="font-medium text-black">Newsletter</h4>
+              <p className="text-sm text-white">Weekly market insights and news</p>
             </div>
-            <input type="checkbox" className="h-4 w-4 text-gold-600 focus:ring-gold-500 border-gray-300 rounded" title="Newsletter" />
+            <input type="checkbox" className="h-4 w-4 text-black focus:ring-white border-white rounded" title="Newsletter" />
           </div>
         </div>
         
@@ -253,20 +253,20 @@ export default function ProfilePage() {
     <div className="space-y-6">
       <div className="bg-white rounded-lg shadow-sm border p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-slate-800">Payment Methods</h3>
+          <h3 className="text-lg font-semibold text-black">Payment Methods</h3>
           <Button 
             variant="outline"
             onClick={() => toast('Add payment method coming soon!')}
           >
             Add Payment Method
           </Button>
-          <input type="checkbox" className="h-4 w-4 text-gold-600 focus:ring-gold-500 border-gray-300 rounded" defaultChecked title="Price Alerts" />
+          <input type="checkbox" className="h-4 w-4 text-black focus:ring-white border-white rounded" defaultChecked title="Price Alerts" />
         </div>
         
-        <div className="text-center py-8 text-gray-500">
-          <CreditCard className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+        <div className="text-center py-8 text-black0">
+          <CreditCard className="w-12 h-12 mx-auto mb-4 text-white" />
           <p>No payment methods added yet.</p>
-              <input type="checkbox" className="h-4 w-4 text-gold-600 focus:ring-gold-500 border-gray-300 rounded" defaultChecked title="Order Updates" />
+              <input type="checkbox" className="h-4 w-4 text-black focus:ring-white border-white rounded" defaultChecked title="Order Updates" />
         </div>
       </div>
     </div>
@@ -293,8 +293,8 @@ export default function ProfilePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-slate-800 mb-2">Account Settings</h1>
-            <p className="text-gray-600">
+            <h1 className="text-3xl font-bold text-black mb-2">Account Settings</h1>
+            <p className="text-white">
               Manage your account information and preferences
             </p>
           </div>
@@ -310,8 +310,8 @@ export default function ProfilePage() {
                       onClick={() => setActiveTab(tab.id)}
                       className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                         activeTab === tab.id
-                          ? 'bg-gold-100 text-gold-700'
-                          : 'text-slate-600 hover:bg-slate-50 hover:text-slate-800'
+                          ? 'bg-white text-black'
+                          : 'text-white hover:bg-white hover:text-black'
                       }`}
                     >
                       {tab.icon ? <tab.icon className="mr-3 h-5 w-5" /> : null}

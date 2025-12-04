@@ -13,19 +13,19 @@ export default function PriceAlertsPage() {
       <section
         className="hero-section"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 via-transparent to-blue-900/25"></div>
-        <div className="absolute inset-0 bg-gradient-to-tr from-gold-900/15 via-transparent to-blue-900/10"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/25"></div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-black/15 via-transparent to-black/10"></div>
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
               <span className="text-white block mb-2 drop-shadow-lg">Smart</span>
-              <span className="block bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 bg-clip-text text-transparent font-serif">
+              <span className="block bg-gradient-to-r from-black via-white to-white bg-clip-text text-transparent font-serif">
                 Price Alerts
               </span>
             </h1>
             
-            <p className="text-xl lg:text-2xl text-slate-200 leading-relaxed max-w-4xl mx-auto mb-8">
+            <p className="text-xl lg:text-2xl text-white leading-relaxed max-w-4xl mx-auto mb-8">
               Never miss a trading opportunity. Set custom price alerts and get notified instantly 
               when precious metals reach your target prices.
             </p>
@@ -51,13 +51,13 @@ export default function PriceAlertsPage() {
       </section>
 
       {/* Features */}
-      <section className="py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-24 bg-gradient-to-b from-white to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl lg:text-5xl font-bold text-black mb-6">
               Alert Features
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-white max-w-3xl mx-auto leading-relaxed">
               Comprehensive price monitoring tools to help you make timely investment decisions.
             </p>
           </div>
@@ -102,16 +102,16 @@ export default function PriceAlertsPage() {
               }
             ].map((feature, index) => (
               <div key={index} className="group">
-                <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 border border-gray-100">
-                  <div className="w-16 h-16 bg-gradient-to-br from-gold-400 to-gold-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 border border-white">
+                  <div className="w-16 h-16 bg-gradient-to-br from-black to-black rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                     <feature.icon className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3 text-center">{feature.title}</h3>
-                  <p className="text-gray-600 text-center leading-relaxed mb-4">{feature.description}</p>
+                  <h3 className="text-xl font-bold text-black mb-3 text-center">{feature.title}</h3>
+                  <p className="text-white text-center leading-relaxed mb-4">{feature.description}</p>
                   <ul className="space-y-2">
                     {feature.features.map((item, idx) => (
-                      <li key={idx} className="flex items-center text-sm text-gray-600">
-                        <CheckCircle className="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                      <li key={idx} className="flex items-center text-sm text-white">
+                        <CheckCircle className="w-4 h-4 text-white mr-2 flex-shrink-0" />
                         {item}
                       </li>
                     ))}
@@ -127,23 +127,23 @@ export default function PriceAlertsPage() {
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-6">Set Up Your First Alert</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <h2 className="text-4xl font-bold text-black mb-6">Set Up Your First Alert</h2>
+            <p className="text-xl text-white max-w-3xl mx-auto">
               Get started with price alerts in just a few simple steps.
             </p>
           </div>
 
-          <div className="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 lg:p-12 shadow-xl border border-gray-100">
+          <div className="bg-gradient-to-br from-white to-white rounded-3xl p-8 lg:p-12 shadow-xl border border-white">
             <form className="space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="metal" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="metal" className="block text-sm font-semibold text-black mb-2">
                     Select Metal
                   </label>
                   <select
                     id="metal"
                     name="metal"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-white rounded-xl focus:ring-2 focus:ring-white focus:border-transparent"
                   >
                     <option value="">Choose a metal</option>
                     <option value="gold">Gold</option>
@@ -154,13 +154,13 @@ export default function PriceAlertsPage() {
                 </div>
                 
                 <div>
-                  <label htmlFor="alertType" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="alertType" className="block text-sm font-semibold text-black mb-2">
                     Alert Type
                   </label>
                   <select
                     id="alertType"
                     name="alertType"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-white rounded-xl focus:ring-2 focus:ring-white focus:border-transparent"
                   >
                     <option value="">Select alert type</option>
                     <option value="above">Price Above</option>
@@ -172,7 +172,7 @@ export default function PriceAlertsPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="targetPrice" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="targetPrice" className="block text-sm font-semibold text-black mb-2">
                     Target Price (€)
                   </label>
                   <input
@@ -180,19 +180,19 @@ export default function PriceAlertsPage() {
                     id="targetPrice"
                     name="targetPrice"
                     step="0.01"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-white rounded-xl focus:ring-2 focus:ring-white focus:border-transparent"
                     placeholder="Enter target price in EUR"
                   />
                 </div>
                 
                 <div>
-                  <label htmlFor="notification" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="notification" className="block text-sm font-semibold text-black mb-2">
                     Notification Method
                   </label>
                   <select
                     id="notification"
                     name="notification"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-white rounded-xl focus:ring-2 focus:ring-white focus:border-transparent"
                   >
                     <option value="">Select method</option>
                     <option value="email">Email</option>
@@ -204,14 +204,14 @@ export default function PriceAlertsPage() {
               </div>
 
               <div>
-                <label htmlFor="notes" className="block text-sm font-semibold text-gray-700 mb-2">
+                <label htmlFor="notes" className="block text-sm font-semibold text-black mb-2">
                   Notes (Optional)
                 </label>
                 <textarea
                   id="notes"
                   name="notes"
                   rows={3}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-white rounded-xl focus:ring-2 focus:ring-white focus:border-transparent"
                   placeholder="Add notes about this alert..."
                 ></textarea>
               </div>
@@ -232,7 +232,7 @@ export default function PriceAlertsPage() {
       <section
         className="py-32 relative text-white overflow-hidden cta-section-bg"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 via-transparent to-blue-900/25"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/25"></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -244,7 +244,7 @@ export default function PriceAlertsPage() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <Button size="xl" variant="secondary" className="bg-white text-gold-600 hover:bg-gray-100 shadow-lg" asChild>
+              <Button size="xl" variant="secondary" className="bg-white text-black hover:bg-white shadow-lg" asChild>
                 <Link href="/auth/register">
                   <Bell className="mr-2 w-5 h-5" />
                   Create Free Account
@@ -252,7 +252,7 @@ export default function PriceAlertsPage() {
                 </Link>
               </Button>
               
-              <Button size="xl" variant="outline" className="border-white text-white hover:bg-white hover:text-gold-600" asChild>
+              <Button size="xl" variant="outline" className="border-white text-white hover:bg-white hover:text-black" asChild>
                 <Link href="/pricing">
                   <TrendingUp className="mr-2 w-5 h-5" />
                   View Current Prices

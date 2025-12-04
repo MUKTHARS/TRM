@@ -65,7 +65,7 @@ export function PriceTicker({
 
   if (compact) {
     return (
-      <div className="bg-slate-800 text-white py-2 overflow-hidden">
+      <div className="bg-black text-white py-2 overflow-hidden">
         <div className={`flex space-x-8 ${autoScroll ? 'animate-scroll' : ''}`}>
           {[...tickerData, ...tickerData].map((item, index) => {
             const isPositive = item.change >= 0;
@@ -74,7 +74,7 @@ export function PriceTicker({
                 {showIcons && <span className="text-sm">{item.icon}</span>}
                 <span className="font-medium">{item.metal}</span>
                 <span className="font-bold">{formatCurrency(item.price)}</span>
-                <span className={`text-xs flex items-center ${isPositive ? 'text-green-400' : 'text-red-400'}`}>
+                <span className={`text-xs flex items-center ${isPositive ? 'text-white' : 'text-black0'}`}>
                   {isPositive ? <TrendingUp className="w-3 h-3 mr-1" /> : <TrendingDown className="w-3 h-3 mr-1" />}
                   {isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%
                 </span>
@@ -87,7 +87,7 @@ export function PriceTicker({
   }
 
   return (
-    <div className="bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 text-white py-3 overflow-hidden shadow-lg">
+    <div className="bg-gradient-to-r from-black via-black to-black text-white py-3 overflow-hidden shadow-lg">
       <div className="relative">
         <div 
           className="flex space-x-12 animate-scroll"
@@ -111,8 +111,8 @@ export function PriceTicker({
                   <span className="font-bold text-xl">{formatCurrency(item.price)}</span>
                   <div className={`flex items-center space-x-1 px-2 py-1 rounded-full text-sm ${
                     isPositive 
-                      ? 'bg-green-500 bg-opacity-20 text-green-300' 
-                      : 'bg-red-500 bg-opacity-20 text-red-300'
+                      ? 'bg-black bg-opacity-20 text-white' 
+                      : 'bg-white0 bg-opacity-20 text-black0'
                   }`}>
                     {isPositive ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
                     <span>{isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%</span>

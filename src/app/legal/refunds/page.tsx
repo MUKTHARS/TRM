@@ -14,22 +14,22 @@ export default function RefundPolicyPage() {
         className="relative text-white overflow-hidden min-h-[40vh] flex items-center"
         style={{
           background: `
-            linear-gradient(135deg, #0f172a 0%, #1e293b 20%, #0c4a6e 40%, #1e40af 60%, #1e293b 80%, #0f172a 100%),
-            radial-gradient(ellipse at top right, rgba(234, 179, 8, 0.25) 0%, transparent 50%),
-            radial-gradient(ellipse at bottom left, rgba(59, 130, 246, 0.2) 0%, transparent 50%)
+            linear-gradient(135deg, #000000 0%, #000000 20%, #000000 40%, #000000 60%, #000000 80%, #000000 100%),
+            radial-gradient(ellipse at top right, rgba(102, 102, 102, 0.25) 0%, transparent 50%),
+            radial-gradient(ellipse at bottom left, rgba(102, 102, 102, 0.2) 0%, transparent 50%)
           `
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 via-transparent to-blue-900/25"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/25"></div>
         
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-              <span className="block bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 bg-clip-text text-transparent font-serif">
+              <span className="block bg-gradient-to-r from-black via-white to-white bg-clip-text text-transparent font-serif">
                 Refund Policy
               </span>
             </h1>
-            <p className="text-xl text-slate-200 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-xl text-white leading-relaxed max-w-3xl mx-auto">
               Understanding our refund and return policies for precious metals transactions.
             </p>
           </div>
@@ -40,12 +40,12 @@ export default function RefundPolicyPage() {
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="prose prose-lg max-w-none">
-            <div className="bg-gradient-to-r from-blue-50 to-gold-50 rounded-2xl p-8 mb-12 border border-gray-200">
+            <div className="bg-gradient-to-r from-white to-white rounded-2xl p-8 mb-12 border border-white">
               <div className="flex items-center mb-4">
-                <RefreshCw className="w-8 h-8 text-gold-600 mr-3" />
-                <h2 className="text-2xl font-bold text-gray-900 m-0">Our Commitment</h2>
+                <RefreshCw className="w-8 h-8 text-black mr-3" />
+                <h2 className="text-2xl font-bold text-black m-0">Our Commitment</h2>
               </div>
-              <p className="text-gray-700 leading-relaxed m-0">
+              <p className="text-black leading-relaxed m-0">
                 BRM Metal is committed to customer satisfaction. This policy outlines our refund and return procedures 
                 for various services and products.
               </p>
@@ -53,13 +53,13 @@ export default function RefundPolicyPage() {
 
             <div className="space-y-12">
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Physical Precious Metals</h2>
-                <div className="bg-yellow-50 rounded-xl p-6 border border-yellow-200 mb-6">
+                <h2 className="text-3xl font-bold text-black mb-6">Physical Precious Metals</h2>
+                <div className="bg-white rounded-xl p-6 border border-white mb-6">
                   <div className="flex items-center mb-4">
-                    <AlertCircle className="w-6 h-6 text-yellow-600 mr-3" />
-                    <h3 className="text-lg font-semibold text-gray-900 m-0">Important Notice</h3>
+                    <AlertCircle className="w-6 h-6 text-black mr-3" />
+                    <h3 className="text-lg font-semibold text-black m-0">Important Notice</h3>
                   </div>
-                  <p className="text-gray-700 leading-relaxed m-0">
+                  <p className="text-black leading-relaxed m-0">
                     Due to the nature of precious metals as commodities with fluctuating market values, 
                     all sales are generally final. However, we do offer returns under specific circumstances.
                   </p>
@@ -67,10 +67,10 @@ export default function RefundPolicyPage() {
                 
                 <div className="space-y-6">
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-4">Return Eligibility</h3>
+                    <h3 className="text-xl font-semibold text-black mb-4">Return Eligibility</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="bg-green-50 rounded-lg p-4 border border-green-200">
-                        <h4 className="font-semibold text-green-800 mb-2">Eligible for Return</h4>
+                      <div className="bg-white rounded-lg p-4 border border-white">
+                        <h4 className="font-semibold text-black mb-2">Eligible for Return</h4>
                         <ul className="space-y-1 text-sm">
                           {[
                             'Damaged or defective products',
@@ -79,15 +79,15 @@ export default function RefundPolicyPage() {
                             'Unopened sealed products (within 7 days)'
                           ].map((item, index) => (
                             <li key={index} className="flex items-start">
-                              <CheckCircle className="w-4 h-4 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
-                              <span className="text-green-700">{item}</span>
+                              <CheckCircle className="w-4 h-4 text-white mr-2 mt-0.5 flex-shrink-0" />
+                              <span className="text-black">{item}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
                       
-                      <div className="bg-red-50 rounded-lg p-4 border border-red-200">
-                        <h4 className="font-semibold text-red-800 mb-2">Not Eligible</h4>
+                      <div className="bg-white rounded-lg p-4 border border-white">
+                        <h4 className="font-semibold text-black mb-2">Not Eligible</h4>
                         <ul className="space-y-1 text-sm">
                           {[
                             'Market price fluctuations',
@@ -96,8 +96,8 @@ export default function RefundPolicyPage() {
                             'Custom or personalized items'
                           ].map((item, index) => (
                             <li key={index} className="flex items-start">
-                              <AlertCircle className="w-4 h-4 text-red-500 mr-2 mt-0.5 flex-shrink-0" />
-                              <span className="text-red-700">{item}</span>
+                              <AlertCircle className="w-4 h-4 text-black0 mr-2 mt-0.5 flex-shrink-0" />
+                              <span className="text-white">{item}</span>
                             </li>
                           ))}
                         </ul>
@@ -108,7 +108,7 @@ export default function RefundPolicyPage() {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Service Refunds</h2>
+                <h2 className="text-3xl font-bold text-black mb-6">Service Refunds</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {[
                     {
@@ -127,20 +127,20 @@ export default function RefundPolicyPage() {
                       timeframe: 'Before processing starts'
                     }
                   ].map((service, index) => (
-                    <div key={index} className="bg-gray-50 rounded-xl p-6">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-3">{service.service}</h3>
-                      <p className="text-gray-700 mb-3">{service.policy}</p>
-                      <p className="text-sm text-gray-600 font-medium">{service.timeframe}</p>
+                    <div key={index} className="bg-white rounded-xl p-6">
+                      <h3 className="text-lg font-semibold text-black mb-3">{service.service}</h3>
+                      <p className="text-black mb-3">{service.policy}</p>
+                      <p className="text-sm text-white font-medium">{service.timeframe}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Return Process</h2>
+                <h2 className="text-3xl font-bold text-black mb-6">Return Process</h2>
                 <div className="space-y-6">
-                  <div className="bg-blue-50 rounded-xl p-6 border border-blue-200">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">How to Request a Return</h3>
+                  <div className="bg-white rounded-xl p-6 border border-white">
+                    <h3 className="text-lg font-semibold text-black mb-4">How to Request a Return</h3>
                     <div className="space-y-3">
                       {[
                         'Contact our customer service team within the eligible timeframe',
@@ -150,10 +150,10 @@ export default function RefundPolicyPage() {
                         'Refund processed within 5-7 business days after receipt'
                       ].map((step, index) => (
                         <div key={index} className="flex items-start">
-                          <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
-                            <span className="text-blue-600 font-semibold text-sm">{index + 1}</span>
+                          <div className="w-6 h-6 bg-white rounded-full flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
+                            <span className="text-black font-semibold text-sm">{index + 1}</span>
                           </div>
-                          <span className="text-gray-700">{step}</span>
+                          <span className="text-black">{step}</span>
                         </div>
                       ))}
                     </div>
@@ -162,11 +162,11 @@ export default function RefundPolicyPage() {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Refund Methods</h2>
+                <h2 className="text-3xl font-bold text-black mb-6">Refund Methods</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="bg-gray-50 rounded-xl p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Original Payment Method</h3>
-                    <p className="text-gray-700 mb-4">
+                  <div className="bg-white rounded-xl p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Original Payment Method</h3>
+                    <p className="text-black mb-4">
                       Refunds are typically processed to your original payment method:
                     </p>
                     <ul className="space-y-2">
@@ -177,16 +177,16 @@ export default function RefundPolicyPage() {
                         'Check: 7-10 business days'
                       ].map((method, index) => (
                         <li key={index} className="flex items-start text-sm">
-                          <Clock className="w-4 h-4 text-blue-500 mr-2 mt-0.5 flex-shrink-0" />
-                          <span className="text-gray-700">{method}</span>
+                          <Clock className="w-4 h-4 text-black mr-2 mt-0.5 flex-shrink-0" />
+                          <span className="text-black">{method}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                   
-                  <div className="bg-gold-50 rounded-xl p-6 border border-gold-200">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Alternative Options</h3>
-                    <p className="text-gray-700 mb-4">
+                  <div className="bg-white rounded-xl p-6 border border-white">
+                    <h3 className="text-lg font-semibold text-black mb-4">Alternative Options</h3>
+                    <p className="text-black mb-4">
                       In some cases, we may offer alternative refund methods:
                     </p>
                     <ul className="space-y-2">
@@ -197,8 +197,8 @@ export default function RefundPolicyPage() {
                         'Precious metals equivalent value'
                       ].map((option, index) => (
                         <li key={index} className="flex items-start text-sm">
-                          <CheckCircle className="w-4 h-4 text-gold-500 mr-2 mt-0.5 flex-shrink-0" />
-                          <span className="text-gray-700">{option}</span>
+                          <CheckCircle className="w-4 h-4 text-#ffffff0 mr-2 mt-0.5 flex-shrink-0" />
+                          <span className="text-black">{option}</span>
                         </li>
                       ))}
                     </ul>
@@ -207,12 +207,12 @@ export default function RefundPolicyPage() {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Contact Information</h2>
-                <div className="bg-gradient-to-r from-gold-50 to-blue-50 rounded-xl p-8 border border-gray-200">
-                  <p className="text-gray-700 leading-relaxed mb-4">
+                <h2 className="text-3xl font-bold text-black mb-6">Contact Information</h2>
+                <div className="bg-gradient-to-r from-white to-white rounded-xl p-8 border border-white">
+                  <p className="text-black leading-relaxed mb-4">
                     For refund requests or questions about our return policy, please contact our customer service team:
                   </p>
-                  <div className="space-y-2 text-gray-700">
+                  <div className="space-y-2 text-black">
                     <p><strong>Email:</strong> returns@rajametal.com</p>
                     <p><strong>Phone:</strong> +1 (800) RAJA-METAL</p>
                     <p><strong>Hours:</strong> Monday - Friday, 8:00 AM - 8:00 PM EST</p>
@@ -220,8 +220,8 @@ export default function RefundPolicyPage() {
                 </div>
               </div>
 
-              <div className="text-center pt-8 border-t border-gray-200">
-                <p className="text-gray-600 mb-6">
+              <div className="text-center pt-8 border-t border-white">
+                <p className="text-white mb-6">
                   <strong>Last Updated:</strong> January 1, 2024
                 </p>
                 <Button variant="premium" asChild>
