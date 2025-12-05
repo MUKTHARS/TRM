@@ -208,13 +208,13 @@ export default function SellPage() {
   const getMetalColor = (metal: MetalType) => {
     switch (metal) {
       case 'Gold':
-        return 'from-gold-500 to-gold-600';
+        return 'bg-gradient-to-r from-amber-400 to-amber-500';
       case 'Silver':
-        return 'from-silver-400 to-silver-600';
+        return 'bg-gradient-to-r from-slate-300 to-slate-400';
       case 'Platinum':
-        return 'from-platinum-400 to-platinum-600';
+        return 'bg-gradient-to-r from-gray-300 to-gray-400';
       case 'Palladium':
-        return 'from-gray-400 to-gray-600';
+        return 'bg-gradient-to-r from-emerald-400 to-emerald-500';
     }
   };
 
@@ -248,14 +248,14 @@ export default function SellPage() {
   return (
     <MainLayout>
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-tr from-gold-900/20 via-transparent to-blue-900/20"></div>
+      <section className="relative bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-900 text-white overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-tr from-emerald-900/20 via-transparent to-emerald-900/20"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               Sell Your Precious Metals
             </h1>
-            <p className="text-xl lg:text-2xl text-slate-200 mb-8 leading-relaxed">
+            <p className="text-xl lg:text-2xl text-emerald-100 mb-8 leading-relaxed">
               Calculate the value of your items and get the best price. Add multiple items to see your total.
             </p>
             
@@ -266,8 +266,8 @@ export default function SellPage() {
                   key={metal}
                   className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20"
                 >
-                  <div className="text-sm text-slate-300 mb-1">{metal}</div>
-                  <div className="text-xl font-bold text-gold-400">
+                  <div className="text-sm text-emerald-100 mb-1">{metal}</div>
+                  <div className="text-xl font-bold text-white">
                     {formatCurrency(currentMarketPrices[metal])}/g
                   </div>
                 </div>
@@ -278,18 +278,22 @@ export default function SellPage() {
       </section>
 
       {/* Calculator Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-16 lg:py-24 bg-gradient-to-b from-emerald-50 to-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl shadow-xl border border-gray-200 p-6 lg:p-8">
+          <div className="bg-white rounded-2xl shadow-xl border border-emerald-100 p-6 lg:p-8">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900 flex items-center">
-                <Calculator className="w-6 h-6 mr-2 text-gold-600" />
+              <h2 className="text-2xl font-bold text-emerald-900 flex items-center">
+                <Calculator className="w-6 h-6 mr-2 text-emerald-600" />
                 Your Items
               </h2>
               <Button
                 onClick={addEntry}
                 variant="outline"
                 size="sm"
+                style={{ 
+                  borderColor: '#d4af37',
+                  color: '#1a472a'
+                }}
                 className="flex items-center"
               >
                 <Plus className="w-4 h-4 mr-2" />
@@ -301,12 +305,12 @@ export default function SellPage() {
               {entries.map((entry, index) => (
                 <div
                   key={entry.id}
-                  className="bg-gradient-to-br from-gray-50 to-white rounded-xl p-6 border-2 border-gray-200 hover:border-gold-400 transition-all duration-300 relative"
+                  className="bg-white rounded-xl p-6 border-2 border-emerald-100 hover:border-emerald-300 transition-all duration-300 relative"
                 >
                   {entries.length > 1 && (
                     <button
                       onClick={() => removeEntry(entry.id)}
-                      className="absolute top-4 right-4 p-2 text-gray-400 hover:text-red-500 transition-colors rounded-full hover:bg-red-50"
+                      className="absolute top-4 right-4 p-2 text-emerald-500 hover:text-red-400 transition-colors rounded-full hover:bg-emerald-50"
                       type="button"
                       title="Remove item"
                     >
@@ -316,10 +320,10 @@ export default function SellPage() {
 
                   <div className="mb-4">
                     <div className="flex items-center space-x-2 mb-2">
-                      <div className={`w-10 h-10 bg-gradient-to-br ${getMetalColor(entry.metalType)} rounded-lg flex items-center justify-center text-white`}>
+                      <div className={`w-10 h-10 ${getMetalColor(entry.metalType)} rounded-lg flex items-center justify-center text-white`}>
                         {getFormIcon(entry.form)}
                       </div>
-                      <span className="text-lg font-semibold text-gray-900">
+                      <span className="text-lg font-semibold text-emerald-900">
                         Item {index + 1}
                       </span>
                     </div>
@@ -328,13 +332,13 @@ export default function SellPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {/* Metal Type */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-emerald-900 mb-2">
                         Metal Type *
                       </label>
                       <select
                         value={entry.metalType}
                         onChange={(e) => updateEntry(entry.id, { metalType: e.target.value as MetalType })}
-                        className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 text-gray-900"
+                        className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
                       >
                         {metals.map(metal => (
                           <option key={metal} value={metal}>{metal}</option>
@@ -344,13 +348,13 @@ export default function SellPage() {
 
                     {/* Form */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-emerald-900 mb-2">
                         Form *
                       </label>
                       <select
                         value={entry.form}
                         onChange={(e) => updateEntry(entry.id, { form: e.target.value as FormType })}
-                        className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 text-gray-900"
+                        className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
                       >
                         {forms.map(form => (
                           <option key={form} value={form}>{form}</option>
@@ -360,13 +364,13 @@ export default function SellPage() {
 
                     {/* Condition */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-emerald-900 mb-2">
                         Condition *
                       </label>
                       <select
                         value={entry.condition}
                         onChange={(e) => updateEntry(entry.id, { condition: e.target.value as Condition })}
-                        className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 text-gray-900"
+                        className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
                       >
                         {conditions.map(condition => (
                           <option key={condition} value={condition}>{condition}</option>
@@ -376,11 +380,11 @@ export default function SellPage() {
 
                     {/* Weight */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-emerald-900 mb-2">
                         Weight (grams) *
                       </label>
                       <div className="relative">
-                        <Scale className="absolute left-3 top-2.5 w-5 h-5 text-gray-400" />
+                        <Scale className="absolute left-3 top-2.5 w-5 h-5 text-emerald-500" />
                         <input
                           type="number"
                           value={entry.weight}
@@ -388,20 +392,20 @@ export default function SellPage() {
                           placeholder="0.00"
                           step="0.01"
                           min="0"
-                          className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 text-gray-900"
+                          className="w-full pl-10 pr-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
                         />
                       </div>
                     </div>
 
                     {/* Purity */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-emerald-900 mb-2">
                         Purity *
                       </label>
                       <select
                         value={entry.purity}
                         onChange={(e) => updateEntry(entry.id, { purity: e.target.value })}
-                        className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 text-gray-900"
+                        className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
                       >
                         {puritiesByMetal[entry.metalType].map(purity => (
                           <option key={purity} value={purity}>{purity}</option>
@@ -411,15 +415,15 @@ export default function SellPage() {
 
                     {/* Calculated Value Display */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-emerald-900 mb-2">
                         Estimated Value
                       </label>
-                      <div className="px-4 py-2.5 bg-gold-50 border border-gold-200 rounded-lg">
-                        <div className="text-2xl font-bold text-gold-700">
+                      <div className="px-4 py-2.5 bg-emerald-50 border border-emerald-200 rounded-lg">
+                        <div className="text-2xl font-bold text-emerald-900">
                           {formatCurrency(entry.calculatedValue)}
                         </div>
                         {parseFloat(entry.weight) > 0 && (
-                          <div className="text-xs text-gold-600 mt-1">
+                          <div className="text-xs text-emerald-700 mt-1">
                             {formatCurrency(entry.pricePerGram)}/g
                           </div>
                         )}
@@ -429,10 +433,10 @@ export default function SellPage() {
 
                   {/* Info Box */}
                   {parseFloat(entry.weight) > 0 && (
-                    <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div className="mt-4 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                       <div className="flex items-start">
-                        <AlertCircle className="w-5 h-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-                        <div className="text-sm text-blue-800">
+                        <AlertCircle className="w-5 h-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <div className="text-sm text-emerald-800">
                           <strong>{entry.metalType}</strong> {entry.form.toLowerCase()} ({entry.condition.toLowerCase()} condition) 
                           - {entry.weight}g at {entry.purity} purity
                         </div>
@@ -444,23 +448,23 @@ export default function SellPage() {
             </div>
 
             {/* Total Summary */}
-            <div className="mt-8 pt-8 border-t-2 border-gray-200">
-              <div className="bg-gradient-to-br from-gold-50 to-gold-100 rounded-xl p-6 border-2 border-gold-200">
+            <div className="mt-8 pt-8 border-t-2 border-emerald-200">
+              <div className="bg-white rounded-xl p-6 border-2 border-emerald-100">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center space-x-3">
-                    <div className="w-12 h-12 bg-gradient-to-br from-gold-500 to-gold-600 rounded-lg flex items-center justify-center text-white">
+                    <div className="w-12 h-12 bg-gradient-to-r from-amber-400 to-amber-500 rounded-lg flex items-center justify-center text-white">
                       <DollarSign className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900">Total Estimated Value</h3>
-                      <p className="text-sm text-gray-600">Based on current market prices</p>
+                      <h3 className="text-lg font-semibold text-emerald-900">Total Estimated Value</h3>
+                      <p className="text-sm text-emerald-700">Based on current market prices</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-4xl font-bold text-gold-700">
+                    <div className="text-4xl font-bold text-emerald-900">
                       {formatCurrency(totalValue)}
                     </div>
-                    <div className="text-sm text-gray-600 mt-1">
+                    <div className="text-sm text-emerald-700 mt-1">
                       {entries.filter(e => parseFloat(e.weight) > 0).length} item(s)
                     </div>
                   </div>
@@ -468,16 +472,16 @@ export default function SellPage() {
 
                 {/* Breakdown */}
                 {entries.filter(e => parseFloat(e.weight) > 0).length > 0 && (
-                  <div className="mt-4 pt-4 border-t border-gold-300">
+                  <div className="mt-4 pt-4 border-t border-emerald-200">
                     <div className="space-y-2">
                       {entries
                         .filter(e => parseFloat(e.weight) > 0)
                         .map((entry, index) => (
                           <div key={entry.id} className="flex items-center justify-between text-sm">
-                            <span className="text-gray-700">
+                            <span className="text-emerald-800">
                               Item {index + 1}: {entry.metalType} {entry.form} ({entry.weight}g)
                             </span>
-                            <span className="font-semibold text-gray-900">
+                            <span className="font-semibold text-emerald-900">
                               {formatCurrency(entry.calculatedValue)}
                             </span>
                           </div>
@@ -490,13 +494,17 @@ export default function SellPage() {
 
             {/* Action Buttons */}
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-between items-center">
-              <div className="flex items-center space-x-2 text-sm text-gray-600">
-                <CheckCircle className="w-5 h-5 text-green-500" />
+              <div className="flex items-center space-x-2 text-sm text-emerald-700">
+                <CheckCircle className="w-5 h-5 text-emerald-600" />
                 <span>All calculations are estimates. Final value determined after professional evaluation.</span>
               </div>
               <div className="flex gap-4">
                 <Button
                   variant="outline"
+                  style={{ 
+                    borderColor: '#d4af37',
+                    color: '#1a472a'
+                  }}
                   onClick={() => router.push('/sell/process')}
                 >
                   <FileText className="w-4 h-4 mr-2" />
@@ -504,7 +512,11 @@ export default function SellPage() {
                 </Button>
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-gold-600 to-gold-700 hover:from-gold-700 hover:to-gold-800 text-white shadow-lg px-8"
+                  style={{ 
+                    backgroundColor: '#d4af37', // Gold
+                    color: '#1a472a' // Emerald Green text
+                  }}
+                  className="hover:bg-amber-500 shadow-lg px-8"
                   onClick={handleProceed}
                   disabled={totalValue === 0}
                 >
@@ -517,57 +529,69 @@ export default function SellPage() {
 
           {/* Help Section */}
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white rounded-lg p-6 border border-gray-200">
+            <div className="bg-white rounded-lg p-6 border border-emerald-100">
               <div className="flex items-center space-x-3 mb-3">
-                <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <Calculator className="w-5 h-5 text-blue-600" />
+                <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+                  <Calculator className="w-5 h-5 text-emerald-600" />
                 </div>
-                <h3 className="font-semibold text-gray-900">Need Help?</h3>
+                <h3 className="font-semibold text-emerald-900">Need Help?</h3>
               </div>
-              <p className="text-sm text-gray-600 mb-4">
+              <p className="text-sm text-emerald-800 mb-4">
                 Use our calculator to estimate your metal's value before selling.
               </p>
               <Button
                 variant="outline"
                 size="sm"
+                style={{ 
+                  borderColor: '#d4af37',
+                  color: '#1a472a'
+                }}
                 onClick={() => router.push('/calculator')}
               >
                 Open Calculator
               </Button>
             </div>
 
-            <div className="bg-white rounded-lg p-6 border border-gray-200">
+            <div className="bg-white rounded-lg p-6 border border-emerald-100">
               <div className="flex items-center space-x-3 mb-3">
-                <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                  <TrendingUp className="w-5 h-5 text-green-600" />
+                <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+                  <TrendingUp className="w-5 h-5 text-emerald-600" />
                 </div>
-                <h3 className="font-semibold text-gray-900">Live Prices</h3>
+                <h3 className="font-semibold text-emerald-900">Live Prices</h3>
               </div>
-              <p className="text-sm text-gray-600 mb-4">
+              <p className="text-sm text-emerald-800 mb-4">
                 Prices are updated in real-time based on current market rates.
               </p>
               <Button
                 variant="outline"
                 size="sm"
+                style={{ 
+                  borderColor: '#d4af37',
+                  color: '#1a472a'
+                }}
                 onClick={() => router.push('/pricing')}
               >
                 View Live Prices
               </Button>
             </div>
 
-            <div className="bg-white rounded-lg p-6 border border-gray-200">
+            <div className="bg-white rounded-lg p-6 border border-emerald-100">
               <div className="flex items-center space-x-3 mb-3">
-                <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                  <Sparkles className="w-5 h-5 text-purple-600" />
+                <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+                  <Sparkles className="w-5 h-5 text-emerald-600" />
                 </div>
-                <h3 className="font-semibold text-gray-900">Secure Process</h3>
+                <h3 className="font-semibold text-emerald-900">Secure Process</h3>
               </div>
-              <p className="text-sm text-gray-600 mb-4">
+              <p className="text-sm text-emerald-800 mb-4">
                 Learn about our secure and transparent selling process.
               </p>
               <Button
                 variant="outline"
                 size="sm"
+                style={{ 
+                  borderColor: '#d4af37',
+                  color: '#1a472a'
+                }}
                 onClick={() => router.push('/sell/process')}
               >
                 View Process

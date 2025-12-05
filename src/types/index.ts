@@ -12,6 +12,9 @@ export interface User extends BaseEntity {
   lastName: string;
   phoneNumber?: string;
   dateOfBirth?: string;
+  addressLine1?: string;
+  addressLine2?: string;
+  zipCode?: string;
   emailVerified: boolean;
   profileImage?: string;
   roles: UserRole[];
@@ -41,6 +44,9 @@ export interface RegisterRequest {
   lastName: string;
   phoneNumber?: string;
   dateOfBirth?: string;
+  addressLine1?: string;
+  addressLine2?: string;
+  zipCode?: string;
 }
 
 export interface AuthResponse {

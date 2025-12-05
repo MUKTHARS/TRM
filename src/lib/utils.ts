@@ -129,30 +129,30 @@ export function calculatePercentageChange(oldValue: number, newValue: number): n
 export function getMetalColor(metalType: string): string {
   switch (metalType.toLowerCase()) {
     case 'gold':
-      return 'text-gold-500'
+      return 'text-black'
     case 'silver':
-      return 'text-silver-500'
+      return 'text-black'
     case 'platinum':
-      return 'text-platinum-500'
+      return 'text-black'
     case 'palladium':
-      return 'text-gray-600'
+      return 'text-black'
     default:
-      return 'text-gray-500'
+      return 'text-black'
   }
 }
 
 export function getMetalGradient(metalType: string): string {
   switch (metalType.toLowerCase()) {
     case 'gold':
-      return 'from-gold-400 to-gold-600'
+      return 'from-black to-black'
     case 'silver':
-      return 'from-silver-400 to-silver-600'
+      return 'from-black to-black'
     case 'platinum':
-      return 'from-platinum-400 to-platinum-600'
+      return 'from-black to-black'
     case 'palladium':
-      return 'from-gray-400 to-gray-600'
+      return 'from-black to-black'
     default:
-      return 'from-gray-400 to-gray-600'
+      return 'from-black to-black'
   }
 }
 

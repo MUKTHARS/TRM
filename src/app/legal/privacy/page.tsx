@@ -14,22 +14,22 @@ export default function PrivacyPolicyPage() {
         className="relative text-white overflow-hidden min-h-[40vh] flex items-center"
         style={{
           background: `
-            linear-gradient(135deg, #0f172a 0%, #1e293b 20%, #0c4a6e 40%, #1e40af 60%, #1e293b 80%, #0f172a 100%),
-            radial-gradient(ellipse at top right, rgba(234, 179, 8, 0.25) 0%, transparent 50%),
-            radial-gradient(ellipse at bottom left, rgba(59, 130, 246, 0.2) 0%, transparent 50%)
+            linear-gradient(135deg, #0D5C3D 0%, #0A4A32 20%, #083928 40%, #06281E 60%, #041814 80%, #020D09 100%),
+            radial-gradient(ellipse at top right, rgba(212, 175, 55, 0.25) 0%, transparent 50%),
+            radial-gradient(ellipse at bottom left, rgba(212, 175, 55, 0.2) 0%, transparent 50%)
           `
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 via-transparent to-blue-900/25"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/20 via-transparent to-emerald-900/25"></div>
         
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-              <span className="block bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 bg-clip-text text-transparent font-serif">
+              <span className="block bg-gradient-to-r from-emerald-400 via-amber-200 to-white bg-clip-text text-transparent font-serif">
                 Privacy Policy
               </span>
             </h1>
-            <p className="text-xl text-slate-200 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-xl text-white leading-relaxed max-w-3xl mx-auto">
               Your privacy is our priority. Learn how we protect and handle your personal information.
             </p>
           </div>
@@ -40,12 +40,12 @@ export default function PrivacyPolicyPage() {
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="prose prose-lg max-w-none">
-            <div className="bg-gradient-to-r from-blue-50 to-gold-50 rounded-2xl p-8 mb-12 border border-gray-200">
+            <div className="bg-gradient-to-r from-emerald-50 to-white rounded-2xl p-8 mb-12 border border-emerald-100">
               <div className="flex items-center mb-4">
-                <Shield className="w-8 h-8 text-gold-600 mr-3" />
-                <h2 className="text-2xl font-bold text-gray-900 m-0">Our Commitment to Privacy</h2>
+                <Shield className="w-8 h-8 text-amber-500 mr-3" />
+                <h2 className="text-2xl font-bold text-emerald-900 m-0">Our Commitment to Privacy</h2>
               </div>
-              <p className="text-gray-700 leading-relaxed m-0">
+              <p className="text-emerald-800 leading-relaxed m-0">
                 BRM Metal is committed to protecting your privacy and ensuring the security of your personal information. 
                 This Privacy Policy explains how we collect, use, and safeguard your data when you use our services.
               </p>
@@ -53,43 +53,43 @@ export default function PrivacyPolicyPage() {
 
             <div className="space-y-12">
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
-                  <Eye className="w-8 h-8 text-gold-600 mr-3" />
+                <h2 className="text-3xl font-bold text-emerald-900 mb-6 flex items-center">
+                  <Eye className="w-8 h-8 text-amber-500 mr-3" />
                   Information We Collect
                 </h2>
                 <div className="space-y-6">
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3">Personal Information</h3>
+                    <h3 className="text-xl font-semibold text-emerald-900 mb-3">Personal Information</h3>
                     <ul className="space-y-2">
                       <li className="flex items-start">
-                        <CheckCircle className="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
-                        <span>Name, email address, phone number, and mailing address</span>
+                        <CheckCircle className="w-5 h-5 text-amber-500 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-emerald-800">Name, email address, phone number, and mailing address</span>
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
-                        <span>Government-issued identification for account verification</span>
+                        <CheckCircle className="w-5 h-5 text-amber-500 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-emerald-800">Government-issued identification for account verification</span>
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
-                        <span>Financial information for transactions and payments</span>
+                        <CheckCircle className="w-5 h-5 text-amber-500 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-emerald-800">Financial information for transactions and payments</span>
                       </li>
                     </ul>
                   </div>
                   
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3">Usage Information</h3>
+                    <h3 className="text-xl font-semibold text-emerald-900 mb-3">Usage Information</h3>
                     <ul className="space-y-2">
                       <li className="flex items-start">
-                        <CheckCircle className="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
-                        <span>Website usage data, including pages visited and time spent</span>
+                        <CheckCircle className="w-5 h-5 text-amber-500 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-emerald-800">Website usage data, including pages visited and time spent</span>
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
-                        <span>Device information, IP address, and browser type</span>
+                        <CheckCircle className="w-5 h-5 text-amber-500 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-emerald-800">Device information, IP address, and browser type</span>
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
-                        <span>Transaction history and trading preferences</span>
+                        <CheckCircle className="w-5 h-5 text-amber-500 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-emerald-800">Transaction history and trading preferences</span>
                       </li>
                     </ul>
                   </div>
@@ -97,8 +97,8 @@ export default function PrivacyPolicyPage() {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
-                  <Lock className="w-8 h-8 text-gold-600 mr-3" />
+                <h2 className="text-3xl font-bold text-emerald-900 mb-6 flex items-center">
+                  <Lock className="w-8 h-8 text-amber-500 mr-3" />
                   How We Use Your Information
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -120,13 +120,13 @@ export default function PrivacyPolicyPage() {
                       items: ['Regulatory requirements', 'Anti-money laundering', 'Tax reporting']
                     }
                   ].map((category, index) => (
-                    <div key={index} className="bg-gray-50 rounded-xl p-6">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-4">{category.title}</h3>
+                    <div key={index} className="bg-white rounded-xl p-6 border border-emerald-100">
+                      <h3 className="text-lg font-semibold text-emerald-900 mb-4">{category.title}</h3>
                       <ul className="space-y-2">
                         {category.items.map((item, idx) => (
                           <li key={idx} className="flex items-start text-sm">
-                            <CheckCircle className="w-4 h-4 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
-                            <span className="text-gray-700">{item}</span>
+                            <CheckCircle className="w-4 h-4 text-amber-500 mr-2 mt-0.5 flex-shrink-0" />
+                            <span className="text-emerald-800">{item}</span>
                           </li>
                         ))}
                       </ul>
@@ -136,9 +136,9 @@ export default function PrivacyPolicyPage() {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Data Security</h2>
-                <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl p-8 border border-gray-200">
-                  <p className="text-gray-700 leading-relaxed mb-6">
+                <h2 className="text-3xl font-bold text-emerald-900 mb-6">Data Security</h2>
+                <div className="bg-gradient-to-r from-emerald-50 to-white rounded-xl p-8 border border-emerald-100">
+                  <p className="text-emerald-800 leading-relaxed mb-6">
                     We implement industry-leading security measures to protect your personal information:
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -157,11 +157,11 @@ export default function PrivacyPolicyPage() {
                       }
                     ].map((security, index) => (
                       <div key={index} className="text-center">
-                        <div className="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                          <Shield className="w-8 h-8 text-gold-600" />
+                        <div className="w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                          <Shield className="w-8 h-8 text-white" />
                         </div>
-                        <h3 className="font-semibold text-gray-900 mb-2">{security.title}</h3>
-                        <p className="text-sm text-gray-600">{security.description}</p>
+                        <h3 className="font-semibold text-emerald-900 mb-2">{security.title}</h3>
+                        <p className="text-sm text-emerald-700">{security.description}</p>
                       </div>
                     ))}
                   </div>
@@ -169,7 +169,7 @@ export default function PrivacyPolicyPage() {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Your Rights</h2>
+                <h2 className="text-3xl font-bold text-emerald-900 mb-6">Your Rights</h2>
                 <div className="space-y-4">
                   {[
                     'Access: Request a copy of your personal data we hold',
@@ -178,33 +178,33 @@ export default function PrivacyPolicyPage() {
                     'Portability: Request transfer of your data to another service provider',
                     'Opt-out: Unsubscribe from marketing communications at any time'
                   ].map((right, index) => (
-                    <div key={index} className="flex items-start p-4 bg-gray-50 rounded-lg">
-                      <CheckCircle className="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">{right}</span>
+                    <div key={index} className="flex items-start p-4 bg-emerald-50 rounded-lg border border-emerald-100">
+                      <CheckCircle className="w-5 h-5 text-amber-500 mr-3 mt-0.5 flex-shrink-0" />
+                      <span className="text-emerald-800">{right}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Contact Us</h2>
-                <div className="bg-gradient-to-r from-gold-50 to-blue-50 rounded-xl p-8 border border-gray-200">
-                  <p className="text-gray-700 leading-relaxed mb-4">
+                <h2 className="text-3xl font-bold text-emerald-900 mb-6">Contact Us</h2>
+                <div className="bg-gradient-to-r from-emerald-50 to-white rounded-xl p-8 border border-emerald-100">
+                  <p className="text-emerald-800 leading-relaxed mb-4">
                     If you have questions about this Privacy Policy or wish to exercise your rights, please contact us:
                   </p>
-                  <div className="space-y-2 text-gray-700">
-                    <p><strong>Email:</strong> privacy@rajametal.com</p>
-                    <p><strong>Phone:</strong> +1 (800) RAJA-METAL</p>
-                    <p><strong>Mail:</strong> BRM Metal Privacy Officer, 123 Financial District, New York, NY 10004</p>
+                  <div className="space-y-2 text-emerald-800">
+                    <p><strong className="text-emerald-900">Email:</strong> admin@brmmetals.co.uk</p>
+                    <p><strong className="text-emerald-900">Phone:</strong> +1 (800) RAJA-METAL</p>
+                    <p><strong className="text-emerald-900">Mail:</strong> BRM Metal Privacy Officer, 123 Financial District, New York, NY 10004</p>
                   </div>
                 </div>
               </div>
 
-              <div className="text-center pt-8 border-t border-gray-200">
-                <p className="text-gray-600 mb-6">
+              <div className="text-center pt-8 border-t border-emerald-200">
+                <p className="text-emerald-700 mb-6">
                   <strong>Last Updated:</strong> January 1, 2024
                 </p>
-                <Button variant="premium" asChild>
+                <Button variant="premium" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
                   <Link href="/contact">
                     Contact Privacy Team
                     <ArrowRight className="ml-2 w-4 h-4" />

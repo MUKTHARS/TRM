@@ -14,25 +14,25 @@ export default function InvestmentGuidePage() {
         className="relative text-white overflow-hidden min-h-[55vh] flex items-center"
         style={{
           background: `
-            linear-gradient(135deg, #0f172a 0%, #1e293b 20%, #0c4a6e 40%, #1e40af 60%, #1e293b 80%, #0f172a 100%),
-            radial-gradient(ellipse at top right, rgba(234, 179, 8, 0.25) 0%, transparent 50%),
-            radial-gradient(ellipse at bottom left, rgba(59, 130, 246, 0.2) 0%, transparent 50%)
+            linear-gradient(135deg, #0D5C3D 0%, #0A4A32 20%, #083928 40%, #06281E 60%, #041814 80%, #020D09 100%),
+            radial-gradient(ellipse at top right, rgba(212, 175, 55, 0.25) 0%, transparent 50%),
+            radial-gradient(ellipse at bottom left, rgba(212, 175, 55, 0.2) 0%, transparent 50%)
           `
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 via-transparent to-blue-900/25"></div>
-        <div className="absolute inset-0 bg-gradient-to-tr from-gold-900/15 via-transparent to-blue-900/10"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/40 via-transparent to-emerald-900/30"></div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-emerald-800/20 via-transparent to-emerald-900/15"></div>
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
               <span className="text-white block mb-2 drop-shadow-lg">Precious Metals</span>
-              <span className="block bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 bg-clip-text text-transparent font-serif">
+              <span className="block bg-gradient-to-r from-emerald-400 via-amber-200 to-white bg-clip-text text-transparent font-serif">
                 Investment Guide
               </span>
             </h1>
             
-            <p className="text-xl lg:text-2xl text-slate-200 leading-relaxed max-w-4xl mx-auto mb-8">
+            <p className="text-xl lg:text-2xl text-white leading-relaxed max-w-4xl mx-auto mb-8">
               Learn everything you need to know about investing in precious metals. 
               From basics to advanced strategies, build your knowledge with expert insights.
             </p>
@@ -46,7 +46,7 @@ export default function InvestmentGuidePage() {
                 </Link>
               </Button>
               
-              <Button size="xl" variant="professional" className="hover:bg-white/20 border border-white/20 backdrop-blur-sm" asChild>
+              <Button size="xl" variant="professional" className="hover:bg-emerald-600/20 border border-amber-200/20 backdrop-blur-sm text-white" asChild>
                 <Link href="/services/consultation">
                   <BookOpen className="mr-2 w-5 h-5" />
                   Get Expert Advice
@@ -58,13 +58,13 @@ export default function InvestmentGuidePage() {
       </section>
 
       {/* Getting Started */}
-      <section className="py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-24 bg-gradient-to-b from-white to-emerald-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-6">
               Getting Started
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-emerald-800 max-w-3xl mx-auto leading-relaxed">
               New to precious metals investing? Start here with the fundamentals 
               every investor should know.
             </p>
@@ -98,16 +98,16 @@ export default function InvestmentGuidePage() {
               }
             ].map((topic, index) => (
               <div key={index} className="group">
-                <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 border border-gray-100">
-                  <div className="w-16 h-16 bg-gradient-to-br from-gold-400 to-gold-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 border border-emerald-100">
+                  <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
                     <topic.icon className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3 text-center">{topic.title}</h3>
-                  <p className="text-gray-600 text-center leading-relaxed mb-4">{topic.description}</p>
+                  <h3 className="text-xl font-bold text-emerald-900 mb-3 text-center">{topic.title}</h3>
+                  <p className="text-emerald-700 text-center leading-relaxed mb-4">{topic.description}</p>
                   <ul className="space-y-2">
                     {topic.points.map((point, idx) => (
-                      <li key={idx} className="flex items-center text-sm text-gray-600">
-                        <CheckCircle className="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                      <li key={idx} className="flex items-center text-sm text-emerald-800">
+                        <CheckCircle className="w-4 h-4 text-amber-500 mr-2 flex-shrink-0" />
                         {point}
                       </li>
                     ))}
@@ -123,10 +123,10 @@ export default function InvestmentGuidePage() {
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-6">
               Investment Strategies
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-emerald-800 max-w-3xl mx-auto leading-relaxed">
               Discover proven strategies for building and managing your precious metals portfolio.
             </p>
           </div>
@@ -140,7 +140,7 @@ export default function InvestmentGuidePage() {
                 metals: ['Gold (70%)', 'Silver (30%)'],
                 timeframe: 'Long-term (5+ years)',
                 riskLevel: 'Low',
-                color: 'green'
+                riskColor: 'text-emerald-600'
               },
               {
                 title: 'Balanced Strategy',
@@ -149,7 +149,7 @@ export default function InvestmentGuidePage() {
                 metals: ['Gold (50%)', 'Silver (35%)', 'Platinum (15%)'],
                 timeframe: 'Medium-term (3-5 years)',
                 riskLevel: 'Medium',
-                color: 'gold',
+                riskColor: 'text-amber-600',
                 popular: true
               },
               {
@@ -159,56 +159,55 @@ export default function InvestmentGuidePage() {
                 metals: ['Gold (40%)', 'Silver (30%)', 'Platinum (20%)', 'Palladium (10%)'],
                 timeframe: 'Flexible (1-3 years)',
                 riskLevel: 'High',
-                color: 'red'
+                riskColor: 'text-amber-700'
               }
             ].map((strategy, index) => (
               <div key={index} className={`relative ${strategy.popular ? 'transform scale-105' : ''}`}>
                 {strategy.popular && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <span className="bg-gradient-to-r from-gold-400 to-gold-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                    <span className="bg-gradient-to-r from-amber-500 to-amber-600 text-white px-4 py-1 rounded-full text-sm font-semibold shadow-lg">
                       Most Popular
                     </span>
                   </div>
                 )}
-                <div className={`bg-white rounded-2xl p-8 shadow-lg border-2 ${strategy.popular ? 'border-gold-400' : 'border-gray-100'} hover:shadow-2xl transition-all duration-300`}>
+                <div className={`bg-white rounded-2xl p-8 shadow-lg border-2 ${strategy.popular ? 'border-amber-300' : 'border-emerald-100'} hover:shadow-2xl transition-all duration-300`}>
                   <div className="text-center mb-6">
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{strategy.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{strategy.description}</p>
+                    <h3 className="text-2xl font-bold text-emerald-900 mb-2">{strategy.title}</h3>
+                    <p className="text-emerald-700 leading-relaxed">{strategy.description}</p>
                   </div>
                   
                   <div className="space-y-4 mb-6">
                     <div>
-                      <h4 className="font-semibold text-gray-900 mb-2">Portfolio Allocation</h4>
-                      <p className="text-gold-600 font-semibold">{strategy.allocation}</p>
+                      <h4 className="font-semibold text-emerald-900 mb-2">Portfolio Allocation</h4>
+                      <p className="text-emerald-900 font-semibold">{strategy.allocation}</p>
                     </div>
                     
                     <div>
-                      <h4 className="font-semibold text-gray-900 mb-2">Metal Distribution</h4>
+                      <h4 className="font-semibold text-emerald-900 mb-2">Metal Distribution</h4>
                       <ul className="space-y-1">
                         {strategy.metals.map((metal, idx) => (
-                          <li key={idx} className="text-sm text-gray-600">{metal}</li>
+                          <li key={idx} className="text-sm text-emerald-700">{metal}</li>
                         ))}
                       </ul>
                     </div>
                     
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <h4 className="font-semibold text-gray-900 mb-1">Timeframe</h4>
-                        <p className="text-sm text-gray-600">{strategy.timeframe}</p>
+                        <h4 className="font-semibold text-emerald-900 mb-1">Timeframe</h4>
+                        <p className="text-sm text-emerald-700">{strategy.timeframe}</p>
                       </div>
                       <div>
-                        <h4 className="font-semibold text-gray-900 mb-1">Risk Level</h4>
-                        <p className={`text-sm font-semibold ${
-                          strategy.color === 'green' ? 'text-green-600' :
-                          strategy.color === 'gold' ? 'text-gold-600' : 'text-red-600'
-                        }`}>{strategy.riskLevel}</p>
+                        <h4 className="font-semibold text-emerald-900 mb-1">Risk Level</h4>
+                        <p className={`text-sm font-semibold ${strategy.riskColor}`}>
+                          {strategy.riskLevel}
+                        </p>
                       </div>
                     </div>
                   </div>
                   
                   <Button 
                     variant={strategy.popular ? "premium" : "outline"} 
-                    className="w-full" 
+                    className={`w-full ${strategy.popular ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'border-emerald-300 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900'}`} 
                     asChild
                   >
                     <Link href="/services/consultation">
@@ -223,20 +222,20 @@ export default function InvestmentGuidePage() {
       </section>
 
       {/* Key Factors */}
-      <section className="py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-24 bg-gradient-to-b from-white to-emerald-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-6">
               Key Investment Factors
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-emerald-800 max-w-3xl mx-auto leading-relaxed">
               Important considerations that can impact your precious metals investment decisions.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h3 className="text-3xl font-bold text-gray-900 mb-8">Market Influences</h3>
+              <h3 className="text-3xl font-bold text-emerald-900 mb-8">Market Influences</h3>
               <div className="space-y-6">
                 {[
                   {
@@ -257,18 +256,18 @@ export default function InvestmentGuidePage() {
                   }
                 ].map((factor, index) => (
                   <div key={index} className="flex items-start space-x-4">
-                    <div className="w-2 h-2 bg-gold-500 rounded-full mt-3 flex-shrink-0"></div>
+                    <div className="w-2 h-2 bg-amber-500 rounded-full mt-3 flex-shrink-0"></div>
                     <div>
-                      <h4 className="font-semibold text-gray-900 mb-2">{factor.title}</h4>
-                      <p className="text-gray-600 leading-relaxed">{factor.description}</p>
+                      <h4 className="font-semibold text-emerald-900 mb-2">{factor.title}</h4>
+                      <p className="text-emerald-700 leading-relaxed">{factor.description}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
             
-            <div className="bg-white rounded-2xl p-8 shadow-xl border border-gray-100">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Investment Checklist</h3>
+            <div className="bg-white rounded-2xl p-8 shadow-xl border border-emerald-100">
+              <h3 className="text-2xl font-bold text-emerald-900 mb-6 text-center">Investment Checklist</h3>
               <div className="space-y-4">
                 {[
                   'Define your investment goals',
@@ -280,9 +279,9 @@ export default function InvestmentGuidePage() {
                   'Monitor market conditions',
                   'Review and rebalance regularly'
                 ].map((item, index) => (
-                  <div key={index} className="flex items-center p-3 bg-gray-50 rounded-lg">
-                    <CheckCircle className="w-5 h-5 text-green-500 mr-3 flex-shrink-0" />
-                    <span className="text-gray-700">{item}</span>
+                  <div key={index} className="flex items-center p-3 bg-emerald-50 rounded-lg border border-emerald-100">
+                    <CheckCircle className="w-5 h-5 text-amber-500 mr-3 flex-shrink-0" />
+                    <span className="text-emerald-800">{item}</span>
                   </div>
                 ))}
               </div>
@@ -296,13 +295,13 @@ export default function InvestmentGuidePage() {
         className="py-32 relative text-white overflow-hidden"
         style={{
           background: `
-            linear-gradient(135deg, #0f172a 0%, #1e293b 20%, #0c4a6e 40%, #1e40af 60%, #1e293b 80%, #0f172a 100%),
-            radial-gradient(ellipse at top right, rgba(234, 179, 8, 0.25) 0%, transparent 50%),
-            radial-gradient(ellipse at bottom left, rgba(59, 130, 246, 0.2) 0%, transparent 50%)
+            linear-gradient(135deg, #0D5C3D 0%, #0A4A32 20%, #083928 40%, #06281E 60%, #041814 80%, #020D09 100%),
+            radial-gradient(ellipse at top right, rgba(212, 175, 55, 0.25) 0%, transparent 50%),
+            radial-gradient(ellipse at bottom left, rgba(212, 175, 55, 0.2) 0%, transparent 50%)
           `
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 via-transparent to-blue-900/25"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/40 via-transparent to-emerald-900/30"></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -314,7 +313,7 @@ export default function InvestmentGuidePage() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <Button size="xl" variant="secondary" className="bg-white text-gold-600 hover:bg-gray-100 shadow-lg" asChild>
+              <Button size="xl" variant="secondary" className="bg-amber-500 text-white hover:bg-amber-600 shadow-lg" asChild>
                 <Link href="/auth/register">
                   <Target className="mr-2 w-5 h-5" />
                   Start Investing Now
@@ -322,7 +321,7 @@ export default function InvestmentGuidePage() {
                 </Link>
               </Button>
               
-              <Button size="xl" variant="outline" className="border-white text-white hover:bg-white hover:text-gold-600" asChild>
+              <Button size="xl" variant="outline" className="border-amber-200 text-white hover:bg-emerald-700 hover:text-white" asChild>
                 <Link href="/services/consultation">
                   <BookOpen className="mr-2 w-5 h-5" />
                   Get Expert Consultation

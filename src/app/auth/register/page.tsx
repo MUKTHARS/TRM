@@ -86,7 +86,13 @@ export default function RegisterPage() {
     if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) strength++;
     
     const labels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
-    const colors = ['bg-red-500', 'bg-orange-500', 'bg-yellow-500', 'bg-blue-500', 'bg-green-500'];
+    const colors = [
+      'bg-amber-200',    // Very Weak
+      'bg-amber-300',    // Weak
+      'bg-amber-400',    // Fair
+      'bg-amber-500',    // Good
+      'bg-amber-600'     // Strong
+    ];
     
     return {
       strength,
@@ -98,35 +104,35 @@ export default function RegisterPage() {
   const passwordStrength = getPasswordStrength(password || '');
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-white flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Logo */}
         <Link href="/" className="flex items-center justify-center space-x-2 mb-8">
-          <div className="w-10 h-10 bg-gradient-to-r from-gold-400 to-gold-600 rounded-full flex items-center justify-center">
+          <div className="w-10 h-10 bg-gradient-to-r from-amber-500 to-amber-600 rounded-full flex items-center justify-center shadow-lg">
             <span className="text-white font-bold text-lg">PM</span>
           </div>
-          <span className="text-2xl font-bold text-slate-800">
+          <span className="text-2xl font-bold text-emerald-900">
             Precious Metals
           </span>
         </Link>
 
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-slate-800">
+          <h2 className="text-3xl font-bold text-emerald-900">
             Create Your Account
           </h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-sm text-emerald-700">
             Join thousands of investors trading precious metals
           </p>
         </div>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <div className="bg-white py-8 px-4 shadow-lg sm:rounded-lg sm:px-10 border border-emerald-100">
           <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
             {/* Name fields */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label htmlFor="firstName" className="form-label">
+                <label htmlFor="firstName" className="form-label text-emerald-800">
                   First name
                 </label>
                 <div className="relative">
@@ -134,18 +140,18 @@ export default function RegisterPage() {
                     {...register('firstName')}
                     type="text"
                     autoComplete="given-name"
-                    className="form-input pl-10"
+                    className="form-input pl-10 border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
                     placeholder="First name"
                   />
-                  <User className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                  <User className="absolute left-3 top-2.5 h-5 w-5 text-amber-500" />
                 </div>
                 {errors.firstName && (
-                  <p className="form-error">{errors.firstName.message}</p>
+                  <p className="form-error text-amber-600">{errors.firstName.message}</p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="lastName" className="form-label">
+                <label htmlFor="lastName" className="form-label text-emerald-800">
                   Last name
                 </label>
                 <div className="relative">
@@ -153,20 +159,20 @@ export default function RegisterPage() {
                     {...register('lastName')}
                     type="text"
                     autoComplete="family-name"
-                    className="form-input pl-10"
+                    className="form-input pl-10 border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
                     placeholder="Last name"
                   />
-                  <User className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                  <User className="absolute left-3 top-2.5 h-5 w-5 text-amber-500" />
                 </div>
                 {errors.lastName && (
-                  <p className="form-error">{errors.lastName.message}</p>
+                  <p className="form-error text-amber-600">{errors.lastName.message}</p>
                 )}
               </div>
             </div>
 
             {/* Email */}
             <div>
-              <label htmlFor="email" className="form-label">
+              <label htmlFor="email" className="form-label text-emerald-800">
                 Email address
               </label>
               <div className="relative">
@@ -174,19 +180,19 @@ export default function RegisterPage() {
                   {...register('email')}
                   type="email"
                   autoComplete="email"
-                  className="form-input pl-10"
+                  className="form-input pl-10 border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
                   placeholder="Enter your email"
                 />
-                <Mail className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                <Mail className="absolute left-3 top-2.5 h-5 w-5 text-amber-500" />
               </div>
               {errors.email && (
-                <p className="form-error">{errors.email.message}</p>
+                <p className="form-error text-amber-600">{errors.email.message}</p>
               )}
             </div>
 
             {/* Phone Number */}
             <div>
-              <label htmlFor="phoneNumber" className="form-label">
+              <label htmlFor="phoneNumber" className="form-label text-emerald-800">
                 Phone Number (Optional)
               </label>
               <div className="relative">
@@ -194,37 +200,37 @@ export default function RegisterPage() {
                   {...register('phoneNumber')}
                   type="tel"
                   autoComplete="tel"
-                  className="form-input pl-10"
+                  className="form-input pl-10 border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
                   placeholder="Enter your phone number"
                 />
-                <Phone className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                <Phone className="absolute left-3 top-2.5 h-5 w-5 text-amber-500" />
               </div>
               {errors.phoneNumber && (
-                <p className="form-error">{errors.phoneNumber.message}</p>
+                <p className="form-error text-amber-600">{errors.phoneNumber.message}</p>
               )}
             </div>
 
             {/* Date of Birth */}
             <div>
-              <label htmlFor="dateOfBirth" className="form-label">
+              <label htmlFor="dateOfBirth" className="form-label text-emerald-800">
                 Date of Birth (Optional)
               </label>
               <div className="relative">
                 <input
                   {...register('dateOfBirth')}
                   type="date"
-                  className="form-input pl-10"
+                  className="form-input pl-10 border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
                 />
-                <Calendar className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                <Calendar className="absolute left-3 top-2.5 h-5 w-5 text-amber-500" />
               </div>
               {errors.dateOfBirth && (
-                <p className="form-error">{errors.dateOfBirth.message}</p>
+                <p className="form-error text-amber-600">{errors.dateOfBirth.message}</p>
               )}
             </div>
 
             {/* Password */}
             <div>
-              <label htmlFor="password" className="form-label">
+              <label htmlFor="password" className="form-label text-emerald-800">
                 Password
               </label>
               <div className="relative">
@@ -232,13 +238,13 @@ export default function RegisterPage() {
                   {...register('password')}
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="new-password"
-                  className="form-input pl-10 pr-10"
+                  className="form-input pl-10 pr-10 border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
                   placeholder="Create a password"
                 />
-                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-amber-500" />
                 <button
                   type="button"
-                  className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-2.5 text-amber-500 hover:text-amber-600"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
@@ -253,25 +259,25 @@ export default function RegisterPage() {
               {password && (
                 <div className="mt-2">
                   <div className="flex items-center space-x-2">
-                    <div className="flex-1 bg-gray-200 rounded-full h-2">
+                    <div className="flex-1 bg-emerald-100 rounded-full h-2">
                       <div
                         className={`h-2 rounded-full transition-all duration-300 ${passwordStrength.color}`}
                         style={{ width: `${(passwordStrength.strength / 5) * 100}%` }}
                       />
                     </div>
-                    <span className="text-xs text-gray-600">{passwordStrength.label}</span>
+                    <span className="text-xs text-emerald-700">{passwordStrength.label}</span>
                   </div>
                 </div>
               )}
               
               {errors.password && (
-                <p className="form-error">{errors.password.message}</p>
+                <p className="form-error text-amber-600">{errors.password.message}</p>
               )}
             </div>
 
             {/* Confirm Password */}
             <div>
-              <label htmlFor="confirmPassword" className="form-label">
+              <label htmlFor="confirmPassword" className="form-label text-emerald-800">
                 Confirm Password
               </label>
               <div className="relative">
@@ -279,13 +285,13 @@ export default function RegisterPage() {
                   {...register('confirmPassword')}
                   type={showConfirmPassword ? 'text' : 'password'}
                   autoComplete="new-password"
-                  className="form-input pl-10 pr-10"
+                  className="form-input pl-10 pr-10 border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
                   placeholder="Confirm your password"
                 />
-                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-amber-500" />
                 <button
                   type="button"
-                  className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-2.5 text-amber-500 hover:text-amber-600"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                 >
                   {showConfirmPassword ? (
@@ -296,7 +302,7 @@ export default function RegisterPage() {
                 </button>
               </div>
               {errors.confirmPassword && (
-                <p className="form-error">{errors.confirmPassword.message}</p>
+                <p className="form-error text-amber-600">{errors.confirmPassword.message}</p>
               )}
             </div>
 
@@ -306,30 +312,30 @@ export default function RegisterPage() {
                 <input
                   {...register('agreeToTerms')}
                   type="checkbox"
-                  className="h-4 w-4 text-gold-600 focus:ring-gold-500 border-gray-300 rounded mt-1"
+                  className="h-4 w-4 text-amber-500 focus:ring-amber-500 border-emerald-300 rounded mt-1"
                 />
-                <label htmlFor="agreeToTerms" className="ml-2 block text-sm text-slate-800">
+                <label htmlFor="agreeToTerms" className="ml-2 block text-sm text-emerald-800">
                   I agree to the{' '}
-                  <Link href="/legal/terms" className="text-gold-600 hover:text-gold-500">
+                  <Link href="/legal/terms" className="text-amber-600 hover:text-amber-700">
                     Terms and Conditions
                   </Link>{' '}
                   and{' '}
-                  <Link href="/legal/privacy" className="text-gold-600 hover:text-gold-500">
+                  <Link href="/legal/privacy" className="text-amber-600 hover:text-amber-700">
                     Privacy Policy
                   </Link>
                 </label>
               </div>
               {errors.agreeToTerms && (
-                <p className="form-error">{errors.agreeToTerms.message}</p>
+                <p className="form-error text-amber-600">{errors.agreeToTerms.message}</p>
               )}
 
               <div className="flex items-start">
                 <input
                   {...register('subscribeNewsletter')}
                   type="checkbox"
-                  className="h-4 w-4 text-gold-600 focus:ring-gold-500 border-gray-300 rounded mt-1"
+                  className="h-4 w-4 text-amber-500 focus:ring-amber-500 border-emerald-300 rounded mt-1"
                 />
-                <label htmlFor="subscribeNewsletter" className="ml-2 block text-sm text-slate-800">
+                <label htmlFor="subscribeNewsletter" className="ml-2 block text-sm text-emerald-800">
                   Subscribe to our newsletter for market updates and exclusive offers
                 </label>
               </div>
@@ -337,8 +343,8 @@ export default function RegisterPage() {
 
             {/* Error message */}
             {error && (
-              <div className="bg-red-50 border border-red-200 rounded-md p-3">
-                <p className="text-sm text-red-600">{error}</p>
+              <div className="bg-amber-50 border border-amber-200 rounded-md p-3">
+                <p className="text-sm text-amber-800">{error}</p>
               </div>
             )}
 
@@ -346,8 +352,7 @@ export default function RegisterPage() {
             <div>
               <Button
                 type="submit"
-                className="w-full"
-                variant="gold"
+                className="w-full bg-amber-500 hover:bg-amber-600 text-white"
                 size="lg"
                 loading={isLoading}
               >
@@ -361,10 +366,10 @@ export default function RegisterPage() {
           <div className="mt-6">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-300" />
+                <div className="w-full border-t border-emerald-200" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">Or</span>
+                <span className="px-2 bg-white text-emerald-500">Or</span>
               </div>
             </div>
           </div>
@@ -374,10 +379,10 @@ export default function RegisterPage() {
             <Button
               type="button"
               variant="outline"
-              className="w-full"
+              className="w-full border-emerald-200 text-emerald-800 hover:bg-emerald-50 hover:text-emerald-900"
               onClick={() => toast('Social login coming soon!')}
             >
-              <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 mr-2 text-emerald-600" viewBox="0 0 24 24">
                 <path
                   fill="currentColor"
                   d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -401,11 +406,11 @@ export default function RegisterPage() {
 
           {/* Sign in link */}
           <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-emerald-700">
               Already have an account?{' '}
               <Link
                 href="/auth/login"
-                className="font-medium text-gold-600 hover:text-gold-500"
+                className="font-medium text-amber-600 hover:text-amber-700"
               >
                 Sign in here
               </Link>

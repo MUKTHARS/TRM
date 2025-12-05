@@ -6,48 +6,48 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 215 25% 27%;
-    --card: 0 0% 100%;
-    --card-foreground: 215 25% 27%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 27%;
-    --primary: 214 100% 59%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 214 13% 93%;
-    --secondary-foreground: 215 25% 27%;
-    --muted: 214 13% 93%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 48 96% 53%;
-    --accent-foreground: 215 25% 27%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 214 13% 93%;
-    --input: 214 13% 93%;
-    --ring: 214 100% 59%;
+    --background: 255 255 255; /* White */
+    --foreground: 26 71 42; /* Emerald Green #1a472a */
+    --card: 255 255 255; /* White */
+    --card-foreground: 26 71 42; /* Emerald Green */
+    --popover: 255 255 255; /* White */
+    --popover-foreground: 26 71 42; /* Emerald Green */
+    --primary: 212 175 55; /* Gold #d4af37 */
+    --primary-foreground: 26 71 42; /* Emerald Green */
+    --secondary: 240 249 245; /* Light Emerald #f0f9f5 */
+    --secondary-foreground: 26 71 42; /* Emerald Green */
+    --muted: 240 249 245; /* Light Emerald #f0f9f5 */
+    --muted-foreground: 82 154 123; /* Medium Emerald #529a7b */
+    --accent: 212 175 55; /* Gold */
+    --accent-foreground: 26 71 42; /* Emerald Green */
+    --destructive: 220 38 38; /* Red for errors */
+    --destructive-foreground: 255 255 255; /* White */
+    --border: 212 212 216; /* Neutral border */
+    --input: 255 255 255; /* White */
+    --ring: 212 175 55; /* Gold */
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 215 28% 17%;
-    --foreground: 213 31% 91%;
-    --card: 215 28% 17%;
-    --card-foreground: 213 31% 91%;
-    --popover: 215 28% 17%;
-    --popover-foreground: 213 31% 91%;
-    --primary: 214 100% 59%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 215 28% 17%;
-    --secondary-foreground: 213 31% 91%;
-    --muted: 215 28% 17%;
-    --muted-foreground: 217 10% 65%;
-    --accent: 48 96% 53%;
-    --accent-foreground: 215 28% 17%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 213 31% 91%;
-    --border: 215 28% 17%;
-    --input: 215 28% 17%;
-    --ring: 214 100% 59%;
+    --background: 26 71 42; /* Emerald Green */
+    --foreground: 255 255 255; /* White */
+    --card: 10 185 129; /* Bright Emerald #0ab981 */
+    --card-foreground: 255 255 255; /* White */
+    --popover: 26 71 42; /* Emerald Green */
+    --popover-foreground: 255 255 255; /* White */
+    --primary: 212 175 55; /* Gold */
+    --primary-foreground: 26 71 42; /* Emerald Green */
+    --secondary: 38 105 72; /* Darker Emerald #266948 */
+    --secondary-foreground: 255 255 255; /* White */
+    --muted: 38 105 72; /* Darker Emerald */
+    --muted-foreground: 168 230 207; /* Light Emerald */
+    --accent: 212 175 55; /* Gold */
+    --accent-foreground: 26 71 42; /* Emerald Green */
+    --destructive: 220 38 38; /* Red */
+    --destructive-foreground: 255 255 255; /* White */
+    --border: 82 154 123; /* Medium Emerald #529a7b */
+    --input: 26 71 42; /* Emerald Green */
+    --ring: 212 175 55; /* Gold */
   }
 
   * {
@@ -58,9 +58,27 @@
     @apply bg-background text-foreground;
   }
 
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-emerald-50;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-emerald-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-emerald-700;
+  }
+}
+
 @layer utilities {
   .text-shimmer {
-    background-image: linear-gradient(to right, #facc15, #eab308, #ca8a04);
+    background-image: linear-gradient(to right, #d4af37, #fbbf24, #d4af37);
     background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -69,7 +87,7 @@
   }
 
   .text-glow {
-    text-shadow: 0 0 10px rgba(234, 179, 8, 0.5);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
   }
 
   @keyframes shimmer {
@@ -79,48 +97,89 @@
   }
 
   .gradient-text {
-    background-image: linear-gradient(to right, #facc15, #3b82f6, #ca8a04);
+    background-image: linear-gradient(to right, #d4af37, #fbbf24, #d4af37);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .gradient-text-emerald {
+    background-image: linear-gradient(to right, #10b981, #059669, #10b981);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-bg-gold {
+    background: linear-gradient(135deg, #d4af37 0%, #fbbf24 100%);
+  }
+
+  .gradient-bg-emerald {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  }
+
+  .gradient-bg-white-emerald {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9f5 100%);
+  }
+
+  .border-gold {
+    border-color: #d4af37;
+  }
+
+  .border-emerald-light {
+    border-color: #d4eee1;
+  }
+
+  .shadow-gold {
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+  }
+
+  .shadow-emerald {
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:border-emerald-300 hover-lift;
   }
 }
 
-  .gradient-text {
-    background-image: linear-gradient(to right, #facc15, #3b82f6, #ca8a04);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
 @layer components {
   .status-professional-success {
-    background-color: rgb(240 253 244);
-    color: rgb(22 101 52);
-    border-color: rgb(187 247 208);
+    background-color: rgb(240 249 245);
+    color: rgb(16 185 129);
+    border-color: rgb(16 185 129);
   }
 
   .status-professional-warning {
-    background-color: rgb(255 251 235);
-    color: rgb(146 64 14);
-    border-color: rgb(253 230 138);
+    background-color: rgb(254 252 232);
+    color: rgb(212 175 55);
+    border-color: rgb(212 175 55);
   }
 
   .status-professional-error {
     background-color: rgb(254 242 242);
-    color: rgb(153 27 27);
-    border-color: rgb(254 202 202);
+    color: rgb(220 38 38);
+    border-color: rgb(220 38 38);
   }
 
   .status-professional-info {
-    background-color: rgb(239 246 255);
-    color: rgb(30 64 175);
-    border-color: rgb(191 219 254);
+    background-color: rgb(240 249 255);
+    color: rgb(59 130 246);
+    border-color: rgb(59 130 246);
   }
 
   .focus-ring {
     outline: none;
-    box-shadow: 0 0 0 2px rgb(59 130 246), 0 0 0 4px rgb(255 255 255);
+    box-shadow: 0 0 0 2px rgb(212 175 55), 0 0 0 4px rgb(240 249 245);
+  }
+
+  .focus-ring-emerald {
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(16 185 129), 0 0 0 4px rgb(240 249 245);
   }
 
   .btn-loading {
@@ -128,11 +187,98 @@
     overflow: hidden;
   }
 
-  .cta-section-bg {
-    background:
-      linear-gradient(135deg, #0f172a 0%, #1e293b 20%, #0c4a6e 40%, #1e40af 60%, #1e293b 80%, #0f172a 100%),
-      radial-gradient(ellipse at top right, rgba(234, 179, 8, 0.25) 0%, transparent 50%),
-      radial-gradient(ellipse at bottom left, rgba(59, 130, 246, 0.2) 0%, transparent 50%);
+  .btn-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: loading 1.5s infinite;
   }
-}
+
+  @keyframes loading {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  .cta-section-bg {
+    background: linear-gradient(135deg, #1a472a 0%, #065f46 50%, #059669 100%);
+  }
+
+  .hero-section-bg {
+    background: linear-gradient(135deg, 
+      rgba(26, 71, 42, 0.95) 0%,
+      rgba(6, 95, 70, 0.9) 50%,
+      rgba(5, 150, 105, 0.85) 100%
+    ),
+    radial-gradient(ellipse at top right, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+  }
+
+  .section-bg-light {
+    background: linear-gradient(180deg, #ffffff 0%, #f0f9f5 100%);
+  }
+
+  .section-bg-dark {
+    background: linear-gradient(180deg, #1a472a 0%, #065f46 100%);
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+
+  .glass-effect-emerald {
+    backdrop-filter: blur(10px);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  .badge-gold {
+    @apply bg-gradient-to-r from-amber-400 to-amber-500 text-emerald-900 font-semibold;
+  }
+
+  .badge-emerald {
+    @apply bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold;
+  }
+
+  .input-focus {
+    @apply focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-amber-500 to-amber-600 text-emerald-900 font-semibold 
+           hover:from-amber-600 hover:to-amber-700 
+           focus:ring-2 focus:ring-amber-500/50 
+           transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold 
+           hover:from-emerald-600 hover:to-emerald-700 
+           focus:ring-2 focus:ring-emerald-500/50 
+           transition-all duration-200;
+  }
+
+  .btn-outline-gold {
+    @apply border border-amber-400 text-emerald-900 
+           hover:bg-amber-50 hover:border-amber-500
+           focus:ring-2 focus:ring-amber-500/20 
+           transition-all duration-200;
+  }
+
+  .card-emerald {
+    @apply bg-white border border-emerald-100 rounded-xl shadow-lg 
+           hover:shadow-xl hover:border-emerald-200 
+           transition-all duration-300;
+  }
+
+  .card-gold {
+    @apply bg-white border border-amber-100 rounded-xl shadow-lg 
+           hover:shadow-xl hover:border-amber-200 
+           transition-all duration-300;
+  }
 }
