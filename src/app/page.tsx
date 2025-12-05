@@ -617,12 +617,14 @@ export default function HomePage() {
                                     price: '£772.44',
                                     badges: ['VAT FREE', 'CGT FREE'],
                                     bestValue: '4.0%',
+                                    isMultibuy: false,
                                     features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
                                 },
                                 {
                                     name: 'The Memorial Sovereign 2022 Gold Coin',
                                     price: '£794.72',
                                     badges: ['VAT FREE', 'CGT FREE'],
+                                    isMultibuy: false,
                                     features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
                                 },
                                 {
@@ -631,6 +633,7 @@ export default function HomePage() {
                                     originalPrice: '£3238.54',
                                     savePercentage: '2.0%',
                                     badges: ['VAT FREE'],
+                                    isMultibuy: false,
                                     features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
                                 },
                                 {
@@ -638,6 +641,7 @@ export default function HomePage() {
                                     price: '£3254.86',
                                     badges: ['VAT FREE'],
                                     bestValue: '3.0%',
+                                    isMultibuy: false,
                                     features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
                                 }
                             ].map((product, index) => (
@@ -767,6 +771,7 @@ export default function HomePage() {
                                     name: 'Gold Half Sovereign 2026',
                                     price: '£401.08',
                                     badges: ['VAT FREE', 'CGT FREE'],
+                                    isMultibuy: false,
                                     features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
                                 },
                                 {
@@ -774,12 +779,14 @@ export default function HomePage() {
                                     price: '£772.44',
                                     badges: ['VAT FREE', 'CGT FREE'],
                                     bestValue: '4.0%',
+                                    isMultibuy: false,
                                     features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
                                 },
                                 {
                                     name: 'The Memorial Sovereign 2022 Gold Coin',
                                     price: '£794.72',
                                     badges: ['VAT FREE', 'CGT FREE'],
+                                    isMultibuy: false,
                                     features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
                                 },
                                 {
@@ -788,6 +795,7 @@ export default function HomePage() {
                                     originalPrice: '£3238.54',
                                     savePercentage: '2.0%',
                                     badges: ['VAT FREE'],
+                                    isMultibuy: false,
                                     features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
                                 },
                                 {
@@ -795,6 +803,7 @@ export default function HomePage() {
                                     price: '£3254.86',
                                     badges: ['VAT FREE'],
                                     bestValue: '3.0%',
+                                    isMultibuy: false,
                                     features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
                                 },
                                 {
@@ -802,6 +811,7 @@ export default function HomePage() {
                                     price: '£5268.45',
                                     badges: ['VAT FREE'],
                                     bestValue: '3.7%',
+                                    isMultibuy: false,
                                     features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
                                 },
                                 {
