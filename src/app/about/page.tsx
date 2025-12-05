@@ -132,9 +132,9 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 gap-6">
               {[
                 { number: '28+', label: 'Years of Experience' },
-                { number: '50K+', label: 'Satisfied Clients' },
-                { number: '$2B+', label: 'Assets Under Management' },
-                { number: '99.9%', label: 'Client Satisfaction' }
+                { number: '50K+', label: 'Satisfied Customers' },
+                { number: '$2B+', label: 'Precious Metals Traded' },
+                { number: '99.9%', label: 'Customer Satisfaction' }
               ].map((stat, index) => (
                 <div key={index} className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-6 text-center border border-emerald-100 shadow-sm">
                   <div className="text-3xl lg:text-4xl font-bold text-amber-600 mb-2">{stat.number}</div>

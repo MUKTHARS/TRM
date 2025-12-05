@@ -401,9 +401,9 @@ export default function HomePage() {
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                             {[
                                 { number: 28, suffix: '+', label: 'Years of Experience', icon: Clock, isDecimal: false },
-                                { number: 50, suffix: 'K+', label: 'Satisfied Clients', icon: Users, isDecimal: false },
-                                { number: 2, suffix: 'B+', label: 'Assets Under Management', icon: DollarSign, isDecimal: false },
-                                { number: 99.9, suffix: '%', label: 'Client Satisfaction', icon: Star, isDecimal: true }
+                                { number: 50, suffix: 'K+', label: 'Satisfied Customers', icon: Users, isDecimal: false },
+                                { number: 2, suffix: 'B+', label: 'Precious Metals Traded', icon: DollarSign, isDecimal: false },
+                                { number: 99.9, suffix: '%', label: 'Customer Satisfaction', icon: Star, isDecimal: true }
                             ].map((stat, index) => (
                                 <div
                                     key={index}
