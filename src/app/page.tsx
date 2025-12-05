@@ -85,9 +85,9 @@ export default function HomePage() {
     <MainLayout>
       <>
         {/* Hero Section */}
-        <section
-          className="relative text-white overflow-hidden min-h-[85vh] flex items-center bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950"
-        >
+         <section
+           className="relative text-white overflow-hidden min-h-[55vh] flex items-center bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950"
+         >
           {/* Animated Background Elements */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute top-20 left-10 w-72 h-72 bg-emerald-600/20 rounded-full mix-blend-overlay filter blur-3xl animate-pulse"></div>
