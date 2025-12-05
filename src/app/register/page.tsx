@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Eye, EyeOff, Mail, Lock, User, Phone, Calendar, ArrowRight, Shield, CheckCircle, Star } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, User, Phone, Calendar, ArrowRight, Shield, CheckCircle, Star, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 import { useAuthStore } from '@/store/auth';
@@ -26,6 +26,9 @@ const registerSchema = z.object({
   confirmPassword: z.string().min(1, 'Please confirm your password'),
   phoneNumber: z.string().optional(),
   dateOfBirth: z.string().optional(),
+  addressLine1: z.string().optional(),
+  addressLine2: z.string().optional(),
+  zipCode: z.string().optional(),
   agreeToTerms: z.boolean().refine(val => val === true, {
     message: 'You must agree to the terms and conditions',
   }),
@@ -68,6 +71,9 @@ export default function RegisterPage() {
         lastName: data.lastName,
         phoneNumber: data.phoneNumber || undefined,
         dateOfBirth: data.dateOfBirth || undefined,
+        addressLine1: data.addressLine1 || undefined,
+        addressLine2: data.addressLine2 || undefined,
+        zipCode: data.zipCode || undefined,
       });
       toast.success('Account created successfully! Welcome to Saple.AI.');
       router.push('/account/profile');
@@ -239,6 +245,106 @@ export default function RegisterPage() {
                 {errors.confirmPassword && (
                   <p className="mt-1 text-sm text-red-500">{errors.confirmPassword.message}</p>
                 )}
+              </div>
+
+              {/* Phone Number and Date of Birth */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="phoneNumber" className="block text-sm font-medium text-emerald-900 mb-2">
+                    Phone Number (Optional)
+                  </label>
+                  <div className="relative">
+                    <input
+                      {...register('phoneNumber')}
+                      type="tel"
+                      autoComplete="tel"
+                      className="w-full px-4 py-3 pl-11 rounded-xl bg-white border border-emerald-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-emerald-900 shadow-sm placeholder-emerald-500"
+                      placeholder="+1 (555) 123-4567"
+                    />
+                    <Phone className="absolute left-3 top-3.5 h-5 w-5 text-emerald-500" />
+                  </div>
+                  {errors.phoneNumber && (
+                    <p className="mt-1 text-sm text-red-500">{errors.phoneNumber.message}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="dateOfBirth" className="block text-sm font-medium text-emerald-900 mb-2">
+                    Date of Birth (Optional)
+                  </label>
+                  <div className="relative">
+                    <input
+                      {...register('dateOfBirth')}
+                      type="date"
+                      className="w-full px-4 py-3 pl-11 rounded-xl bg-white border border-emerald-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-emerald-900 shadow-sm placeholder-emerald-500"
+                    />
+                    <Calendar className="absolute left-3 top-3.5 h-5 w-5 text-emerald-500" />
+                  </div>
+                  {errors.dateOfBirth && (
+                    <p className="mt-1 text-sm text-red-500">{errors.dateOfBirth.message}</p>
+                  )}
+                </div>
+              </div>
+
+              {/* Address Line 1 */}
+              <div>
+                <label htmlFor="addressLine1" className="block text-sm font-medium text-emerald-900 mb-2">
+                  Address Line 1 (Optional)
+                </label>
+                <div className="relative">
+                  <input
+                    {...register('addressLine1')}
+                    type="text"
+                    autoComplete="street-address"
+                    className="w-full px-4 py-3 pl-11 rounded-xl bg-white border border-emerald-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-emerald-900 shadow-sm placeholder-emerald-500"
+                    placeholder="123 Main Street"
+                  />
+                  <MapPin className="absolute left-3 top-3.5 h-5 w-5 text-emerald-500" />
+                </div>
+                {errors.addressLine1 && (
+                  <p className="mt-1 text-sm text-red-500">{errors.addressLine1.message}</p>
+                )}
+              </div>
+
+              {/* Address Line 2 and Zip Code */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="addressLine2" className="block text-sm font-medium text-emerald-900 mb-2">
+                    Address Line 2 (Optional)
+                  </label>
+                  <div className="relative">
+                    <input
+                      {...register('addressLine2')}
+                      type="text"
+                      autoComplete="street-address"
+                      className="w-full px-4 py-3 pl-11 rounded-xl bg-white border border-emerald-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-emerald-900 shadow-sm placeholder-emerald-500"
+                      placeholder="Apartment, suite, etc. (optional)"
+                    />
+                    <MapPin className="absolute left-3 top-3.5 h-5 w-5 text-emerald-500" />
+                  </div>
+                  {errors.addressLine2 && (
+                    <p className="mt-1 text-sm text-red-500">{errors.addressLine2.message}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="zipCode" className="block text-sm font-medium text-emerald-900 mb-2">
+                    Zip Code (Optional)
+                  </label>
+                  <div className="relative">
+                    <input
+                      {...register('zipCode')}
+                      type="text"
+                      autoComplete="postal-code"
+                      className="w-full px-4 py-3 pl-11 rounded-xl bg-white border border-emerald-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-emerald-900 shadow-sm placeholder-emerald-500"
+                      placeholder="12345"
+                    />
+                    <MapPin className="absolute left-3 top-3.5 h-5 w-5 text-emerald-500" />
+                  </div>
+                  {errors.zipCode && (
+                    <p className="mt-1 text-sm text-red-500">{errors.zipCode.message}</p>
+                  )}
+                </div>
               </div>
 
               {/* Terms and Newsletter */}

@@ -18,6 +18,9 @@ interface AuthState {
     lastName: string;
     phoneNumber?: string;
     dateOfBirth?: string;
+    addressLine1?: string;
+    addressLine2?: string;
+    zipCode?: string;
   }) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
