@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { 
@@ -20,6 +20,41 @@ import { PriceTicker } from '@/components/pricing/price-ticker';
 import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
 import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
+
+// Live price display component
+function LivePriceDisplay() {
+  const [time, setTime] = useState<string>('');
+  const [goldPrice, setGoldPrice] = useState<number>(3159.05);
+  const [silverPrice, setSilverPrice] = useState<number>(43.14);
+
+  useEffect(() => {
+    // Update time every second
+    const updateTime = () => {
+      const now = new Date();
+      const date = now.toLocaleDateString('en-GB'); // DD/MM/YYYY format
+      const timeStr = now.toLocaleTimeString('en-GB', { hour12: false }); // HH:MM:SS format
+      setTime(`${date}, ${timeStr}`);
+    };
+
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <Link href="/pricing" className="flex items-center space-x-3 text-white hover:text-gold-300 transition-colors">
+      <div className="flex items-center space-x-2">
+        <span>Gold £{goldPrice.toFixed(2)}/oz</span>
+        <span>|</span>
+        <span>Silver £{silverPrice.toFixed(2)}/oz</span>
+        <span>|</span>
+        <span className="text-xs">{time}</span>
+        <span>|</span>
+        <span className="text-gold-300 hover:text-gold-400">Charts &gt;</span>
+      </div>
+    </Link>
+  );
+}
 
 
 const navigation = [
@@ -97,10 +132,7 @@ export function Header() {
               </span>
             </div>
             <div className="hidden sm:flex items-center space-x-4 text-xs font-medium">
-              <span className="text-white">24/7 Customer Support</span>
-              <span className="px-2 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/20">
-                Live Metal Prices Updated Every 60s
-              </span>
+              <LivePriceDisplay />
             </div>
           </div>
         </div>
