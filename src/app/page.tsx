@@ -278,6 +278,97 @@ export default function HomePage() {
                     </div>
                 </section>
 
+                {/* Gold Pack & Guaranteed Prices Section */}
+                <section className="py-16 bg-gradient-to-b from-white to-white relative overflow-hidden">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            {/* Left: Free Gold Pack Card */}
+                            <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 hover:border-amber-300 hover:shadow-xl transition-all duration-300">
+                                <div className="flex flex-col items-start justify-between p-8 gap-6 h-full">
+                                    <div className="space-y-4 flex-1">
+                                        <div className="inline-flex items-center space-x-2 bg-amber-50 px-4 py-2 rounded-full">
+                                            <div className="w-2 h-2 bg-amber-400 rounded-full"></div>
+                                            <span className="text-sm font-semibold text-amber-900">FREE OFFER</span>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-emerald-900 mb-2">FREE Gold Pack</h3>
+                                            <p className="text-base text-emerald-700">
+                                                We'll send you a gold pack with everything you need to safely and securely sell your gold!
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <Button
+                                        size="lg"
+                                        style={{
+                                            backgroundColor: '#d4af37',
+                                            color: '#1a472a'
+                                        }}
+                                        className="group shadow-lg hover:bg-amber-500 transform hover:scale-105 transition-all duration-300 w-full"
+                                        asChild
+                                    >
+                                        <Link href="/sell">
+                                            Order Your Free Gold Pack
+                                            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                        </Link>
+                                    </Button>
+                                </div>
+                            </div>
+
+                            {/* Right: Guaranteed Prices Card */}
+                            <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 hover:border-emerald-300 hover:shadow-xl transition-all duration-300">
+                                <div className="p-8 space-y-4 h-full flex flex-col">
+                                    <div>
+                                        <div className="inline-flex items-center space-x-2 bg-emerald-50 px-4 py-2 rounded-full mb-3">
+                                            <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                                            <span className="text-sm font-semibold text-emerald-900">PRICES GUARANTEED FOR 7 DAYS</span>
+                                        </div>
+                                        <h3 className="text-2xl font-bold text-emerald-900">Guaranteed Prices</h3>
+                                    </div>
+
+                                    {/* Horizontal Gold Carats and Coins Layout */}
+                                    <div className="flex flex-wrap gap-2 flex-1">
+                                        {/* Gold Carats */}
+                                        {[
+                                            { carat: '9ct', price: '£31.86/G' },
+                                            { carat: '14ct', price: '£49.70/G' },
+                                            { carat: '18ct', price: '£63.72/G' },
+                                            { carat: '20ct', price: '£77.25/G' },
+                                            { carat: '21ct', price: '£80.64/G' },
+                                            { carat: '22ct', price: '£77.82/G' },
+                                            { carat: '24ct', price: '£84.96/G' }
+                                        ].map((item, index) => (
+                                            <div key={index} className="bg-gradient-to-br from-emerald-50 to-emerald-50/50 rounded-lg p-3 border border-emerald-200 hover:border-emerald-400 transition-all duration-300">
+                                                <div className="text-xs font-semibold text-emerald-900">{item.carat}</div>
+                                                <div className="text-sm font-bold text-amber-600">{item.price}</div>
+                                            </div>
+                                        ))}
+
+                                        {/* Coins */}
+                                        {[
+                                            { name: 'Sovereign', price: '£717.13' },
+                                            { name: 'Krugerrand', price: '£3017.72' },
+                                            { name: 'Britannia', price: '£3051.13' }
+                                        ].map((coin, index) => (
+                                            <div key={index} className="bg-gradient-to-r from-amber-50 to-amber-50/50 rounded-lg p-3 border border-amber-200 hover:border-amber-400 transition-all duration-300">
+                                                <div className="text-xs font-semibold text-emerald-900">{coin.name}</div>
+                                                <div className="text-sm font-bold text-amber-600">{coin.price}</div>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    {/* Info Message */}
+                                    <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
+                                        <p className="text-xs text-emerald-800">
+                                            We show the real price we pay for your gold — no hidden fees, no misleading headlines, no volume pricing!
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
                 {/* Trust Features Section */}
                 <section className="py-24 bg-gradient-to-b from-white via-emerald-50/50 to-white relative overflow-hidden">
                     {/* Decorative background elements */}
