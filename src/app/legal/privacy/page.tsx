@@ -193,7 +193,7 @@ export default function PrivacyPolicyPage() {
                     If you have questions about this Privacy Policy or wish to exercise your rights, please contact us:
                   </p>
                   <div className="space-y-2 text-emerald-800">
-                    <p><strong className="text-emerald-900">Email:</strong> privacy@rajametal.com</p>
+                    <p><strong className="text-emerald-900">Email:</strong> admin@brmmetals.co.uk</p>
                     <p><strong className="text-emerald-900">Phone:</strong> +1 (800) RAJA-METAL</p>
                     <p><strong className="text-emerald-900">Mail:</strong> BRM Metal Privacy Officer, 123 Financial District, New York, NY 10004</p>
                   </div>

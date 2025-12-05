@@ -538,7 +538,7 @@ export default function SellProcessPage() {
                   <Mail className="w-8 h-8 text-emerald-700" />
                 </div>
                 <h3 className="font-semibold text-emerald-900 mb-2">Email</h3>
-                <p className="text-emerald-800">support@brmmetal.com</p>
+                <p className="text-emerald-800">admin@brmmetals.co.uk</p>
                 <p className="text-sm text-emerald-700">24/7 support</p>
               </div>
               <div className="text-center">

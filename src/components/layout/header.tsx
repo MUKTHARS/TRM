@@ -93,7 +93,7 @@ export function Header() {
               </span>
               <span className="flex items-center space-x-2 text-white hover:text-gold-300 transition-colors">
                 <span className="text-gold-400">📧</span>
-                <span className="hover:text-gold-300 transition-colors">support@brmmetal.com</span>
+                <span className="hover:text-gold-300 transition-colors">admin@brmmetals.co.uk</span>
               </span>
             </div>
             <div className="hidden sm:flex items-center space-x-4 text-xs font-medium">

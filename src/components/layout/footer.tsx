@@ -149,8 +149,8 @@ export function Footer() {
                   <Mail className="w-5 h-5 text-amber-300" />
                 </div>
                 <span className="text-emerald-100 group-hover:text-white transition-colors">
-                  contact@brmmetal.com
-                </span>
+                    admin@brmmetals.co.uk
+                  </span>
               </div>
               <div className="flex items-start space-x-3 group">
                 <div className="w-10 h-10 bg-emerald-700/50 rounded-lg flex items-center justify-center group-hover:bg-emerald-600/70 transition-colors border border-emerald-600/30">

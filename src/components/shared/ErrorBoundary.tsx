@@ -88,10 +88,10 @@ export default class ErrorBoundary extends React.Component<ErrorBoundaryProps, E
                 <p className="text-sm text-emerald-600">
                   Still having issues? Contact our support team at{' '}
                   <a 
-                    href="mailto:support@brmmetal.com" 
+                    href="mailto:admin@brmmetals.co.uk" 
                     className="text-emerald-700 hover:text-emerald-800 font-medium underline decoration-gold-500 hover:decoration-emerald-700 transition-colors"
                   >
-                    support@brmmetal.com
+                    admin@brmmetals.co.uk
                   </a>
                 </p>
               </div>

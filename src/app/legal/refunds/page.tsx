@@ -213,7 +213,7 @@ export default function RefundPolicyPage() {
                     For refund requests or questions about our return policy, please contact our customer service team:
                   </p>
                   <div className="space-y-2 text-emerald-800">
-                    <p><strong className="text-emerald-900">Email:</strong> returns@rajametal.com</p>
+                    <p><strong className="text-emerald-900">Email:</strong> admin@brmmetals.co.uk</p>
                     <p><strong className="text-emerald-900">Phone:</strong> +1 (800) RAJA-METAL</p>
                     <p><strong className="text-emerald-900">Hours:</strong> Monday - Friday, 8:00 AM - 8:00 PM EST</p>
                   </div>

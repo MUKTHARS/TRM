@@ -46,10 +46,10 @@ export default function ContactPage() {
               </Button>
               
               <Button size="xl" variant="professional" className="hover:bg-emerald-600/20 border border-amber-200/20 backdrop-blur-sm text-white" asChild>
-                <Link href="mailto:info@rajametal.com">
-                  <Mail className="mr-2 w-5 h-5" />
-                  Send Email
-                </Link>
+                <Link href="mailto:admin@brmmetals.co.uk">
+                    <Mail className="mr-2 w-5 h-5" />
+                    Send Email
+                  </Link>
               </Button>
             </div>
           </div>
@@ -80,8 +80,8 @@ export default function ContactPage() {
               {
                 icon: Mail,
                 title: 'Email',
-                primary: 'info@rajametal.com',
-                secondary: 'support@rajametal.com',
+                primary: 'admin@brmmetals.co.uk',
+                secondary: 'admin@brmmetals.co.uk',
                 description: '24/7 email support'
               },
               {
