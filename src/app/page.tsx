@@ -86,7 +86,7 @@ export default function HomePage() {
             <>
                 {/* Hero Section */}
                 <section
-                    className="relative text-white overflow-hidden min-h-[55vh] flex items-center bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950"
+                    className="relative text-white overflow-hidden min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950"
                 >
                     {/* Animated Background Elements */}
                     <div className="absolute inset-0 overflow-hidden">
@@ -103,32 +103,20 @@ export default function HomePage() {
                         <div className="grid lg:grid-cols-2 gap-12 items-center">
                             {/* Left Content */}
                             <div className={`space-y-8 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
-                                <div className="space-y-4">
-                                    <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20">
-                                        <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
-                                        <span className="text-sm font-medium text-emerald-100">Live Market Prices</span>
-                                    </div>
-
+                                <div className="space-y-6">
                                     <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
-                                        <span className="text-white block mb-3 drop-shadow-lg">Your Gateway to</span>
-                                        <span className="block">
-                                            <span className="text-white">Precious</span>
-                                            <span
-                                                className="bg-gradient-to-r from-amber-300 via-amber-200 to-white bg-clip-text text-transparent ml-3"
-                                            >
-                                                Metals
-                                            </span>
-                                        </span>
-                                        <span className="block text-2xl md:text-3xl lg:text-4xl text-emerald-100 font-light mt-4 tracking-wide">
-                                            Investment Excellence
+                                        <span className="text-white block drop-shadow-lg">
+                                            Your Trusted Platform to Buy and Sell Gold at the Best Rates
                                         </span>
                                     </h1>
 
-                                    <p className="text-xl text-emerald-100/90 max-w-xl leading-relaxed">
-                                        Trade precious metals with confidence. Real-time pricing, secure transactions, and expert guidance for smart investors.
+                                    {/* Subheading */}
+                                    <p className="text-lg md:text-xl lg:text-2xl text-emerald-100 max-w-2xl leading-relaxed font-light">
+                                        Your gold deserves the best price. Sell to a top-rated, trusted buyer, BRM Metals. Fast payouts, full transparency, and complete control. Get guaranteed value for your gold now.
                                     </p>
                                 </div>
 
+                                {/* CTA Buttons */}
                                 <div className="flex flex-col sm:flex-row gap-4">
                                     <Button
                                         size="xl"
@@ -139,9 +127,9 @@ export default function HomePage() {
                                         className="group shadow-2xl hover:bg-amber-500 transform hover:scale-105 transition-all duration-300"
                                         asChild
                                     >
-                                        <Link href="/register">
-                                            <Users className="mr-2 w-5 h-5" />
-                                            Start Trading Now
+                                        <Link href="/sell">
+                                            <DollarSign className="mr-2 w-5 h-5" />
+                                            Sell Gold
                                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                         </Link>
                                     </Button>
@@ -155,9 +143,10 @@ export default function HomePage() {
                                         className="hover:bg-white/20 backdrop-blur-sm hover:border-white/50 transition-all duration-300"
                                         asChild
                                     >
-                                        <Link href="/pricing">
-                                            <BarChart3 className="mr-2 w-5 h-5" />
-                                            View Live Prices
+                                        <Link href="/products">
+                                            <Coins className="mr-2 w-5 h-5" />
+                                            Buy Gold
+                                            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                         </Link>
                                     </Button>
                                 </div>
@@ -170,11 +159,11 @@ export default function HomePage() {
                                     </div>
                                     <div className="flex items-center space-x-2">
                                         <CheckCircle className="w-5 h-5 text-amber-300" />
-                                        <span className="text-sm text-emerald-100/80">24/7 Support</span>
+                                        <span className="text-sm text-emerald-100/80">Fast Payouts</span>
                                     </div>
                                     <div className="flex items-center space-x-2">
                                         <CheckCircle className="w-5 h-5 text-amber-300" />
-                                        <span className="text-sm text-emerald-100/80">Certified Products</span>
+                                        <span className="text-sm text-emerald-100/80">Full Transparency</span>
                                     </div>
                                 </div>
                             </div>
