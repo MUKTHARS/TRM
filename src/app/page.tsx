@@ -278,6 +278,123 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Trust Features Section */}
+        <section className="py-24 bg-gradient-to-b from-white via-emerald-50/50 to-white relative overflow-hidden">
+          {/* Decorative background elements */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-100/30 rounded-full mix-blend-multiply filter blur-3xl"></div>
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-amber-100/30 rounded-full mix-blend-multiply filter blur-3xl"></div>
+          </div>
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
+                Why Trust BRM Metal
+              </h2>
+              <p className="text-lg text-emerald-700 max-w-2xl mx-auto">
+                Industry-leading benefits and commitment to excellence
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+              {/* Five Star Reviews */}
+              <Link 
+                href="#reviews"
+                className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-amber-300 hover:-translate-y-1 overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-amber-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="relative z-10">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-amber-400 to-amber-500 rounded-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
+                    <Star className="w-8 h-8 text-white fill-current" />
+                  </div>
+                  <h3 className="font-bold text-emerald-900 mb-2 text-lg group-hover:text-amber-600 transition-colors">FIVE STAR REVIEWS</h3>
+                  <p className="text-sm text-emerald-700 mb-4 leading-relaxed">On Trustpilot and Freeindex</p>
+                  <div className="inline-flex items-center text-amber-600 font-medium text-sm group-hover:translate-x-2 transition-transform">
+                    <span>See all reviews</span>
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </div>
+                </div>
+              </Link>
+
+              {/* Same-Day Payment */}
+              <Link 
+                href="/sell"
+                className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-1 overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="relative z-10">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
+                    <DollarSign className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="font-bold text-emerald-900 mb-2 text-lg group-hover:text-emerald-700 transition-colors">SAME-DAY PAYMENT</h3>
+                  <p className="text-sm text-emerald-700 mb-4 leading-relaxed">Gold sales paid same-day</p>
+                  <div className="inline-flex items-center text-emerald-600 font-medium text-sm group-hover:translate-x-2 transition-transform">
+                    <span>Sell gold online</span>
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </div>
+                </div>
+              </Link>
+
+              {/* Free Delivery */}
+              <Link 
+                href="/products"
+                className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-1 overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="relative z-10">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
+                    <Zap className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="font-bold text-emerald-900 mb-2 text-lg group-hover:text-emerald-700 transition-colors">FREE DELIVERY</h3>
+                  <p className="text-sm text-emerald-700 mb-4 leading-relaxed">Free delivery on all orders</p>
+                  <div className="inline-flex items-center text-emerald-600 font-medium text-sm group-hover:translate-x-2 transition-transform">
+                    <span>Buy gold online</span>
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </div>
+                </div>
+              </Link>
+
+              {/* Call Us */}
+              <Link 
+                href="/contact"
+                className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-1 overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="relative z-10">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
+                    <Globe className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="font-bold text-emerald-900 mb-2 text-lg group-hover:text-emerald-700 transition-colors">CALL US ON 0207 404 4000</h3>
+                  <p className="text-sm text-emerald-700 mb-4 leading-relaxed">9am to 4pm, or visit us</p>
+                  <div className="inline-flex items-center text-emerald-600 font-medium text-sm group-hover:translate-x-2 transition-transform">
+                    <span>Buy gold in London</span>
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </div>
+                </div>
+              </Link>
+
+              {/* Free Consultation */}
+              <Link 
+                href="/contact"
+                className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-amber-300 hover:-translate-y-1 overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-amber-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="relative z-10">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-amber-400 to-amber-500 rounded-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
+                    <Users className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="font-bold text-emerald-900 mb-2 text-lg group-hover:text-amber-600 transition-colors">FREE CONSULTATION</h3>
+                  <p className="text-sm text-emerald-700 mb-4 leading-relaxed">Investing £2500 or more?</p>
+                  <div className="inline-flex items-center text-amber-600 font-medium text-sm group-hover:translate-x-2 transition-transform">
+                    <span>Book a call with our experts</span>
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </div>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* Stats Section */}
         <section className="py-16 bg-gradient-to-b from-emerald-50 to-white border-y border-emerald-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
