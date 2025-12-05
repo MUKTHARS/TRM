@@ -14,18 +14,18 @@ export default function ShippingPolicyPage() {
         className="relative text-white overflow-hidden min-h-[40vh] flex items-center"
         style={{
           background: `
-            linear-gradient(135deg, #000000 0%, #000000 20%, #000000 40%, #000000 60%, #000000 80%, #000000 100%),
-            radial-gradient(ellipse at top right, rgba(102, 102, 102, 0.25) 0%, transparent 50%),
-            radial-gradient(ellipse at bottom left, rgba(102, 102, 102, 0.2) 0%, transparent 50%)
+            linear-gradient(135deg, #0D5C3D 0%, #0A4A32 20%, #083928 40%, #06281E 60%, #041814 80%, #020D09 100%),
+            radial-gradient(ellipse at top right, rgba(212, 175, 55, 0.25) 0%, transparent 50%),
+            radial-gradient(ellipse at bottom left, rgba(212, 175, 55, 0.2) 0%, transparent 50%)
           `
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/25"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/20 via-transparent to-emerald-900/25"></div>
         
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-              <span className="block bg-gradient-to-r from-black via-white to-white bg-clip-text text-transparent font-serif">
+              <span className="block bg-gradient-to-r from-emerald-400 via-amber-200 to-white bg-clip-text text-transparent font-serif">
                 Shipping Policy
               </span>
             </h1>
@@ -40,12 +40,12 @@ export default function ShippingPolicyPage() {
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="prose prose-lg max-w-none">
-            <div className="bg-gradient-to-r from-white to-white rounded-2xl p-8 mb-12 border border-white">
+            <div className="bg-gradient-to-r from-emerald-50 to-white rounded-2xl p-8 mb-12 border border-emerald-100">
               <div className="flex items-center mb-4">
-                <Truck className="w-8 h-8 text-black mr-3" />
-                <h2 className="text-2xl font-bold text-black m-0">Secure Delivery</h2>
+                <Truck className="w-8 h-8 text-amber-500 mr-3" />
+                <h2 className="text-2xl font-bold text-emerald-900 m-0">Secure Delivery</h2>
               </div>
-              <p className="text-black leading-relaxed m-0">
+              <p className="text-emerald-800 leading-relaxed m-0">
                 All precious metals shipments are fully insured and tracked from our facility to your door. 
                 We use only trusted carriers with specialized precious metals handling experience.
               </p>
@@ -53,8 +53,8 @@ export default function ShippingPolicyPage() {
 
             <div className="space-y-12">
               <div>
-                <h2 className="text-3xl font-bold text-black mb-6 flex items-center">
-                  <Package className="w-8 h-8 text-black mr-3" />
+                <h2 className="text-3xl font-bold text-emerald-900 mb-6 flex items-center">
+                  <Package className="w-8 h-8 text-amber-500 mr-3" />
                   Shipping Options
                 </h2>
                 
@@ -79,14 +79,14 @@ export default function ShippingPolicyPage() {
                       features: ['Expedited processing', 'Real-time tracking', 'Direct delivery']
                     }
                   ].map((option, index) => (
-                    <div key={index} className="bg-white rounded-xl p-6 border border-white">
-                      <h3 className="text-lg font-semibold text-black mb-2">{option.method}</h3>
-                      <p className="text-black font-semibold mb-2">{option.time}</p>
-                      <p className="text-black mb-4">{option.cost}</p>
+                    <div key={index} className="bg-white rounded-xl p-6 border border-emerald-100">
+                      <h3 className="text-lg font-semibold text-emerald-900 mb-2">{option.method}</h3>
+                      <p className="text-emerald-800 font-semibold mb-2">{option.time}</p>
+                      <p className="text-emerald-800 mb-4">{option.cost}</p>
                       <ul className="space-y-2">
                         {option.features.map((feature, idx) => (
-                          <li key={idx} className="flex items-center text-sm text-white">
-                            <CheckCircle className="w-4 h-4 text-white mr-2 flex-shrink-0" />
+                          <li key={idx} className="flex items-center text-sm text-emerald-700">
+                            <CheckCircle className="w-4 h-4 text-amber-500 mr-2 flex-shrink-0" />
                             {feature}
                           </li>
                         ))}
@@ -97,13 +97,13 @@ export default function ShippingPolicyPage() {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-black mb-6">International Shipping</h2>
-                <div className="bg-white rounded-xl p-6 border border-white mb-6">
+                <h2 className="text-3xl font-bold text-emerald-900 mb-6">International Shipping</h2>
+                <div className="bg-amber-50 rounded-xl p-6 border border-amber-100 mb-6">
                   <div className="flex items-center mb-4">
-                    <Globe className="w-6 h-6 text-black mr-3" />
-                    <h3 className="text-lg font-semibold text-black m-0">Global Delivery</h3>
+                    <Globe className="w-6 h-6 text-amber-600 mr-3" />
+                    <h3 className="text-lg font-semibold text-emerald-900 m-0">Global Delivery</h3>
                   </div>
-                  <p className="text-black leading-relaxed m-0">
+                  <p className="text-emerald-800 leading-relaxed m-0">
                     We ship to most countries worldwide. International shipping times and costs vary by destination. 
                     Additional customs duties and taxes may apply.
                   </p>
@@ -111,7 +111,7 @@ export default function ShippingPolicyPage() {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <h3 className="text-xl font-semibold text-black mb-4">Shipping Zones</h3>
+                    <h3 className="text-xl font-semibold text-emerald-900 mb-4">Shipping Zones</h3>
                     <div className="space-y-3">
                       {[
                         { zone: 'Zone 1 (North America)', time: '3-5 days', cost: '$50' },
@@ -119,19 +119,19 @@ export default function ShippingPolicyPage() {
                         { zone: 'Zone 3 (Asia Pacific)', time: '7-10 days', cost: '$100' },
                         { zone: 'Zone 4 (Other)', time: '10-14 days', cost: '$125' }
                       ].map((zone, index) => (
-                        <div key={index} className="flex justify-between items-center p-3 bg-white rounded-lg">
+                        <div key={index} className="flex justify-between items-center p-3 bg-emerald-50 rounded-lg border border-emerald-100">
                           <div>
-                            <p className="font-medium text-black">{zone.zone}</p>
-                            <p className="text-sm text-white">{zone.time}</p>
+                            <p className="font-medium text-emerald-900">{zone.zone}</p>
+                            <p className="text-sm text-emerald-700">{zone.time}</p>
                           </div>
-                          <p className="font-semibold text-black">{zone.cost}</p>
+                          <p className="font-semibold text-emerald-900">{zone.cost}</p>
                         </div>
                       ))}
                     </div>
                   </div>
                   
                   <div>
-                    <h3 className="text-xl font-semibold text-black mb-4">Important Notes</h3>
+                    <h3 className="text-xl font-semibold text-emerald-900 mb-4">Important Notes</h3>
                     <ul className="space-y-2">
                       {[
                         'Customs duties are buyer responsibility',
@@ -140,8 +140,8 @@ export default function ShippingPolicyPage() {
                         'Tracking available for all international shipments'
                       ].map((note, index) => (
                         <li key={index} className="flex items-start text-sm">
-                          <CheckCircle className="w-4 h-4 text-black mr-2 mt-0.5 flex-shrink-0" />
-                          <span className="text-black">{note}</span>
+                          <CheckCircle className="w-4 h-4 text-amber-500 mr-2 mt-0.5 flex-shrink-0" />
+                          <span className="text-emerald-800">{note}</span>
                         </li>
                       ))}
                     </ul>
@@ -150,13 +150,13 @@ export default function ShippingPolicyPage() {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-black mb-6">Security & Insurance</h2>
-                <div className="bg-white rounded-xl p-6 border border-white">
+                <h2 className="text-3xl font-bold text-emerald-900 mb-6">Security & Insurance</h2>
+                <div className="bg-white rounded-xl p-6 border border-emerald-100">
                   <div className="flex items-center mb-4">
-                    <Shield className="w-6 h-6 text-black mr-3" />
-                    <h3 className="text-lg font-semibold text-black m-0">Full Protection</h3>
+                    <Shield className="w-6 h-6 text-amber-500 mr-3" />
+                    <h3 className="text-lg font-semibold text-emerald-900 m-0">Full Protection</h3>
                   </div>
-                  <p className="text-black leading-relaxed mb-4">
+                  <p className="text-emerald-800 leading-relaxed mb-4">
                     Every shipment is fully insured for its declared value and handled with the highest security standards:
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -169,8 +169,8 @@ export default function ShippingPolicyPage() {
                       'Real-time GPS tracking'
                     ].map((security, index) => (
                       <div key={index} className="flex items-center">
-                        <CheckCircle className="w-5 h-5 text-white mr-3 flex-shrink-0" />
-                        <span className="text-black">{security}</span>
+                        <CheckCircle className="w-5 h-5 text-amber-500 mr-3 flex-shrink-0" />
+                        <span className="text-emerald-800">{security}</span>
                       </div>
                     ))}
                   </div>
@@ -178,11 +178,11 @@ export default function ShippingPolicyPage() {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-black mb-6">Delivery Issues</h2>
+                <h2 className="text-3xl font-bold text-emerald-900 mb-6">Delivery Issues</h2>
                 <div className="space-y-6">
-                  <div className="bg-white rounded-xl p-6 border border-white">
-                    <h3 className="text-lg font-semibold text-black mb-4">What if my package is delayed or lost?</h3>
-                    <p className="text-black leading-relaxed mb-4">
+                  <div className="bg-white rounded-xl p-6 border border-emerald-100">
+                    <h3 className="text-lg font-semibold text-emerald-900 mb-4">What if my package is delayed or lost?</h3>
+                    <p className="text-emerald-800 leading-relaxed mb-4">
                       While rare, shipping delays or losses can occur. Here's how we handle these situations:
                     </p>
                     <ul className="space-y-2">
@@ -193,8 +193,8 @@ export default function ShippingPolicyPage() {
                         'Regular updates on resolution progress'
                       ].map((action, index) => (
                         <li key={index} className="flex items-start">
-                          <CheckCircle className="w-4 h-4 text-black mr-2 mt-0.5 flex-shrink-0" />
-                          <span className="text-black">{action}</span>
+                          <CheckCircle className="w-4 h-4 text-amber-500 mr-2 mt-0.5 flex-shrink-0" />
+                          <span className="text-emerald-800">{action}</span>
                         </li>
                       ))}
                     </ul>
@@ -202,18 +202,18 @@ export default function ShippingPolicyPage() {
                 </div>
               </div>
 
-              <div className="text-center pt-8 border-t border-white">
-                <p className="text-white mb-6">
+              <div className="text-center pt-8 border-t border-emerald-200">
+                <p className="text-emerald-700 mb-6">
                   <strong>Last Updated:</strong> January 1, 2024
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button variant="premium" asChild>
+                  <Button variant="premium" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
                     <Link href="/contact">
                       Contact Shipping Team
                       <ArrowRight className="ml-2 w-4 h-4" />
                     </Link>
                   </Button>
-                  <Button variant="outline" asChild>
+                  <Button variant="outline" className="border-emerald-300 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900" asChild>
                     <Link href="/legal/refunds">
                       View Refund Policy
                     </Link>

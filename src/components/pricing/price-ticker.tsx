@@ -65,7 +65,7 @@ export function PriceTicker({
 
   if (compact) {
     return (
-      <div className="bg-black text-white py-2 overflow-hidden">
+      <div className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-emerald-700 text-white py-2 overflow-hidden">
         <div className={`flex space-x-8 ${autoScroll ? 'animate-scroll' : ''}`}>
           {[...tickerData, ...tickerData].map((item, index) => {
             const isPositive = item.change >= 0;
@@ -74,7 +74,7 @@ export function PriceTicker({
                 {showIcons && <span className="text-sm">{item.icon}</span>}
                 <span className="font-medium">{item.metal}</span>
                 <span className="font-bold">{formatCurrency(item.price)}</span>
-                <span className={`text-xs flex items-center ${isPositive ? 'text-white' : 'text-black0'}`}>
+                <span className={`text-xs flex items-center ${isPositive ? 'text-gold-300' : 'text-rose-400'}`}>
                   {isPositive ? <TrendingUp className="w-3 h-3 mr-1" /> : <TrendingDown className="w-3 h-3 mr-1" />}
                   {isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%
                 </span>
@@ -87,7 +87,7 @@ export function PriceTicker({
   }
 
   return (
-    <div className="bg-gradient-to-r from-black via-black to-black text-white py-3 overflow-hidden shadow-lg">
+    <div className="bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-800 text-white py-3 overflow-hidden shadow-lg">
       <div className="relative">
         <div 
           className="flex space-x-12 animate-scroll"
@@ -102,7 +102,12 @@ export function PriceTicker({
             return (
               <div key={`${item.metal}-${index}`} className="flex items-center space-x-3 whitespace-nowrap">
                 {showIcons && (
-                  <div className="w-8 h-8 rounded-full bg-white bg-opacity-10 flex items-center justify-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    item.metal === 'Gold' ? 'bg-gradient-to-br from-gold-500/20 to-gold-300/20' :
+                    item.metal === 'Silver' ? 'bg-gradient-to-br from-gray-500/20 to-gray-300/20' :
+                    item.metal === 'Platinum' ? 'bg-gradient-to-br from-emerald-500/20 to-emerald-300/20' :
+                    'bg-gradient-to-br from-gray-500/20 to-gray-300/20'
+                  }`}>
                     <span className="text-lg">{item.icon}</span>
                   </div>
                 )}
@@ -111,8 +116,8 @@ export function PriceTicker({
                   <span className="font-bold text-xl">{formatCurrency(item.price)}</span>
                   <div className={`flex items-center space-x-1 px-2 py-1 rounded-full text-sm ${
                     isPositive 
-                      ? 'bg-black bg-opacity-20 text-white' 
-                      : 'bg-white0 bg-opacity-20 text-black0'
+                      ? 'bg-emerald-600/20 text-gold-300 border border-gold-500/20' 
+                      : 'bg-rose-600/20 text-rose-300 border border-rose-500/20'
                   }`}>
                     {isPositive ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
                     <span>{isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%</span>

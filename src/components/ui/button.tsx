@@ -10,21 +10,21 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow-md transition-all duration-200",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+          "bg-rose-600 text-white hover:bg-rose-700 shadow-sm hover:shadow-md transition-all duration-200",
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "border border-emerald-200 bg-white text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300 transition-all duration-200",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
-        gold: "bg-gradient-to-r from-black to-black text-white hover:from-black hover:to-black shadow-lg hover:shadow-black/25 transition-all duration-300",
-        silver: "bg-gradient-to-r from-black to-black text-white hover:from-black hover:to-black shadow-lg hover:shadow-black/25 transition-all duration-300",
-        platinum: "bg-gradient-to-r from-black to-black text-white hover:from-black hover:to-black shadow-lg hover:shadow-black/25 transition-all duration-300",
-        premium: "bg-gradient-to-r from-black via-black to-black text-white hover:from-black hover:via-black hover:to-black shadow-xl hover:shadow-black/30 transition-all duration-300",
-        professional: "bg-black text-white hover:bg-black shadow-lg hover:shadow-black/25 transition-all duration-300",
-        elegant: "bg-gradient-to-r from-black via-black to-black text-white hover:from-black hover:via-black hover:to-black shadow-lg transition-all duration-300",
+          "bg-emerald-100 text-emerald-800 hover:bg-emerald-200 shadow-sm hover:shadow-md transition-all duration-200",
+        ghost: "text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 transition-all duration-200",
+        link: "text-emerald-700 underline-offset-4 hover:text-emerald-800 hover:underline transition-colors",
+        gold: "bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-emerald-900 hover:from-gold-600 hover:via-gold-500 hover:to-gold-600 shadow-lg hover:shadow-gold-500/25 transition-all duration-300 border border-gold-300",
+        silver: "bg-gradient-to-r from-gray-500 via-gray-400 to-gray-500 text-emerald-900 hover:from-gray-600 hover:via-gray-500 hover:to-gray-600 shadow-lg hover:shadow-gray-500/25 transition-all duration-300 border border-gray-300",
+        platinum: "bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 text-emerald-900 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 shadow-lg hover:shadow-emerald-500/25 transition-all duration-300 border border-emerald-300",
+        premium: "bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 text-emerald-900 hover:from-gold-500 hover:via-gold-400 hover:to-gold-500 shadow-xl hover:shadow-emerald-500/30 transition-all duration-300 border border-gold-300",
+        professional: "bg-emerald-800 text-white hover:bg-emerald-900 shadow-lg hover:shadow-emerald-500/25 transition-all duration-300",
+        elegant: "bg-gradient-to-r from-emerald-700 via-emerald-600 to-emerald-700 text-white hover:from-emerald-800 hover:via-emerald-700 hover:to-emerald-800 shadow-lg transition-all duration-300",
       },
       size: {
         default: "h-10 px-4 py-2",

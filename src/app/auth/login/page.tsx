@@ -47,34 +47,34 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-white flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Logo */}
         <Link href="/" className="flex items-center justify-center space-x-2 mb-8">
-          <div className="w-10 h-10 bg-gradient-to-r from-black to-black rounded-full flex items-center justify-center">
+          <div className="w-10 h-10 bg-gradient-to-r from-amber-500 to-amber-600 rounded-full flex items-center justify-center shadow-lg">
             <span className="text-white font-bold text-lg">PM</span>
           </div>
-          <span className="text-2xl font-bold text-black">
+          <span className="text-2xl font-bold text-emerald-900">
             Precious Metals
           </span>
         </Link>
 
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-black">
+          <h2 className="text-3xl font-bold text-emerald-900">
             Welcome Back
           </h2>
-          <p className="mt-2 text-sm text-white">
+          <p className="mt-2 text-sm text-emerald-700">
             Sign in to your account to continue trading
           </p>
         </div>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <div className="bg-white py-8 px-4 shadow-lg sm:rounded-lg sm:px-10 border border-emerald-100">
           <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
             {/* Email */}
             <div>
-              <label htmlFor="email" className="form-label">
+              <label htmlFor="email" className="form-label text-emerald-800">
                 Email address
               </label>
               <div className="relative">
@@ -82,19 +82,19 @@ export default function LoginPage() {
                   {...register('email')}
                   type="email"
                   autoComplete="email"
-                  className="form-input pl-10"
+                  className="form-input pl-10 border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
                   placeholder="Enter your email"
                 />
-                <Mail className="absolute left-3 top-2.5 h-5 w-5 text-white" />
+                <Mail className="absolute left-3 top-2.5 h-5 w-5 text-amber-500" />
               </div>
               {errors.email && (
-                <p className="form-error">{errors.email.message}</p>
+                <p className="form-error text-amber-600">{errors.email.message}</p>
               )}
             </div>
 
             {/* Password */}
             <div>
-              <label htmlFor="password" className="form-label">
+              <label htmlFor="password" className="form-label text-emerald-800">
                 Password
               </label>
               <div className="relative">
@@ -102,13 +102,13 @@ export default function LoginPage() {
                   {...register('password')}
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
-                  className="form-input pl-10 pr-10"
+                  className="form-input pl-10 pr-10 border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
                   placeholder="Enter your password"
                 />
-                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-white" />
+                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-amber-500" />
                 <button
                   type="button"
-                  className="absolute right-3 top-2.5 text-white hover:text-white"
+                  className="absolute right-3 top-2.5 text-amber-500 hover:text-amber-600"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
@@ -119,7 +119,7 @@ export default function LoginPage() {
                 </button>
               </div>
               {errors.password && (
-                <p className="form-error">{errors.password.message}</p>
+                <p className="form-error text-amber-600">{errors.password.message}</p>
               )}
             </div>
 
@@ -129,9 +129,9 @@ export default function LoginPage() {
                 <input
                   {...register('rememberMe')}
                   type="checkbox"
-                  className="h-4 w-4 text-black focus:ring-white border-white rounded"
+                  className="h-4 w-4 text-amber-500 focus:ring-amber-500 border-emerald-300 rounded"
                 />
-                <label htmlFor="rememberMe" className="ml-2 block text-sm text-black">
+                <label htmlFor="rememberMe" className="ml-2 block text-sm text-emerald-800">
                   Remember me
                 </label>
               </div>
@@ -139,7 +139,7 @@ export default function LoginPage() {
               <div className="text-sm">
                 <Link
                   href="/auth/forgot-password"
-                  className="font-medium text-black hover:text-#ffffff0"
+                  className="font-medium text-amber-600 hover:text-amber-700"
                 >
                   Forgot your password?
                 </Link>
@@ -148,8 +148,8 @@ export default function LoginPage() {
 
             {/* Error message */}
             {error && (
-              <div className="bg-white border border-white rounded-md p-3">
-                <p className="text-sm text-black">{error}</p>
+              <div className="bg-amber-50 border border-amber-200 rounded-md p-3">
+                <p className="text-sm text-amber-800">{error}</p>
               </div>
             )}
 
@@ -157,8 +157,7 @@ export default function LoginPage() {
             <div>
               <Button
                 type="submit"
-                className="w-full"
-                variant="gold"
+                className="w-full bg-amber-500 hover:bg-amber-600 text-white"
                 size="lg"
                 loading={isLoading}
               >
@@ -172,21 +171,21 @@ export default function LoginPage() {
           <div className="mt-6">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-white" />
+                <div className="w-full border-t border-emerald-200" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-black0">Or</span>
+                <span className="px-2 bg-white text-emerald-500">Or</span>
               </div>
             </div>
           </div>
 
           {/* Sign up link */}
           <div className="mt-6 text-center">
-            <p className="text-sm text-white">
+            <p className="text-sm text-emerald-700">
               Don't have an account?{' '}
               <Link
                 href="/auth/register"
-                className="font-medium text-black hover:text-#ffffff0"
+                className="font-medium text-amber-600 hover:text-amber-700"
               >
                 Sign up now
               </Link>

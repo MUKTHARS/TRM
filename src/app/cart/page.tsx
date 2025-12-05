@@ -44,12 +44,12 @@ export default function CartPage() {
         <MainLayout>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div className="text-center">
-              <ShoppingBag className="w-16 h-16 text-white mx-auto mb-4" />
-              <h1 className="text-2xl font-bold text-black mb-2">Your cart is empty</h1>
-              <p className="text-white mb-8">
+              <ShoppingBag className="w-16 h-16 text-amber-500 mx-auto mb-4" />
+              <h1 className="text-2xl font-bold text-emerald-900 mb-2">Your cart is empty</h1>
+              <p className="text-emerald-700 mb-8">
                 Looks like you haven't added any precious metals to your cart yet.
               </p>
-              <Button variant="gold" size="lg" asChild>
+              <Button variant="gold" className="bg-amber-500 hover:bg-amber-600 text-white" size="lg" asChild>
                 <Link href="/products">
                   Start Shopping
                   <ArrowRight className="ml-2 w-5 h-5" />
@@ -69,8 +69,8 @@ export default function CartPage() {
           {/* Header */}
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 className="text-3xl font-bold text-black">Shopping Cart</h1>
-              <p className="text-white mt-1">
+              <h1 className="text-3xl font-bold text-emerald-900">Shopping Cart</h1>
+              <p className="text-emerald-700 mt-1">
                 {totalItems} {totalItems === 1 ? 'item' : 'items'} in your cart
               </p>
             </div>
@@ -78,7 +78,7 @@ export default function CartPage() {
               variant="outline"
               size="sm"
               onClick={handleClearCart}
-              className="text-black border-white hover:bg-white"
+              className="text-emerald-700 border-emerald-300 hover:bg-emerald-50 hover:text-emerald-900"
             >
               <Trash2 className="w-4 h-4 mr-2" />
               Clear Cart
@@ -87,14 +87,14 @@ export default function CartPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Cart Items */}
             <div className="lg:col-span-2">
-              <div className="bg-white rounded-lg shadow-sm border">
+              <div className="bg-white rounded-lg shadow-sm border border-emerald-100">
                 <div className="p-6">
-                  <h2 className="text-lg font-semibold text-black mb-4">Cart Items</h2>
+                  <h2 className="text-lg font-semibold text-emerald-900 mb-4">Cart Items</h2>
                   <div className="space-y-6">
                     {items.map((item) => (
-                      <div key={item.id} className="flex items-center space-x-4 pb-6 border-b border-white last:border-b-0 last:pb-0">
+                      <div key={item.id} className="flex items-center space-x-4 pb-6 border-b border-emerald-100 last:border-b-0 last:pb-0">
                         {/* Product Image */}
-                        <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center flex-shrink-0">
+                        <div className="w-20 h-20 bg-amber-50 rounded-lg flex items-center justify-center flex-shrink-0">
                           <span className="text-2xl">
                             {item.product.metalType === 'GOLD' ? '🥇' : 
                               item.product.metalType === 'SILVER' ? '🥈' : 
@@ -103,38 +103,38 @@ export default function CartPage() {
                         </div>
                         {/* Product Details */}
                         <div className="flex-1 min-w-0">
-                          <h3 className="text-lg font-medium text-black truncate">
+                          <h3 className="text-lg font-medium text-emerald-900 truncate">
                             {item.product.name}
                           </h3>
                           <div className="flex items-center space-x-4 mt-1">
                             <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                              item.product.metalType === 'GOLD' ? 'bg-white text-black' :
-                              item.product.metalType === 'SILVER' ? 'bg-silver-100 text-silver-800' :
-                              item.product.metalType === 'PLATINUM' ? 'bg-platinum-100 text-platinum-800' :
-                              'bg-white text-black'
+                              item.product.metalType === 'GOLD' ? 'bg-amber-100 text-amber-800' :
+                              item.product.metalType === 'SILVER' ? 'bg-emerald-100 text-emerald-800' :
+                              item.product.metalType === 'PLATINUM' ? 'bg-emerald-100 text-emerald-800' :
+                              'bg-emerald-100 text-emerald-800'
                             }`}>
                               {item.product.metalType}
                             </span>
-                            <span className="text-sm text-black0">{item.product.weight} oz</span>
+                            <span className="text-sm text-emerald-600">{item.product.weight} oz</span>
                           </div>
-                          <div className="text-lg font-semibold text-black mt-2">
+                          <div className="text-lg font-semibold text-emerald-900 mt-2">
                             {formatCurrency(item.product.price)}
                           </div>
                         </div>
                         {/* Quantity Controls */}
                         <div className="flex items-center space-x-3">
-                          <div className="flex items-center border rounded-lg">
+                          <div className="flex items-center border border-emerald-200 rounded-lg">
                             <button
-                              className="p-2 hover:bg-white disabled:opacity-50"
+                              className="p-2 hover:bg-amber-50 text-emerald-700 hover:text-amber-600 disabled:opacity-50"
                               onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
                               disabled={item.quantity <= 1}
                               title="Decrease quantity"
                             >
                               <Minus className="w-4 h-4" />
                             </button>
-                            <span className="px-4 py-2 font-medium">{item.quantity}</span>
+                            <span className="px-4 py-2 font-medium text-emerald-900">{item.quantity}</span>
                             <button
-                              className="p-2 hover:bg-white"
+                              className="p-2 hover:bg-amber-50 text-emerald-700 hover:text-amber-600"
                               onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
                               title="Increase quantity"
                             >
@@ -142,7 +142,7 @@ export default function CartPage() {
                             </button>
                           </div>
                           <button
-                            className="p-2 text-black hover:bg-white rounded-lg"
+                            className="p-2 text-emerald-600 hover:bg-emerald-50 hover:text-amber-600 rounded-lg"
                             onClick={() => handleRemoveItem(item.id, item.product.name)}
                             title="Remove item"
                           >
@@ -151,7 +151,7 @@ export default function CartPage() {
                         </div>
                         {/* Item Total */}
                         <div className="text-right">
-                          <div className="text-lg font-semibold text-black">
+                          <div className="text-lg font-semibold text-emerald-900">
                             {formatCurrency(item.product.price * item.quantity)}
                           </div>
                         </div>
@@ -163,55 +163,55 @@ export default function CartPage() {
             </div>
             {/* Order Summary */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-lg shadow-sm border p-6 sticky top-8">
-                <h2 className="text-lg font-semibold text-black mb-4">Order Summary</h2>
+              <div className="bg-white rounded-lg shadow-sm border border-emerald-100 p-6 sticky top-8">
+                <h2 className="text-lg font-semibold text-emerald-900 mb-4">Order Summary</h2>
                 <div className="space-y-3 mb-6">
                   <div className="flex justify-between">
-                    <span className="text-white">Subtotal ({totalItems} items)</span>
-                    <span className="font-medium">{formatCurrency(totalPrice)}</span>
+                    <span className="text-emerald-700">Subtotal ({totalItems} items)</span>
+                    <span className="font-medium text-emerald-900">{formatCurrency(totalPrice)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-white">Shipping</span>
+                    <span className="text-emerald-700">Shipping</span>
                     <span className="font-medium">
                       {shippingCost === 0 ? (
-                        <span className="text-black">Free</span>
+                        <span className="text-amber-600">Free</span>
                       ) : (
-                        formatCurrency(shippingCost)
+                        <span className="text-emerald-900">{formatCurrency(shippingCost)}</span>
                       )}
                     </span>
                   </div>
                   {shippingCost === 0 && (
-                    <div className="flex items-center text-sm text-black">
+                    <div className="flex items-center text-sm text-amber-600">
                       <Truck className="w-4 h-4 mr-1" />
                       Free shipping on orders over $1,000
                     </div>
                   )}
-                  <div className="border-t pt-3">
+                  <div className="border-t border-emerald-200 pt-3">
                     <div className="flex justify-between text-lg font-semibold">
-                      <span>Total</span>
-                      <span>{formatCurrency(finalTotal)}</span>
+                      <span className="text-emerald-900">Total</span>
+                      <span className="text-emerald-900">{formatCurrency(finalTotal)}</span>
                     </div>
                   </div>
                 </div>
-                <Button className="w-full mb-4" variant="gold" size="lg" asChild>
+                <Button className="w-full mb-4 bg-amber-500 hover:bg-amber-600 text-white" size="lg" asChild>
                   <Link href="/checkout">
                     Proceed to Checkout
                     <ArrowRight className="ml-2 w-5 h-5" />
                   </Link>
                 </Button>
-                <Button className="w-full" variant="outline" asChild>
+                <Button className="w-full border-emerald-300 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900" variant="outline" asChild>
                   <Link href="/products">
                     Continue Shopping
                   </Link>
                 </Button>
                 {/* Security Features */}
-                <div className="mt-6 pt-6 border-t">
-                  <div className="flex items-center text-sm text-white mb-2">
-                    <Shield className="w-4 h-4 mr-2 text-white" />
+                <div className="mt-6 pt-6 border-t border-emerald-200">
+                  <div className="flex items-center text-sm text-emerald-700 mb-2">
+                    <Shield className="w-4 h-4 mr-2 text-amber-500" />
                     Secure SSL Encryption
                   </div>
-                  <div className="flex items-center text-sm text-white">
-                    <Truck className="w-4 h-4 mr-2 text-black" />
+                  <div className="flex items-center text-sm text-emerald-700">
+                    <Truck className="w-4 h-4 mr-2 text-amber-500" />
                     Insured Shipping Available
                   </div>
                 </div>
@@ -219,11 +219,11 @@ export default function CartPage() {
             </div>
             {/* Recommendations */}
             <div className="mt-12">
-              <h2 className="text-2xl font-bold text-black mb-6">You might also like</h2>
-              <div className="bg-white rounded-lg shadow-sm border p-6">
-                <div className="text-center text-black0">
+              <h2 className="text-2xl font-bold text-emerald-900 mb-6">You might also like</h2>
+              <div className="bg-white rounded-lg shadow-sm border border-emerald-100 p-6">
+                <div className="text-center text-emerald-600">
                   <p>Product recommendations will appear here based on your cart items.</p>
-                  <Button variant="outline" className="mt-4" asChild>
+                  <Button variant="outline" className="mt-4 border-emerald-300 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900" asChild>
                     <Link href="/products">Browse All Products</Link>
                   </Button>
                 </div>
