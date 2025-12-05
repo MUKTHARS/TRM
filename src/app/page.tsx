@@ -179,100 +179,89 @@ export default function HomePage() {
                                 </div>
                             </div>
 
-                            {/* Right - Live Prices Card */}
-                            <div className={`hidden lg:block ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
-                                <div className="bg-white/10 backdrop-blur-lg p-6 rounded-2xl shadow-2xl border border-white/20 hover:border-white/50 transition-all duration-300 hover:shadow-emerald-900/20">
-                                    <div className="flex items-center justify-between mb-6">
-                                        <h3 className="text-xl font-semibold text-white">Live Market Prices</h3>
-                                        <div className="flex items-center space-x-2">
-                                            <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
-                                            <span className="text-sm text-emerald-100/80">Live</span>
+                            {/* Right - Sell & Buy Gold Cards */}
+                            <div className={`hidden lg:flex flex-col gap-6 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
+                                {/* Sell Gold Card */}
+                                <Link href="/sell" className="group relative bg-gradient-to-br from-amber-400/20 to-amber-500/10 rounded-2xl shadow-xl border border-amber-400/40 hover:border-amber-300 hover:shadow-2xl transition-all duration-300 backdrop-blur-sm overflow-hidden">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-amber-300/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    <div className="p-6 relative z-10 space-y-3">
+                                        <div className="inline-flex items-center space-x-2 bg-white/20 px-3 py-1 rounded-full">
+                                            <div className="w-2 h-2 bg-amber-300 rounded-full animate-pulse"></div>
+                                            <span className="text-xs font-semibold text-amber-100">SELL GOLD</span>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-white mb-3">Sell Gold</h3>
+                                            <div className="space-y-2">
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-amber-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Sell Gold Coins Bars & Scrap</p>
+                                                </div>
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-amber-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Unbeatable, top prices right from the start!</p>
+                                                </div>
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-amber-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Get instant cash in your account!</p>
+                                                </div>
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-amber-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Prices guaranteed for a full 7 days</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="inline-flex items-center text-amber-100 font-semibold text-sm group-hover:translate-x-1 transition-transform pt-2">
+                                            <span>Start Selling</span>
+                                            <ArrowRight className="ml-2 w-4 h-4" />
                                         </div>
                                     </div>
+                                </Link>
 
-                                    <div className="space-y-4">
-                                        {/* Gold */}
-                                        <div className="bg-gradient-to-r from-amber-500/20 to-amber-500/10 rounded-xl p-4 border border-amber-500/30 hover:border-amber-500/50 transition-all duration-300 cursor-pointer group">
-                                            <div className="flex items-center justify-between">
-                                                <div className="flex items-center space-x-3">
-                                                    <div className="w-12 h-12 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                                        <span className="text-2xl">🥇</span>
+                                {/* Buy Gold Card */}
+                                <Link href="/products" className="group relative bg-gradient-to-br from-emerald-400/20 to-emerald-500/10 rounded-2xl shadow-xl border border-emerald-400/40 hover:border-emerald-300 hover:shadow-2xl transition-all duration-300 backdrop-blur-sm overflow-hidden">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-emerald-300/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    <div className="p-6 relative z-10 space-y-3">
+                                        <div className="inline-flex items-center space-x-2 bg-white/20 px-3 py-1 rounded-full">
+                                            <div className="w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></div>
+                                            <span className="text-xs font-semibold text-emerald-100">BUY GOLD</span>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-white mb-3">Buy Gold Coins & Bars</h3>
+                                            <div className="space-y-2">
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-emerald-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
                                                     </div>
-                                                    <div>
-                                                        <div className="font-semibold text-white">Gold</div>
-                                                        <div className="text-sm text-emerald-100/70">Per Troy Ounce</div>
-                                                    </div>
+                                                    <p className="text-sm text-white/90">Real-Time Gold Prices</p>
                                                 </div>
-                                                <div className="text-right">
-                                                    <div className="text-2xl font-bold text-white">$2,545.50</div>
-                                                    <div className="text-sm flex items-center text-emerald-300">
-                                                        <TrendingUp className="w-4 h-4 mr-1" />
-                                                        +2.34%
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-emerald-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
                                                     </div>
+                                                    <p className="text-sm text-white/90">Buy your gold with Confidence</p>
+                                                </div>
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-emerald-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Discreet and Secure Gold Delivery</p>
                                                 </div>
                                             </div>
                                         </div>
-
-                                        {/* Silver */}
-                                        <div className="bg-gradient-to-r from-emerald-600/20 to-emerald-600/10 rounded-xl p-4 border border-emerald-600/30 hover:border-emerald-600/50 transition-all duration-300 cursor-pointer group">
-                                            <div className="flex items-center justify-between">
-                                                <div className="flex items-center space-x-3">
-                                                    <div className="w-12 h-12 rounded-full bg-gradient-to-r from-slate-300 to-slate-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                                        <span className="text-2xl">🥈</span>
-                                                    </div>
-                                                    <div>
-                                                        <div className="font-semibold text-white">Silver</div>
-                                                        <div className="text-sm text-emerald-100/70">Per Troy Ounce</div>
-                                                    </div>
-                                                </div>
-                                                <div className="text-right">
-                                                    <div className="text-2xl font-bold text-white">$28.75</div>
-                                                    <div className="text-sm flex items-center text-emerald-300">
-                                                        <TrendingUp className="w-4 h-4 mr-1" />
-                                                        +1.12%
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        {/* Platinum */}
-                                        <div className="bg-gradient-to-r from-emerald-700/20 to-emerald-700/10 rounded-xl p-4 border border-emerald-700/30 hover:border-emerald-700/50 transition-all duration-300 cursor-pointer group">
-                                            <div className="flex items-center justify-between">
-                                                <div className="flex items-center space-x-3">
-                                                    <div className="w-12 h-12 rounded-full bg-gradient-to-r from-gray-300 to-gray-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                                        <span className="text-2xl">🏅</span>
-                                                    </div>
-                                                    <div>
-                                                        <div className="font-semibold text-white">Platinum</div>
-                                                        <div className="text-sm text-emerald-100/70">Per Troy Ounce</div>
-                                                    </div>
-                                                </div>
-                                                <div className="text-right">
-                                                    <div className="text-2xl font-bold text-white">$925.80</div>
-                                                    <div className="text-sm flex items-center text-red-300">
-                                                        <TrendingDown className="w-4 h-4 mr-1" />
-                                                        -0.45%
-                                                    </div>
-                                                </div>
-                                            </div>
+                                        <div className="inline-flex items-center text-emerald-100 font-semibold text-sm group-hover:translate-x-1 transition-transform pt-2">
+                                            <span>Start Buying</span>
+                                            <ArrowRight className="ml-2 w-4 h-4" />
                                         </div>
                                     </div>
-
-                                    <Button
-                                        style={{
-                                            borderColor: 'white',
-                                            color: 'white',
-                                            backgroundColor: 'transparent'
-                                        }}
-                                        className="w-full mt-4 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300"
-                                        asChild
-                                    >
-                                        <Link href="/pricing" className="flex items-center justify-center space-x-2">
-                                            <span>View All Prices</span>
-                                            <BarChart3 className="w-4 h-4" />
-                                        </Link>
-                                    </Button>
-                                </div>
+                                </Link>
                             </div>
                         </div>
                     </div>
