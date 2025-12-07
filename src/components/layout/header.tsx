@@ -289,44 +289,6 @@ export function Header() {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-t border-emerald-100">
           <div className="px-4 py-4 space-y-4">
-            {/* Mobile search */}
-            <form onSubmit={handleSearch} className="md:hidden">
-              <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Search products..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-emerald-200 rounded-md focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-emerald-800 placeholder-emerald-400"
-                />
-                <Search className="absolute left-3 top-2.5 h-5 w-5 text-emerald-500" />
-              </div>
-            </form>
-
-            {/* Currency Selector for Mobile */}
-            <div className="mb-4">
-              <div className="text-sm font-medium text-emerald-800 mb-2">Select Currency</div>
-              <div className="grid grid-cols-3 gap-2">
-                {currencies.map((currency) => (
-                  <button
-                    key={currency.code}
-                    onClick={() => {
-                      setCurrency(currency);
-                      setMobileMenuOpen(false);
-                    }}
-                    className={`px-3 py-2 rounded-lg text-sm flex items-center justify-center space-x-1
-                      ${currentCurrency.code === currency.code
-                        ? 'bg-emerald-500 text-white'
-                        : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-                      } transition-colors`}
-                  >
-                    <span>{currency.symbol}</span>
-                    <span>{currency.code}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
             {/* Mobile navigation */}
             <nav className="space-y-2">
               {navigation.map((item) => (
