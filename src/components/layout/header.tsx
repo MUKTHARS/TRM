@@ -205,7 +205,6 @@ export function Header() {
               </div>
               <span className="absolute -bottom-1 left-1/2 w-8 h-0.5 bg-emerald-500 transform -translate-x-1/2 scale-x-0 group-hover:scale-x-100 transition-transform"></span>
             </Link>
-
             {/* User Menu */}
             {isAuthenticated ? (
               <div className="relative">
