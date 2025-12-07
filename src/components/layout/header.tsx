@@ -188,75 +188,8 @@ export function Header() {
               </div>
             ))}
           </nav>
-
-          {/* Search Bar */}
-          {/*<div className="hidden md:flex flex-1 max-w-md mx-8">
-            <form onSubmit={handleSearch} className="w-full">
-              <div className="relative group">
-                <input
-                  type="text"
-                  placeholder="Search metals, bars, coins..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-emerald-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all duration-200 text-emerald-800 placeholder-emerald-400"
-                />
-                <Search className="absolute left-3 top-2.5 h-5 w-5 text-emerald-500 group-hover:text-emerald-600 transition-colors" />
-              </div>
-            </form>
-          </div>*/}
-
           {/* Right side actions */}
           <div className="flex items-center space-x-4">
-            {/* Currency Selector */}
-            {/*<div className="relative">
-              <button
-                onClick={() => setCurrencyMenuOpen(!currencyMenuOpen)}
-                className="flex items-center space-x-2 p-2 text-emerald-800 hover:text-emerald-700 transition-colors group"
-              >
-                <Globe className="w-5 h-5" />
-                <span className="text-sm font-medium">{currentCurrency.code}</span>
-                <ChevronDown className="w-4 h-4" />
-                <span className="absolute -bottom-1 left-1/2 w-8 h-0.5 bg-emerald-500 transform -translate-x-1/2 scale-x-0 group-hover:scale-x-100 transition-transform"></span>
-              </button>
-
-              {/* Currency Dropdown */}
-              {/*{currencyMenuOpen && (
-                <>
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-emerald-100 overflow-hidden z-50 backdrop-blur-sm">
-                    <div className="py-2">
-                      {currencies.map((currency) => (
-                        <button
-                          key={currency.code}
-                          onClick={() => {
-                            setCurrency(currency);
-                            setCurrencyMenuOpen(false);
-                          }}
-                          className={`w-full px-4 py-2 text-sm flex items-center justify-between hover:bg-emerald-50 transition-colors ${
-                            currentCurrency.code === currency.code
-                              ? 'text-emerald-700 bg-emerald-50'
-                              : 'text-emerald-800'
-                          }`}
-                        >
-                          <span className="flex items-center space-x-2">
-                            <span>{currency.symbol}</span>
-                            <span>{currency.code}</span>
-                          </span>
-                          {currentCurrency.code === currency.code && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                          )}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  {/* Backdrop */}
-                  {/*<div
-                    className="fixed inset-0 z-40"
-                    onClick={() => setCurrencyMenuOpen(false)}
-                  />
-                </>
-              )}
-            </div>*/}
-
             {/* Cart */}
             <Link 
               href="/cart" 
