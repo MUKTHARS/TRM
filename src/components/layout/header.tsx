@@ -190,7 +190,7 @@ export function Header() {
           </nav>
 
           {/* Search Bar */}
-          <div className="hidden md:flex flex-1 max-w-md mx-8">
+          {/*<div className="hidden md:flex flex-1 max-w-md mx-8">
             <form onSubmit={handleSearch} className="w-full">
               <div className="relative group">
                 <input
@@ -203,12 +203,12 @@ export function Header() {
                 <Search className="absolute left-3 top-2.5 h-5 w-5 text-emerald-500 group-hover:text-emerald-600 transition-colors" />
               </div>
             </form>
-          </div>
+          </div>*/}
 
           {/* Right side actions */}
           <div className="flex items-center space-x-4">
             {/* Currency Selector */}
-            <div className="relative">
+            {/*<div className="relative">
               <button
                 onClick={() => setCurrencyMenuOpen(!currencyMenuOpen)}
                 className="flex items-center space-x-2 p-2 text-emerald-800 hover:text-emerald-700 transition-colors group"
@@ -220,7 +220,7 @@ export function Header() {
               </button>
 
               {/* Currency Dropdown */}
-              {currencyMenuOpen && (
+              {/*{currencyMenuOpen && (
                 <>
                   <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-emerald-100 overflow-hidden z-50 backdrop-blur-sm">
                     <div className="py-2">
@@ -249,13 +249,13 @@ export function Header() {
                     </div>
                   </div>
                   {/* Backdrop */}
-                  <div
+                  {/*<div
                     className="fixed inset-0 z-40"
                     onClick={() => setCurrencyMenuOpen(false)}
                   />
                 </>
               )}
-            </div>
+            </div>*/}
 
             {/* Cart */}
             <Link 
