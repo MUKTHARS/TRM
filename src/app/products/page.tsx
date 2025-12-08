@@ -38,6 +38,8 @@ interface Product {
   rating?: number;
   reviews?: number;
   inStock: boolean;
+  outOfStock?: boolean;
+  availableQuantity?: number;
   image?: string;
   images?: string[];
   description: string;
@@ -194,6 +196,7 @@ interface ProductCardProps {
 const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCart }) => {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [selectedQuantity, setSelectedQuantity] = useState(1);
 
   if (viewMode === 'list') {
     return (
@@ -226,6 +229,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
               {!product.inStock && (
                 <div className="absolute top-2 right-2 bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-medium">
                   Out of Stock
+                </div>
+              )}
+              {product.inStock && (
+                <div className="absolute bottom-2 right-2 bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-xs font-medium">
+                  {`Available: ${product.availableQuantity ?? 0}`}
                 </div>
               )}
             </div>
@@ -313,19 +321,30 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
                     View Details
                   </Link>
                 </Button>
-                <Button
-                  size="sm"
-                  style={{ 
-                    backgroundColor: '#d4af37', // Gold
-                    color: '#1a472a' // Emerald Green text
-                  }}
-                  className="hover:bg-amber-500"
-                  onClick={() => onAddToCart(product)}
-                  disabled={!product.inStock}
-                >
-                  <ShoppingCart className="w-4 h-4 mr-1" />
-                  {product.inStock ? 'Add to Cart' : 'Out of Stock'}
-                </Button>
+                <div className="flex items-center space-x-2">
+                  <input
+                    type="number"
+                    min={1}
+                    max={product.availableQuantity ?? 1}
+                    value={selectedQuantity}
+                    onChange={e => setSelectedQuantity(Math.max(1, Math.min(Number(e.target.value), product.availableQuantity ?? 1)))}
+                    disabled={!product.inStock}
+                    className="w-16 px-2 py-1 border border-emerald-300 rounded text-sm text-emerald-900"
+                  />
+                  <Button
+                    size="sm"
+                    style={{ 
+                      backgroundColor: '#d4af37', // Gold
+                      color: '#1a472a' // Emerald Green text
+                    }}
+                    className="hover:bg-amber-500"
+                    onClick={() => onAddToCart({ ...product, quantity: selectedQuantity })}
+                    disabled={!product.inStock || selectedQuantity > (product.availableQuantity ?? 1)}
+                  >
+                    <ShoppingCart className="w-4 h-4 mr-1" />
+                    {product.inStock ? 'Add to Cart' : 'Out of Stock'}
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
@@ -373,6 +392,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
           {!product.inStock && (
             <div className="absolute top-2 right-2 bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-medium">
               Out of Stock
+            </div>
+          )}
+          {product.inStock && (
+            <div className="absolute bottom-2 right-2 bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-xs font-medium">
+              {`Available: ${product.availableQuantity ?? 0}`}
             </div>
           )}
           
@@ -441,19 +465,30 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
               View
             </Link>
           </Button>
-          <Button 
-            size="sm"
-            style={{ 
-              backgroundColor: '#d4af37', // Gold
-              color: '#1a472a' // Emerald Green text
-            }}
-            className="flex-1 hover:bg-amber-500"
-            onClick={() => onAddToCart(product)}
-            disabled={!product.inStock}
-          >
-            <ShoppingCart className="w-4 h-4 mr-1" />
-            {product.inStock ? 'Add' : 'Out'}
-          </Button>
+          <div className="flex items-center space-x-2">
+            <input
+              type="number"
+              min={1}
+              max={product.availableQuantity ?? 1}
+              value={selectedQuantity}
+              onChange={e => setSelectedQuantity(Math.max(1, Math.min(Number(e.target.value), product.availableQuantity ?? 1)))}
+              disabled={!product.inStock}
+              className="w-16 px-2 py-1 border border-emerald-300 rounded text-sm text-emerald-900"
+            />
+            <Button 
+              size="sm"
+              style={{ 
+                backgroundColor: '#d4af37', // Gold
+                color: '#1a472a' // Emerald Green text
+              }}
+              className="flex-1 hover:bg-amber-500"
+              onClick={() => onAddToCart({ ...product, quantity: selectedQuantity })}
+              disabled={!product.inStock || selectedQuantity > (product.availableQuantity ?? 1)}
+            >
+              <ShoppingCart className="w-4 h-4 mr-1" />
+              {product.inStock ? 'Add' : 'Out'}
+            </Button>
+          </div>
         </div>
       </div>
     </div>
