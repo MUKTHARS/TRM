@@ -1,6 +1,8 @@
 import DashboardLayout from "../../../components/layout/DashboardLayout";
 import AdminAnalyticsDashboard from "../../../components/dashboard/AdminAnalyticsDashboard";
 
+export const dynamic = "force-dynamic";
+
 export default function AdminAnalyticsPage() {
   return (
     <DashboardLayout>
