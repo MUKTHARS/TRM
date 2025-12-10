@@ -59,16 +59,6 @@ function LivePriceDisplay() {
 
 const navigation = [
   {
-    name: 'Buy',
-    href: '/products',
-    children: [
-      { name: 'Gold', href: '/products?metalType=GOLD' },
-      { name: 'Silver', href: '/products?metalType=SILVER' },
-      { name: 'Platinum', href: '/products?metalType=PLATINUM' },
-      { name: 'View All Products', href: '/products' },
-    ],
-  },
-  {
     name: 'Sell',
     href: '/sell',
     children: [
@@ -76,6 +66,16 @@ const navigation = [
       { name: 'Sell Silver', href: '/sell?metalType=SILVER' },
       { name: 'Sell Platinum', href: '/sell?metalType=PLATINUM' },
       { name: 'How It Works', href: '/sell/process' },
+    ],
+  },
+  {
+    name: 'Buy',
+    href: '/products',
+    children: [
+      { name: 'Gold', href: '/products?metalType=GOLD' },
+      { name: 'Silver', href: '/products?metalType=SILVER' },
+      { name: 'Platinum', href: '/products?metalType=PLATINUM' },
+      { name: 'View All Products', href: '/products' },
     ],
   },
   {

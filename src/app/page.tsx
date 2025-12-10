@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
     ArrowRight,
     TrendingUp,
@@ -23,6 +24,24 @@ import {
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 import { PriceDisplay } from '@/components/shared/price-display';
+import goldCoin1 from '@/assets/goldcoinsandbars/100.png';
+import goldCoin2 from '@/assets/goldcoinsandbars/102.png';
+import goldCoin3 from '@/assets/goldcoinsandbars/105.png';
+import goldCoin4 from '@/assets/goldcoinsandbars/106.png';
+import goldCoin5 from '@/assets/goldcoinsandbars/108.png';
+import goldCoin6 from '@/assets/goldcoinsandbars/170.png';
+import goldCoin7 from '@/assets/goldcoinsandbars/40.png';
+import popularImg1Front from '@/assets/PopularGoldCoinsandBarsSection/best-value-1-oz-gold-krugerrand-1.jpg';
+import popularImg1Back from '@/assets/PopularGoldCoinsandBarsSection/best-value-1-oz-gold-krugerrand-2.jpg';
+import popularImg2Front from '@/assets/PopularGoldCoinsandBarsSection/the-memorial-sovereign-2022-gold-coin-1.jpg';
+import popularImg2Back from '@/assets/PopularGoldCoinsandBarsSection/the-memorial-sovereign-2022-gold-coin-2.jpg';
+import popularImg3Front from '@/assets/PopularGoldCoinsandBarsSection/metalor-singapore-50g-gold-cast-bar-1.jpg';
+import popularImg3Back from '@/assets/PopularGoldCoinsandBarsSection/metalor-singapore-50g-gold-cast-bar-2.jpg';
+import popularImg4Front from '@/assets/PopularGoldCoinsandBarsSection/cabsrkfumjjw.png';
+import popularImg5Front from '@/assets/PopularGoldCoinsandBarsSection/ftdcrtdphhbf.png';
+import popularImg6Front from '@/assets/PopularGoldCoinsandBarsSection/ggvolkssdffp.png';
+import popularImg7Front from '@/assets/PopularGoldCoinsandBarsSection/gogdtqbvywjy.jpg';
+import popularImg8Front from '@/assets/PopularGoldCoinsandBarsSection/best-value-gold-sovereign--25-coins-in-tube-1.png';
 
 // Animated Counter Component
 const AnimatedCounter = ({ end, duration = 2000, suffix = '' }: { end: number; duration?: number; suffix?: string }) => {
@@ -365,7 +384,7 @@ export default function HomePage() {
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {/* Five Star Reviews */}
                             <Link
                                 href="#reviews"
@@ -423,8 +442,50 @@ export default function HomePage() {
                                 </div>
                             </Link>
 
+                            {/* Secure Trading */}
+                            <div
+                                className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-1 overflow-hidden"
+                            >
+                                <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                <div className="relative z-10">
+                                    <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
+                                        <Lock className="w-8 h-8 text-white" />
+                                    </div>
+                                    <h3 className="font-bold text-emerald-900 mb-2 text-lg group-hover:text-emerald-700 transition-colors">SECURE TRADING</h3>
+                                    <p className="text-sm text-emerald-700 mb-4 leading-relaxed">Bank-level security and encryption to protect your investments and personal information.</p>
+                                </div>
+                            </div>
+
+                            {/* Certified Quality */}
+                            <div
+                                className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-1 overflow-hidden"
+                            >
+                                <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                <div className="relative z-10">
+                                    <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
+                                        <Award className="w-8 h-8 text-white" />
+                                    </div>
+                                    <h3 className="font-bold text-emerald-900 mb-2 text-lg group-hover:text-emerald-700 transition-colors">CERTIFIED QUALITY</h3>
+                                    <p className="text-sm text-emerald-700 mb-4 leading-relaxed">All products are certified and authenticated. We guarantee the purity and authenticity of every item.</p>
+                                </div>
+                            </div>
+
+                            {/* Expert Support */}
+                            <div
+                                className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-1 overflow-hidden"
+                            >
+                                <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                <div className="relative z-10">
+                                    <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
+                                        <Users className="w-8 h-8 text-white" />
+                                    </div>
+                                    <h3 className="font-bold text-emerald-900 mb-2 text-lg group-hover:text-emerald-700 transition-colors">EXPERT SUPPORT</h3>
+                                    <p className="text-sm text-emerald-700 mb-4 leading-relaxed">Our team of precious metals experts is available 24/7 to assist you with any questions.</p>
+                                </div>
+                            </div>
+
                             {/* Call Us */}
-                            <Link
+                            {/* <Link
                                 href="/contact"
                                 className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-1 overflow-hidden"
                             >
@@ -440,10 +501,10 @@ export default function HomePage() {
                                         <ArrowRight className="ml-2 w-4 h-4" />
                                     </div>
                                 </div>
-                            </Link>
+                            </Link> */}
 
                             {/* Free Consultation */}
-                            <Link
+                            {/* <Link
                                 href="/contact"
                                 className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-amber-300 hover:-translate-y-1 overflow-hidden"
                             >
@@ -459,13 +520,13 @@ export default function HomePage() {
                                         <ArrowRight className="ml-2 w-4 h-4" />
                                     </div>
                                 </div>
-                            </Link>
+                            </Link> */}
                         </div>
                     </div>
                 </section>
 
                 {/* Stats Section */}
-                <section className="py-16 bg-gradient-to-b from-emerald-50 to-white border-y border-emerald-100">
+                {/* <section className="py-16 bg-gradient-to-b from-emerald-50 to-white border-y border-emerald-100">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                             {[
@@ -493,10 +554,10 @@ export default function HomePage() {
                             ))}
                         </div>
                     </div>
-                </section>
+                </section> */}
 
                 {/* Features Section */}
-                <section className="py-24 bg-gradient-to-b from-emerald-50 to-white">
+                {/* <section className="py-24 bg-gradient-to-b from-emerald-50 to-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-16">
                             <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-6">
@@ -508,7 +569,6 @@ export default function HomePage() {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                            {/* Feature 1 */}
                             <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-300 hover:-translate-y-2">
                                 <div className="w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                                     <Shield className="w-8 h-8 text-amber-200" />
@@ -519,7 +579,6 @@ export default function HomePage() {
                                 </p>
                             </div>
 
-                            {/* Feature 2 */}
                             <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-300 hover:-translate-y-2">
                                 <div className="w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                                     <Zap className="w-8 h-8 text-amber-200" />
@@ -530,7 +589,6 @@ export default function HomePage() {
                                 </p>
                             </div>
 
-                            {/* Feature 3 */}
                             <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-300 hover:-translate-y-2">
                                 <div className="w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                                     <Award className="w-8 h-8 text-amber-200" />
@@ -541,7 +599,6 @@ export default function HomePage() {
                                 </p>
                             </div>
 
-                            {/* Feature 4 */}
                             <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-300 hover:-translate-y-2">
                                 <div className="w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                                     <Users className="w-8 h-8 text-amber-200" />
@@ -553,7 +610,7 @@ export default function HomePage() {
                             </div>
                         </div>
                     </div>
-                </section>
+                </section> */}
 
                 {/* Product Showcase */}
                 <section className="py-24 bg-white">
@@ -604,148 +661,38 @@ export default function HomePage() {
                             <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
                                 Buy Gold Coins and Bars
                             </h2>
-                            <p className="text-xl text-emerald-800 max-w-3xl">
-                                Invest and buy Tax Free Gold bars and coins at lowest prices with Fully Insured Delivery.
-                            </p>
                         </div>
 
-                        {/* Products Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                        {/* Products Image Grid */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {[
-                                {
-                                    name: 'Gold Sovereign - Mixed Years',
-                                    price: '£772.44',
-                                    badges: ['VAT FREE', 'CGT FREE'],
-                                    bestValue: '4.0%',
-                                    isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
-                                },
-                                {
-                                    name: 'The Memorial Sovereign 2022 Gold Coin',
-                                    price: '£794.72',
-                                    badges: ['VAT FREE', 'CGT FREE'],
-                                    isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
-                                },
-                                {
-                                    name: 'Best Value 1 Oz Gold Krugerrand ( Random Year )',
-                                    price: '£3175.38',
-                                    originalPrice: '£3238.54',
-                                    savePercentage: '2.0%',
-                                    badges: ['VAT FREE'],
-                                    isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
-                                },
-                                {
-                                    name: '2026 Gold Britannia 1 Oz',
-                                    price: '£3254.86',
-                                    badges: ['VAT FREE'],
-                                    bestValue: '3.0%',
-                                    isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
-                                }
+                                { image: goldCoin1, category: 'Special Offers' },
+                                { image: goldCoin2, category: 'Gold Coins' },
+                                { image: goldCoin3, category: 'Gold Bars' },
+                                { image: goldCoin4, category: 'Silver Coins' },
+                                { image: goldCoin5, category: 'Silver Bars' },
+                                { image: goldCoin6, category: 'Platinum Bars & Coins' }
                             ].map((product, index) => (
-                                <Link
-                                    key={index}
-                                    href="/products"
-                                    className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-2"
-                                >
-                                    <div className="p-6">
-                                        {/* Badges */}
-                                        <div className="flex flex-wrap gap-2 mb-4">
-                                            {product.isMultibuy && (
-                                                <span className="inline-block bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">
-                                                    Multibuy
-                                                </span>
-                                            )}
-                                            {product.badges.map((badge, i) => (
-                                                <span
-                                                    key={i}
-                                                    className="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full"
-                                                >
-                                                    {badge}
-                                                </span>
-                                            ))}
-                                        </div>
-
-                                        {/* Product Image Placeholder */}
-                                        <div className="bg-gradient-to-br from-amber-100 to-amber-50 rounded-xl h-40 flex items-center justify-center mb-6 group-hover:from-amber-200 group-hover:to-amber-100 transition-colors duration-300">
-                                            <Coins className="w-20 h-20 text-amber-400 opacity-50" />
-                                        </div>
-
-                                        {/* Product Name */}
-                                        <h3 className="font-bold text-emerald-900 mb-4 text-sm leading-snug group-hover:text-emerald-950">
-                                            {product.name}
-                                        </h3>
-
-                                        {/* Price Section */}
-                                        <div className="mb-4">
-                                            <div className="flex items-baseline space-x-2 mb-2">
-                                                <span className="text-2xl font-bold text-emerald-900">
-                                                    from
-                                                </span>
-                                            </div>
-                                            <div className="flex items-center space-x-3">
-                                                <span className="text-3xl font-bold text-emerald-900">
-                                                    {product.price}
-                                                </span>
-                                                {product.originalPrice && (
-                                                    <span className="text-lg text-gray-400 line-through">
-                                                        {product.originalPrice}
-                                                    </span>
-                                                )}
-                                            </div>
-                                            {product.savePercentage && (
-                                                <div className="mt-2 text-emerald-600 font-semibold text-sm">
-                                                    SAVE {product.savePercentage}
-                                                </div>
-                                            )}
-                                            {product.bestValue && (
-                                                <div className="mt-2 text-emerald-600 font-semibold text-sm">
-                                                    Best Value: {product.bestValue}
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        {/* Features */}
-                                        <div className="space-y-2 mb-6 border-t border-emerald-100 pt-4">
-                                            {product.features.map((feature, i) => (
-                                                <div key={i} className="flex items-center text-sm text-emerald-700">
-                                                    <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
-                                                    {feature}
-                                                </div>
-                                            ))}
-                                        </div>
-
-                                        {/* CTA Button */}
-                                        <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-3 rounded-lg transition-all duration-300 group-hover:shadow-lg transform group-hover:scale-105">
-                                            View Details
+                                <div key={index} className="flex flex-col">
+                                    <div className="group relative w-full aspect-square rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 bg-white flex items-center justify-center mb-3">
+                                        <Image
+                                            src={product.image}
+                                            alt={product.category}
+                                            width={300}
+                                            height={300}
+                                            className="w-auto h-auto max-h-full max-w-full group-hover:scale-110 transition-transform duration-300"
+                                        />
+                                    </div>
+                                    
+                                    {/* Category Button */}
+                                    <Link
+                                        href="/products"
+                                        className="w-full"
+                                    >
+                                        <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-4 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 text-base h-14 flex items-center justify-center">
+                                            {product.category}
                                         </button>
-                                    </div>
-                                </Link>
-                            ))}
-                        </div>
-
-                        {/* Features Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            {[
-                                { title: 'BEST PRICING GUARANTEED', icon: DollarSign, description: 'Real-time pricing' },
-                                { title: 'FREE INSURED DELIVERY', icon: Zap, description: 'Free delivery' },
-                                { title: 'FIVE STAR REVIEWS', icon: Star, description: 'On Trustpilot and Freeindex' }
-                            ].map((feature, index) => (
-                                <div
-                                    key={index}
-                                    className="bg-gradient-to-br from-emerald-50 to-white rounded-xl p-6 border border-emerald-200 hover:border-emerald-400 transition-all duration-300"
-                                >
-                                    <div className="flex items-start space-x-4">
-                                        <div className="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-500 rounded-lg flex items-center justify-center flex-shrink-0">
-                                            <feature.icon className="w-6 h-6 text-white" />
-                                        </div>
-                                        <div>
-                                            <h3 className="font-bold text-emerald-900 mb-1">{feature.title}</h3>
-                                            <p className="text-sm text-emerald-700">{feature.description}</p>
-                                        </div>
-                                    </div>
+                                    </Link>
                                 </div>
                             ))}
                         </div>
@@ -772,7 +719,9 @@ export default function HomePage() {
                                     price: '£401.08',
                                     badges: ['VAT FREE', 'CGT FREE'],
                                     isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
+                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
+                                    imageFront: popularImg4Front,
+                                    imageBack: popularImg4Front
                                 },
                                 {
                                     name: 'Gold Sovereign - Mixed Years',
@@ -780,14 +729,18 @@ export default function HomePage() {
                                     badges: ['VAT FREE', 'CGT FREE'],
                                     bestValue: '4.0%',
                                     isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
+                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
+                                    imageFront: popularImg5Front,
+                                    imageBack: popularImg5Front
                                 },
                                 {
                                     name: 'The Memorial Sovereign 2022 Gold Coin',
                                     price: '£794.72',
                                     badges: ['VAT FREE', 'CGT FREE'],
                                     isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
+                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
+                                    imageFront: popularImg2Front,
+                                    imageBack: popularImg2Back
                                 },
                                 {
                                     name: 'Best Value 1 Oz Gold Krugerrand ( Random Year )',
@@ -796,7 +749,9 @@ export default function HomePage() {
                                     savePercentage: '2.0%',
                                     badges: ['VAT FREE'],
                                     isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
+                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
+                                    imageFront: popularImg1Front,
+                                    imageBack: popularImg1Back
                                 },
                                 {
                                     name: '2026 Gold Britannia 1 Oz',
@@ -804,7 +759,9 @@ export default function HomePage() {
                                     badges: ['VAT FREE'],
                                     bestValue: '3.0%',
                                     isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
+                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
+                                    imageFront: popularImg6Front,
+                                    imageBack: popularImg6Front
                                 },
                                 {
                                     name: 'Metalor Singapore 50g Gold Cast Bar',
@@ -812,21 +769,27 @@ export default function HomePage() {
                                     badges: ['VAT FREE'],
                                     bestValue: '3.7%',
                                     isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
+                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
+                                    imageFront: popularImg3Front,
+                                    imageBack: popularImg3Back
                                 },
                                 {
                                     name: '2026 Gold Britannia 1 Oz - 5 Coin - Pre Order',
                                     price: '£16400.68',
                                     badges: ['VAT FREE', 'CGT FREE'],
                                     isMultibuy: true,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
+                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
+                                    imageFront: popularImg7Front,
+                                    imageBack: popularImg7Front
                                 },
                                 {
                                     name: 'Gold Sovereign - 25 Coins - Mixed Years',
                                     price: '£19311.05',
                                     badges: ['VAT FREE', 'CGT FREE'],
                                     isMultibuy: true,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *']
+                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
+                                    imageFront: popularImg8Front,
+                                    imageBack: popularImg8Front
                                 }
                             ].map((product, index) => (
                                 <Link
@@ -852,9 +815,31 @@ export default function HomePage() {
                                             ))}
                                         </div>
 
-                                        {/* Product Image Placeholder */}
-                                        <div className="bg-gradient-to-br from-amber-100 to-amber-50 rounded-xl h-40 flex items-center justify-center mb-6 group-hover:from-amber-200 group-hover:to-amber-100 transition-colors duration-300">
-                                            <Coins className="w-20 h-20 text-amber-400 opacity-50" />
+                                        {/* Product Image */}
+                                        <div className="relative w-full h-48 rounded-xl mb-6 overflow-hidden bg-white flex items-center justify-center" style={{ perspective: '1000px' }}>
+                                            <div className="w-full h-full flex items-center justify-center transition-transform duration-500 group-hover:[transform:rotateY(180deg)]" style={{ transformStyle: 'preserve-3d' }}>
+                                                {/* Front Side */}
+                                                <div className="absolute w-full h-full flex items-center justify-center" style={{ backfaceVisibility: 'hidden' }}>
+                                                    <Image
+                                                        src={product.imageFront}
+                                                        alt={`${product.name} - Front`}
+                                                        width={200}
+                                                        height={200}
+                                                        className="w-auto h-auto max-h-48 max-w-full"
+                                                    />
+                                                </div>
+                                                
+                                                {/* Back Side */}
+                                                <div className="absolute w-full h-full flex items-center justify-center" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
+                                                    <Image
+                                                        src={product.imageBack}
+                                                        alt={`${product.name} - Back`}
+                                                        width={200}
+                                                        height={200}
+                                                        className="w-auto h-auto max-h-48 max-w-full"
+                                                    />
+                                                </div>
+                                            </div>
                                         </div>
 
                                         {/* Product Name */}
@@ -864,55 +849,55 @@ export default function HomePage() {
 
                                         {/* Price Section */}
                                         <div className="mb-4">
-                                            <div className="flex items-baseline space-x-2 mb-2">
-                                                <span className="text-2xl font-bold text-emerald-900">
-                                                    from
-                                                </span>
-                                            </div>
-                                            <div className="flex items-center space-x-3">
-                                                <span className="text-3xl font-bold text-emerald-900">
-                                                    {product.price}
-                                                </span>
-                                                {product.originalPrice && (
-                                                    <span className="text-lg text-gray-400 line-through">
-                                                        {product.originalPrice}
-                                                    </span>
-                                                )}
-                                            </div>
-                                            {product.savePercentage && (
-                                                <div className="mt-2 text-emerald-600 font-semibold text-sm">
-                                                    SAVE {product.savePercentage}
-                                                </div>
-                                            )}
-                                            {product.bestValue && (
-                                                <div className="mt-2 text-emerald-600 font-semibold text-sm">
-                                                    Best Value: {product.bestValue}
-                                                </div>
-                                            )}
+                                             <div className="flex items-baseline space-x-2 mb-2">
+                                                 <span className="text-2xl font-bold text-emerald-900">
+                                                     from
+                                                 </span>
+                                             </div>
+                                             <div className="flex items-center space-x-3">
+                                                 <span className="text-3xl font-bold text-emerald-900">
+                                                     {product.price}
+                                                 </span>
+                                                 {product.originalPrice && (
+                                                     <span className="text-lg text-gray-400 line-through">
+                                                         {product.originalPrice}
+                                                     </span>
+                                                 )}
+                                             </div>
+                                             {product.savePercentage && (
+                                                 <div className="mt-2 text-emerald-600 font-semibold text-sm">
+                                                     SAVE {product.savePercentage}
+                                                 </div>
+                                             )}
+                                             {product.bestValue && (
+                                                 <div className="mt-2 text-emerald-600 font-semibold text-sm">
+                                                     Best Value: {product.bestValue}
+                                                 </div>
+                                             )}
+                                         </div>
+
+                                         {/* Features */}
+                                         <div className="space-y-2 mb-6 border-t border-emerald-100 pt-4">
+                                             {product.features.map((feature, i) => (
+                                                 <div key={i} className="flex items-center text-sm text-emerald-700">
+                                                     <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
+                                                     {feature}
+                                                 </div>
+                                             ))}
+                                         </div>
+
+                                         {/* CTA Button */}
+                                         <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-3 rounded-lg transition-all duration-300 group-hover:shadow-lg transform group-hover:scale-105">
+                                             View Details
+                                         </button>
                                         </div>
-
-                                        {/* Features */}
-                                        <div className="space-y-2 mb-6 border-t border-emerald-100 pt-4">
-                                            {product.features.map((feature, i) => (
-                                                <div key={i} className="flex items-center text-sm text-emerald-700">
-                                                    <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
-                                                    {feature}
-                                                </div>
-                                            ))}
+                                        </Link>
+                                        ))}
                                         </div>
+                                        </div>
+                                        </section>
 
-                                        {/* CTA Button */}
-                                        <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-3 rounded-lg transition-all duration-300 group-hover:shadow-lg transform group-hover:scale-105">
-                                            View Details
-                                        </button>
-                                    </div>
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* Testimonials Section */}
+                                        {/* Testimonials Section */}
                 <section className="py-24 bg-gradient-to-b from-emerald-50 to-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-16">
@@ -969,17 +954,15 @@ export default function HomePage() {
                 </section>
 
                 {/* CTA Section */}
-                <section
+                {/* <section
                     className="py-32 relative text-white overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-900"
                     id="cta-portfolio"
                 >
-                    {/* Animated Background Elements */}
                     <div className="absolute inset-0 overflow-hidden">
                         <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-600/20 rounded-full mix-blend-overlay filter blur-3xl animate-pulse"></div>
                         <div className="absolute bottom-0 right-0 w-96 h-96 bg-amber-400/15 rounded-full mix-blend-overlay filter blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
                     </div>
 
-                    {/* Professional Background Overlays */}
                     <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/40 via-transparent to-emerald-900/30"></div>
                     <div className="absolute inset-0 bg-gradient-to-tr from-emerald-900/20 via-transparent to-emerald-900/15"></div>
 
@@ -1034,7 +1017,6 @@ export default function HomePage() {
                             </Button>
                         </div>
 
-                        {/* Trust Badges */}
                         <div className="flex flex-wrap justify-center items-center gap-8 mt-12 pt-8 border-t border-white/20">
                             <div className="flex items-center space-x-2">
                                 <Lock className="w-5 h-5 text-emerald-200" />
@@ -1054,7 +1036,7 @@ export default function HomePage() {
                             </div>
                         </div>
                     </div>
-                </section>
+                </section> */}
             </>
         </MainLayout>
     );

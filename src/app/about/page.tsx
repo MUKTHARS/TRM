@@ -129,7 +129,7 @@ export default function AboutPage() {
               </div>
             </div>
             
-            <div className="grid grid-cols-2 gap-6">
+            {/* <div className="grid grid-cols-2 gap-6">
               {[
                 { number: '28+', label: 'Years of Experience' },
                 { number: '50K+', label: 'Satisfied Customers' },
@@ -141,7 +141,7 @@ export default function AboutPage() {
                   <div className="text-emerald-900 font-medium">{stat.label}</div>
                 </div>
               ))}
-            </div>
+            </div> */}
           </div>
         </div>
       </section>

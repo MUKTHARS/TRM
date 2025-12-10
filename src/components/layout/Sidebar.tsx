@@ -12,7 +12,7 @@ const adminLinks = [
 export default function Sidebar() {
   const { user } = useAuthStore();
   // For now, only admin role is handled
-  const links = user?.role === "admin" ? adminLinks : [];
+  const links = user?.roles?.includes("admin" as any) ? adminLinks : [];
 
   return (
     <aside className="w-64 bg-gradient-to-b from-emerald-50 to-white shadow-lg h-full flex flex-col border-r border-emerald-100">

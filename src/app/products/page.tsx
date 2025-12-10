@@ -190,7 +190,7 @@ const CheckboxFilter: React.FC<CheckboxFilterProps> = ({ label, checked, onChang
 interface ProductCardProps {
   product: Product;
   viewMode: 'grid' | 'list';
-  onAddToCart: (product: Product) => void;
+  onAddToCart: (product: Product, quantity?: number) => void;
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCart }) => {
@@ -338,7 +338,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
                       color: '#1a472a' // Emerald Green text
                     }}
                     className="hover:bg-amber-500"
-                    onClick={() => onAddToCart({ ...product, quantity: selectedQuantity })}
+                    onClick={() => onAddToCart(product, selectedQuantity)}
                     disabled={!product.inStock || selectedQuantity > (product.availableQuantity ?? 1)}
                   >
                     <ShoppingCart className="w-4 h-4 mr-1" />
@@ -482,7 +482,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
                 color: '#1a472a' // Emerald Green text
               }}
               className="flex-1 hover:bg-amber-500"
-              onClick={() => onAddToCart({ ...product, quantity: selectedQuantity })}
+              onClick={() => onAddToCart(product, selectedQuantity)}
               disabled={!product.inStock || selectedQuantity > (product.availableQuantity ?? 1)}
             >
               <ShoppingCart className="w-4 h-4 mr-1" />
@@ -768,8 +768,8 @@ export default function ProductsPage() {
     return filteredAndSortedProducts.slice(startIndex, startIndex + itemsPerPage);
   }, [filteredAndSortedProducts, currentPage]);
 
-  const handleAddToCart = useCallback((product: Product) => {
-    addToCart(product.id, 1);
+  const handleAddToCart = useCallback((product: Product, quantity: number = 1) => {
+    addToCart(product.id, quantity);
     toast.success(`${product.name} added to cart`);
   }, [addToCart]);
 
