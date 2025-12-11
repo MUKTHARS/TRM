@@ -13,10 +13,10 @@ interface MetalPrice {
 }
 
 const currentPrices: MetalPrice = {
-  gold: 1950.50,
-  silver: 23.75,
-  platinum: 925.80,
-  palladium: 1240.30
+  gold: 1536.04,
+  silver: 18.71,
+  platinum: 729.00,
+  palladium: 976.72
 };
 
 type MetalType = 'gold' | 'silver' | 'platinum' | 'palladium';

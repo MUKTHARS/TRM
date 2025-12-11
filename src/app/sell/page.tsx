@@ -41,10 +41,10 @@ interface SellEntry {
 
 // Current market prices per gram (mock - should come from API)
 const currentPrices: Record<MetalType, number> = {
-  'Gold': 65.50,
-  'Silver': 0.85,
-  'Platinum': 32.20,
-  'Palladium': 45.80
+  'Gold': 51.58,
+  'Silver': 0.67,
+  'Platinum': 25.36,
+  'Palladium': 36.07
 };
 
 // Purity multipliers

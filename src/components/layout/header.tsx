@@ -24,8 +24,8 @@ import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
 // Live price display component
 function LivePriceDisplay() {
   const [time, setTime] = useState<string>('');
-  const [goldPrice, setGoldPrice] = useState<number>(3159.05);
-  const [silverPrice, setSilverPrice] = useState<number>(43.14);
+  const [goldPrice, setGoldPrice] = useState<number>(2487.21);
+  const [silverPrice, setSilverPrice] = useState<number>(33.97);
 
   useEffect(() => {
     // Update time every second

@@ -16,7 +16,7 @@ export default function CartPage() {
 
   const totalPrice = summary?.estimatedTotal || 0;
   const totalItems = summary?.itemCount || 0;
-  const shippingCost = totalPrice > 1000 ? 0 : 25; // Free shipping over $1000
+  const shippingCost = totalPrice > 1000 ? 0 : 19.68; // Free shipping over £1000 (£19.68 equivalent to $25)
   const finalTotal = totalPrice + shippingCost;
 
   const handleQuantityChange = (id: string, newQuantity: number) => {
@@ -183,7 +183,7 @@ export default function CartPage() {
                   {shippingCost === 0 && (
                     <div className="flex items-center text-sm text-amber-600">
                       <Truck className="w-4 h-4 mr-1" />
-                      Free shipping on orders over $1,000
+                      Free shipping on orders over £1,000
                     </div>
                   )}
                   <div className="border-t border-emerald-200 pt-3">
