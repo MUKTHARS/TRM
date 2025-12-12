@@ -186,7 +186,7 @@ export default function RefiningPage() {
               }
             ].map((step, index) => (
               <div key={index} className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-20 h-20 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-full flex items-center justify-center mx-auto mb-6">
                   <span className="text-2xl font-bold text-white">{step.step}</span>
                 </div>
                 <h3 className="text-xl font-bold text-emerald-900 mb-3">{step.title}</h3>

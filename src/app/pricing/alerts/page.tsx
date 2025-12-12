@@ -207,7 +207,7 @@ export default function PriceAlertsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="targetPrice" className="block text-sm font-semibold text-emerald-900 mb-2">
-                    Target Price (£)
+                    Target Price (€)
                   </label>
                   <input
                     type="number"

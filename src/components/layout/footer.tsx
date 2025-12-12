@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { 
   Facebook, 
   Twitter, 
@@ -17,7 +16,6 @@ import {
   Clock,
   Sparkles
 } from 'lucide-react';
-import logoImage from '@/assets/BRM Metals v4.png';
 
 const footerLinks = {
   products: [
@@ -117,14 +115,18 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
           {/* Company info */}
           <div className="lg:col-span-2">
-            <div className="flex items-center space-x-4 mb-6 group">
-              <Image
-                src={logoImage}
-                alt="BRM Metals London"
-                width={160}
-                height={160}
-                className="h-48 w-48 object-contain group-hover:scale-105 transition-transform duration-300"
-              />
+            <div className="flex items-center space-x-3 mb-6 group">
+              <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-2xl flex items-center justify-center shadow-xl group-hover:shadow-2xl group-hover:shadow-amber-500/25 transition-all duration-300">
+                <div className="bg-gradient-to-br from-amber-200 to-amber-300 rounded-xl p-2">
+                  <Sparkles className="w-5 h-5 text-emerald-900" />
+                </div>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-2xl font-bold text-white/95 font-serif">
+                  BRM Metal
+                </span>
+                <span className="text-sm text-amber-200 tracking-wider">PRECIOUS METALS TRADING</span>
+              </div>
             </div>
             
             <p className="text-emerald-100 mb-8 max-w-md leading-relaxed">

@@ -1,5 +1,3 @@
-"use client";
-
 import { useAuthStore } from '@/store/auth';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';

@@ -190,7 +190,7 @@ const CheckboxFilter: React.FC<CheckboxFilterProps> = ({ label, checked, onChang
 interface ProductCardProps {
   product: Product;
   viewMode: 'grid' | 'list';
-  onAddToCart: (product: Product, quantity?: number) => void;
+  onAddToCart: (product: Product) => void;
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCart }) => {
@@ -214,9 +214,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
                 />
               ) : (
                 <div className="text-center p-4">
-                   <div className="w-12 h-12 mx-auto mb-2 bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-full flex items-center justify-center">
-                     <Sparkles className="w-6 h-6 text-amber-200" />
-                   </div>
+                  <div className="w-20 h-20 mx-auto mb-2 bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-full flex items-center justify-center">
+                    <Sparkles className="w-10 h-10 text-amber-200" />
+                  </div>
                   <p className="text-xs text-emerald-700">{product.metal}</p>
                 </div>
               )}
@@ -338,7 +338,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
                       color: '#1a472a' // Emerald Green text
                     }}
                     className="hover:bg-amber-500"
-                    onClick={() => onAddToCart(product, selectedQuantity)}
+                    onClick={() => onAddToCart({ ...product, quantity: selectedQuantity })}
                     disabled={!product.inStock || selectedQuantity > (product.availableQuantity ?? 1)}
                   >
                     <ShoppingCart className="w-4 h-4 mr-1" />
@@ -367,8 +367,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
             />
           ) : (
             <div className="text-center p-4">
-              <div className="w-12 h-12 mx-auto mb-2 bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-full flex items-center justify-center">
-                <Sparkles className="w-6 h-6 text-amber-200" />
+              <div className="w-20 h-20 mx-auto mb-2 bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-full flex items-center justify-center">
+                <Sparkles className="w-10 h-10 text-amber-200" />
               </div>
               <p className="text-xs text-emerald-700">{product.metal}</p>
             </div>
@@ -482,7 +482,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
                 color: '#1a472a' // Emerald Green text
               }}
               className="flex-1 hover:bg-amber-500"
-              onClick={() => onAddToCart(product, selectedQuantity)}
+              onClick={() => onAddToCart({ ...product, quantity: selectedQuantity })}
               disabled={!product.inStock || selectedQuantity > (product.availableQuantity ?? 1)}
             >
               <ShoppingCart className="w-4 h-4 mr-1" />
@@ -768,8 +768,8 @@ export default function ProductsPage() {
     return filteredAndSortedProducts.slice(startIndex, startIndex + itemsPerPage);
   }, [filteredAndSortedProducts, currentPage]);
 
-  const handleAddToCart = useCallback((product: Product, quantity: number = 1) => {
-    addToCart(product.id, quantity);
+  const handleAddToCart = useCallback((product: Product) => {
+    addToCart(product.id, 1);
     toast.success(`${product.name} added to cart`);
   }, [addToCart]);
 

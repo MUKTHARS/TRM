@@ -82,7 +82,7 @@ export default function NewsPage() {
                   Gold Reaches New Monthly High Amid Economic Uncertainty
                 </h3>
                 <p className="text-emerald-700 leading-relaxed mb-6">
-                  Gold prices surged to £2,085 per ounce today, marking the highest level this month as investors 
+                  Gold prices surged to $2,085 per ounce today, marking the highest level this month as investors 
                   seek safe-haven assets amid growing concerns about global economic stability. The precious metal 
                   has gained 3.2% this week alone, outperforming most traditional investments.
                 </p>
@@ -106,10 +106,10 @@ export default function NewsPage() {
                 <h3 className="text-xl font-bold text-emerald-900 mb-4">Today's Market Summary</h3>
                 <div className="space-y-4">
                   {[
-                    { metal: 'Gold', price: '£2,085.50', change: '+2.1%', trend: 'up' },
-                    { metal: 'Silver', price: '£25.75', change: '+1.8%', trend: 'up' },
-                    { metal: 'Platinum', price: '£1,045.25', change: '-0.5%', trend: 'down' },
-                    { metal: 'Palladium', price: '£1,285.00', change: '+0.3%', trend: 'up' }
+                    { metal: 'Gold', price: '$2,085.50', change: '+2.1%', trend: 'up' },
+                    { metal: 'Silver', price: '$25.75', change: '+1.8%', trend: 'up' },
+                    { metal: 'Platinum', price: '$1,045.25', change: '-0.5%', trend: 'down' },
+                    { metal: 'Palladium', price: '$1,285.00', change: '+0.3%', trend: 'up' }
                   ].map((metal, index) => (
                     <div key={index} className="flex items-center justify-between p-3 bg-emerald-50 rounded-lg border border-emerald-100">
                       <div>

@@ -22,50 +22,50 @@ interface PriceData {
 const initialPriceData: PriceData[] = [
   {
     metal: 'Gold',
-    price: 1615.47,
-    change: 12.05,
+    price: 2050.25,
+    change: 15.30,
     changePercent: 0.75,
-    high24h: 1627.60,
-    low24h: 1602.55,
+    high24h: 2065.50,
+    low24h: 2035.00,
     volume: 125000,
     lastUpdate: new Date(),
-    symbol: 'XAU/GBP',
+    symbol: 'XAU/USD',
     icon: '🥇'
   },
   {
     metal: 'Silver',
-    price: 20.04,
-    change: -0.67,
+    price: 25.45,
+    change: -0.85,
     changePercent: -3.23,
-    high24h: 20.87,
-    low24h: 19.86,
+    high24h: 26.50,
+    low24h: 25.20,
     volume: 89000,
     lastUpdate: new Date(),
-    symbol: 'XAG/GBP',
+    symbol: 'XAG/USD',
     icon: '🥈'
   },
   {
     metal: 'Platinum',
-    price: 804.34,
-    change: 6.89,
+    price: 1020.50,
+    change: 8.75,
     changePercent: 0.86,
-    high24h: 807.75,
-    low24h: 795.47,
+    high24h: 1025.00,
+    low24h: 1010.25,
     volume: 45000,
     lastUpdate: new Date(),
-    symbol: 'XPT/GBP',
+    symbol: 'XPT/USD',
     icon: '🏅'
   },
   {
     metal: 'Palladium',
-    price: 984.75,
-    change: -9.84,
+    price: 1250.00,
+    change: -12.50,
     changePercent: -0.99,
-    high24h: 996.96,
-    low24h: 980.26,
+    high24h: 1265.00,
+    low24h: 1245.00,
     volume: 23000,
     lastUpdate: new Date(),
-    symbol: 'XPD/GBP',
+    symbol: 'XPD/USD',
     icon: '⚪'
   }
 ];
@@ -265,7 +265,7 @@ export function LivePrices({
             const isPositive = item.change >= 0;
             return (
               <div key={item.metal} className="text-center p-3 rounded-lg bg-emerald-50 hover:bg-emerald-100 transition-colors">
-                <div className="text-base font-bold text-emerald-900">{formatCurrency(item.price)}</div>
+                <div className="text-lg font-bold text-emerald-900">{formatCurrency(item.price)}</div>
                 <div className="text-sm text-emerald-700">{item.metal}</div>
                 <div className={`text-xs ${isPositive ? 'text-emerald-600' : 'text-rose-600'}`}>
                   {isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%
@@ -287,13 +287,13 @@ export function LivePrices({
             <Activity className="w-5 h-5 mr-3 text-emerald-700" />
             <span className="text-sm font-semibold text-emerald-800 uppercase tracking-wider">Live Market Data</span>
           </div>
-          <h2 className="text-3xl lg:text-4xl font-bold text-emerald-900 mb-6 font-serif">
-             Real-Time
-             <span className="block bg-gradient-to-r from-gold-500 via-emerald-600 to-gold-500 bg-clip-text text-transparent">
-               BRM Metal Prices
-             </span>
-           </h2>
-           <p className="text-base text-emerald-700 max-w-3xl mx-auto leading-relaxed">
+          <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-6 font-serif">
+            Real-Time
+            <span className="block bg-gradient-to-r from-gold-500 via-emerald-600 to-gold-500 bg-clip-text text-transparent">
+              BRM Metal Prices
+            </span>
+          </h2>
+          <p className="text-xl text-emerald-700 max-w-3xl mx-auto leading-relaxed">
             Stay ahead of the market with live pricing data updated every 30 seconds from major global exchanges.
           </p>
         </div>
@@ -333,9 +333,9 @@ export function LivePrices({
                 </div>
                 
                 <div className="space-y-3">
-                  <div className="text-2xl font-bold text-emerald-900 group-hover:text-emerald-800 transition-colors">
+                  <div className="text-3xl font-bold text-emerald-900 group-hover:text-emerald-800 transition-colors">
                     {formatCurrency(item.price)}
-                    <span className="text-xs font-normal text-emerald-600 ml-1">/oz</span>
+                    <span className="text-sm font-normal text-emerald-600 ml-1">/oz</span>
                   </div>
                   
                   <div className={`flex items-center space-x-2 text-sm font-medium ${

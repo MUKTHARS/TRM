@@ -26,7 +26,6 @@
     --input: 255 255 255; /* White */
     --ring: 212 175 55; /* Gold */
     --radius: 0.75rem;
-    --font-scale: 0.7; /* Adjustable font size scale (0.7 = 70%) */
   }
 
   .dark {
@@ -57,20 +56,6 @@
 
   body {
     @apply bg-background text-foreground;
-    font-size: calc(16px * var(--font-scale));
-  }
-
-  /* Font size scales for different breakpoints */
-  @media (max-width: 640px) {
-    :root {
-      --font-scale: 0.65; /* Smaller on mobile */
-    }
-  }
-
-  @media (min-width: 1920px) {
-    :root {
-      --font-scale: 0.75; /* Slightly larger on ultra-wide screens */
-    }
   }
 
   /* Custom scrollbar */

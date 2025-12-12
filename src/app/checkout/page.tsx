@@ -21,7 +21,7 @@ export default function CheckoutPage() {
 
   const totalPrice = summary?.estimatedTotal || 0;
   const totalItems = summary?.itemCount || 0;
-  const shippingCost = totalPrice > 1000 ? 0 : 19.68; // £19.68 (roughly £25 converted)
+  const shippingCost = totalPrice > 1000 ? 0 : 25;
   const tax = totalPrice * 0.08; // 8% tax
   const finalTotal = totalPrice + shippingCost + tax;
 

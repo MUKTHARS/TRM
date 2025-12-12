@@ -310,7 +310,6 @@ export const useCartStore = create<CartState>()(
         localCartItems: (state as any).localCartItems,
         itemCount: state.itemCount,
       }),
-      skipHydration: true,
     }
   )
 );

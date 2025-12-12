@@ -1,5 +1,5 @@
 import Sidebar from "./Sidebar";
-import { Header } from "./header";
+import Header from "./Header";
 
 export default function DashboardLayout({ children }: { children?: React.ReactNode }) {
   return (

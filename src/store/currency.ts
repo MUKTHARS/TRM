@@ -4,11 +4,13 @@ import { persist } from 'zustand/middleware';
 export type Currency = {
   code: string;
   symbol: string;
-  rate: number; // Exchange rate relative to GBP
+  rate: number; // Exchange rate relative to USD
 };
 
 export const currencies: Currency[] = [
-  { code: 'GBP', symbol: '£', rate: 1 },
+  { code: 'USD', symbol: '$', rate: 1 },
+  { code: 'EUR', symbol: '€', rate: 0.92 }, // Example rate
+  { code: 'INR', symbol: '₹', rate: 83.10 }, // Example rate
 ];
 
 interface CurrencyState {
@@ -20,7 +22,7 @@ interface CurrencyState {
 export const useCurrencyStore = create<CurrencyState>()(
   persist(
     (set, get) => ({
-      currentCurrency: currencies.find(c => c.code === 'GBP')!, // Default to GBP
+      currentCurrency: currencies.find(c => c.code === 'EUR')!, // Default to EUR
       setCurrency: (currency: Currency) =>
         set({ currentCurrency: currency }),
       formatPrice: (amount: number) => {
@@ -37,7 +39,6 @@ export const useCurrencyStore = create<CurrencyState>()(
     }),
     {
       name: 'currency-store',
-      skipHydration: true,
     }
   )
 );

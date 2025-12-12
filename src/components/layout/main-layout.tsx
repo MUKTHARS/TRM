@@ -1,10 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Suspense, lazy } from 'react';
 import { Header } from './header';
-import { ClientProvider } from '@/components/providers/client-provider';
-
 const Footer = lazy(() => import('./footer').then(module => ({ default: module.Footer })));
 
 interface MainLayoutProps {
@@ -12,17 +10,10 @@ interface MainLayoutProps {
 }
 
 export default function MainLayout({ children }: MainLayoutProps) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   return (
-    <ClientProvider>
-      <div className="min-h-screen flex flex-col bg-gradient-to-b from-white via-emerald-50/30 to-white">
-        {mounted && <Header />}
-        <main className="flex-1 bg-white/50 backdrop-blur-sm">{children}</main>
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-white via-emerald-50/30 to-white">
+      <Header />
+      <main className="flex-1 bg-white/50 backdrop-blur-sm">{children}</main>
       <Suspense 
         fallback={
           <div className="bg-emerald-800 text-white text-center p-8">
@@ -38,6 +29,5 @@ export default function MainLayout({ children }: MainLayoutProps) {
         <Footer />
       </Suspense>
     </div>
-    </ClientProvider>
   );
 }

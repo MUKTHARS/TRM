@@ -111,7 +111,7 @@ export default function HomePage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-xl font-bold text-white">£2,050.25</div>
+                      <div className="text-xl font-bold text-white">$2,050.25</div>
                       <div className="text-sm flex items-center text-emerald-300">
                         <TrendingUp className="w-3 h-3 mr-1" />
                         +0.75%
@@ -130,7 +130,7 @@ export default function HomePage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-xl font-bold text-white">£25.45</div>
+                      <div className="text-xl font-bold text-white">$25.45</div>
                       <div className="text-sm flex items-center text-red-300">
                         <TrendingUp className="w-3 h-3 mr-1 rotate-180" />
                         -3.23%
@@ -226,7 +226,7 @@ export default function HomePage() {
             </h2>
             <p className="text-xl lg:text-2xl mb-8 opacity-90 max-w-3xl mx-auto leading-relaxed">
               Join thousands of smart investors who trust our platform for their precious metals investments. 
-              Get started today with as little as £100.
+              Get started today with as little as $100.
             </p>
           </div>
           
