@@ -63,19 +63,19 @@ export default function ShippingPolicyPage() {
                     {
                       method: 'Standard Shipping',
                       time: '5-7 Business Days',
-                      cost: 'Free on orders $1,000+',
+                      cost: 'Free on orders £1,000+',
                       features: ['Fully insured', 'Tracking included', 'Signature required']
                     },
                     {
                       method: 'Express Shipping',
                       time: '2-3 Business Days',
-                      cost: '$25 flat rate',
+                      cost: '£25 flat rate',
                       features: ['Priority handling', 'Enhanced tracking', 'Adult signature']
                     },
                     {
                       method: 'Overnight Delivery',
                       time: 'Next Business Day',
-                      cost: '$75 flat rate',
+                      cost: '£75 flat rate',
                       features: ['Expedited processing', 'Real-time tracking', 'Direct delivery']
                     }
                   ].map((option, index) => (
@@ -114,10 +114,10 @@ export default function ShippingPolicyPage() {
                     <h3 className="text-xl font-semibold text-emerald-900 mb-4">Shipping Zones</h3>
                     <div className="space-y-3">
                       {[
-                        { zone: 'Zone 1 (North America)', time: '3-5 days', cost: '$50' },
-                        { zone: 'Zone 2 (Europe)', time: '5-7 days', cost: '$75' },
-                        { zone: 'Zone 3 (Asia Pacific)', time: '7-10 days', cost: '$100' },
-                        { zone: 'Zone 4 (Other)', time: '10-14 days', cost: '$125' }
+                        { zone: 'Zone 1 (North America)', time: '3-5 days', cost: '£50' },
+                        { zone: 'Zone 2 (Europe)', time: '5-7 days', cost: '£75' },
+                        { zone: 'Zone 3 (Asia Pacific)', time: '7-10 days', cost: '£100' },
+                        { zone: 'Zone 4 (Other)', time: '10-14 days', cost: '£125' }
                       ].map((zone, index) => (
                         <div key={index} className="flex justify-between items-center p-3 bg-emerald-50 rounded-lg border border-emerald-100">
                           <div>

@@ -264,7 +264,7 @@ export default function ContactPage() {
               },
               {
                 question: 'What are your storage fees?',
-                answer: 'Storage fees start at $50/month for personal vaults. Pricing varies based on vault size and security level. Contact us for detailed pricing.'
+                answer: 'Storage fees start at £50/month for personal vaults. Pricing varies based on vault size and security level. Contact us for detailed pricing.'
               },
               {
                 question: 'Do you offer international shipping?',

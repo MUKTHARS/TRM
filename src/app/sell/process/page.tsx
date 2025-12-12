@@ -122,7 +122,7 @@ const benefits = [
   {
     icon: Shield,
     title: 'Fully Insured',
-    description: 'All shipments are fully insured up to $50,000'
+    description: 'All shipments are fully insured up to £50,000'
   },
   {
     icon: TrendingUp,
@@ -249,7 +249,7 @@ export default function SellProcessPage() {
                   {/* Step Number & Icon */}
                   <div className="flex-shrink-0">
                     <div className="relative">
-                      <div className="w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-2xl flex items-center justify-center text-white shadow-lg">
+                      <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-xl flex items-center justify-center text-white shadow-lg">
                         <step.icon className="w-6 h-6" />
                       </div>
                       <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-amber-500 to-amber-600 rounded-full flex items-center justify-center text-white font-bold text-sm shadow-md">
@@ -339,7 +339,7 @@ export default function SellProcessPage() {
                 key={index}
                 className="bg-white rounded-xl p-6 border border-emerald-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
               >
-                <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-lg flex items-center justify-center text-white mb-4">
+                <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-lg flex items-center justify-center text-white mb-3">
                   <benefit.icon className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-semibold text-emerald-900 mb-2">
@@ -363,9 +363,9 @@ export default function SellProcessPage() {
             </h2>
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center">
-                  <span className="text-emerald-700 font-bold">1</span>
-                </div>
+                 <div className="flex-shrink-0 w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+                   <span className="text-emerald-700 font-bold text-sm">1</span>
+                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-emerald-900">Get Quote & Submit Request</span>
@@ -374,8 +374,8 @@ export default function SellProcessPage() {
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center">
-                  <span className="text-emerald-700 font-bold">2</span>
+                <div className="flex-shrink-0 w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+                  <span className="text-emerald-700 font-bold text-sm">2</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
@@ -385,8 +385,8 @@ export default function SellProcessPage() {
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center">
-                  <span className="text-emerald-700 font-bold">3</span>
+                <div className="flex-shrink-0 w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+                  <span className="text-emerald-700 font-bold text-sm">3</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
@@ -396,8 +396,8 @@ export default function SellProcessPage() {
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center">
-                  <span className="text-emerald-700 font-bold">4</span>
+                <div className="flex-shrink-0 w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+                  <span className="text-emerald-700 font-bold text-sm">4</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
@@ -407,8 +407,8 @@ export default function SellProcessPage() {
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-amber-500 to-amber-600 rounded-full flex items-center justify-center">
-                  <CheckCircle className="w-6 h-6 text-white" />
+                <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-r from-amber-500 to-amber-600 rounded-full flex items-center justify-center">
+                  <CheckCircle className="w-5 h-5 text-white" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
