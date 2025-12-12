@@ -16,7 +16,7 @@ export default function CartPage() {
 
   const totalPrice = summary?.estimatedTotal || 0;
   const totalItems = summary?.itemCount || 0;
-  const shippingCost = totalPrice > 1000 ? 0 : 19.68; // Free shipping over £1000 (£19.68 equivalent to $25)
+  const shippingCost = totalPrice > 1000 ? 0 : 19.68; // Free shipping over £1000 (£19.68 shipping fee)
   const finalTotal = totalPrice + shippingCost;
 
   const handleQuantityChange = (id: string, newQuantity: number) => {

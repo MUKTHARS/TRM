@@ -4,14 +4,11 @@ import { persist } from 'zustand/middleware';
 export type Currency = {
   code: string;
   symbol: string;
-  rate: number; // Exchange rate relative to USD
+  rate: number; // Exchange rate relative to GBP
 };
 
 export const currencies: Currency[] = [
   { code: 'GBP', symbol: '£', rate: 1 },
-  { code: 'USD', symbol: '$', rate: 1.27 }, // Example rate
-  { code: 'EUR', symbol: '€', rate: 1.17 }, // Example rate
-  { code: 'INR', symbol: '₹', rate: 105.50 }, // Example rate
 ];
 
 interface CurrencyState {
@@ -40,6 +37,7 @@ export const useCurrencyStore = create<CurrencyState>()(
     }),
     {
       name: 'currency-store',
+      skipHydration: true,
     }
   )
 );

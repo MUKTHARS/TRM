@@ -156,7 +156,7 @@ export function PriceDashboard({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-emerald-900 mb-2">
+          <h1 className="text-2xl font-bold text-emerald-900 mb-2">
             Live BRM Metal Prices
           </h1>
           <p className="text-emerald-700">
@@ -221,10 +221,10 @@ export function PriceDashboard({
               </div>
               
               <div className="space-y-3">
-                <div className="text-3xl font-bold text-emerald-900">
-                  {formatCurrency(item.price)}
-                  <span className="text-sm font-normal text-emerald-600 ml-1">/oz</span>
-                </div>
+                <div className="text-2xl font-bold text-emerald-900">
+                   {formatCurrency(item.price)}
+                   <span className="text-xs font-normal text-emerald-600 ml-1">/oz</span>
+                 </div>
                 
                 <div className={`flex items-center space-x-2 text-sm font-medium ${
                   isPositive ? 'text-emerald-700' : 'text-rose-600'
@@ -269,9 +269,9 @@ export function PriceDashboard({
         {/* Selected Metal Details */}
         <div className="lg:col-span-2 bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-emerald-900">
-              {selectedMetalData.metal} Price Analysis
-            </h2>
+            <h2 className="text-lg font-bold text-emerald-900">
+               {selectedMetalData.metal} Price Analysis
+             </h2>
             <div className="flex items-center space-x-2">
               <Activity className="w-5 h-5 text-emerald-600" />
               <span className="text-sm text-emerald-700">Live Data</span>
@@ -281,14 +281,14 @@ export function PriceDashboard({
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-100">
               <div className="text-sm text-emerald-600 mb-1">Current Price</div>
-              <div className="text-2xl font-bold text-emerald-900">
+              <div className="text-lg font-bold text-emerald-900">
                 {formatCurrency(selectedMetalData.price)}
               </div>
             </div>
             
             <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-100">
               <div className="text-sm text-emerald-600 mb-1">24H Change</div>
-              <div className={`text-2xl font-bold ${
+              <div className={`text-lg font-bold ${
                 selectedMetalData.change >= 0 ? 'text-emerald-700' : 'text-rose-600'
               }`}>
                 {selectedMetalData.change >= 0 ? '+' : ''}{selectedMetalData.changePercent.toFixed(2)}%
@@ -335,10 +335,10 @@ export function PriceDashboard({
         <div className="space-y-6">
           {showAlerts && (
             <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
-              <h3 className="text-lg font-bold text-emerald-900 mb-4 flex items-center">
-                <AlertCircle className="w-5 h-5 mr-2 text-emerald-600" />
-                Price Alerts
-              </h3>
+              <h3 className="text-base font-bold text-emerald-900 mb-4 flex items-center">
+                 <AlertCircle className="w-5 h-5 mr-2 text-emerald-600" />
+                 Price Alerts
+               </h3>
               
               <div className="space-y-3">
                 <div className="flex items-center justify-between p-3 bg-emerald-50 rounded-lg border border-emerald-100">
@@ -369,10 +369,10 @@ export function PriceDashboard({
           )}
 
           <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
-            <h3 className="text-lg font-bold text-emerald-900 mb-4 flex items-center">
-              <DollarSign className="w-5 h-5 mr-2 text-emerald-600" />
-              Quick Tools
-            </h3>
+            <h3 className="text-base font-bold text-emerald-900 mb-4 flex items-center">
+               <DollarSign className="w-5 h-5 mr-2 text-emerald-600" />
+               Quick Tools
+             </h3>
             
             <div className="space-y-3">
               <Button 

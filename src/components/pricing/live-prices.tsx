@@ -265,7 +265,7 @@ export function LivePrices({
             const isPositive = item.change >= 0;
             return (
               <div key={item.metal} className="text-center p-3 rounded-lg bg-emerald-50 hover:bg-emerald-100 transition-colors">
-                <div className="text-lg font-bold text-emerald-900">{formatCurrency(item.price)}</div>
+                <div className="text-base font-bold text-emerald-900">{formatCurrency(item.price)}</div>
                 <div className="text-sm text-emerald-700">{item.metal}</div>
                 <div className={`text-xs ${isPositive ? 'text-emerald-600' : 'text-rose-600'}`}>
                   {isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%
@@ -287,13 +287,13 @@ export function LivePrices({
             <Activity className="w-5 h-5 mr-3 text-emerald-700" />
             <span className="text-sm font-semibold text-emerald-800 uppercase tracking-wider">Live Market Data</span>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-6 font-serif">
-            Real-Time
-            <span className="block bg-gradient-to-r from-gold-500 via-emerald-600 to-gold-500 bg-clip-text text-transparent">
-              BRM Metal Prices
-            </span>
-          </h2>
-          <p className="text-xl text-emerald-700 max-w-3xl mx-auto leading-relaxed">
+          <h2 className="text-3xl lg:text-4xl font-bold text-emerald-900 mb-6 font-serif">
+             Real-Time
+             <span className="block bg-gradient-to-r from-gold-500 via-emerald-600 to-gold-500 bg-clip-text text-transparent">
+               BRM Metal Prices
+             </span>
+           </h2>
+           <p className="text-base text-emerald-700 max-w-3xl mx-auto leading-relaxed">
             Stay ahead of the market with live pricing data updated every 30 seconds from major global exchanges.
           </p>
         </div>
@@ -333,9 +333,9 @@ export function LivePrices({
                 </div>
                 
                 <div className="space-y-3">
-                  <div className="text-3xl font-bold text-emerald-900 group-hover:text-emerald-800 transition-colors">
+                  <div className="text-2xl font-bold text-emerald-900 group-hover:text-emerald-800 transition-colors">
                     {formatCurrency(item.price)}
-                    <span className="text-sm font-normal text-emerald-600 ml-1">/oz</span>
+                    <span className="text-xs font-normal text-emerald-600 ml-1">/oz</span>
                   </div>
                   
                   <div className={`flex items-center space-x-2 text-sm font-medium ${

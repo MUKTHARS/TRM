@@ -24,12 +24,6 @@ export function formatPrice(amount: number): string {
 // Currency conversion rates (mock data - in production this would come from an API)
 export const CURRENCY_RATES = {
   GBP: 1.0,
-  USD: 1.27,
-  EUR: 1.17,
-  JPY: 204.80,
-  CHF: 1.19,
-  CAD: 1.86,
-  AUD: 2.08,
 };
 
 // Convert from GBP to other currencies
@@ -47,13 +41,7 @@ export function convertToEUR(amount: number, fromCurrency: string): number {
 // Get currency symbol for different currencies
 export function getCurrencySymbol(currency: string): string {
   const symbols: Record<string, string> = {
-    EUR: '€',
-    USD: '$',
     GBP: '£',
-    JPY: '¥',
-    CHF: 'CHF',
-    CAD: 'C$',
-    AUD: 'A$',
   };
   return symbols[currency] || currency;
 }
