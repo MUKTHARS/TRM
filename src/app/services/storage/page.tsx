@@ -169,14 +169,14 @@ export default function StoragePage() {
                 size: 'Small - Medium',
                 description: 'Perfect for individual investors with moderate holdings.',
                 features: ['Private Access', 'Individual Security', 'Flexible Terms'],
-                price: 'Starting at $50/month'
+                price: 'Starting at £50/month'
               },
               {
                 title: 'Premium Archive',
                 size: 'Medium - Large',
                 description: 'Ideal for serious investors with substantial portfolios.',
                 features: ['Enhanced Security', 'Priority Access', 'Concierge Service'],
-                price: 'Starting at $150/month',
+                price: 'Starting at £150/month',
                 popular: true
               },
               {

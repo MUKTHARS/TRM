@@ -33,56 +33,56 @@ interface PriceData {
 const initialPriceData: PriceData[] = [
   {
     metal: 'Gold',
-    price: 2050.25,
-    change: 15.30,
+    price: 1615.47,
+    change: 12.05,
     changePercent: 0.75,
-    high24h: 2065.50,
-    low24h: 2035.00,
+    high24h: 1627.60,
+    low24h: 1602.55,
     volume: 125000,
     lastUpdate: new Date(),
-    symbol: 'XAU/USD',
+    symbol: 'XAU/GBP',
     icon: '🥇',
     marketCap: 12500000000,
     supply: 6100000
   },
   {
     metal: 'Silver',
-    price: 25.45,
-    change: -0.85,
+    price: 20.04,
+    change: -0.67,
     changePercent: -3.23,
-    high24h: 26.50,
-    low24h: 25.20,
+    high24h: 20.87,
+    low24h: 19.86,
     volume: 89000,
     lastUpdate: new Date(),
-    symbol: 'XAG/USD',
+    symbol: 'XAG/GBP',
     icon: '🥈',
     marketCap: 1400000000,
     supply: 55000000
   },
   {
     metal: 'Platinum',
-    price: 1020.50,
-    change: 8.75,
+    price: 804.34,
+    change: 6.89,
     changePercent: 0.86,
-    high24h: 1025.00,
-    low24h: 1010.25,
+    high24h: 807.75,
+    low24h: 795.47,
     volume: 45000,
     lastUpdate: new Date(),
-    symbol: 'XPT/USD',
+    symbol: 'XPT/GBP',
     icon: '🏅',
     marketCap: 650000000,
     supply: 637000
   },
   {
     metal: 'Palladium',
-    price: 1250.00,
-    change: -12.50,
+    price: 984.75,
+    change: -9.84,
     changePercent: -0.99,
-    high24h: 1265.00,
-    low24h: 1245.00,
+    high24h: 996.96,
+    low24h: 980.26,
     volume: 23000,
     lastUpdate: new Date(),
-    symbol: 'XPD/USD',
+    symbol: 'XPD/GBP',
     icon: '⚪',
     marketCap: 280000000,
     supply: 224000
@@ -156,7 +156,7 @@ export function PriceDashboard({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-emerald-900 mb-2">
+          <h1 className="text-2xl font-bold text-emerald-900 mb-2">
             Live BRM Metal Prices
           </h1>
           <p className="text-emerald-700">
@@ -221,10 +221,10 @@ export function PriceDashboard({
               </div>
               
               <div className="space-y-3">
-                <div className="text-3xl font-bold text-emerald-900">
-                  {formatCurrency(item.price)}
-                  <span className="text-sm font-normal text-emerald-600 ml-1">/oz</span>
-                </div>
+                <div className="text-2xl font-bold text-emerald-900">
+                   {formatCurrency(item.price)}
+                   <span className="text-xs font-normal text-emerald-600 ml-1">/oz</span>
+                 </div>
                 
                 <div className={`flex items-center space-x-2 text-sm font-medium ${
                   isPositive ? 'text-emerald-700' : 'text-rose-600'
@@ -269,9 +269,9 @@ export function PriceDashboard({
         {/* Selected Metal Details */}
         <div className="lg:col-span-2 bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-emerald-900">
-              {selectedMetalData.metal} Price Analysis
-            </h2>
+            <h2 className="text-lg font-bold text-emerald-900">
+               {selectedMetalData.metal} Price Analysis
+             </h2>
             <div className="flex items-center space-x-2">
               <Activity className="w-5 h-5 text-emerald-600" />
               <span className="text-sm text-emerald-700">Live Data</span>
@@ -281,14 +281,14 @@ export function PriceDashboard({
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-100">
               <div className="text-sm text-emerald-600 mb-1">Current Price</div>
-              <div className="text-2xl font-bold text-emerald-900">
+              <div className="text-lg font-bold text-emerald-900">
                 {formatCurrency(selectedMetalData.price)}
               </div>
             </div>
             
             <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-100">
               <div className="text-sm text-emerald-600 mb-1">24H Change</div>
-              <div className={`text-2xl font-bold ${
+              <div className={`text-lg font-bold ${
                 selectedMetalData.change >= 0 ? 'text-emerald-700' : 'text-rose-600'
               }`}>
                 {selectedMetalData.change >= 0 ? '+' : ''}{selectedMetalData.changePercent.toFixed(2)}%
@@ -335,25 +335,25 @@ export function PriceDashboard({
         <div className="space-y-6">
           {showAlerts && (
             <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
-              <h3 className="text-lg font-bold text-emerald-900 mb-4 flex items-center">
-                <AlertCircle className="w-5 h-5 mr-2 text-emerald-600" />
-                Price Alerts
-              </h3>
+              <h3 className="text-base font-bold text-emerald-900 mb-4 flex items-center">
+                 <AlertCircle className="w-5 h-5 mr-2 text-emerald-600" />
+                 Price Alerts
+               </h3>
               
               <div className="space-y-3">
                 <div className="flex items-center justify-between p-3 bg-emerald-50 rounded-lg border border-emerald-100">
                   <div>
-                    <div className="font-medium text-emerald-900">Gold Alert</div>
-                    <div className="text-sm text-emerald-600">Above $2,100</div>
-                  </div>
+                     <div className="font-medium text-emerald-900">Gold Alert</div>
+                     <div className="text-sm text-emerald-600">Above £1,654</div>
+                   </div>
                   <div className="w-2 h-2 bg-gold-500 rounded-full"></div>
                 </div>
                 
                 <div className="flex items-center justify-between p-3 bg-emerald-50 rounded-lg border border-emerald-100">
                   <div>
-                    <div className="font-medium text-emerald-900">Silver Alert</div>
-                    <div className="text-sm text-emerald-600">Below $24.00</div>
-                  </div>
+                     <div className="font-medium text-emerald-900">Silver Alert</div>
+                     <div className="text-sm text-emerald-600">Below £18.90</div>
+                   </div>
                   <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
                 </div>
               </div>
@@ -369,10 +369,10 @@ export function PriceDashboard({
           )}
 
           <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
-            <h3 className="text-lg font-bold text-emerald-900 mb-4 flex items-center">
-              <DollarSign className="w-5 h-5 mr-2 text-emerald-600" />
-              Quick Tools
-            </h3>
+            <h3 className="text-base font-bold text-emerald-900 mb-4 flex items-center">
+               <DollarSign className="w-5 h-5 mr-2 text-emerald-600" />
+               Quick Tools
+             </h3>
             
             <div className="space-y-3">
               <Button 

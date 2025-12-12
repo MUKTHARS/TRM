@@ -169,14 +169,14 @@ export default function ConsultationPage() {
                 duration: '1 Hour Session',
                 description: 'Perfect for new investors looking to get started.',
                 features: ['Portfolio Review', 'Basic Strategy', 'Q&A Session', 'Follow-up Email'],
-                price: '$150'
+                price: '£150'
               },
               {
                 title: 'Premium Package',
                 duration: '3 Month Program',
                 description: 'Comprehensive guidance for serious investors.',
                 features: ['Monthly Sessions', 'Detailed Reports', 'Market Updates', 'Priority Support', 'Strategy Adjustments'],
-                price: '$750',
+                price: '£750',
                 popular: true
               },
               {

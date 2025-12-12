@@ -52,7 +52,7 @@ export default function AdminAnalyticsDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="bg-white p-6 rounded shadow">
           <div className="font-bold mb-2">Total Sales</div>
-          <div className="text-3xl font-bold text-emerald-700 mb-4">£{data.totalSales ?? '--'}</div>
+          <div className="text-xl font-bold text-emerald-700 mb-4">£{data.totalSales ?? '--'}</div>
         </div>
         <div className="bg-white p-6 rounded shadow">
           <div className="font-bold mb-2">Sales by Metal Category</div>

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { 
   Search, 
@@ -20,12 +21,13 @@ import { PriceTicker } from '@/components/pricing/price-ticker';
 import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
 import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
+import logoImage from '@/assets/BRM Metals v4.png';
 
 // Live price display component
 function LivePriceDisplay() {
   const [time, setTime] = useState<string>('');
-  const [goldPrice, setGoldPrice] = useState<number>(3159.05);
-  const [silverPrice, setSilverPrice] = useState<number>(43.14);
+  const [goldPrice, setGoldPrice] = useState<number>(2487.21);
+  const [silverPrice, setSilverPrice] = useState<number>(33.97);
 
   useEffect(() => {
     // Update time every second
@@ -142,18 +144,15 @@ export function Header() {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-3 group">
-              <div className="w-12 h-12 bg-gradient-to-br from-white via-gold-300 to-gold-500 rounded-2xl flex items-center justify-center shadow-xl group-hover:shadow-2xl group-hover:shadow-emerald-500/25 group-hover:scale-105 transition-all duration-300">
-                <div className="bg-gradient-to-br from-white/90 to-gold-100 rounded-xl p-2">
-                  <Coins className="w-6 h-6 text-emerald-800 drop-shadow-lg" />
-                </div>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-2xl font-bold text-emerald-800 font-serif group-hover:text-emerald-900 transition-colors tracking-tight">
-                  BRM Metal
-                </span>
-                <span className="text-xs font-medium text-emerald-600 tracking-wider">Precious Metals Trading</span>
-              </div>
+            <Link href="/" className="flex items-center group">
+             <Image
+               src={logoImage}
+               alt="BRM Metals London"
+               width={120}
+               height={120}
+               className="h-32 w-32 object-contain group-hover:scale-105 transition-transform duration-300"
+               priority
+             />
             </Link>
           </div>
 

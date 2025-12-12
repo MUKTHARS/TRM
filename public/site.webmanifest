@@ -1,0 +1,18 @@
+{
+  "name": "BRM Metals",
+  "short_name": "BRM Metals",
+  "description": "Buy and sell gold, silver, platinum and palladium",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0D5C3D",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

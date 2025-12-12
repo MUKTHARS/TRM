@@ -143,7 +143,7 @@ export default function MarketAnalysisPage() {
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="text-emerald-800">Current Price:</span>
-                  <span className="font-bold text-emerald-900">€1,925.50</span>
+                  <span className="font-bold text-emerald-900">£1,925.50</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-emerald-800">24h Change:</span>
@@ -165,7 +165,7 @@ export default function MarketAnalysisPage() {
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="text-emerald-800">Current Price:</span>
-                  <span className="font-bold text-emerald-900">€23.75</span>
+                  <span className="font-bold text-emerald-900">£23.75</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-emerald-800">24h Change:</span>

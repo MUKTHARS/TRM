@@ -67,7 +67,7 @@ export default function PartnershipsPage() {
     },
     {
       title: 'Proven Track Record',
-      description: '$2B+ in precious metals traded with 99.9% customer satisfaction.'
+      description: '£2B+ in precious metals traded with 99.9% customer satisfaction.'
     },
     {
       title: 'Technology Platform',
