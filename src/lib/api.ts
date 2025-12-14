@@ -47,6 +47,7 @@ class ApiClient {
       headers: {
         'Content-Type': 'application/json',
       },
+      withCredentials: true, // Include cookies in requests
     });
 
     this.setupInterceptors();
@@ -165,17 +166,34 @@ class ApiClient {
   }
 
   async refreshToken(): Promise<string> {
-    const refreshToken = this.getRefreshToken();
+    // Try to get refresh token from cookie first, then localStorage
+    let refreshToken = this.getRefreshToken();
+    
+    // If not in localStorage, try to get from cookie via API
     if (!refreshToken) {
-      throw new Error('No refresh token available');
+      // The refresh token should be in HTTP-only cookie, so we don't need to send it
+      // The backend will read it from cookies
     }
 
-    const response = await axios.post(`${API_BASE_URL}/auth/refresh`, {
-      refreshToken,
-    });
+    const response = await axios.post(`${API_BASE_URL}/auth/refresh`, 
+      refreshToken ? { refreshToken } : {}, // Only send if available
+      {
+        withCredentials: true, // Include cookies
+      }
+    );
 
-    const { accessToken, refreshToken: newRefreshToken } = response.data.data;
-    this.setTokens(accessToken, newRefreshToken);
+    // Backend returns: { success, message, data: { accessToken } }
+    const { accessToken } = response.data.data || {};
+    
+    if (!accessToken) {
+      throw new Error('Failed to refresh token');
+    }
+    
+    // Update access token (refresh token stays in HTTP-only cookie)
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(TOKEN_KEY, accessToken);
+    }
+    
     return accessToken;
   }
 
@@ -186,7 +204,11 @@ class ApiClient {
   }
 
   async post<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<ApiResponse<T>> {
-    const response = await this.client.post<ApiResponse<T>>(url, data, config);
+    // If data is FormData, don't set Content-Type - let axios set it with boundary
+    const finalConfig = data instanceof FormData 
+      ? { ...config, headers: { ...config?.headers } } // Remove Content-Type if present
+      : config;
+    const response = await this.client.post<ApiResponse<T>>(url, data, finalConfig);
     return response.data;
   }
 

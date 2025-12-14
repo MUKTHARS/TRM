@@ -41,8 +41,14 @@ export default function LoginPage() {
       await login(data.email, data.password, data.rememberMe);
       toast.success('Welcome back!');
       router.push('/account/profile');
-    } catch (error) {
-      // Error is handled by the store and displayed via toast
+    } catch (error: any) {
+      // Check if email verification is required
+      if (error.response?.data?.code === 'EMAIL_NOT_VERIFIED') {
+        toast.error('Please verify your email before logging in.');
+        router.push(`/auth/verify-otp?email=${encodeURIComponent(data.email)}`);
+        return;
+      }
+      // Other errors are handled by the store and displayed via toast
     }
   };
 

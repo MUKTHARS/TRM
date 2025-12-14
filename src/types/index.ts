@@ -20,6 +20,7 @@ export interface User extends BaseEntity {
   roles: UserRole[];
   isActive: boolean;
   lastLoginAt?: string;
+  kycStatus?: string;
 }
 
 export enum UserRole {
