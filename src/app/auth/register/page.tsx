@@ -68,10 +68,17 @@ export default function RegisterPage() {
         phoneNumber: data.phoneNumber || undefined,
         dateOfBirth: data.dateOfBirth || undefined,
       });
-      toast.success('Account created successfully! Welcome to Precious Metals Platform.');
-      router.push('/account/profile');
-    } catch (error) {
-      // Error is handled by the store and displayed via toast
+      // If we get here without error, registration succeeded but email verification is required
+      toast.success('Account created! Please verify your email with the OTP sent to your inbox.');
+      router.push(`/auth/verify-otp?email=${encodeURIComponent(data.email)}`);
+    } catch (error: any) {
+      // Check if email verification is required
+      if (error.requiresEmailVerification) {
+        toast.success('Account created! Please verify your email with the OTP sent to your inbox.');
+        router.push(`/auth/verify-otp?email=${encodeURIComponent(error.email || data.email)}`);
+        return;
+      }
+      // Other errors are handled by the store and displayed via toast
     }
   };
 

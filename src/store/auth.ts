@@ -22,6 +22,8 @@ interface AuthState {
     addressLine2?: string;
     zipCode?: string;
   }) => Promise<void>;
+  verifyOTP: (email: string, otp: string) => Promise<void>;
+  resendOTP: (email: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
   clearError: () => void;
@@ -52,10 +54,15 @@ export const useAuthStore = create<AuthState>()(
             rememberMe,
           });
 
-          const { user, accessToken, refreshToken } = response.data;
+          // Backend returns: { success, message, data: { user, accessToken } }
+          const { user, accessToken } = response.data?.data || {};
           
-          // Store tokens
-          apiClient.setTokens(accessToken, refreshToken);
+          if (!user || !accessToken) {
+            throw new Error('Invalid response from server');
+          }
+          
+          // Store tokens (refresh token is in HTTP-only cookie)
+          apiClient.setTokens(accessToken, ''); // Refresh token handled by cookie
           
           set({
             user,
@@ -64,9 +71,10 @@ export const useAuthStore = create<AuthState>()(
             error: null,
           });
         } catch (error: any) {
+          const errorMessage = error.response?.data?.message || error.message || 'Login failed';
           set({
             isLoading: false,
-            error: error.response?.data?.message || 'Login failed',
+            error: errorMessage,
           });
           throw error;
         }
@@ -78,10 +86,69 @@ export const useAuthStore = create<AuthState>()(
         try {
           const response = await apiClient.post('/auth/register', data);
           
-          const { user, accessToken, refreshToken } = response.data;
+          // Backend returns: { success, message, data: { user, requiresEmailVerification } }
+          const responseData = response.data?.data || {};
+          const { user, requiresEmailVerification, accessToken } = responseData;
           
-          // Store tokens
-          apiClient.setTokens(accessToken, refreshToken);
+          if (!user) {
+            throw new Error('Invalid response from server');
+          }
+          
+          // If email verification is required, don't set tokens yet
+          if (requiresEmailVerification) {
+            set({
+              user,
+              isAuthenticated: false, // Not authenticated until email verified
+              isLoading: false,
+              error: null,
+            });
+            // Throw special error to indicate OTP verification needed
+            const verificationError: any = new Error('Email verification required');
+            verificationError.requiresEmailVerification = true;
+            verificationError.email = user.email;
+            throw verificationError;
+          }
+          
+          // If no verification needed (shouldn't happen for new registrations)
+          if (accessToken) {
+            apiClient.setTokens(accessToken, '');
+            set({
+              user,
+              isAuthenticated: true,
+              isLoading: false,
+              error: null,
+            });
+          }
+        } catch (error: any) {
+          // If it's a verification required error, re-throw it
+          if (error.requiresEmailVerification) {
+            set({ isLoading: false, error: null });
+            throw error;
+          }
+          
+          const errorMessage = error.response?.data?.message || error.message || 'Registration failed';
+          set({
+            isLoading: false,
+            error: errorMessage,
+          });
+          throw error;
+        }
+      },
+
+      verifyOTP: async (email: string, otp: string) => {
+        set({ isLoading: true, error: null });
+        
+        try {
+          const response = await apiClient.post('/auth/verify-otp', { email, otp });
+          
+          const { user, accessToken } = response.data?.data || {};
+          
+          if (!user || !accessToken) {
+            throw new Error('Invalid response from server');
+          }
+          
+          // Store tokens (refresh token is in HTTP-only cookie)
+          apiClient.setTokens(accessToken, '');
           
           set({
             user,
@@ -90,9 +157,26 @@ export const useAuthStore = create<AuthState>()(
             error: null,
           });
         } catch (error: any) {
+          const errorMessage = error.response?.data?.message || error.message || 'OTP verification failed';
           set({
             isLoading: false,
-            error: error.response?.data?.message || 'Registration failed',
+            error: errorMessage,
+          });
+          throw error;
+        }
+      },
+
+      resendOTP: async (email: string) => {
+        set({ isLoading: true, error: null });
+        
+        try {
+          await apiClient.post('/auth/resend-otp', { email });
+          set({ isLoading: false, error: null });
+        } catch (error: any) {
+          const errorMessage = error.response?.data?.message || error.message || 'Failed to resend OTP';
+          set({
+            isLoading: false,
+            error: errorMessage,
           });
           throw error;
         }

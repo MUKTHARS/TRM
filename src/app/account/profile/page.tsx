@@ -16,6 +16,7 @@ export default function ProfilePage() {
 
   const tabs = [
     { id: 'profile', label: 'Profile', icon: User },
+    { id: 'kyc', label: 'KYC Verification', icon: Shield, href: '/account/kyc' },
     { id: 'security', label: 'Security', icon: Shield },
     { id: 'notifications', label: 'Notifications', icon: Bell },
     { id: 'payment', label: 'Payment Methods', icon: CreditCard },
