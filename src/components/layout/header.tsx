@@ -124,10 +124,10 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-10 text-sm">
             <div className="flex items-center space-x-6">
-              <span className="flex items-center space-x-2 text-white hover:text-gold-300 transition-colors">
+              {/* <span className="flex items-center space-x-2 text-white hover:text-gold-300 transition-colors">
                 <span className="text-gold-400">📞</span>
                 <span className="hover:text-gold-300 transition-colors">+1 (555) 123-4567</span>
-              </span>
+              </span> */}
               <span className="flex items-center space-x-2 text-white hover:text-gold-300 transition-colors">
                 <span className="text-gold-400">📧</span>
                 <span className="hover:text-gold-300 transition-colors">admin@brmmetals.co.uk</span>
