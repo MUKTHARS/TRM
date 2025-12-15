@@ -21,7 +21,7 @@ import { PriceTicker } from '@/components/pricing/price-ticker';
 import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
 import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
-import logoImage from '@/assets/BRM Metals v4.png';
+import logoImage from '@/assets/BRM Metals v5.png';
 
 // Live price display component
 function LivePriceDisplay() {

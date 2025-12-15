@@ -17,7 +17,7 @@ import {
   Clock,
   Sparkles
 } from 'lucide-react';
-import logoImage from '@/assets/BRM Metals v4.png';
+import logoImage from '@/assets/BRM Metals v5.png';
 
 const footerLinks = {
   products: [
