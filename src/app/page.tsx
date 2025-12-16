@@ -31,6 +31,7 @@ import goldCoin4 from '@/assets/goldcoinsandbars/106.png';
 import goldCoin5 from '@/assets/goldcoinsandbars/108.png';
 import goldCoin6 from '@/assets/goldcoinsandbars/170.png';
 import goldCoin7 from '@/assets/goldcoinsandbars/40.png';
+import bannerImage from '@/assets/BRM Metals Home Page Banner.png';
 import popularImg1Front from '@/assets/PopularGoldCoinsandBarsSection/best-value-1-oz-gold-krugerrand-1.jpg';
 import popularImg1Back from '@/assets/PopularGoldCoinsandBarsSection/best-value-1-oz-gold-krugerrand-2.jpg';
 import popularImg2Front from '@/assets/PopularGoldCoinsandBarsSection/the-memorial-sovereign-2022-gold-coin-1.jpg';
@@ -108,18 +109,25 @@ export default function HomePage() {
             <>
                 {/* Hero Section */}
                 <section
-                    className="relative text-white overflow-hidden min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950"
+                    className="relative text-white overflow-hidden min-h-[60vh] flex items-center justify-center"
+                    style={{
+                        backgroundImage: `url(${bannerImage.src})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        backgroundAttachment: 'fixed'
+                    }}
                 >
-                    {/* Animated Background Elements */}
-                    <div className="absolute inset-0 overflow-hidden">
-                        <div className="absolute top-20 left-10 w-72 h-72 bg-emerald-600/20 rounded-full mix-blend-overlay filter blur-3xl animate-pulse"></div>
-                        <div className="absolute bottom-20 right-10 w-96 h-96 bg-amber-400/15 rounded-full mix-blend-overlay filter blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-                        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-emerald-500/10 rounded-full mix-blend-overlay filter blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
-                    </div>
+                    {/* Background Image Overlay */}
+                    <Image
+                        src={bannerImage}
+                        alt="BRM Metals Banner"
+                        fill
+                        className="absolute inset-0 w-full h-full object-cover"
+                        priority
+                    />
 
-                    {/* Professional Background Overlays */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/40 via-transparent to-emerald-900/30"></div>
-                    <div className="absolute inset-0 bg-gradient-to-tr from-emerald-900/20 via-transparent to-emerald-900/15"></div>
+                    {/* Dark Overlay for Better Text Readability */}
+                    <div className="absolute inset-0 bg-black/75"></div>
 
                     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 w-full">
                         <div className="grid lg:grid-cols-2 gap-12 items-center">
