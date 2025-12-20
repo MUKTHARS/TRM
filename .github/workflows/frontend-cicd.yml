@@ -1,0 +1,64 @@
+name: CI/CD Frontend Deploy to AWS EC2
+# This workflow deploys the frontend to AWS EC2 on main branch merge.
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+
+
+      - name: Select environment file
+        run: |
+          if [ "${GITHUB_REF##*/}" = "main" ]; then
+            cp .env.production .env
+          else
+            cp .env.dev .env
+          fi
+        working-directory: ./brm_metal_frontend
+
+      # Use npm ci for clean, reliable install
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ./brm_metal_frontend
+
+
+      - name: Build frontend
+        run: npm run build
+        working-directory: ./brm_metal_frontend
+
+
+      # Copy build, node_modules, package.json, public, and .env to EC2
+      - name: Copy files to EC2 via SSH
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.AWS_EC2_HOST }}
+          username: ${{ secrets.AWS_EC2_USER }}
+          key: ${{ secrets.AWS_EC2_SSH_KEY }}
+          source: "brm_metal_frontend/.next,brm_metal_frontend/package.json,brm_metal_frontend/node_modules,brm_metal_frontend/public,brm_metal_frontend/.env"
+          target: "~/brm_metal_frontend"
+
+
+      # Restart frontend service with PM2 (ensure PM2 is installed on EC2)
+      - name: Restart frontend service on EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.AWS_EC2_HOST }}
+          username: ${{ secrets.AWS_EC2_USER }}
+          key: ${{ secrets.AWS_EC2_SSH_KEY }}
+          script: |
+            cd ~/brm_metal_frontend
+            npm ci --omit=dev
+            pm2 reload npm --name brm-frontend -- start || pm2 start npm --name brm-frontend -- start
