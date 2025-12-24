@@ -40,16 +40,16 @@ jobs:
         working-directory: ./brm_metal_frontend
 
 
-      # Copy build, node_modules, package.json, public, and .env to EC2
+      # Copy build, package.json, public, and .env to EC2 (exclude node_modules)
       - name: Copy files to EC2 via SSH
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
           username: ${{ secrets.AWS_EC2_USER }}
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
-          source: "brm_metal_frontend/.next,brm_metal_frontend/package.json,brm_metal_frontend/node_modules,brm_metal_frontend/public,brm_metal_frontend/.env"
+          source: "brm_metal_frontend/.next,brm_metal_frontend/package.json,brm_metal_frontend/package-lock.json,brm_metal_frontend/public,brm_metal_frontend/.env"
           target: "~/brm_metal_frontend"
-
+          strip_components: 1
 
       # Restart frontend service with PM2 (ensure PM2 is installed on EC2)
       - name: Restart frontend service on EC2
@@ -61,4 +61,5 @@ jobs:
           script: |
             cd ~/brm_metal_frontend
             npm ci --omit=dev
-            pm2 reload npm --name brm-frontend -- start || pm2 start npm --name brm-frontend -- start
+            pm2 reload brm-frontend || pm2 start npm --name brm-frontend -- start
+            pm2 save
