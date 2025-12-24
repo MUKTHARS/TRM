@@ -26,10 +26,35 @@ import logoImage from '@/assets/BRM Metals v5.png';
 // Live price display component
 function LivePriceDisplay() {
   const [time, setTime] = useState<string>('');
-  const [goldPrice, setGoldPrice] = useState<number>(2487.21);
-  const [silverPrice, setSilverPrice] = useState<number>(33.97);
+  const [goldPrice, setGoldPrice] = useState<number | null>(null);
+  const [silverPrice, setSilverPrice] = useState<number | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Fetch prices from API
+    const fetchPrices = async () => {
+      try {
+        const response = await fetch('/api/v1/pricing/current');
+        if (response.ok) {
+          const result = await response.json();
+          if (result.success && result.data?.prices) {
+            const goldData = result.data.prices.find((p: any) => p.metalType.toUpperCase() === 'GOLD');
+            const silverData = result.data.prices.find((p: any) => p.metalType.toUpperCase() === 'SILVER');
+            if (goldData) setGoldPrice(goldData.currentPrice);
+            if (silverData) setSilverPrice(silverData.currentPrice);
+          }
+        }
+      } catch (error) {
+        console.error('Failed to fetch prices:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPrices();
+    // Update prices every 30 seconds
+    const priceInterval = setInterval(fetchPrices, 30000);
+
     // Update time every second
     const updateTime = () => {
       const now = new Date();
@@ -39,16 +64,20 @@ function LivePriceDisplay() {
     };
 
     updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
+    const timeInterval = setInterval(updateTime, 1000);
+    
+    return () => {
+      clearInterval(priceInterval);
+      clearInterval(timeInterval);
+    };
   }, []);
 
   return (
     <Link href="/pricing" className="flex items-center space-x-3 text-white hover:text-gold-300 transition-colors">
       <div className="flex items-center space-x-2">
-        <span>Gold £{goldPrice.toFixed(2)}/oz</span>
+        <span>Gold £{goldPrice !== null ? goldPrice.toFixed(2) : '--'}/oz</span>
         <span>|</span>
-        <span>Silver £{silverPrice.toFixed(2)}/oz</span>
+        <span>Silver £{silverPrice !== null ? silverPrice.toFixed(2) : '--'}/oz</span>
         <span>|</span>
         <span className="text-xs">{time}</span>
         <span>|</span>
