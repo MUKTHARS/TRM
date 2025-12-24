@@ -43,6 +43,16 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+      # Clean up old directory before deploying
+      - name: Cleanup EC2 directory
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.AWS_EC2_HOST }}
+          username: ${{ secrets.AWS_EC2_USER }}
+          key: ${{ secrets.AWS_EC2_SSH_KEY }}
+          script: |
+            rm -rf ~/brm_metal_frontend/.next
+            mkdir -p ~/brm_metal_frontend
 
       # Copy build, package.json, public, and .env to EC2 (exclude node_modules)
       - name: Copy files to EC2 via SSH
@@ -53,7 +63,6 @@ jobs:
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           source: ".next,package.json,package-lock.json,public,.env"
           target: "~/brm_metal_frontend"
-          strip_components: 1
 
       # Restart frontend service with PM2 (ensure PM2 is installed on EC2)
       - name: Restart frontend service on EC2
