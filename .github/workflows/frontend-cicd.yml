@@ -27,17 +27,13 @@ jobs:
           else
             cp .env.dev .env
           fi
-        working-directory: ./brm_metal_frontend
 
       # Use npm ci for clean, reliable install
       - name: Install dependencies
         run: npm ci
-        working-directory: ./brm_metal_frontend
-
 
       - name: Build frontend
         run: npm run build
-        working-directory: ./brm_metal_frontend
 
 
       # Copy build, package.json, public, and .env to EC2 (exclude node_modules)
@@ -47,7 +43,7 @@ jobs:
           host: ${{ secrets.AWS_EC2_HOST }}
           username: ${{ secrets.AWS_EC2_USER }}
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
-          source: "brm_metal_frontend/.next,brm_metal_frontend/package.json,brm_metal_frontend/package-lock.json,brm_metal_frontend/public,brm_metal_frontend/.env"
+          source: ".next,package.json,package-lock.json,public,.env"
           target: "~/brm_metal_frontend"
           strip_components: 1
 
