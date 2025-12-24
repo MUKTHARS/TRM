@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { TrendingUp, TrendingDown, RefreshCw, Clock, BarChart3, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
+import { usePrices } from '@/hooks/usePrices';
 
 interface PriceData {
   metal: string;
@@ -83,25 +84,28 @@ export function LivePrices({
   showChart = false, 
   autoRefresh = true,
   refreshInterval = 30000,
-  useApi = false
+  useApi = true
 }: LivePricesProps) {
   const [priceData, setPriceData] = useState<PriceData[]>(initialPriceData);
   const [isLoading, setIsLoading] = useState(false);
   const [lastUpdate, setLastUpdate] = useState(new Date());
   const [selectedMetal, setSelectedMetal] = useState(0);
+  const { fetchCurrentPrices, loading: apiLoading } = usePrices();
 
   // Fetch prices from API or simulate updates
   const updatePrices = async () => {
     if (useApi) {
       try {
-        const response = await fetch('/api/prices');
-        const result = await response.json();
-        if (result.success) {
-          setPriceData(result.data);
+        const prices = await fetchCurrentPrices();
+        if (prices && prices.length > 0) {
+          setPriceData(prices);
           setLastUpdate(new Date());
+        } else {
+          // Fall back to simulation if API returns no data
+          simulatePriceUpdates();
         }
       } catch (error) {
-        console.error('Failed to fetch prices:', error);
+        console.error('Failed to fetch prices from API:', error);
         // Fall back to simulation
         simulatePriceUpdates();
       }
@@ -137,11 +141,8 @@ export function LivePrices({
 
   const refreshPrices = async () => {
     setIsLoading(true);
-    // Simulate API call delay
-    setTimeout(async () => {
-      await updatePrices();
-      setIsLoading(false);
-    }, 1000);
+    await updatePrices();
+    setIsLoading(false);
   };
 
   useEffect(() => {

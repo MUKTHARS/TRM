@@ -5,72 +5,49 @@ import { TrendingUp, TrendingDown, RefreshCw, BarChart3, Clock } from 'lucide-re
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 import { formatPrice } from '@/lib/currency';
+import { usePrices } from '@/hooks/usePrices';
 
-// Mock data - in real app, this would come from API
+// Default mock data fallback - only used if API fails
 const mockPriceData = {
   gold: {
-    current: 2050.25,
-    change: 15.30,
-    changePercent: 0.75,
-    high24h: 2065.50,
-    low24h: 2035.00,
-    volume: 125000,
+    current: 0,
+    change: 0,
+    changePercent: 0,
+    high24h: 0,
+    low24h: 0,
+    volume: 0,
     lastUpdate: new Date(),
-    history: [
-      { time: '09:00', price: 2035.00 },
-      { time: '10:00', price: 2042.50 },
-      { time: '11:00', price: 2038.75 },
-      { time: '12:00', price: 2045.25 },
-      { time: '13:00', price: 2050.25 },
-    ]
+    history: []
   },
   silver: {
-    current: 25.45,
-    change: -0.85,
-    changePercent: -3.23,
-    high24h: 26.50,
-    low24h: 25.20,
-    volume: 89000,
+    current: 0,
+    change: 0,
+    changePercent: 0,
+    high24h: 0,
+    low24h: 0,
+    volume: 0,
     lastUpdate: new Date(),
-    history: [
-      { time: '09:00', price: 26.30 },
-      { time: '10:00', price: 26.15 },
-      { time: '11:00', price: 25.90 },
-      { time: '12:00', price: 25.60 },
-      { time: '13:00', price: 25.45 },
-    ]
+    history: []
   },
   platinum: {
-    current: 1020.50,
-    change: 8.75,
-    changePercent: 0.86,
-    high24h: 1025.00,
-    low24h: 1010.25,
-    volume: 45000,
+    current: 0,
+    change: 0,
+    changePercent: 0,
+    high24h: 0,
+    low24h: 0,
+    volume: 0,
     lastUpdate: new Date(),
-    history: [
-      { time: '09:00', price: 1011.75 },
-      { time: '10:00', price: 1015.50 },
-      { time: '11:00', price: 1018.25 },
-      { time: '12:00', price: 1022.00 },
-      { time: '13:00', price: 1020.50 },
-    ]
+    history: []
   },
   palladium: {
-    current: 1250.00,
-    change: -12.50,
-    changePercent: -0.99,
-    high24h: 1265.00,
-    low24h: 1245.00,
-    volume: 23000,
+    current: 0,
+    change: 0,
+    changePercent: 0,
+    high24h: 0,
+    low24h: 0,
+    volume: 0,
     lastUpdate: new Date(),
-    history: [
-      { time: '09:00', price: 1262.50 },
-      { time: '10:00', price: 1258.75 },
-      { time: '11:00', price: 1255.25 },
-      { time: '12:00', price: 1252.00 },
-      { time: '13:00', price: 1250.00 },
-    ]
+    history: []
   }
 };
 
@@ -112,38 +89,59 @@ const metals = [
 export default function PricingPage() {
   const [priceData, setPriceData] = useState(mockPriceData);
   const [selectedMetal, setSelectedMetal] = useState('gold');
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [lastUpdate, setLastUpdate] = useState(new Date());
+  const { fetchCurrentPrices } = usePrices();
+
+  const mapApiPricesToComponent = (apiPrices: any[]): typeof mockPriceData => {
+    const data = { ...mockPriceData };
+    
+    const metalMap: { [key: string]: string } = {
+      'GOLD': 'gold',
+      'SILVER': 'silver',
+      'PLATINUM': 'platinum',
+      'PALLADIUM': 'palladium'
+    };
+
+    apiPrices.forEach((price) => {
+      const metalKey = metalMap[price.metal?.toUpperCase()];
+      if (metalKey) {
+        data[metalKey as keyof typeof data] = {
+          current: price.price,
+          change: price.change,
+          changePercent: price.changePercent,
+          high24h: price.high24h,
+          low24h: price.low24h,
+          volume: 0,
+          lastUpdate: new Date(price.lastUpdate),
+          history: []
+        };
+      }
+    });
+
+    return data;
+  };
 
   const refreshPrices = async () => {
     setIsLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      // Mock price updates
-      const updatedData = { ...priceData };
-      Object.keys(updatedData).forEach(metal => {
-        const currentPrice = updatedData[metal as keyof typeof updatedData].current;
-        const randomChange = (Math.random() - 0.5) * 10; // Random change between -5 and +5
-        const newPrice = Math.max(0, currentPrice + randomChange);
-        const change = newPrice - currentPrice;
-        const changePercent = (change / currentPrice) * 100;
-        
-        updatedData[metal as keyof typeof updatedData] = {
-          ...updatedData[metal as keyof typeof updatedData],
-          current: newPrice,
-          change: change,
-          changePercent: changePercent,
-          lastUpdate: new Date()
-        };
-      });
-      
-      setPriceData(updatedData);
+    try {
+      const apiPrices = await fetchCurrentPrices();
+      if (apiPrices && apiPrices.length > 0) {
+        const updatedData = mapApiPricesToComponent(apiPrices);
+        setPriceData(updatedData);
+      }
+    } catch (error) {
+      console.error('Failed to fetch prices:', error);
+    } finally {
       setLastUpdate(new Date());
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   useEffect(() => {
+    // Fetch prices on mount
+    refreshPrices();
+
     // Auto-refresh prices every 30 seconds
     const interval = setInterval(refreshPrices, 30000);
     return () => clearInterval(interval);
@@ -309,12 +307,16 @@ export default function PricingPage() {
             <div className="bg-emerald-50 rounded-lg p-4 border border-emerald-100">
               <div className="text-sm text-emerald-700 mb-4">Price Movement (Last 5 Hours)</div>
               <div className="space-y-2">
-                {selectedMetalData.history.map((point, index) => (
-                  <div key={index} className="flex items-center justify-between">
-                    <span className="text-sm text-emerald-800">{point.time}</span>
-                    <span className="font-medium text-emerald-900">{formatPrice(point.price)}</span>
-                  </div>
-                ))}
+                {selectedMetalData.history && selectedMetalData.history.length > 0 ? (
+                  selectedMetalData.history.map((point: any, index: number) => (
+                    <div key={index} className="flex items-center justify-between">
+                      <span className="text-sm text-emerald-800">{point.time}</span>
+                      <span className="font-medium text-emerald-900">{formatPrice(point.price)}</span>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-sm text-emerald-600">Historical data not available</p>
+                )}
               </div>
             </div>
           </div>

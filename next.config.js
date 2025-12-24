@@ -37,6 +37,19 @@ const nextConfig = {
     ];
   },
 
+  // API rewrites to proxy requests to backend
+  async rewrites() {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
+    return {
+      beforeFiles: [
+        {
+          source: '/api/v1/:path*',
+          destination: `${apiUrl}/:path*`,
+        },
+      ],
+    };
+  },
+
   // Headers for security
   async headers() {
     return [
