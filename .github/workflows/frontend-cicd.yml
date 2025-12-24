@@ -51,7 +51,7 @@ jobs:
           username: ${{ secrets.AWS_EC2_USER }}
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           script: |
-            rm -rf ~/brm_metal_frontend
+            sudo rm -rf ~/brm_metal_frontend || true
             mkdir -p ~/brm_metal_frontend
 
       # Copy build, package.json, public, and .env to EC2 (exclude node_modules)
