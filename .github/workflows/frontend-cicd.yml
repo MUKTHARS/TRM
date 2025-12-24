@@ -23,9 +23,17 @@ jobs:
       - name: Select environment file
         run: |
           if [ "${GITHUB_REF##*/}" = "main" ]; then
-            cp .env.production .env
+            if [ -f .env.production ]; then
+              cp .env.production .env
+            else
+              cp .env.local .env
+            fi
           else
-            cp .env.dev .env
+            if [ -f .env.dev ]; then
+              cp .env.dev .env
+            else
+              cp .env.local .env
+            fi
           fi
 
       # Use npm ci for clean, reliable install
