@@ -4,7 +4,7 @@ name: CI/CD Frontend Deploy to AWS EC2
 on:
   push:
     branches:
-      - main
+      - dev
 
 jobs:
   build-and-deploy:
@@ -22,18 +22,10 @@ jobs:
 
       - name: Select environment file
         run: |
-          if [ "${GITHUB_REF##*/}" = "main" ]; then
-            if [ -f .env.production ]; then
-              cp .env.production .env
-            else
-              cp .env.local .env
-            fi
+          if [ -f .env.dev ]; then
+            cp .env.dev .env
           else
-            if [ -f .env.dev ]; then
-              cp .env.dev .env
-            else
-              cp .env.local .env
-            fi
+            cp .env.local.example .env
           fi
 
       # Install dependencies
