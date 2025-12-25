@@ -1,5 +1,4 @@
 name: CI/CD Frontend Deploy to AWS EC2
-# This workflow deploys the frontend to AWS EC2 on main branch merge.
 
 on:
   push:
@@ -9,116 +8,78 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: "18"
 
-
-
-      # Select environment file based on branch
-      - name: Select environment file
+      # ENV selection BEFORE build
+      - name: Select env file
         run: |
-          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
-          echo "🚀 Deploying from branch: $BRANCH_NAME"
-          
-          if [ "$BRANCH_NAME" = "dev" ]; then
-            if [ -f .env.dev ]; then
-              cp .env.dev .env
-              echo "✅ Copied .env.dev to .env for dev branch"
-            else
-              echo "❌ ERROR: .env.dev not found!"
-              exit 1
-            fi
-          elif [ "$BRANCH_NAME" = "main" ] || [ "$BRANCH_NAME" = "master" ] || [ "$BRANCH_NAME" = "production" ]; then
-            if [ -f .env.production ]; then
-              cp .env.production .env
-              echo "✅ Copied .env.production to .env for production branch"
-            else
-              echo "❌ ERROR: .env.production not found!"
-              exit 1
-            fi
+          BRANCH="${GITHUB_REF#refs/heads/}"
+          if [ "$BRANCH" = "dev" ]; then
+            cp .env.dev .env
           else
-            # For other branches, try .env.dev as fallback
-            if [ -f .env.dev ]; then
-              cp .env.dev .env
-              echo "⚠️  Using .env.dev as fallback for branch: $BRANCH_NAME"
-            elif [ -f .env.local.example ]; then
-              cp .env.local.example .env
-              echo "⚠️  Using .env.local.example as fallback for branch: $BRANCH_NAME"
-            else
-              echo "❌ ERROR: No environment file found!"
-              exit 1
-            fi
+            cp .env.production .env
           fi
-          
-          # Verify .env file was created
-          if [ ! -f .env ]; then
-            echo "❌ ERROR: .env file was not created!"
-            exit 1
-          fi
-          
-          # Display environment configuration (without sensitive data)
-          echo "📋 Environment Configuration:"
-          grep -E "NEXT_PUBLIC_(APP_URL|API_URL)" .env || echo "⚠️  Could not find API configuration"
-          echo "✅ Environment file ready for build"
 
-      # Install dependencies
-      - name: Install dependencies
-        run: npm install
+          echo "Using API URL:"
+          grep NEXT_PUBLIC_API_URL .env
+
+      - name: Install deps
+        run: npm ci
 
       - name: Build frontend
         run: npm run build
 
-      # Clean up old directory before deploying
-      - name: Cleanup EC2 directory
+      # 🧹 CLEAN DIRECTORY AS ROOT
+      - name: Cleanup directory (root)
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
-          username: ${{ secrets.AWS_EC2_USER }}
+          username: root
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           script: |
-            sudo rm -rf /home/ubuntu/brm_metal_frontend || true
-            sudo mkdir -p /home/ubuntu/brm_metal_frontend
-            sudo chown -R ubuntu:ubuntu /home/ubuntu/brm_metal_frontend
+            rm -rf /home/ubuntu/brm_metal_frontend
+            mkdir -p /home/ubuntu/brm_metal_frontend
+            chown -R ubuntu:ubuntu /home/ubuntu
 
-      # Copy build, package.json, public, ecosystem config and .env to EC2
-      - name: Copy files to EC2 via SSH
+      # 📤 COPY FILES AS ROOT
+      - name: Copy build to EC2 (root)
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
-          username: ${{ secrets.AWS_EC2_USER }}
+          username: root
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
-          source: ".next,package.json,package-lock.json,public,.env,next.config.js,ecosystem.config.js"
+          source: ".next,public,package.json,package-lock.json,next.config.js,ecosystem.config.js,.env"
           target: "/home/ubuntu/brm_metal_frontend"
 
-      # Install dependencies and restart frontend service with PM2
-      - name: Deploy and restart frontend service on EC2
+      # 🔁 FIX OWNERSHIP
+      - name: Fix permissions
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
-          username: ${{ secrets.AWS_EC2_USER }}
+          username: root
+          key: ${{ secrets.AWS_EC2_SSH_KEY }}
+          script: |
+            chown -R ubuntu:ubuntu /home/ubuntu/brm_metal_frontend
+
+      # 🚀 START APP AS UBUNTU USER
+      - name: Start frontend with PM2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.AWS_EC2_HOST }}
+          username: ubuntu
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           script: |
             cd /home/ubuntu/brm_metal_frontend
-            
-            # Install production dependencies only
             npm ci --omit=dev
-            
-            # Stop existing PM2 process if it exists
-            pm2 stop brm-frontend 2>/dev/null || true
-            pm2 delete brm-frontend 2>/dev/null || true
-            
-            # Start with ecosystem config
+            pm2 delete brm-frontend || true
             pm2 start ecosystem.config.js
-            
-            # Save PM2 process list
             pm2 save
-            
-            # Show status and logs
             pm2 status
-            pm2 logs brm-frontend --lines=30 --nostream
