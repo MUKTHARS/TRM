@@ -3,9 +3,6 @@ const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
 
-  // Output configuration for production
-  output: 'standalone',
-
   // Ensure proper asset serving
   generateEtags: true,
   compress: true,
