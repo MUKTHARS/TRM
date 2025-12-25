@@ -10,27 +10,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # -----------------------------
-      # 1. Checkout code
-      # -----------------------------
+      # 1️⃣ Checkout
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # -----------------------------
-      # 2. Setup Node.js
-      # -----------------------------
+      # 2️⃣ Setup Node
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "18"
 
-      # -----------------------------
-      # 3. Select ENV file
-      # -----------------------------
+      # 3️⃣ Select ENV
       - name: Select environment
         run: |
           BRANCH="${GITHUB_REF#refs/heads/}"
-          echo "Deploying branch: $BRANCH"
+          echo "Deploying: $BRANCH"
 
           if [ "$BRANCH" = "dev" ]; then
             cp .env.dev .env
@@ -41,40 +35,32 @@ jobs:
           echo "API URL:"
           grep NEXT_PUBLIC_API_URL .env
 
-      # -----------------------------
-      # 4. Install deps (FIXED)
-      # -----------------------------
+      # 4️⃣ Install deps (CI-safe)
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      # -----------------------------
-      # 5. Build frontend
-      # -----------------------------
+      # 5️⃣ Build
       - name: Build frontend
         run: npm run build
 
-      # -----------------------------
-      # 6. Cleanup EC2 (ROOT)
-      # -----------------------------
+      # 6️⃣ Cleanup directory (ubuntu + sudo)
       - name: Cleanup EC2 directory
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
-          username: root
+          username: ubuntu
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           script: |
-            rm -rf /home/ubuntu/brm_metal_frontend
-            mkdir -p /home/ubuntu/brm_metal_frontend
-            chown -R ubuntu:ubuntu /home/ubuntu
+            sudo rm -rf /home/ubuntu/brm_metal_frontend
+            sudo mkdir -p /home/ubuntu/brm_metal_frontend
+            sudo chown -R ubuntu:ubuntu /home/ubuntu/brm_metal_frontend
 
-      # -----------------------------
-      # 7. Copy build to EC2
-      # -----------------------------
+      # 7️⃣ Copy files (ubuntu user)
       - name: Copy files to EC2
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
-          username: root
+          username: ubuntu
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           source: |
             .next
@@ -86,21 +72,7 @@ jobs:
             .env
           target: /home/ubuntu/brm_metal_frontend
 
-      # -----------------------------
-      # 8. Fix ownership
-      # -----------------------------
-      - name: Fix permissions
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.AWS_EC2_HOST }}
-          username: root
-          key: ${{ secrets.AWS_EC2_SSH_KEY }}
-          script: |
-            chown -R ubuntu:ubuntu /home/ubuntu/brm_metal_frontend
-
-      # -----------------------------
-      # 9. Run frontend (UBUNTU)
-      # -----------------------------
+      # 8️⃣ Start frontend (PM2)
       - name: Start frontend with PM2
         uses: appleboy/ssh-action@v1.0.3
         with:
