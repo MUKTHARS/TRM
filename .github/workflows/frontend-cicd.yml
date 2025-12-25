@@ -20,12 +20,40 @@ jobs:
 
 
 
+      # Select environment file based on branch
       - name: Select environment file
         run: |
-          if [ -f .env.dev ]; then
-            cp .env.dev .env
+          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
+          echo "Deploying from branch: $BRANCH_NAME"
+          
+          if [ "$BRANCH_NAME" = "dev" ]; then
+            if [ -f .env.dev ]; then
+              cp .env.dev .env
+              echo "✅ Using .env.dev for dev branch"
+            else
+              echo "❌ .env.dev not found!"
+              exit 1
+            fi
+          elif [ "$BRANCH_NAME" = "main" ] || [ "$BRANCH_NAME" = "master" ] || [ "$BRANCH_NAME" = "production" ]; then
+            if [ -f .env.production ]; then
+              cp .env.production .env
+              echo "✅ Using .env.production for production branch"
+            else
+              echo "❌ .env.production not found!"
+              exit 1
+            fi
           else
-            cp .env.local.example .env
+            # For other branches, try .env.dev as fallback
+            if [ -f .env.dev ]; then
+              cp .env.dev .env
+              echo "⚠️  Using .env.dev for branch: $BRANCH_NAME"
+            elif [ -f .env.local.example ]; then
+              cp .env.local.example .env
+              echo "⚠️  Using .env.local.example for branch: $BRANCH_NAME"
+            else
+              echo "❌ No environment file found!"
+              exit 1
+            fi
           fi
 
       # Install dependencies
@@ -46,18 +74,18 @@ jobs:
             sudo rm -rf ~/brm_metal_frontend || true
             mkdir -p ~/brm_metal_frontend
 
-      # Copy build, package.json, public, and .env to EC2 (exclude node_modules)
+      # Copy build, package.json, public, ecosystem config and .env to EC2
       - name: Copy files to EC2 via SSH
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
           username: ${{ secrets.AWS_EC2_USER }}
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
-          source: ".next,package.json,package-lock.json,public,.env,next.config.js"
+          source: ".next,package.json,package-lock.json,public,.env,next.config.js,ecosystem.config.js"
           target: "~/brm_metal_frontend"
 
-      # Restart frontend service with PM2 (ensure PM2 is installed on EC2)
-      - name: Restart frontend service on EC2
+      # Install dependencies and restart frontend service with PM2
+      - name: Deploy and restart frontend service on EC2
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
@@ -65,7 +93,20 @@ jobs:
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           script: |
             cd ~/brm_metal_frontend
-            npm ci
-            npm run build
-            pm2 reload brm-frontend || pm2 start npm --name brm-frontend -- start
-            pm2 logs brm-frontend --lines=30
+            
+            # Install production dependencies only
+            npm ci --omit=dev
+            
+            # Stop existing PM2 process if it exists
+            pm2 stop brm-frontend 2>/dev/null || true
+            pm2 delete brm-frontend 2>/dev/null || true
+            
+            # Start with ecosystem config
+            pm2 start ecosystem.config.js
+            
+            # Save PM2 process list
+            pm2 save
+            
+            # Show status and logs
+            pm2 status
+            pm2 logs brm-frontend --lines=30 --nostream
