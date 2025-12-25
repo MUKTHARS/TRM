@@ -10,56 +10,53 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # --------------------------------------------------
-      # 1. Checkout source code
-      # --------------------------------------------------
+      # -----------------------------
+      # 1. Checkout code
+      # -----------------------------
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # --------------------------------------------------
-      # 2. Setup Node.js (MATCH LOCAL VERSION)
-      # --------------------------------------------------
+      # -----------------------------
+      # 2. Setup Node.js
+      # -----------------------------
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "18"
-          cache: "npm"
 
-      # --------------------------------------------------
-      # 3. Select ENV file BEFORE build (CRITICAL)
-      # --------------------------------------------------
-      - name: Select environment file
+      # -----------------------------
+      # 3. Select ENV file
+      # -----------------------------
+      - name: Select environment
         run: |
           BRANCH="${GITHUB_REF#refs/heads/}"
           echo "Deploying branch: $BRANCH"
 
           if [ "$BRANCH" = "dev" ]; then
             cp .env.dev .env
-          elif [ "$BRANCH" = "main" ] || [ "$BRANCH" = "production" ]; then
-            cp .env.production .env
           else
-            cp .env.dev .env
+            cp .env.production .env
           fi
 
-          echo "Using API URL:"
+          echo "API URL:"
           grep NEXT_PUBLIC_API_URL .env
 
-      # --------------------------------------------------
-      # 4. Install dependencies (STRICT & SAFE)
-      # --------------------------------------------------
+      # -----------------------------
+      # 4. Install deps (FIXED)
+      # -----------------------------
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
-      # --------------------------------------------------
-      # 5. Build Next.js (ENV baked here)
-      # --------------------------------------------------
+      # -----------------------------
+      # 5. Build frontend
+      # -----------------------------
       - name: Build frontend
         run: npm run build
 
-      # --------------------------------------------------
-      # 6. CLEAN SERVER DIRECTORY (AS ROOT)
-      # --------------------------------------------------
-      - name: Cleanup EC2 directory (root)
+      # -----------------------------
+      # 6. Cleanup EC2 (ROOT)
+      # -----------------------------
+      - name: Cleanup EC2 directory
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
@@ -70,9 +67,9 @@ jobs:
             mkdir -p /home/ubuntu/brm_metal_frontend
             chown -R ubuntu:ubuntu /home/ubuntu
 
-      # --------------------------------------------------
-      # 7. COPY BUILD TO EC2 (AS ROOT)
-      # --------------------------------------------------
+      # -----------------------------
+      # 7. Copy build to EC2
+      # -----------------------------
       - name: Copy files to EC2
         uses: appleboy/scp-action@v0.1.7
         with:
@@ -89,9 +86,9 @@ jobs:
             .env
           target: /home/ubuntu/brm_metal_frontend
 
-      # --------------------------------------------------
-      # 8. FIX OWNERSHIP (SECURITY)
-      # --------------------------------------------------
+      # -----------------------------
+      # 8. Fix ownership
+      # -----------------------------
       - name: Fix permissions
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -101,9 +98,9 @@ jobs:
           script: |
             chown -R ubuntu:ubuntu /home/ubuntu/brm_metal_frontend
 
-      # --------------------------------------------------
-      # 9. INSTALL PROD DEPS & START PM2 (AS UBUNTU)
-      # --------------------------------------------------
+      # -----------------------------
+      # 9. Run frontend (UBUNTU)
+      # -----------------------------
       - name: Start frontend with PM2
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -118,5 +115,4 @@ jobs:
             pm2 delete brm-frontend || true
             pm2 start ecosystem.config.js
             pm2 save
-
             pm2 status
