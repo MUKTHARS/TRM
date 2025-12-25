@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Node
@@ -19,7 +19,7 @@ jobs:
           node-version: "18"
 
       # ENV selection BEFORE build
-      - name: Select env file
+      - name: Select ENV
         run: |
           BRANCH="${GITHUB_REF#refs/heads/}"
           if [ "$BRANCH" = "dev" ]; then
@@ -27,18 +27,17 @@ jobs:
           else
             cp .env.production .env
           fi
-
-          echo "Using API URL:"
+          echo "API URL:"
           grep NEXT_PUBLIC_API_URL .env
 
-      - name: Install deps
+      - name: Install deps (CI safe)
         run: npm ci
 
-      - name: Build frontend
+      - name: Build
         run: npm run build
 
-      # 🧹 CLEAN DIRECTORY AS ROOT
-      - name: Cleanup directory (root)
+      # CLEAN AS ROOT
+      - name: Cleanup server directory
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
@@ -49,8 +48,8 @@ jobs:
             mkdir -p /home/ubuntu/brm_metal_frontend
             chown -R ubuntu:ubuntu /home/ubuntu
 
-      # 📤 COPY FILES AS ROOT
-      - name: Copy build to EC2 (root)
+      # COPY AS ROOT
+      - name: Upload build
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
@@ -59,8 +58,8 @@ jobs:
           source: ".next,public,package.json,package-lock.json,next.config.js,ecosystem.config.js,.env"
           target: "/home/ubuntu/brm_metal_frontend"
 
-      # 🔁 FIX OWNERSHIP
-      - name: Fix permissions
+      # FIX PERMISSIONS
+      - name: Fix ownership
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
@@ -69,8 +68,8 @@ jobs:
           script: |
             chown -R ubuntu:ubuntu /home/ubuntu/brm_metal_frontend
 
-      # 🚀 START APP AS UBUNTU USER
-      - name: Start frontend with PM2
+      # RUN AS UBUNTU
+      - name: Start frontend
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
