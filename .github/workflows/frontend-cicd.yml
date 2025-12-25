@@ -24,37 +24,48 @@ jobs:
       - name: Select environment file
         run: |
           BRANCH_NAME="${GITHUB_REF#refs/heads/}"
-          echo "Deploying from branch: $BRANCH_NAME"
+          echo "🚀 Deploying from branch: $BRANCH_NAME"
           
           if [ "$BRANCH_NAME" = "dev" ]; then
             if [ -f .env.dev ]; then
               cp .env.dev .env
-              echo "✅ Using .env.dev for dev branch"
+              echo "✅ Copied .env.dev to .env for dev branch"
             else
-              echo "❌ .env.dev not found!"
+              echo "❌ ERROR: .env.dev not found!"
               exit 1
             fi
           elif [ "$BRANCH_NAME" = "main" ] || [ "$BRANCH_NAME" = "master" ] || [ "$BRANCH_NAME" = "production" ]; then
             if [ -f .env.production ]; then
               cp .env.production .env
-              echo "✅ Using .env.production for production branch"
+              echo "✅ Copied .env.production to .env for production branch"
             else
-              echo "❌ .env.production not found!"
+              echo "❌ ERROR: .env.production not found!"
               exit 1
             fi
           else
             # For other branches, try .env.dev as fallback
             if [ -f .env.dev ]; then
               cp .env.dev .env
-              echo "⚠️  Using .env.dev for branch: $BRANCH_NAME"
+              echo "⚠️  Using .env.dev as fallback for branch: $BRANCH_NAME"
             elif [ -f .env.local.example ]; then
               cp .env.local.example .env
-              echo "⚠️  Using .env.local.example for branch: $BRANCH_NAME"
+              echo "⚠️  Using .env.local.example as fallback for branch: $BRANCH_NAME"
             else
-              echo "❌ No environment file found!"
+              echo "❌ ERROR: No environment file found!"
               exit 1
             fi
           fi
+          
+          # Verify .env file was created
+          if [ ! -f .env ]; then
+            echo "❌ ERROR: .env file was not created!"
+            exit 1
+          fi
+          
+          # Display environment configuration (without sensitive data)
+          echo "📋 Environment Configuration:"
+          grep -E "NEXT_PUBLIC_(APP_URL|API_URL)" .env || echo "⚠️  Could not find API configuration"
+          echo "✅ Environment file ready for build"
 
       # Install dependencies
       - name: Install dependencies
