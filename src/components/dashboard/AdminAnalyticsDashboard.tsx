@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getApiUrl } from "@/lib/api-url";
 import { Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -33,7 +34,7 @@ export default function AdminAnalyticsDashboard() {
   async function fetchAnalytics() {
     setLoading(true);
     // Replace with your actual API endpoint
-    const res = await fetch(`/api/admin/analytics?window=${window}`);
+    const res = await fetch(getApiUrl(`/admin/analytics?window=${window}`));
     const result = await res.json();
     setData(result);
     setLoading(false);

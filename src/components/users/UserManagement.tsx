@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getApiUrl } from "@/lib/api-url";
 
 interface UserItem {
   id: string;
@@ -36,7 +37,7 @@ export default function UserManagement() {
 
   async function fetchUsers() {
     setLoading(true);
-    let url = `/api/users?search=${encodeURIComponent(search)}`;
+    const url = getApiUrl(`/users?search=${encodeURIComponent(search)}`);
     const res = await fetch(url);
     const data = await res.json();
     setUsers(data.users || []);
@@ -65,13 +66,13 @@ export default function UserManagement() {
     e.preventDefault();
     setLoading(true);
     if (editMode && selectedUser) {
-      await fetch(`/api/users/${selectedUser.id}`, {
+      await fetch(getApiUrl(`/users/${selectedUser.id}`), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
     } else {
-      await fetch(`/api/users`, {
+      await fetch(getApiUrl('/users'), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
@@ -84,7 +85,7 @@ export default function UserManagement() {
 
   async function handleDelete(userId: string) {
     setLoading(true);
-    await fetch(`/api/users/${userId}`, { method: "DELETE" });
+    await fetch(getApiUrl(`/users/${userId}`), { method: "DELETE" });
     fetchUsers();
     setLoading(false);
   }
@@ -96,7 +97,7 @@ export default function UserManagement() {
 
   async function handleApprove(userId: string) {
     setLoading(true);
-    await fetch(`/api/users/${userId}/approve`, { method: "POST" });
+    await fetch(getApiUrl(`/users/${userId}/approve`), { method: "POST" });
     setReviewModalOpen(false);
     fetchUsers();
     setLoading(false);
@@ -104,7 +105,7 @@ export default function UserManagement() {
 
   async function handleReject(userId: string) {
     setLoading(true);
-    await fetch(`/api/users/${userId}/reject`, { method: "POST" });
+    await fetch(getApiUrl(`/users/${userId}/reject`), { method: "POST" });
     setReviewModalOpen(false);
     fetchUsers();
     setLoading(false);

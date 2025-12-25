@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getApiUrl } from "@/lib/api-url";
 
 interface OrderItem {
   id: string;
@@ -27,7 +28,7 @@ export default function OrderManagement() {
 
   async function fetchOrders() {
     setLoading(true);
-    let url = `/api/orders?search=${encodeURIComponent(search)}&status=${status}`;
+    const url = getApiUrl(`/orders?search=${encodeURIComponent(search)}&status=${status}`);
     const res = await fetch(url);
     const data = await res.json();
     setOrders(data.orders || []);
@@ -49,7 +50,7 @@ export default function OrderManagement() {
 
   async function handleDelete(orderId: string) {
     setLoading(true);
-    await fetch(`/api/orders/${orderId}`, { method: "DELETE" });
+    await fetch(getApiUrl(`/orders/${orderId}`), { method: "DELETE" });
     setModalOpen(false);
     fetchOrders();
     setLoading(false);
@@ -59,7 +60,7 @@ export default function OrderManagement() {
     e.preventDefault();
     if (!selectedOrder) return;
     setLoading(true);
-    await fetch(`/api/orders/${selectedOrder.id}/status`, {
+    await fetch(getApiUrl(`/orders/${selectedOrder.id}/status`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: editStatus }),

@@ -25,7 +25,7 @@ export interface PaginatedResponse<T> {
 }
 
 // API Configuration
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api/v1';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
 const API_TIMEOUT = parseInt(process.env.NEXT_PUBLIC_API_TIMEOUT || '10000');
 
 // Token management
@@ -168,14 +168,14 @@ class ApiClient {
   async refreshToken(): Promise<string> {
     // Try to get refresh token from cookie first, then localStorage
     let refreshToken = this.getRefreshToken();
-    
+
     // If not in localStorage, try to get from cookie via API
     if (!refreshToken) {
       // The refresh token should be in HTTP-only cookie, so we don't need to send it
       // The backend will read it from cookies
     }
 
-    const response = await axios.post(`${API_BASE_URL}/auth/refresh`, 
+    const response = await axios.post(`${API_BASE_URL}/auth/refresh`,
       refreshToken ? { refreshToken } : {}, // Only send if available
       {
         withCredentials: true, // Include cookies
@@ -184,16 +184,16 @@ class ApiClient {
 
     // Backend returns: { success, message, data: { accessToken } }
     const { accessToken } = response.data.data || {};
-    
+
     if (!accessToken) {
       throw new Error('Failed to refresh token');
     }
-    
+
     // Update access token (refresh token stays in HTTP-only cookie)
     if (typeof window !== 'undefined') {
       localStorage.setItem(TOKEN_KEY, accessToken);
     }
-    
+
     return accessToken;
   }
 
@@ -205,7 +205,7 @@ class ApiClient {
 
   async post<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<ApiResponse<T>> {
     // If data is FormData, don't set Content-Type - let axios set it with boundary
-    const finalConfig = data instanceof FormData 
+    const finalConfig = data instanceof FormData
       ? { ...config, headers: { ...config?.headers } } // Remove Content-Type if present
       : config;
     const response = await this.client.post<ApiResponse<T>>(url, data, finalConfig);

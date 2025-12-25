@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getApiUrl } from "@/lib/api-url";
 
 interface InventoryItem {
   id: string;
@@ -36,7 +37,7 @@ export default function InventoryManagement() {
 
   async function fetchInventory() {
     setLoading(true);
-    let url = `/api/inventory?search=${encodeURIComponent(search)}&filter=${filter}`;
+    const url = getApiUrl(`/inventory?search=${encodeURIComponent(search)}&filter=${filter}`);
     const res = await fetch(url);
     const data = await res.json();
     setItems(data.inventory || []);
@@ -65,13 +66,13 @@ export default function InventoryManagement() {
     e.preventDefault();
     setLoading(true);
     if (editMode) {
-      await fetch(`/api/inventory/${form.productId}`, {
+      await fetch(getApiUrl(`/inventory/${form.productId}`), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
     } else {
-      await fetch(`/api/inventory`, {
+      await fetch(getApiUrl('/inventory'), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
@@ -85,7 +86,7 @@ export default function InventoryManagement() {
   async function handleDelete() {
     if (!deleteId) return;
     setLoading(true);
-    await fetch(`/api/inventory/${deleteId}`, { method: "DELETE" });
+    await fetch(getApiUrl(`/inventory/${deleteId}`), { method: "DELETE" });
     setDeleteId(null);
     fetchInventory();
     setLoading(false);
