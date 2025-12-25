@@ -45,8 +45,8 @@ export function usePrices() {
     };
 
     return apiPrices.map((price) => {
-      const metalName = price.metalType.charAt(0).toUpperCase() + 
-                       price.metalType.slice(1).toLowerCase();
+      const metalName = price.metalType.charAt(0).toUpperCase() +
+        price.metalType.slice(1).toLowerCase();
       const metalKey = price.metalType.toLowerCase();
 
       return {
@@ -72,8 +72,9 @@ export function usePrices() {
     setError(null);
 
     try {
-      const response = await fetch('/api/v1/pricing/current');
-      
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
+      const response = await fetch(`${apiUrl}/pricing/current`);
+
       if (!response.ok) {
         throw new Error(`API error: ${response.statusText}`);
       }
@@ -108,11 +109,12 @@ export function usePrices() {
     setError(null);
 
     try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
       const params = new URLSearchParams();
       if (startDate) params.append('startDate', startDate.toISOString());
       if (endDate) params.append('endDate', endDate.toISOString());
 
-      const url = `/api/v1/pricing/${metalType}/history${params.toString() ? '?' + params.toString() : ''}`;
+      const url = `${apiUrl}/pricing/${metalType}/history${params.toString() ? '?' + params.toString() : ''}`;
       const response = await fetch(url);
 
       if (!response.ok) {
@@ -144,7 +146,8 @@ export function usePrices() {
     setError(null);
 
     try {
-      const response = await fetch(`/api/v1/pricing/${metalType}`);
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
+      const response = await fetch(`${apiUrl}/pricing/${metalType}`);
 
       if (!response.ok) {
         throw new Error(`API error: ${response.statusText}`);

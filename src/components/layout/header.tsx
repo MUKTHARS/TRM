@@ -4,12 +4,12 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { 
-  Search, 
-  ShoppingCart, 
-  User, 
-  Menu, 
-  X, 
+import {
+  Search,
+  ShoppingCart,
+  User,
+  Menu,
+  X,
   ChevronDown,
   LogOut,
   Package,
@@ -34,7 +34,8 @@ function LivePriceDisplay() {
     // Fetch prices from API
     const fetchPrices = async () => {
       try {
-        const response = await fetch('/api/v1/pricing/current');
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
+        const response = await fetch(`${apiUrl}/pricing/current`);
         if (response.ok) {
           const result = await response.json();
           if (result.success && result.data?.prices) {
@@ -65,7 +66,7 @@ function LivePriceDisplay() {
 
     updateTime();
     const timeInterval = setInterval(updateTime, 1000);
-    
+
     return () => {
       clearInterval(priceInterval);
       clearInterval(timeInterval);
@@ -126,7 +127,7 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState('');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
-  
+
   const router = useRouter();
   const { user, isAuthenticated, logout } = useAuthStore();
   const { itemCount } = useCartStore();
@@ -174,14 +175,14 @@ export function Header() {
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center group">
-             <Image
-               src={logoImage}
-               alt="BRM Metals London"
-               width={120}
-               height={120}
-               className="h-32 w-32 object-contain group-hover:scale-105 transition-transform duration-300"
-               priority
-             />
+              <Image
+                src={logoImage}
+                alt="BRM Metals London"
+                width={120}
+                height={120}
+                className="h-32 w-32 object-contain group-hover:scale-105 transition-transform duration-300"
+                priority
+              />
             </Link>
           </div>
 
@@ -196,7 +197,7 @@ export function Header() {
                   <span className="text-sm tracking-wide">{item.name}</span>
                   {item.children && <ChevronDown className="w-4 h-4 text-emerald-600 group-hover:text-emerald-700 transition-colors" />}
                 </Link>
-                
+
                 {item.children && (
                   <div className="absolute top-full left-0 mt-1 w-56 bg-white/95 rounded-xl shadow-xl border border-emerald-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 backdrop-blur-sm">
                     <div className="py-2">
@@ -225,8 +226,8 @@ export function Header() {
               </button>
             )}
             {/* Cart */}
-            <Link 
-              href="/cart" 
+            <Link
+              href="/cart"
               className="relative p-2 text-emerald-800 hover:text-emerald-700 transition-colors group"
             >
               <div className="relative">
@@ -263,7 +264,7 @@ export function Header() {
                         </p>
                         <p className="text-xs text-emerald-600">{user?.email}</p>
                       </div>
-                      
+
                       <Link
                         href="/account/profile"
                         className="flex items-center space-x-2 px-4 py-2 text-sm text-emerald-800 hover:bg-emerald-50 transition-colors"
@@ -272,7 +273,7 @@ export function Header() {
                         <User className="w-4 h-4" />
                         <span>Profile</span>
                       </Link>
-                      
+
                       <Link
                         href="/account/orders"
                         className="flex items-center space-x-2 px-4 py-2 text-sm text-emerald-800 hover:bg-emerald-50 transition-colors"
@@ -281,7 +282,7 @@ export function Header() {
                         <Package className="w-4 h-4" />
                         <span>Orders</span>
                       </Link>
-                      
+
                       <div className="border-t border-emerald-100 mt-2 pt-2">
                         <button
                           onClick={handleLogout}
