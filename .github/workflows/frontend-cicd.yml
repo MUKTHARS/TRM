@@ -71,8 +71,9 @@ jobs:
           username: ${{ secrets.AWS_EC2_USER }}
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           script: |
-            sudo rm -rf ~/brm_metal_frontend || true
-            mkdir -p ~/brm_metal_frontend
+            sudo rm -rf /home/ubuntu/brm_metal_frontend || true
+            sudo mkdir -p /home/ubuntu/brm_metal_frontend
+            sudo chown -R ubuntu:ubuntu /home/ubuntu/brm_metal_frontend
 
       # Copy build, package.json, public, ecosystem config and .env to EC2
       - name: Copy files to EC2 via SSH
@@ -82,7 +83,7 @@ jobs:
           username: ${{ secrets.AWS_EC2_USER }}
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           source: ".next,package.json,package-lock.json,public,.env,next.config.js,ecosystem.config.js"
-          target: "~/brm_metal_frontend"
+          target: "/home/ubuntu/brm_metal_frontend"
 
       # Install dependencies and restart frontend service with PM2
       - name: Deploy and restart frontend service on EC2
@@ -92,7 +93,7 @@ jobs:
           username: ${{ secrets.AWS_EC2_USER }}
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           script: |
-            cd ~/brm_metal_frontend
+            cd /home/ubuntu/brm_metal_frontend
             
             # Install production dependencies only
             npm ci --omit=dev
