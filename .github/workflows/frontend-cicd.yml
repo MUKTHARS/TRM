@@ -10,21 +10,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1️⃣ Checkout
+      # --------------------------------------------------
+      # 1. Checkout source code
+      # --------------------------------------------------
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2️⃣ Setup Node
+      # --------------------------------------------------
+      # 2. Setup Node.js
+      # --------------------------------------------------
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "18"
 
-      # 3️⃣ Select ENV
+      # --------------------------------------------------
+      # 3. Select ENV file BEFORE build
+      # --------------------------------------------------
       - name: Select environment
         run: |
           BRANCH="${GITHUB_REF#refs/heads/}"
-          echo "Deploying: $BRANCH"
+          echo "Deploying branch: $BRANCH"
 
           if [ "$BRANCH" = "dev" ]; then
             cp .env.dev .env
@@ -32,18 +38,24 @@ jobs:
             cp .env.production .env
           fi
 
-          echo "API URL:"
+          echo "Using API URL:"
           grep NEXT_PUBLIC_API_URL .env
 
-      # 4️⃣ Install deps (CI-safe)
+      # --------------------------------------------------
+      # 4. Install dependencies (CI SAFE)
+      # --------------------------------------------------
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      # 5️⃣ Build
+      # --------------------------------------------------
+      # 5. Build Next.js
+      # --------------------------------------------------
       - name: Build frontend
         run: npm run build
 
-      # 6️⃣ Cleanup directory (ubuntu + sudo)
+      # --------------------------------------------------
+      # 6. Cleanup EC2 directory (ubuntu + sudo)
+      # --------------------------------------------------
       - name: Cleanup EC2 directory
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -55,24 +67,21 @@ jobs:
             sudo mkdir -p /home/ubuntu/brm_metal_frontend
             sudo chown -R ubuntu:ubuntu /home/ubuntu/brm_metal_frontend
 
-      # 7️⃣ Copy files (ubuntu user)
+      # --------------------------------------------------
+      # 7. Copy build files to EC2 (FIXED SCP)
+      # --------------------------------------------------
       - name: Copy files to EC2
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
           username: ubuntu
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
-          source: |
-            .next
-            public
-            package.json
-            package-lock.json
-            next.config.js
-            ecosystem.config.js
-            .env
-          target: /home/ubuntu/brm_metal_frontend
+          source: ".next,public,package.json,package-lock.json,next.config.js,ecosystem.config.js,.env"
+          target: "/home/ubuntu/brm_metal_frontend"
 
-      # 8️⃣ Start frontend (PM2)
+      # --------------------------------------------------
+      # 8. Install prod deps & start PM2
+      # --------------------------------------------------
       - name: Start frontend with PM2
         uses: appleboy/ssh-action@v1.0.3
         with:
