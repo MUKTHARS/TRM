@@ -47,25 +47,25 @@ jobs:
             mkdir -p ~/brm_metal_frontend
 
       # Copy build, package.json, public, and .env to EC2 (exclude node_modules)
-       - name: Copy files to EC2 via SSH
-         uses: appleboy/scp-action@v0.1.7
-         with:
-           host: ${{ secrets.AWS_EC2_HOST }}
-           username: ${{ secrets.AWS_EC2_USER }}
-           key: ${{ secrets.AWS_EC2_SSH_KEY }}
-           source: ".next,package.json,package-lock.json,public,.env,next.config.js"
-           target: "~/brm_metal_frontend"
+      - name: Copy files to EC2 via SSH
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.AWS_EC2_HOST }}
+          username: ${{ secrets.AWS_EC2_USER }}
+          key: ${{ secrets.AWS_EC2_SSH_KEY }}
+          source: ".next,package.json,package-lock.json,public,.env,next.config.js"
+          target: "~/brm_metal_frontend"
 
-       # Restart frontend service with PM2 (ensure PM2 is installed on EC2)
-       - name: Restart frontend service on EC2
-         uses: appleboy/ssh-action@v1.0.3
-         with:
-           host: ${{ secrets.AWS_EC2_HOST }}
-           username: ${{ secrets.AWS_EC2_USER }}
-           key: ${{ secrets.AWS_EC2_SSH_KEY }}
-           script: |
-             cd ~/brm_metal_frontend
-             npm ci
-             npm run build
-             pm2 reload brm-frontend || pm2 start npm --name brm-frontend -- start
-             pm2 logs brm-frontend --lines=30
+      # Restart frontend service with PM2 (ensure PM2 is installed on EC2)
+      - name: Restart frontend service on EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.AWS_EC2_HOST }}
+          username: ${{ secrets.AWS_EC2_USER }}
+          key: ${{ secrets.AWS_EC2_SSH_KEY }}
+          script: |
+            cd ~/brm_metal_frontend
+            npm ci
+            npm run build
+            pm2 reload brm-frontend || pm2 start npm --name brm-frontend -- start
+            pm2 logs brm-frontend --lines=30
