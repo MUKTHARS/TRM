@@ -10,34 +10,56 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      # --------------------------------------------------
+      # 1. Checkout source code
+      # --------------------------------------------------
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      # --------------------------------------------------
+      # 2. Setup Node.js (MATCH LOCAL VERSION)
+      # --------------------------------------------------
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "18"
+          cache: "npm"
 
-      # ENV selection BEFORE build
-      - name: Select ENV
+      # --------------------------------------------------
+      # 3. Select ENV file BEFORE build (CRITICAL)
+      # --------------------------------------------------
+      - name: Select environment file
         run: |
           BRANCH="${GITHUB_REF#refs/heads/}"
+          echo "Deploying branch: $BRANCH"
+
           if [ "$BRANCH" = "dev" ]; then
             cp .env.dev .env
-          else
+          elif [ "$BRANCH" = "main" ] || [ "$BRANCH" = "production" ]; then
             cp .env.production .env
+          else
+            cp .env.dev .env
           fi
-          echo "API URL:"
+
+          echo "Using API URL:"
           grep NEXT_PUBLIC_API_URL .env
 
-      - name: Install deps (CI safe)
+      # --------------------------------------------------
+      # 4. Install dependencies (STRICT & SAFE)
+      # --------------------------------------------------
+      - name: Install dependencies
         run: npm ci
 
-      - name: Build
+      # --------------------------------------------------
+      # 5. Build Next.js (ENV baked here)
+      # --------------------------------------------------
+      - name: Build frontend
         run: npm run build
 
-      # CLEAN AS ROOT
-      - name: Cleanup server directory
+      # --------------------------------------------------
+      # 6. CLEAN SERVER DIRECTORY (AS ROOT)
+      # --------------------------------------------------
+      - name: Cleanup EC2 directory (root)
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
@@ -48,18 +70,29 @@ jobs:
             mkdir -p /home/ubuntu/brm_metal_frontend
             chown -R ubuntu:ubuntu /home/ubuntu
 
-      # COPY AS ROOT
-      - name: Upload build
+      # --------------------------------------------------
+      # 7. COPY BUILD TO EC2 (AS ROOT)
+      # --------------------------------------------------
+      - name: Copy files to EC2
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
           username: root
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
-          source: ".next,public,package.json,package-lock.json,next.config.js,ecosystem.config.js,.env"
-          target: "/home/ubuntu/brm_metal_frontend"
+          source: |
+            .next
+            public
+            package.json
+            package-lock.json
+            next.config.js
+            ecosystem.config.js
+            .env
+          target: /home/ubuntu/brm_metal_frontend
 
-      # FIX PERMISSIONS
-      - name: Fix ownership
+      # --------------------------------------------------
+      # 8. FIX OWNERSHIP (SECURITY)
+      # --------------------------------------------------
+      - name: Fix permissions
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
@@ -68,8 +101,10 @@ jobs:
           script: |
             chown -R ubuntu:ubuntu /home/ubuntu/brm_metal_frontend
 
-      # RUN AS UBUNTU
-      - name: Start frontend
+      # --------------------------------------------------
+      # 9. INSTALL PROD DEPS & START PM2 (AS UBUNTU)
+      # --------------------------------------------------
+      - name: Start frontend with PM2
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AWS_EC2_HOST }}
@@ -77,8 +112,11 @@ jobs:
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           script: |
             cd /home/ubuntu/brm_metal_frontend
+
             npm ci --omit=dev
+
             pm2 delete brm-frontend || true
             pm2 start ecosystem.config.js
             pm2 save
+
             pm2 status
