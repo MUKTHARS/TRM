@@ -49,6 +49,13 @@ pm2 start ecosystem.config.js
 echo -e "${YELLOW}Saving PM2 configuration...${NC}"
 pm2 save
 
+# Reload nginx configuration (if nginx.conf was updated)
+if [ -f "nginx.conf" ]; then
+    echo -e "${YELLOW}Reloading Nginx configuration...${NC}"
+    sudo cp nginx.conf /etc/nginx/sites-available/brm-frontend
+    sudo nginx -t && sudo systemctl reload nginx
+fi
+
 # Display status
 echo -e "${GREEN}========================================${NC}"
 echo -e "${GREEN}  Deployment Complete!${NC}"
