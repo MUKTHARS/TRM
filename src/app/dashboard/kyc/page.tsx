@@ -4,9 +4,9 @@ import React, { useState, useEffect } from 'react';
 import { useAuthStore } from '@/store/auth';
 import { apiClient } from '@/lib/api';
 import { toast } from 'react-hot-toast';
-import { 
-  Search, Filter, CheckCircle, XCircle, Clock, Eye, 
-  FileText, User, AlertCircle 
+import {
+  Search, Filter, CheckCircle, XCircle, Clock, Eye,
+  FileText, User, AlertCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import DashboardLayout from '@/components/layout/DashboardLayout';
@@ -53,7 +53,7 @@ const DOCUMENT_STATUS_COLORS = {
 export default function AdminKYCPage() {
   useAuthGuard([UserRole.ADMIN, UserRole.MANAGER]);
   const { user } = useAuthStore();
-  
+
   const [users, setUsers] = useState<KYCUser[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedUser, setSelectedUser] = useState<KYCUser | null>(null);

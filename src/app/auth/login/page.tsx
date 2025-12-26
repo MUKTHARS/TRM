@@ -10,6 +10,7 @@ import { Eye, EyeOff, Mail, Lock, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuthStore } from '@/store/auth';
 import { toast } from 'react-hot-toast';
+import { UserRole } from '@/types';
 
 const loginSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
@@ -39,8 +40,32 @@ export default function LoginPage() {
     try {
       clearError();
       await login(data.email, data.password, data.rememberMe);
-      toast.success('Welcome back!');
-      router.push('/account/profile');
+
+      // Get user from store after successful login
+      const { user } = useAuthStore.getState();
+
+      // Determine redirect based on user role
+      let redirectPath = '/account/dashboard'; // Default for customers
+
+      if (user?.roles) {
+        if (user.roles.includes(UserRole.ADMIN) || user.roles.includes(UserRole.MANAGER)) {
+          redirectPath = '/dashboard'; // Admin/Manager dashboard
+        } else if (user.roles.includes(UserRole.STAFF)) {
+          redirectPath = '/dashboard'; // Staff dashboard
+        } else if (user.roles.includes(UserRole.CUSTOMER)) {
+          redirectPath = '/account/dashboard'; // Customer dashboard
+        }
+      }
+
+      // Show personalized welcome message
+      const firstName = user?.firstName || 'User';
+      const rolePrefix = user?.roles?.includes(UserRole.ADMIN) ? 'Admin ' :
+        user?.roles?.includes(UserRole.MANAGER) ? 'Manager ' :
+          user?.roles?.includes(UserRole.STAFF) ? '' : '';
+      toast.success(`Welcome back, ${rolePrefix}${firstName}!`);
+
+      // Redirect to appropriate dashboard
+      router.push(redirectPath);
     } catch (error: any) {
       // Check if email verification is required
       if (error.response?.data?.code === 'EMAIL_NOT_VERIFIED') {
