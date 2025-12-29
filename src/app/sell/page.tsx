@@ -272,15 +272,15 @@ export default function SellEstimate() {
     return (
         <MainLayout>
             {/* Banner Hero Section with Text on Left */}
-            <section 
-              className="relative w-full bg-cover bg-center py-20 md:py-32 bg-gradient-to-r from-emerald-900 to-emerald-700"
-              style={{
-                backgroundImage: 'url(/images/sell-gold-banner.jpg)',
-                backgroundAttachment: 'fixed'
-              }}
+            <section
+                className="relative w-full bg-cover bg-center py-20 md:py-32"
+                style={{
+                    backgroundImage: 'url(/Sell gold 4.jpg)',
+                    backgroundAttachment: 'fixed'
+                }}
             >
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-black/40"></div>
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-black/40"></div>
 
                 {/* Content */}
                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -324,8 +324,44 @@ export default function SellEstimate() {
                         A professional, transparent service with market-leading payouts. We are one of the few gold buyers who can genuinely guarantee your price, whether you're selling a single item or a larger quantity.
                     </p>
 
+                    {/* Three Value Proposition Boxes */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                        {/* No Risk */}
+                        <div className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 text-center">
+                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                                No Risk
+                            </h3>
+                            <p className="text-emerald-700">
+                                Don't risk the gold price moving and guarantee your price today!
+                            </p>
+                        </div>
+
+                        {/* 100% Satisfaction */}
+                        <div className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 text-center">
+                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                                100% Satisfaction
+                            </h3>
+                            <p className="text-emerald-700">
+                                Or your items back for free. No commitment to sell.
+                            </p>
+                        </div>
+
+                        {/* Best Prices */}
+                        <div className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 text-center">
+                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                                Best Prices
+                            </h3>
+                            <p className="text-emerald-700">
+                                1st Time You don't have to negotiate or haggle!
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* How Would You Like to Sell Section */}
+                    <h3 className="text-2xl font-bold text-emerald-900 mb-8">How Would You Like to Sell?</h3>
+
                     {/* Two Tile Section */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         {/* Online Tile */}
                         <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
                             <h3 className="text-xl font-bold text-emerald-900 mb-4">
@@ -372,6 +408,185 @@ export default function SellEstimate() {
                 </div>
             </section>
 
+            {/* Product Catalog Section */}
+            <section className="py-16 bg-white">
+                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
+                        Our Services
+                    </h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {/* Scrap Gold Card */}
+                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
+                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                                Sell Scrap Gold
+                            </h3>
+                            <p className="text-emerald-700 mb-6">
+                                Sell your gold - top prices paid.
+                            </p>
+                            <Button
+                                variant="outline"
+                                style={{
+                                    borderColor: '#d4af37',
+                                    color: '#1a472a'
+                                }}
+                                className="w-full"
+                            >
+                                Learn More
+                                <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                        </div>
+
+                        {/* Gold Pack Card */}
+                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
+                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                                Order Gold Pack
+                            </h3>
+                            <p className="text-emerald-700 mb-6">
+                                Order a gold pack online
+                            </p>
+                            <Button
+                                variant="outline"
+                                style={{
+                                    borderColor: '#d4af37',
+                                    color: '#1a472a'
+                                }}
+                                className="w-full"
+                            >
+                                Learn More
+                                <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                        </div>
+
+                        {/* Jewellery Card */}
+                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
+                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                                Sell Jewellery
+                            </h3>
+                            <p className="text-emerald-700 mb-6">
+                                Sell unwanted jewellery for cash.
+                            </p>
+                            <Button
+                                variant="outline"
+                                style={{
+                                    borderColor: '#d4af37',
+                                    color: '#1a472a'
+                                }}
+                                className="w-full"
+                            >
+                                Learn More
+                                <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                        </div>
+
+                        {/* Gold Coins Card */}
+                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
+                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                                Sell Gold Coins
+                            </h3>
+                            <p className="text-emerald-700 mb-6">
+                                Sell gold coins for cash.
+                            </p>
+                            <Button
+                                variant="outline"
+                                style={{
+                                    borderColor: '#d4af37',
+                                    color: '#1a472a'
+                                }}
+                                className="w-full"
+                            >
+                                Learn More
+                                <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                        </div>
+
+                        {/* Gold Bars Card */}
+                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
+                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                                Sell Gold Bars
+                            </h3>
+                            <p className="text-emerald-700 mb-6">
+                                Sell your gold bars for cash.
+                            </p>
+                            <Button
+                                variant="outline"
+                                style={{
+                                    borderColor: '#d4af37',
+                                    color: '#1a472a'
+                                }}
+                                className="w-full"
+                            >
+                                Learn More
+                                <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                        </div>
+
+                        {/* Watches Card */}
+                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
+                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                                Sell Watches
+                            </h3>
+                            <p className="text-emerald-700 mb-6">
+                                Sell gold watches for cash.
+                            </p>
+                            <Button
+                                variant="outline"
+                                style={{
+                                    borderColor: '#d4af37',
+                                    color: '#1a472a'
+                                }}
+                                className="w-full"
+                            >
+                                Learn More
+                                <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                        </div>
+
+                        {/* Dental Gold Card */}
+                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
+                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                                Sell Dental Gold
+                            </h3>
+                            <p className="text-emerald-700 mb-6">
+                                Sell dental gold - fast payment.
+                            </p>
+                            <Button
+                                variant="outline"
+                                style={{
+                                    borderColor: '#d4af37',
+                                    color: '#1a472a'
+                                }}
+                                className="w-full"
+                            >
+                                Learn More
+                                <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                        </div>
+
+                        {/* Compare Us Card */}
+                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
+                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                                Compare Us
+                            </h3>
+                            <p className="text-emerald-700 mb-6">
+                                Compare us with other buyers.
+                            </p>
+                            <Button
+                                variant="outline"
+                                style={{
+                                    borderColor: '#d4af37',
+                                    color: '#1a472a'
+                                }}
+                                className="w-full"
+                            >
+                                Learn More
+                                <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* Product Catalog / Calculator Form */}
             <section className="py-16 bg-gradient-to-b from-white to-emerald-50">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -387,8 +602,8 @@ export default function SellEstimate() {
                                 type="button"
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`px-6 py-4 font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer active:scale-95 ${activeTab === tab.id
-                                        ? 'text-amber-600 border-b-4 border-amber-600 bg-amber-50'
-                                        : 'text-emerald-700 hover:text-emerald-900 hover:bg-emerald-50'
+                                    ? 'text-amber-600 border-b-4 border-amber-600 bg-amber-50'
+                                    : 'text-emerald-700 hover:text-emerald-900 hover:bg-emerald-50'
                                     }`}
                             >
                                 {tab.name}
@@ -544,10 +759,137 @@ export default function SellEstimate() {
                 </div>
             </section>
 
-            {/* Live Prices Section */}
+            {/* Today's Live Price Section */}
             <section className="py-16 bg-white">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <PriceDashboard />
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
+                        Today's Gold Prices
+                    </h2>
+
+                    {/* Gold Jewelry Prices */}
+                    <div className="mb-12">
+                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Gold Prices</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
+                                <p className="text-emerald-900 font-semibold mb-2">Gold 9ct</p>
+                                <p className="text-2xl font-bold text-amber-600">£32.75/g</p>
+                            </div>
+                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
+                                <p className="text-emerald-900 font-semibold mb-2">Gold 10ct</p>
+                                <p className="text-2xl font-bold text-amber-600">£36.42/g</p>
+                            </div>
+                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
+                                <p className="text-emerald-900 font-semibold mb-2">Gold 12ct</p>
+                                <p className="text-2xl font-bold text-amber-600">£43.67/g</p>
+                            </div>
+                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
+                                <p className="text-emerald-900 font-semibold mb-2">Gold 14ct</p>
+                                <p className="text-2xl font-bold text-amber-600">£51.09/g</p>
+                            </div>
+                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
+                                <p className="text-emerald-900 font-semibold mb-2">Gold 15ct</p>
+                                <p className="text-2xl font-bold text-amber-600">£54.59/g</p>
+                            </div>
+                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
+                                <p className="text-emerald-900 font-semibold mb-2">Gold 18ct</p>
+                                <p className="text-2xl font-bold text-amber-600">£65.50/g</p>
+                            </div>
+                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
+                                <p className="text-emerald-900 font-semibold mb-2">Gold 21ct</p>
+                                <p className="text-2xl font-bold text-amber-600">£76.42/g</p>
+                            </div>
+                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
+                                <p className="text-emerald-900 font-semibold mb-2">Gold 22ct</p>
+                                <p className="text-2xl font-bold text-amber-600">£80.00/g</p>
+                            </div>
+                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
+                                <p className="text-emerald-900 font-semibold mb-2">Gold 24ct</p>
+                                <p className="text-2xl font-bold text-amber-600">£87.34/g</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Gold Coin Prices */}
+                    <div className="mb-12">
+                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Gold Coin Prices</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
+                                <p className="text-emerald-900 font-semibold mb-2">Gold Sovereign - Mixed Years</p>
+                                <p className="text-2xl font-bold text-amber-600">£737.22</p>
+                            </div>
+                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
+                                <p className="text-emerald-900 font-semibold mb-2">Gold Half Sovereign</p>
+                                <p className="text-2xl font-bold text-amber-600">£364.81</p>
+                            </div>
+                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
+                                <p className="text-emerald-900 font-semibold mb-2">1 Oz Gold Krugerrand (Random Year)</p>
+                                <p className="text-2xl font-bold text-amber-600">£3,102.26</p>
+                            </div>
+                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
+                                <p className="text-emerald-900 font-semibold mb-2">1/2 Oz Gold Krugerrand (Mixed Years)</p>
+                                <p className="text-2xl font-bold text-amber-600">£1,550.67</p>
+                            </div>
+                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
+                                <p className="text-emerald-900 font-semibold mb-2">1 Oz Gold Britannia</p>
+                                <p className="text-2xl font-bold text-amber-600">£3,136.61</p>
+                            </div>
+                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
+                                <p className="text-emerald-900 font-semibold mb-2">1 Oz Gold Britannia - Pre 2012</p>
+                                <p className="text-2xl font-bold text-amber-600">£3,102.26</p>
+                            </div>
+                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
+                                <p className="text-emerald-900 font-semibold mb-2">1/2 Oz Gold Britannia - 24ct version</p>
+                                <p className="text-2xl font-bold text-amber-600">£1,552.14</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Gold Bar Prices */}
+                    <div className="mb-12">
+                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Gold Bar Prices</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                                <p className="text-emerald-900 font-semibold mb-2">1g Gold Bar</p>
+                                <p className="text-2xl font-bold text-amber-600">£99.82</p>
+                            </div>
+                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                                <p className="text-emerald-900 font-semibold mb-2">5g Gold Bar</p>
+                                <p className="text-2xl font-bold text-amber-600">£499.08</p>
+                            </div>
+                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                                <p className="text-emerald-900 font-semibold mb-2">10g Gold Bar</p>
+                                <p className="text-2xl font-bold text-amber-600">£998.16</p>
+                            </div>
+                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                                <p className="text-emerald-900 font-semibold mb-2">20g Gold Bar</p>
+                                <p className="text-2xl font-bold text-amber-600">£1,996.32</p>
+                            </div>
+                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                                <p className="text-emerald-900 font-semibold mb-2">50g Gold Bar</p>
+                                <p className="text-2xl font-bold text-amber-600">£4,990.79</p>
+                            </div>
+                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                                <p className="text-emerald-900 font-semibold mb-2">100g Gold Bar</p>
+                                <p className="text-2xl font-bold text-amber-600">£9,981.58</p>
+                            </div>
+                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                                <p className="text-emerald-900 font-semibold mb-2">250g Gold Bar</p>
+                                <p className="text-2xl font-bold text-amber-600">£24,953.95</p>
+                            </div>
+                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                                <p className="text-emerald-900 font-semibold mb-2">500g Gold Bar</p>
+                                <p className="text-2xl font-bold text-amber-600">£49,907.90</p>
+                            </div>
+                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                                <p className="text-emerald-900 font-semibold mb-2">1000g Gold Bar</p>
+                                <p className="text-2xl font-bold text-amber-600">£99,815.80</p>
+                            </div>
+                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                                <p className="text-emerald-900 font-semibold mb-2">1 Oz Gold Bar</p>
+                                <p className="text-2xl font-bold text-amber-600">£3,104.27</p>
+                            </div>
+                        </div>
+                    </div>
 
                     {/* Price Note */}
                     <div className="mt-12 text-center">

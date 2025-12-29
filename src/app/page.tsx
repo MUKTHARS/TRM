@@ -31,7 +31,7 @@ import goldCoin4 from '@/assets/goldcoinsandbars/106.png';
 import goldCoin5 from '@/assets/goldcoinsandbars/108.png';
 import goldCoin6 from '@/assets/goldcoinsandbars/170.png';
 import goldCoin7 from '@/assets/goldcoinsandbars/40.png';
-import bannerImage from '@/assets/BRM Metals Home Page Banner.png';
+import bannerImage from '@/assets/images/BRM H1.png';
 import popularImg1Front from '@/assets/PopularGoldCoinsandBarsSection/best-value-1-oz-gold-krugerrand-1.jpg';
 import popularImg1Back from '@/assets/PopularGoldCoinsandBarsSection/best-value-1-oz-gold-krugerrand-2.jpg';
 import popularImg2Front from '@/assets/PopularGoldCoinsandBarsSection/the-memorial-sovereign-2022-gold-coin-1.jpg';
@@ -109,7 +109,7 @@ export default function HomePage() {
             <>
                 {/* Hero Section */}
                 <section
-                    className="relative text-white overflow-hidden min-h-[60vh] flex items-center justify-center"
+                    className="relative text-white overflow-hidden h-[70vh] flex items-center justify-center"
                     style={{
                         backgroundImage: `url(${bannerImage.src})`,
                         backgroundSize: 'cover',
@@ -166,11 +166,10 @@ export default function HomePage() {
                                     <Button
                                         size="xl"
                                         style={{
-                                            borderColor: 'white',
-                                            color: 'white',
-                                            backgroundColor: 'transparent'
+                                            backgroundColor: '#d4af37',
+                                            color: '#1a472a'
                                         }}
-                                        className="hover:bg-white/20 backdrop-blur-sm hover:border-white/50 transition-all duration-300"
+                                        className="group shadow-2xl hover:bg-amber-500 transform hover:scale-105 transition-all duration-300"
                                         asChild
                                     >
                                         <Link href="/products">
@@ -199,6 +198,90 @@ export default function HomePage() {
                             </div>
 
 
+                        {/* Right - Sell & Buy Gold Cards */}
+                            <div className={`hidden lg:flex flex-col gap-6 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
+                                {/* Sell Gold Card */}
+                                <Link href="/sell" className="group relative bg-gradient-to-br from-amber-400/20 to-amber-500/10 rounded-2xl shadow-xl border border-amber-400/40 hover:border-amber-300 hover:shadow-2xl transition-all duration-300 backdrop-blur-sm overflow-hidden">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-amber-300/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    <div className="p-6 relative z-10 space-y-3">
+                                        {/* <div className="inline-flex items-center space-x-2 bg-white/20 px-3 py-1 rounded-full">
+                                            <div className="w-2 h-2 bg-amber-300 rounded-full animate-pulse"></div>
+                                            <span className="text-xs font-semibold text-amber-100">SELL GOLD</span>
+                                        </div> */}
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-white mb-3">Sell Gold</h3>
+                                            <div className="space-y-2">
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-amber-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Sell Gold Coins Bars & Scrap</p>
+                                                </div>
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-amber-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Unbeatable, top prices right from the start!</p>
+                                                </div>
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-amber-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Get instant cash in your account!</p>
+                                                </div>
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-amber-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Prices guaranteed for a full 7 days</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="inline-flex items-center text-amber-100 font-semibold text-sm group-hover:translate-x-1 transition-transform pt-2">
+                                            <span>Start Selling</span>
+                                            <ArrowRight className="ml-2 w-4 h-4" />
+                                        </div>
+                                    </div>
+                                </Link>
+
+                                {/* Buy Gold Card */}
+                                <Link href="/products" className="group relative bg-gradient-to-br from-emerald-400/20 to-emerald-500/10 rounded-2xl shadow-xl border border-emerald-400/40 hover:border-emerald-300 hover:shadow-2xl transition-all duration-300 backdrop-blur-sm overflow-hidden">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-emerald-300/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    <div className="p-6 relative z-10 space-y-3">
+                                        {/* <div className="inline-flex items-center space-x-2 bg-white/20 px-3 py-1 rounded-full">
+                                            <div className="w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></div>
+                                            <span className="text-xs font-semibold text-emerald-100">BUY GOLD</span>
+                                        </div> */}
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-white mb-3">Buy Gold Coins & Bars</h3>
+                                            <div className="space-y-2">
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-emerald-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Real-Time Gold Prices</p>
+                                                </div>
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-emerald-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Buy your gold with Confidence</p>
+                                                </div>
+                                                <div className="flex items-start space-x-2">
+                                                    <div className="w-4 h-4 rounded-full bg-emerald-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                        <span className="text-white text-xs font-bold">✓</span>
+                                                    </div>
+                                                    <p className="text-sm text-white/90">Discreet and Secure Gold Delivery</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="inline-flex items-center text-emerald-100 font-semibold text-sm group-hover:translate-x-1 transition-transform pt-2">
+                                            <span>Start Buying</span>
+                                            <ArrowRight className="ml-2 w-4 h-4" />
+                                        </div>
+                                    </div>
+                                </Link>
+                            </div>
                         </div>
                     </div>
                 </section>
