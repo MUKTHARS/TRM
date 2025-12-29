@@ -271,16 +271,7 @@ export function Header() {
                         onClick={() => setUserMenuOpen(false)}
                       >
                         <User className="w-4 h-4" />
-                        <span>Profile</span>
-                      </Link>
-
-                      <Link
-                        href="/account/orders"
-                        className="flex items-center space-x-2 px-4 py-2 text-sm text-emerald-800 hover:bg-emerald-50 transition-colors"
-                        onClick={() => setUserMenuOpen(false)}
-                      >
-                        <Package className="w-4 h-4" />
-                        <span>Orders</span>
+                        <span>Dashboard</span>
                       </Link>
 
                       <div className="border-t border-emerald-100 mt-2 pt-2">

@@ -10,7 +10,7 @@ import { Eye, EyeOff, Mail, Lock, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuthStore } from '@/store/auth';
 import { toast } from 'react-hot-toast';
-import { UserRole } from '@/types';
+
 
 const loginSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
@@ -44,24 +44,25 @@ export default function LoginPage() {
       // Get user from store after successful login
       const { user } = useAuthStore.getState();
 
+      // Normalize roles to uppercase strings for consistent comparison
+      const roles = (user?.roles || []).map(r => String(r).toUpperCase());
+
       // Determine redirect based on user role
       let redirectPath = '/account/dashboard'; // Default for customers
 
-      if (user?.roles) {
-        if (user.roles.includes(UserRole.ADMIN) || user.roles.includes(UserRole.MANAGER)) {
-          redirectPath = '/dashboard'; // Admin/Manager dashboard
-        } else if (user.roles.includes(UserRole.STAFF)) {
-          redirectPath = '/dashboard'; // Staff dashboard
-        } else if (user.roles.includes(UserRole.CUSTOMER)) {
-          redirectPath = '/account/dashboard'; // Customer dashboard
-        }
+      if (roles.some(r => r === 'ADMIN' || r === 'MANAGER')) {
+        redirectPath = '/dashboard'; // Admin/Manager dashboard
+      } else if (roles.includes('STAFF')) {
+        redirectPath = '/dashboard'; // Staff dashboard
+      } else if (roles.includes('CUSTOMER')) {
+        redirectPath = '/account/dashboard'; // Customer dashboard
       }
 
       // Show personalized welcome message
       const firstName = user?.firstName || 'User';
-      const rolePrefix = user?.roles?.includes(UserRole.ADMIN) ? 'Admin ' :
-        user?.roles?.includes(UserRole.MANAGER) ? 'Manager ' :
-          user?.roles?.includes(UserRole.STAFF) ? '' : '';
+      const rolePrefix = roles.includes('ADMIN') ? 'Admin ' :
+        roles.includes('MANAGER') ? 'Manager ' :
+          roles.includes('STAFF') ? '' : '';
       toast.success(`Welcome back, ${rolePrefix}${firstName}!`);
 
       // Redirect to appropriate dashboard

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Toaster } from 'react-hot-toast';
+import { ClientProvider } from '@/components/providers/client-provider';
 
 interface ProvidersProps {
   children: React.ReactNode;
@@ -9,7 +10,7 @@ interface ProvidersProps {
 
 export function Providers({ children }: ProvidersProps) {
   return (
-    <>
+    <ClientProvider>
       {children}
       <Toaster
         position="top-right"
@@ -63,6 +64,6 @@ export function Providers({ children }: ProvidersProps) {
           right: 20,
         }}
       />
-    </>
+    </ClientProvider>
   );
 }

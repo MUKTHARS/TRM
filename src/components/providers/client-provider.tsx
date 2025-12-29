@@ -1,9 +1,10 @@
-'use client';
 
 import React, { useEffect, useState } from 'react';
 import { useCurrencyStore } from '@/store/currency';
 import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
+import { AuthProvider } from './auth-provider';
+
 
 interface ClientProviderProps {
   children: React.ReactNode;
@@ -24,5 +25,9 @@ export function ClientProvider({ children }: ClientProviderProps) {
     return <div className="min-h-screen bg-white" />;
   }
 
-  return <>{children}</>;
+  return (
+    <AuthProvider>
+      {children}
+    </AuthProvider>
+  );
 }

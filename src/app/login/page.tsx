@@ -41,7 +41,15 @@ export default function LoginPage() {
       clearError();
       await login(data.email, data.password, data.rememberMe);
       toast.success('Welcome back to Saple.AI!');
-      router.push('/account/profile');
+
+      // Determine redirect path based on role
+      // Note: The new AuthProvider will also handle redirect, but explicit push here ensures immediate action
+      const user = useAuthStore.getState().user;
+      if (user?.roles.some(role => ['ADMIN', 'MANAGER', 'STAFF'].includes(role))) {
+        router.push('/dashboard');
+      } else {
+        router.push('/account/profile');
+      }
     } catch (error) {
       // Error is handled by the store and displayed via toast
     }
