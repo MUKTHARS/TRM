@@ -8,7 +8,7 @@ interface AuthState {
   isAuthenticated: boolean;
   isLoading: boolean;
   error: string | null;
-  
+
   // Actions
   login: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
   register: (data: {
@@ -28,7 +28,7 @@ interface AuthState {
   refreshUser: () => Promise<void>;
   clearError: () => void;
   updateProfile: (data: Partial<User>) => Promise<void>;
-  
+
   // Utility methods
   hasRole: (role: UserRole) => boolean;
   hasAnyRole: (roles: UserRole[]) => boolean;
@@ -46,7 +46,7 @@ export const useAuthStore = create<AuthState>()(
 
       login: async (email: string, password: string, rememberMe = false) => {
         set({ isLoading: true, error: null });
-        
+
         try {
           const response = await apiClient.post('/auth/login', {
             email,
@@ -54,16 +54,16 @@ export const useAuthStore = create<AuthState>()(
             rememberMe,
           });
 
-          // Backend returns: { success, message, data: { user, accessToken } }
-          const { user, accessToken } = response.data?.data || {};
-          
+          // apiClient.post returns the full response object: { success, message, data: { user, accessToken } }
+          const { user, accessToken } = response.data || {};
+
           if (!user || !accessToken) {
             throw new Error('Invalid response from server');
           }
-          
+
           // Store tokens (refresh token is in HTTP-only cookie)
           apiClient.setTokens(accessToken, ''); // Refresh token handled by cookie
-          
+
           set({
             user,
             isAuthenticated: true,
@@ -82,18 +82,18 @@ export const useAuthStore = create<AuthState>()(
 
       register: async (data) => {
         set({ isLoading: true, error: null });
-        
+
         try {
           const response = await apiClient.post('/auth/register', data);
-          
-          // Backend returns: { success, message, data: { user, requiresEmailVerification } }
-          const responseData = response.data?.data || {};
+
+          // apiClient.post returns the full response: { success, message, data: { user, requiresEmailVerification } }
+          const responseData = response.data || {};
           const { user, requiresEmailVerification, accessToken } = responseData;
-          
+
           if (!user) {
             throw new Error('Invalid response from server');
           }
-          
+
           // If email verification is required, don't set tokens yet
           if (requiresEmailVerification) {
             set({
@@ -108,7 +108,7 @@ export const useAuthStore = create<AuthState>()(
             verificationError.email = user.email;
             throw verificationError;
           }
-          
+
           // If no verification needed (shouldn't happen for new registrations)
           if (accessToken) {
             apiClient.setTokens(accessToken, '');
@@ -125,7 +125,7 @@ export const useAuthStore = create<AuthState>()(
             set({ isLoading: false, error: null });
             throw error;
           }
-          
+
           const errorMessage = error.response?.data?.message || error.message || 'Registration failed';
           set({
             isLoading: false,
@@ -137,19 +137,19 @@ export const useAuthStore = create<AuthState>()(
 
       verifyOTP: async (email: string, otp: string) => {
         set({ isLoading: true, error: null });
-        
+
         try {
           const response = await apiClient.post('/auth/verify-otp', { email, otp });
-          
-          const { user, accessToken } = response.data?.data || {};
-          
+
+          const { user, accessToken } = response.data || {};
+
           if (!user || !accessToken) {
             throw new Error('Invalid response from server');
           }
-          
+
           // Store tokens (refresh token is in HTTP-only cookie)
           apiClient.setTokens(accessToken, '');
-          
+
           set({
             user,
             isAuthenticated: true,
@@ -168,7 +168,7 @@ export const useAuthStore = create<AuthState>()(
 
       resendOTP: async (email: string) => {
         set({ isLoading: true, error: null });
-        
+
         try {
           await apiClient.post('/auth/resend-otp', { email });
           set({ isLoading: false, error: null });
@@ -184,7 +184,7 @@ export const useAuthStore = create<AuthState>()(
 
       logout: async () => {
         set({ isLoading: true });
-        
+
         try {
           await apiClient.post('/auth/logout');
         } catch (error) {
@@ -208,11 +208,11 @@ export const useAuthStore = create<AuthState>()(
         }
 
         set({ isLoading: true });
-        
+
         try {
           const response = await apiClient.get('/auth/me');
-          const user = response.data.user;
-          
+          const user = response.data?.data?.user || response.data?.user;
+
           set({
             user,
             isAuthenticated: true,
@@ -237,11 +237,11 @@ export const useAuthStore = create<AuthState>()(
 
       updateProfile: async (data) => {
         set({ isLoading: true, error: null });
-        
+
         try {
           const response = await apiClient.put('/users/profile', data);
           const updatedUser = response.data.profile;
-          
+
           set({
             user: updatedUser,
             isLoading: false,

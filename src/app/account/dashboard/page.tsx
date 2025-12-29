@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { useAuthStore } from '@/store/auth';
+import { useAuthGuard } from '@/lib/useAuthGuard';
+import { UserRole } from '@/types';
 import { apiClient } from '@/lib/api';
 import { toast } from 'react-hot-toast';
 import Link from 'next/link';
+import AccountLayout from '@/components/layout/AccountLayout';
 import {
   ShoppingCart,
   Package,
@@ -13,6 +16,12 @@ import {
   CheckCircle,
   Clock,
   AlertCircle,
+  TrendingUp,
+  DollarSign,
+  ArrowRight,
+  Eye,
+  Calendar,
+  Activity,
 } from 'lucide-react';
 
 interface CustomerStats {
@@ -34,6 +43,7 @@ interface CustomerStats {
     id: string;
     orderNumber: string;
     status: string;
+    finalNetValue?: number | null;
     createdAt: string;
   }>;
   summary: {
@@ -43,22 +53,34 @@ interface CustomerStats {
   };
 }
 
+const STATUS_COLORS: Record<string, { bg: string; text: string; icon: any }> = {
+  PENDING: { bg: 'bg-amber-100', text: 'text-amber-800', icon: Clock },
+  PROCESSING: { bg: 'bg-blue-100', text: 'text-blue-800', icon: Activity },
+  CONFIRMED: { bg: 'bg-green-100', text: 'text-green-800', icon: CheckCircle },
+  SHIPPED: { bg: 'bg-purple-100', text: 'text-purple-800', icon: Package },
+  DELIVERED: { bg: 'bg-green-100', text: 'text-green-800', icon: CheckCircle },
+  COMPLETED: { bg: 'bg-green-100', text: 'text-green-800', icon: CheckCircle },
+  CANCELLED: { bg: 'bg-red-100', text: 'text-red-800', icon: AlertCircle },
+  REJECTED: { bg: 'bg-red-100', text: 'text-red-800', icon: AlertCircle },
+};
+
 export default function CustomerDashboardPage() {
-  const { user } = useAuthStore();
+  const { user, isChecking } = useAuthGuard([UserRole.CUSTOMER]);
   const [stats, setStats] = useState<CustomerStats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState<'overview' | 'buy' | 'sell' | 'refine'>('overview');
 
   useEffect(() => {
-    if (user) {
+    if (user && !isChecking) {
       fetchStats();
     }
-  }, [user]);
+  }, [user, isChecking]);
 
   const fetchStats = async () => {
     try {
       setLoading(true);
       const response = await apiClient.get('/dashboard/customer');
-      setStats(response.data.data);
+      setStats(response.data);
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Failed to load dashboard stats');
     } finally {
@@ -66,220 +88,468 @@ export default function CustomerDashboardPage() {
     }
   };
 
-  const getKYCStatusColor = (status?: string) => {
-    switch (status) {
-      case 'VERIFIED':
-        return 'text-green-600 bg-green-50';
-      case 'UNDER_REVIEW':
-        return 'text-amber-600 bg-amber-50';
-      case 'REJECTED':
-        return 'text-red-600 bg-red-50';
-      default:
-        return 'text-gray-600 bg-gray-50';
-    }
+  const getKYCStatusConfig = (status?: string) => {
+    const configs = {
+      VERIFIED: { bg: 'bg-green-50', border: 'border-green-200', text: 'text-green-800', icon: CheckCircle },
+      UNDER_REVIEW: { bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-800', icon: Clock },
+      REJECTED: { bg: 'bg-red-50', border: 'border-red-200', text: 'text-red-800', icon: AlertCircle },
+      PENDING: { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-800', icon: Shield },
+    };
+    return configs[status as keyof typeof configs] || configs.PENDING;
   };
 
-  const getKYCStatusIcon = (status?: string) => {
-    switch (status) {
-      case 'VERIFIED':
-        return <CheckCircle className="h-5 w-5" />;
-      case 'UNDER_REVIEW':
-        return <Clock className="h-5 w-5" />;
-      case 'REJECTED':
-        return <AlertCircle className="h-5 w-5" />;
-      default:
-        return <Shield className="h-5 w-5" />;
-    }
-  };
-
-  if (loading) {
+  const getStatusBadge = (status: string) => {
+    const config = (STATUS_COLORS[status] || STATUS_COLORS.PENDING)!;
+    const Icon = config.icon;
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-500"></div>
-      </div>
+      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${config.bg} ${config.text}`}>
+        <Icon className="w-3.5 h-3.5" />
+        {status.replace('_', ' ')}
+      </span>
+    );
+  };
+
+  const formatDate = (date: string) => {
+    return new Date(date).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
+  };
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    }).format(amount);
+  };
+
+  if (loading || isChecking) {
+    return (
+      <AccountLayout>
+        <div className="animate-pulse space-y-6">
+          <div className="h-8 bg-emerald-200 rounded w-1/3"></div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="h-32 bg-white rounded-2xl shadow-lg"></div>
+            ))}
+          </div>
+        </div>
+      </AccountLayout>
     );
   }
 
+  const kycConfig = getKYCStatusConfig(user?.kycStatus);
+  const KYCIcon = kycConfig.icon;
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-emerald-900">My Dashboard</h1>
-        <p className="text-emerald-700 mt-1">Welcome back, {user?.firstName}!</p>
+    <AccountLayout>
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-4xl font-bold text-emerald-900 mb-2">
+          Welcome back, {user?.firstName}!
+        </h1>
+        <p className="text-lg text-emerald-700">
+          Here's an overview of your trading activity
+        </p>
       </div>
 
-      {/* KYC Status Card */}
-      <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-lg font-semibold text-emerald-900 mb-2">KYC Verification Status</h2>
-            <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg ${getKYCStatusColor(user?.kycStatus)}`}>
-              {getKYCStatusIcon(user?.kycStatus)}
-              <span className="font-medium">
-                {user?.kycStatus === 'VERIFIED' ? 'Verified' :
-                 user?.kycStatus === 'UNDER_REVIEW' ? 'Under Review' :
-                 user?.kycStatus === 'REJECTED' ? 'Rejected' :
-                 'Pending'}
-              </span>
+      {/* KYC Status Banner */}
+      {user?.kycStatus !== 'VERIFIED' && (
+        <div className={`${kycConfig.bg} border-2 ${kycConfig.border} rounded-2xl p-6 mb-8`}>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className={`p-3 rounded-xl ${kycConfig.bg} border-2 ${kycConfig.border}`}>
+                <KYCIcon className={`w-6 h-6 ${kycConfig.text}`} />
+              </div>
+              <div>
+                <h3 className={`text-lg font-bold ${kycConfig.text} mb-1`}>
+                  KYC Verification {user?.kycStatus === 'PENDING' ? 'Required' : user?.kycStatus?.replace('_', ' ')}
+                </h3>
+                <p className={`text-sm ${kycConfig.text}`}>
+                  {user?.kycStatus === 'PENDING' && 'Complete your KYC verification to unlock all features'}
+                  {user?.kycStatus === 'UNDER_REVIEW' && 'Your documents are being reviewed'}
+                  {user?.kycStatus === 'REJECTED' && 'Please resubmit your documents'}
+                </p>
+              </div>
             </div>
-            {user?.kycStatus !== 'VERIFIED' && (
-              <p className="text-sm text-emerald-700 mt-2">
-                {user?.kycStatus === 'PENDING' && 'Please upload your KYC documents to start trading.'}
-                {user?.kycStatus === 'UNDER_REVIEW' && 'Your documents are being reviewed. We\'ll notify you once verified.'}
-                {user?.kycStatus === 'REJECTED' && 'Your KYC was rejected. Please review and resubmit your documents.'}
-              </p>
-            )}
+            <Link
+              href="/account/kyc"
+              className="px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white rounded-xl font-semibold shadow-lg transition-all flex items-center gap-2"
+            >
+              {user?.kycStatus === 'PENDING' ? 'Start Verification' : 'View Status'}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-          <Link
-            href="/account/kyc"
-            className="px-4 py-2 bg-amber-500 text-white rounded-lg hover:bg-amber-600 transition-colors"
-          >
-            {user?.kycStatus === 'VERIFIED' ? 'View Documents' : 'Upload Documents'}
+        </div>
+      )}
+
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-200 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+          <div className="flex items-center justify-between mb-4">
+            <div className="p-3 bg-green-100 rounded-xl">
+              <ShoppingCart className="w-6 h-6 text-green-600" />
+            </div>
+            <TrendingUp className="w-5 h-5 text-green-600" />
+          </div>
+          <h3 className="text-sm font-semibold text-green-800 mb-1">Buy Orders</h3>
+          <p className="text-3xl font-bold text-green-900 mb-2">{stats?.summary.totalBuyOrders || 0}</p>
+          <Link href="#" onClick={() => setActiveTab('buy')} className="text-sm text-green-700 hover:text-green-800 font-medium flex items-center gap-1">
+            View all <ArrowRight className="w-3 h-3" />
+          </Link>
+        </div>
+
+        <div className="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-200 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+          <div className="flex items-center justify-between mb-4">
+            <div className="p-3 bg-purple-100 rounded-xl">
+              <Package className="w-6 h-6 text-purple-600" />
+            </div>
+            <DollarSign className="w-5 h-5 text-purple-600" />
+          </div>
+          <h3 className="text-sm font-semibold text-purple-800 mb-1">Sell Orders</h3>
+          <p className="text-3xl font-bold text-purple-900 mb-2">{stats?.summary.totalSellOrders || 0}</p>
+          <Link href="#" onClick={() => setActiveTab('sell')} className="text-sm text-purple-700 hover:text-purple-800 font-medium flex items-center gap-1">
+            View all <ArrowRight className="w-3 h-3" />
+          </Link>
+        </div>
+
+        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+          <div className="flex items-center justify-between mb-4">
+            <div className="p-3 bg-blue-100 rounded-xl">
+              <FileText className="w-6 h-6 text-blue-600" />
+            </div>
+            <Activity className="w-5 h-5 text-blue-600" />
+          </div>
+          <h3 className="text-sm font-semibold text-blue-800 mb-1">Refining Orders</h3>
+          <p className="text-3xl font-bold text-blue-900 mb-2">{stats?.summary.totalRefiningOrders || 0}</p>
+          <Link href="#" onClick={() => setActiveTab('refine')} className="text-sm text-blue-700 hover:text-blue-800 font-medium flex items-center gap-1">
+            View all <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
       </div>
 
-      {/* Stats Summary */}
-      {stats && (
-        <>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-emerald-700 mb-1">Buy Orders</p>
-                  <p className="text-3xl font-bold text-emerald-900">{stats.summary.totalBuyOrders}</p>
-                </div>
-                <ShoppingCart className="h-8 w-8 text-green-600" />
-              </div>
-            </div>
-
-            <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-emerald-700 mb-1">Sell Orders</p>
-                  <p className="text-3xl font-bold text-emerald-900">{stats.summary.totalSellOrders}</p>
-                </div>
-                <Package className="h-8 w-8 text-purple-600" />
-              </div>
-            </div>
-
-            <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-emerald-700 mb-1">Refining Orders</p>
-                  <p className="text-3xl font-bold text-emerald-900">{stats.summary.totalRefiningOrders}</p>
-                </div>
-                <FileText className="h-8 w-8 text-indigo-600" />
-              </div>
-            </div>
+      {/* Tabs */}
+      <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 overflow-hidden">
+        <div className="border-b border-emerald-100">
+          <div className="flex gap-2 p-2">
+            {[
+              { id: 'overview', label: 'Overview', icon: Activity },
+              { id: 'buy', label: 'Buy History', icon: ShoppingCart },
+              { id: 'sell', label: 'Sell History', icon: Package },
+              { id: 'refine', label: 'Refine History', icon: FileText },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${activeTab === tab.id
+                  ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-md'
+                  : 'text-emerald-700 hover:bg-emerald-50'
+                  }`}
+              >
+                <tab.icon className="w-4 h-4" />
+                {tab.label}
+              </button>
+            ))}
           </div>
+        </div>
 
-          {/* Recent Orders */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Recent Buy Orders */}
-            <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-              <h3 className="text-lg font-semibold text-emerald-900 mb-4 flex items-center">
-                <ShoppingCart className="mr-2 h-5 w-5 text-green-600" />
-                Recent Buy Orders
-              </h3>
-              {stats.buyOrders.length > 0 ? (
-                <div className="space-y-3">
-                  {stats.buyOrders.slice(0, 5).map((order) => (
-                    <Link
-                      key={order.id}
-                      href={`/account/orders/${order.id}`}
-                      className="block p-3 border border-emerald-100 rounded-lg hover:bg-emerald-50 transition-colors"
-                    >
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm font-medium text-emerald-900">{order.orderNumber}</span>
-                        <span className="text-sm text-emerald-700">${order.totalAmount.toFixed(2)}</span>
+        <div className="p-8">
+          {/* Overview Tab */}
+          {activeTab === 'overview' && (
+            <div className="space-y-8">
+              {/* Recent Buy Orders */}
+              {stats && stats.buyOrders.length > 0 && (
+                <div>
+                  <h3 className="text-xl font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                    <ShoppingCart className="w-5 h-5 text-green-600" />
+                    Recent Buy Orders
+                  </h3>
+                  <div className="space-y-3">
+                    {stats.buyOrders.slice(0, 5).map((order) => (
+                      <div key={order.id} className="flex items-center justify-between p-4 border-2 border-emerald-100 rounded-xl hover:border-green-300 transition-all">
+                        <div className="flex items-center gap-4 flex-1">
+                          <div className="p-2 bg-green-50 rounded-lg">
+                            <ShoppingCart className="w-5 h-5 text-green-600" />
+                          </div>
+                          <div className="flex-1">
+                            <p className="font-semibold text-emerald-900">{order.orderNumber}</p>
+                            <p className="text-sm text-emerald-700 flex items-center gap-2 mt-1">
+                              <Calendar className="w-3 h-3" />
+                              {formatDate(order.createdAt)}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            <p className="font-bold text-emerald-900">{formatCurrency(order.totalAmount)}</p>
+                            {getStatusBadge(order.status)}
+                          </div>
+                        </div>
+                        <Link
+                          href={`/account/orders/${order.id}`}
+                          className="ml-4 p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
+                        >
+                          <Eye className="w-5 h-5" />
+                        </Link>
                       </div>
-                      <span className="text-xs text-emerald-600">{order.status}</span>
-                    </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Recent Sell Orders */}
+              {stats && stats.sellOrders.length > 0 && (
+                <div>
+                  <h3 className="text-xl font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                    <Package className="w-5 h-5 text-purple-600" />
+                    Recent Sell Orders
+                  </h3>
+                  <div className="space-y-3">
+                    {stats.sellOrders.slice(0, 5).map((order) => (
+                      <div key={order.id} className="flex items-center justify-between p-4 border-2 border-emerald-100 rounded-xl hover:border-purple-300 transition-all">
+                        <div className="flex items-center gap-4 flex-1">
+                          <div className="p-2 bg-purple-50 rounded-lg">
+                            <Package className="w-5 h-5 text-purple-600" />
+                          </div>
+                          <div className="flex-1">
+                            <p className="font-semibold text-emerald-900">{order.orderNumber}</p>
+                            <p className="text-sm text-emerald-700 flex items-center gap-2 mt-1">
+                              <Calendar className="w-3 h-3" />
+                              {formatDate(order.createdAt)}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            {order.finalPrice && (
+                              <p className="font-bold text-emerald-900">{formatCurrency(order.finalPrice)}</p>
+                            )}
+                            {getStatusBadge(order.status)}
+                          </div>
+                        </div>
+                        <Link
+                          href={`/account/sell-orders/${order.id}`}
+                          className="ml-4 p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
+                        >
+                          <Eye className="w-5 h-5" />
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Recent Refining Orders */}
+              {stats && stats.refiningOrders.length > 0 && (
+                <div>
+                  <h3 className="text-xl font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                    <FileText className="w-5 h-5 text-blue-600" />
+                    Recent Refining Orders
+                  </h3>
+                  <div className="space-y-3">
+                    {stats.refiningOrders.slice(0, 5).map((order) => (
+                      <div key={order.id} className="flex items-center justify-between p-4 border-2 border-emerald-100 rounded-xl hover:border-blue-300 transition-all">
+                        <div className="flex items-center gap-4 flex-1">
+                          <div className="p-2 bg-blue-50 rounded-lg">
+                            <FileText className="w-5 h-5 text-blue-600" />
+                          </div>
+                          <div className="flex-1">
+                            <p className="font-semibold text-emerald-900">{order.orderNumber}</p>
+                            <p className="text-sm text-emerald-700 flex items-center gap-2 mt-1">
+                              <Calendar className="w-3 h-3" />
+                              {formatDate(order.createdAt)}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            {order.finalNetValue && (
+                              <p className="font-bold text-emerald-900">{formatCurrency(order.finalNetValue)}</p>
+                            )}
+                            {getStatusBadge(order.status)}
+                          </div>
+                        </div>
+                        <Link
+                          href={`/account/refining-orders/${order.id}`}
+                          className="ml-4 p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
+                        >
+                          <Eye className="w-5 h-5" />
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Empty State */}
+              {stats && stats.buyOrders.length === 0 && stats.sellOrders.length === 0 && stats.refiningOrders.length === 0 && (
+                <div className="text-center py-16">
+                  <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-full flex items-center justify-center">
+                    <Activity className="w-12 h-12 text-emerald-600" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-emerald-900 mb-2">No Activity Yet</h3>
+                  <p className="text-emerald-700 mb-6 max-w-md mx-auto">
+                    Start trading precious metals to see your activity here
+                  </p>
+                  <Link
+                    href="/products"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white rounded-xl font-semibold shadow-lg transition-all"
+                  >
+                    Browse Products
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Buy History Tab */}
+          {activeTab === 'buy' && (
+            <div>
+              <h3 className="text-2xl font-bold text-emerald-900 mb-6">Buy Order History</h3>
+              {stats && stats.buyOrders.length > 0 ? (
+                <div className="space-y-3">
+                  {stats.buyOrders.map((order) => (
+                    <div key={order.id} className="flex items-center justify-between p-5 border-2 border-emerald-100 rounded-xl hover:border-green-300 hover:shadow-md transition-all">
+                      <div className="flex items-center gap-4 flex-1">
+                        <div className="p-3 bg-green-50 rounded-xl">
+                          <ShoppingCart className="w-6 h-6 text-green-600" />
+                        </div>
+                        <div className="flex-1">
+                          <p className="font-bold text-lg text-emerald-900">{order.orderNumber}</p>
+                          <p className="text-sm text-emerald-700 flex items-center gap-2 mt-1">
+                            <Calendar className="w-4 h-4" />
+                            {formatDate(order.createdAt)}
+                          </p>
+                        </div>
+                        <div className="text-right mr-4">
+                          <p className="text-sm text-emerald-700 mb-1">Total Amount</p>
+                          <p className="font-bold text-xl text-emerald-900">{formatCurrency(order.totalAmount)}</p>
+                        </div>
+                        <div>
+                          {getStatusBadge(order.status)}
+                        </div>
+                      </div>
+                      <Link
+                        href={`/account/orders/${order.id}`}
+                        className="ml-4 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors flex items-center gap-2"
+                      >
+                        <Eye className="w-4 h-4" />
+                        View
+                      </Link>
+                    </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-emerald-600">No buy orders yet</p>
+                <div className="text-center py-16">
+                  <ShoppingCart className="w-16 h-16 text-emerald-300 mx-auto mb-4" />
+                  <p className="text-lg text-emerald-700">No buy orders yet</p>
+                </div>
               )}
-              <Link
-                href="/account/orders"
-                className="mt-4 text-sm text-amber-600 hover:text-amber-700 font-medium"
-              >
-                View all →
-              </Link>
             </div>
+          )}
 
-            {/* Recent Sell Orders */}
-            <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-              <h3 className="text-lg font-semibold text-emerald-900 mb-4 flex items-center">
-                <Package className="mr-2 h-5 w-5 text-purple-600" />
-                Recent Sell Orders
-              </h3>
-              {stats.sellOrders.length > 0 ? (
+          {/* Sell History Tab */}
+          {activeTab === 'sell' && (
+            <div>
+              <h3 className="text-2xl font-bold text-emerald-900 mb-6">Sell Order History</h3>
+              {stats && stats.sellOrders.length > 0 ? (
                 <div className="space-y-3">
-                  {stats.sellOrders.slice(0, 5).map((order) => (
-                    <Link
-                      key={order.id}
-                      href={`/account/sell-orders/${order.id}`}
-                      className="block p-3 border border-emerald-100 rounded-lg hover:bg-emerald-50 transition-colors"
-                    >
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm font-medium text-emerald-900">{order.orderNumber}</span>
-                        {order.finalPrice && (
-                          <span className="text-sm text-emerald-700">${order.finalPrice.toFixed(2)}</span>
-                        )}
+                  {stats.sellOrders.map((order) => (
+                    <div key={order.id} className="flex items-center justify-between p-5 border-2 border-emerald-100 rounded-xl hover:border-purple-300 hover:shadow-md transition-all">
+                      <div className="flex items-center gap-4 flex-1">
+                        <div className="p-3 bg-purple-50 rounded-xl">
+                          <Package className="w-6 h-6 text-purple-600" />
+                        </div>
+                        <div className="flex-1">
+                          <p className="font-bold text-lg text-emerald-900">{order.orderNumber}</p>
+                          <p className="text-sm text-emerald-700 flex items-center gap-2 mt-1">
+                            <Calendar className="w-4 h-4" />
+                            {formatDate(order.createdAt)}
+                          </p>
+                        </div>
+                        <div className="text-right mr-4">
+                          {order.finalPrice ? (
+                            <>
+                              <p className="text-sm text-emerald-700 mb-1">Final Price</p>
+                              <p className="font-bold text-xl text-emerald-900">{formatCurrency(order.finalPrice)}</p>
+                            </>
+                          ) : (
+                            <p className="text-sm text-emerald-600">Pending evaluation</p>
+                          )}
+                        </div>
+                        <div>
+                          {getStatusBadge(order.status)}
+                        </div>
                       </div>
-                      <span className="text-xs text-emerald-600">{order.status}</span>
-                    </Link>
+                      <Link
+                        href={`/account/sell-orders/${order.id}`}
+                        className="ml-4 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors flex items-center gap-2"
+                      >
+                        <Eye className="w-4 h-4" />
+                        View
+                      </Link>
+                    </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-emerald-600">No sell orders yet</p>
+                <div className="text-center py-16">
+                  <Package className="w-16 h-16 text-emerald-300 mx-auto mb-4" />
+                  <p className="text-lg text-emerald-700">No sell orders yet</p>
+                </div>
               )}
-              <Link
-                href="/account/sell-orders"
-                className="mt-4 text-sm text-amber-600 hover:text-amber-700 font-medium"
-              >
-                View all →
-              </Link>
             </div>
+          )}
 
-            {/* Recent Refining Orders */}
-            <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-              <h3 className="text-lg font-semibold text-emerald-900 mb-4 flex items-center">
-                <FileText className="mr-2 h-5 w-5 text-indigo-600" />
-                Recent Refining Orders
-              </h3>
-              {stats.refiningOrders.length > 0 ? (
+          {/* Refine History Tab */}
+          {activeTab === 'refine' && (
+            <div>
+              <h3 className="text-2xl font-bold text-emerald-900 mb-6">Refining Order History</h3>
+              {stats && stats.refiningOrders.length > 0 ? (
                 <div className="space-y-3">
-                  {stats.refiningOrders.slice(0, 5).map((order) => (
-                    <Link
-                      key={order.id}
-                      href={`/account/refining-orders/${order.id}`}
-                      className="block p-3 border border-emerald-100 rounded-lg hover:bg-emerald-50 transition-colors"
-                    >
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm font-medium text-emerald-900">{order.orderNumber}</span>
+                  {stats.refiningOrders.map((order) => (
+                    <div key={order.id} className="flex items-center justify-between p-5 border-2 border-emerald-100 rounded-xl hover:border-blue-300 hover:shadow-md transition-all">
+                      <div className="flex items-center gap-4 flex-1">
+                        <div className="p-3 bg-blue-50 rounded-xl">
+                          <FileText className="w-6 h-6 text-blue-600" />
+                        </div>
+                        <div className="flex-1">
+                          <p className="font-bold text-lg text-emerald-900">{order.orderNumber}</p>
+                          <p className="text-sm text-emerald-700 flex items-center gap-2 mt-1">
+                            <Calendar className="w-4 h-4" />
+                            {formatDate(order.createdAt)}
+                          </p>
+                        </div>
+                        <div className="text-right mr-4">
+                          {order.finalNetValue ? (
+                            <>
+                              <p className="text-sm text-emerald-700 mb-1">Net Value</p>
+                              <p className="font-bold text-xl text-emerald-900">{formatCurrency(order.finalNetValue)}</p>
+                            </>
+                          ) : (
+                            <p className="text-sm text-emerald-600">Pending assay</p>
+                          )}
+                        </div>
+                        <div>
+                          {getStatusBadge(order.status)}
+                        </div>
                       </div>
-                      <span className="text-xs text-emerald-600">{order.status}</span>
-                    </Link>
+                      <Link
+                        href={`/account/refining-orders/${order.id}`}
+                        className="ml-4 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors flex items-center gap-2"
+                      >
+                        <Eye className="w-4 h-4" />
+                        View
+                      </Link>
+                    </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-emerald-600">No refining orders yet</p>
+                <div className="text-center py-16">
+                  <FileText className="w-16 h-16 text-emerald-300 mx-auto mb-4" />
+                  <p className="text-lg text-emerald-700">No refining orders yet</p>
+                </div>
               )}
-              <Link
-                href="/account/refining-orders"
-                className="mt-4 text-sm text-amber-600 hover:text-amber-700 font-medium"
-              >
-                View all →
-              </Link>
             </div>
-          </div>
-        </>
-      )}
-    </div>
+          )}
+        </div>
+      </div>
+    </AccountLayout >
   );
 }
-
-
 

@@ -84,14 +84,14 @@ export default function RegisterPage() {
 
   const getPasswordStrength = (password: string) => {
     if (!password) return { strength: 0, label: '', color: '' };
-    
+
     let strength = 0;
     if (password.length >= 8) strength++;
     if (/[a-z]/.test(password)) strength++;
     if (/[A-Z]/.test(password)) strength++;
     if (/\d/.test(password)) strength++;
     if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) strength++;
-    
+
     const labels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
     const colors = [
       'bg-amber-200',    // Very Weak
@@ -100,7 +100,7 @@ export default function RegisterPage() {
       'bg-amber-500',    // Good
       'bg-amber-600'     // Strong
     ];
-    
+
     return {
       strength,
       label: labels[strength - 1] || '',
@@ -261,7 +261,7 @@ export default function RegisterPage() {
                   )}
                 </button>
               </div>
-              
+
               {/* Password strength indicator */}
               {password && (
                 <div className="mt-2">
@@ -276,7 +276,7 @@ export default function RegisterPage() {
                   </div>
                 </div>
               )}
-              
+
               {errors.password && (
                 <p className="form-error text-amber-600">{errors.password.message}</p>
               )}
@@ -416,7 +416,7 @@ export default function RegisterPage() {
             <p className="text-sm text-emerald-700">
               Already have an account?{' '}
               <Link
-                href="/auth/login"
+                href="/login"
                 className="font-medium text-amber-600 hover:text-amber-700"
               >
                 Sign in here

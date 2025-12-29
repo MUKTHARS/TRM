@@ -1,9 +1,9 @@
 'use client';
 
-import { useAuthStore } from "../../store/auth";
-import { UserRole } from "@/types";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import React from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useAuthStore } from '@/store/auth';
 import {
   LayoutDashboard,
   ShoppingCart,
@@ -13,11 +13,10 @@ import {
   Shield,
   BarChart3,
   Settings,
-  History,
   CreditCard,
   MessageSquare,
   FileCheck,
-} from "lucide-react";
+} from 'lucide-react';
 
 const adminLinks = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -50,7 +49,6 @@ const customerLinks = [
   { label: "Sell Orders", href: "/account/sell-orders", icon: Package },
   { label: "Refining Orders", href: "/account/refining-orders", icon: FileText },
   { label: "KYC Verification", href: "/account/kyc", icon: Shield },
-  { label: "Order History", href: "/account/history", icon: History },
   { label: "Payment Methods", href: "/account/payments", icon: CreditCard },
   { label: "Profile", href: "/account/profile", icon: Users },
 ];
@@ -60,20 +58,23 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   const getLinks = () => {
-    if (!user?.roles) return [];
+    if (!user?.roles || user.roles.length === 0) return [];
 
-    // Check for admin or manager
-    if (user.roles.includes(UserRole.ADMIN) || user.roles.includes(UserRole.MANAGER)) {
+    // Normalize roles to uppercase strings for consistent comparison
+    const roles = user.roles.map(r => String(r).toUpperCase());
+
+    // Check for admin or manager (Priority High)
+    if (roles.some(r => r === 'ADMIN' || r === 'MANAGER')) {
       return adminLinks;
     }
 
     // Check for staff
-    if (user.roles.includes(UserRole.STAFF)) {
+    if (roles.includes('STAFF')) {
       return staffLinks;
     }
 
     // Customer
-    if (user.roles.includes(UserRole.CUSTOMER)) {
+    if (roles.includes('CUSTOMER')) {
       return customerLinks;
     }
 
@@ -95,16 +96,15 @@ export default function Sidebar() {
           {links.map((link) => {
             const Icon = link.icon;
             const isActive = pathname === link.href || pathname?.startsWith(link.href + '/');
-            
+
             return (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`flex items-center gap-3 px-4 py-2.5 rounded-lg font-medium transition-colors duration-200 group ${
-                    isActive
+                  className={`flex items-center gap-3 px-4 py-2.5 rounded-lg font-medium transition-colors duration-200 group ${isActive
                       ? 'bg-emerald-100 text-emerald-900 border-l-4 border-amber-500'
                       : 'text-emerald-800 hover:bg-emerald-50'
-                  }`}
+                    }`}
                 >
                   <Icon className={`h-5 w-5 ${isActive ? 'text-amber-600' : 'text-emerald-500 group-hover:text-emerald-600'}`} />
                   <span>{link.label}</span>
