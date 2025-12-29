@@ -446,15 +446,6 @@ export default function PriceCalculator() {
             </div>
           </div>
 
-          {/* Footer */}
-          <div className="mt-12 pt-8 border-t border-emerald-200 text-center">
-            <p className="text-emerald-600 text-sm">
-              Prices last updated: {new Date().toLocaleString()}
-            </p>
-            <p className="text-emerald-700 text-sm mt-2">
-              Powered by <span className="font-semibold text-emerald-900">BRM Metals</span>
-            </p>
-          </div>
         </div>
       </section>
       )}

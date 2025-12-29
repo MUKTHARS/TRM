@@ -341,18 +341,6 @@ export default function PriceCalculator() {
             </div>
           </div>
 
-          {/* Footer */}
-          <footer className="py-8 border-t border-white/10">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <p className="text-slate-400 text-sm">
-                Prices last updated: {new Date().toLocaleString()}
-              </p>
-              <div className="flex items-center space-x-2">
-                <span className="text-slate-400 text-sm">Powered by</span>
-                <span className="text-gold-400 font-medium">Raja Metal</span>
-              </div>
-            </div>
-          </footer>
         </div>
       </section>
     </main>
