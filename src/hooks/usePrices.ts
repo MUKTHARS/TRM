@@ -1,181 +1,126 @@
-import { useState, useCallback } from 'react';
+import { useState, useEffect } from 'react';
+import { apiClient } from '@/lib/api';
 
-export interface ApiPrice {
+export interface MetalPrice {
+  id: string;
   metalType: string;
-  currentPrice: number;
-  currency: string;
-  unit: string;
+  pricePerGram: number;
+  pricePerOunce: number;
+  purityPercentage?: number;
+  carat?: number;
   lastUpdated: string;
-  source: string;
-  priceChange24h: number;
-  priceChangePercent24h: number;
-  high24h: number;
-  low24h: number;
 }
 
-export interface PriceData {
-  metal: string;
-  price: number;
-  change: number;
-  changePercent: number;
-  high24h: number;
-  low24h: number;
-  volume: number;
-  lastUpdate: Date;
-  symbol: string;
-  icon: string;
+export interface PricesData {
+  prices: MetalPrice[];
+  loading: boolean;
+  error: string | null;
+  lastFetched: Date | null;
+  isUsingFallback: boolean;
+}
+
+// Fallback prices for when backend is unavailable
+const FALLBACK_PRICES: MetalPrice[] = [
+  // Gold Prices
+  { id: 'g9ct', metalType: 'Gold 9ct', pricePerGram: 32.75, pricePerOunce: 1020, lastUpdated: new Date().toISOString(), carat: 9 },
+  { id: 'g10ct', metalType: 'Gold 10ct', pricePerGram: 36.42, pricePerOunce: 1135, lastUpdated: new Date().toISOString(), carat: 10 },
+  { id: 'g12ct', metalType: 'Gold 12ct', pricePerGram: 43.67, pricePerOunce: 1358, lastUpdated: new Date().toISOString(), carat: 12 },
+  { id: 'g14ct', metalType: 'Gold 14ct', pricePerGram: 51.09, pricePerOunce: 1589, lastUpdated: new Date().toISOString(), carat: 14 },
+  { id: 'g15ct', metalType: 'Gold 15ct', pricePerGram: 54.59, pricePerOunce: 1698, lastUpdated: new Date().toISOString(), carat: 15 },
+  { id: 'g18ct', metalType: 'Gold 18ct', pricePerGram: 65.50, pricePerOunce: 2037, lastUpdated: new Date().toISOString(), carat: 18 },
+  { id: 'g21ct', metalType: 'Gold 21ct', pricePerGram: 76.42, pricePerOunce: 2376, lastUpdated: new Date().toISOString(), carat: 21 },
+  { id: 'g22ct', metalType: 'Gold 22ct', pricePerGram: 80.00, pricePerOunce: 2490, lastUpdated: new Date().toISOString(), carat: 22 },
+  { id: 'g24ct', metalType: 'Gold 24ct', pricePerGram: 87.34, pricePerOunce: 2717, lastUpdated: new Date().toISOString(), carat: 24 },
+  
+  // Gold Coins
+  { id: 'sovereign', metalType: 'Gold Sovereign - Mixed Years', pricePerGram: 0, pricePerOunce: 737.22, lastUpdated: new Date().toISOString() },
+  { id: 'half_sovereign', metalType: 'Gold Half Sovereign', pricePerGram: 0, pricePerOunce: 364.81, lastUpdated: new Date().toISOString() },
+  { id: 'krugerrand_1oz', metalType: '1 Oz Gold Krugerrand (Random Year)', pricePerGram: 0, pricePerOunce: 3102.26, lastUpdated: new Date().toISOString() },
+  { id: 'krugerrand_05oz', metalType: '1/2 Oz Gold Krugerrand (Mixed Years)', pricePerGram: 0, pricePerOunce: 1550.67, lastUpdated: new Date().toISOString() },
+  { id: 'britannia_1oz', metalType: '1 Oz Gold Britannia', pricePerGram: 0, pricePerOunce: 3136.61, lastUpdated: new Date().toISOString() },
+  { id: 'britannia_1oz_pre2012', metalType: '1 Oz Gold Britannia - Pre 2012', pricePerGram: 0, pricePerOunce: 3102.26, lastUpdated: new Date().toISOString() },
+  { id: 'britannia_05oz', metalType: '1/2 Oz Gold Britannia - 24ct version', pricePerGram: 0, pricePerOunce: 1552.14, lastUpdated: new Date().toISOString() },
+  
+  // Gold Bars
+  { id: 'bar_1g', metalType: '1g Gold Bar', pricePerGram: 0, pricePerOunce: 99.82, lastUpdated: new Date().toISOString() },
+  { id: 'bar_5g', metalType: '5g Gold Bar', pricePerGram: 0, pricePerOunce: 499.08, lastUpdated: new Date().toISOString() },
+  { id: 'bar_10g', metalType: '10g Gold Bar', pricePerGram: 0, pricePerOunce: 998.16, lastUpdated: new Date().toISOString() },
+  { id: 'bar_20g', metalType: '20g Gold Bar', pricePerGram: 0, pricePerOunce: 1996.32, lastUpdated: new Date().toISOString() },
+  { id: 'bar_50g', metalType: '50g Gold Bar', pricePerGram: 0, pricePerOunce: 4990.79, lastUpdated: new Date().toISOString() },
+  { id: 'bar_100g', metalType: '100g Gold Bar', pricePerGram: 0, pricePerOunce: 9981.58, lastUpdated: new Date().toISOString() },
+  { id: 'bar_250g', metalType: '250g Gold Bar', pricePerGram: 0, pricePerOunce: 24953.95, lastUpdated: new Date().toISOString() },
+  { id: 'bar_500g', metalType: '500g Gold Bar', pricePerGram: 0, pricePerOunce: 49907.90, lastUpdated: new Date().toISOString() },
+  { id: 'bar_1000g', metalType: '1000g Gold Bar', pricePerGram: 0, pricePerOunce: 99815.80, lastUpdated: new Date().toISOString() },
+  { id: 'bar_1oz', metalType: '1 Oz Gold Bar', pricePerGram: 0, pricePerOunce: 3104.27, lastUpdated: new Date().toISOString() },
+];
+
+export function usePrices() {
+  const [data, setData] = useState<PricesData>({
+    prices: FALLBACK_PRICES,
+    loading: true,
+    error: null,
+    lastFetched: null,
+    isUsingFallback: true,
+  });
+
+  useEffect(() => {
+    const fetchPrices = async () => {
+      try {
+        setData((prev) => ({ ...prev, loading: true, error: null }));
+
+        const response = await apiClient.get<{ prices: MetalPrice[] }>('/pricing/current');
+
+        if (response.success && response.data?.prices) {
+          setData({
+            prices: response.data.prices,
+            loading: false,
+            error: null,
+            lastFetched: new Date(),
+            isUsingFallback: false,
+          });
+        } else {
+          throw new Error(response.message || 'Failed to fetch prices');
+        }
+      } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Failed to fetch prices';
+        console.error('Error fetching prices:', error);
+        // Use fallback prices instead of showing error
+        setData({
+          prices: FALLBACK_PRICES,
+          loading: false,
+          error: null,
+          lastFetched: null,
+          isUsingFallback: true,
+        });
+      }
+    };
+
+    fetchPrices();
+
+    // Refresh prices every 5 minutes
+    const interval = setInterval(fetchPrices, 5 * 60 * 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return data;
 }
 
 /**
- * Hook to fetch and manage metal prices from the backend API
+ * Group prices by metal type for easier access
  */
-export function usePrices() {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+export function usePricesByType() {
+  const { prices, ...rest } = usePrices();
 
-  /**
-   * Transform API response to PriceData format
-   */
-  const transformPriceData = useCallback((apiPrices: ApiPrice[]): PriceData[] => {
-    const metalIcons: { [key: string]: string } = {
-      'gold': '🥇',
-      'silver': '🥈',
-      'platinum': '🏅',
-      'palladium': '⚪'
-    };
-
-    return apiPrices.map((price) => {
-      const metalName = price.metalType.charAt(0).toUpperCase() +
-        price.metalType.slice(1).toLowerCase();
-      const metalKey = price.metalType.toLowerCase();
-
-      return {
-        metal: metalName,
-        price: price.currentPrice,
-        change: price.priceChange24h,
-        changePercent: price.priceChangePercent24h,
-        high24h: price.high24h,
-        low24h: price.low24h,
-        volume: 0, // API doesn't provide volume data
-        lastUpdate: new Date(price.lastUpdated),
-        symbol: `${metalKey.substring(0, 2).toUpperCase()}/USD`,
-        icon: metalIcons[metalKey] || '💎'
-      };
-    });
-  }, []);
-
-  /**
-   * Fetch current prices from the backend API
-   */
-  const fetchCurrentPrices = useCallback(async (): Promise<PriceData[] | null> => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
-      const response = await fetch(`${apiUrl}/pricing/current`);
-
-      if (!response.ok) {
-        throw new Error(`API error: ${response.statusText}`);
-      }
-
-      const result = await response.json();
-
-      if (!result.success || !result.data?.prices) {
-        throw new Error('Invalid API response format');
-      }
-
-      const transformedPrices = transformPriceData(result.data.prices);
-      setLoading(false);
-      return transformedPrices;
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to fetch prices';
-      setError(errorMessage);
-      console.error('[usePrices] Error fetching prices:', err);
-      setLoading(false);
-      return null;
-    }
-  }, [transformPriceData]);
-
-  /**
-   * Fetch historical prices for a specific metal
-   */
-  const fetchPriceHistory = useCallback(async (
-    metalType: string,
-    startDate?: Date,
-    endDate?: Date
-  ): Promise<any[] | null> => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
-      const params = new URLSearchParams();
-      if (startDate) params.append('startDate', startDate.toISOString());
-      if (endDate) params.append('endDate', endDate.toISOString());
-
-      const url = `${apiUrl}/pricing/${metalType}/history${params.toString() ? '?' + params.toString() : ''}`;
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error(`API error: ${response.statusText}`);
-      }
-
-      const result = await response.json();
-
-      if (!result.success || !result.data?.data) {
-        throw new Error('Invalid API response format');
-      }
-
-      setLoading(false);
-      return result.data.data;
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to fetch price history';
-      setError(errorMessage);
-      console.error('[usePrices] Error fetching history:', err);
-      setLoading(false);
-      return null;
-    }
-  }, []);
-
-  /**
-   * Fetch a single metal's current price
-   */
-  const fetchMetalPrice = useCallback(async (metalType: string): Promise<ApiPrice | null> => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
-      const response = await fetch(`${apiUrl}/pricing/${metalType}`);
-
-      if (!response.ok) {
-        throw new Error(`API error: ${response.statusText}`);
-      }
-
-      const result = await response.json();
-
-      if (!result.success || !result.data?.price) {
-        throw new Error('Invalid API response format');
-      }
-
-      setLoading(false);
-      return result.data.price;
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : `Failed to fetch ${metalType} price`;
-      setError(errorMessage);
-      console.error(`[usePrices] Error fetching ${metalType} price:`, err);
-      setLoading(false);
-      return null;
-    }
-  }, []);
+  const goldPrices = prices.filter((p) => p.metalType?.toUpperCase().includes('GOLD') || p.metalType?.startsWith('G'));
+  const coinPrices = prices.filter((p) => p.metalType?.toUpperCase().includes('COIN') || p.metalType?.includes('SOVEREIGN') || p.metalType?.includes('BRITANNIA') || p.metalType?.includes('KRUGERRAND'));
+  const barPrices = prices.filter((p) => p.metalType?.toUpperCase().includes('BAR') || p.metalType?.includes('OUNCE'));
 
   return {
-    loading,
-    error,
-    fetchCurrentPrices,
-    fetchPriceHistory,
-    fetchMetalPrice,
-    transformPriceData
+    goldPrices,
+    coinPrices,
+    barPrices,
+    allPrices: prices,
+    ...rest,
   };
 }

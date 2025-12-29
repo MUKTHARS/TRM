@@ -184,11 +184,11 @@ const getPlatinumPalladiumPurity = (name: string): number | null => {
 };
 
 export default function SellEstimate() {
-    const { formatPrice } = useCurrencyStore();
-    const router = useRouter();
-    const [activeTab, setActiveTab] = useState('jewellery');
-    const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['gold-jewelry']));
-    const [rowValues, setRowValues] = useState<Record<string, string>>({});
+     const { formatPrice } = useCurrencyStore();
+     const router = useRouter();
+     const [activeTab, setActiveTab] = useState('jewellery');
+     const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['gold-jewelry']));
+     const [rowValues, setRowValues] = useState<Record<string, string>>({});
 
     const calculateTotal = (sectionId: string, rowId: string, value: string): number => {
         const numValue = parseFloat(value) || 0;
@@ -272,31 +272,33 @@ export default function SellEstimate() {
     return (
         <MainLayout>
             {/* Banner Hero Section with Text on Left */}
-            <section
-                className="relative w-full bg-cover bg-center py-20 md:py-32"
-                style={{
-                    backgroundImage: 'url(/Sell gold 4.jpg)',
-                    backgroundAttachment: 'fixed'
-                }}
-            >
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-black/40"></div>
+             <section
+                 className="relative w-full min-h-96 md:min-h-[500px] lg:min-h-[600px] bg-cover bg-center flex items-center"
+                 style={{
+                     backgroundImage: 'url(/sell-gold-banner.jpg)',
+                     backgroundPosition: 'center',
+                     backgroundSize: 'cover',
+                     backgroundAttachment: 'fixed'
+                 }}
+             >
+                 {/* Overlay */}
+                 <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/20"></div>
 
-                {/* Content */}
-                <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="max-w-2xl">
-                        {/* Main Heading */}
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white drop-shadow-lg">
-                            Sell Gold for Cash with BRM Metals – Trusted UK Gold Buyers
-                        </h1>
+                 {/* Content */}
+                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 md:py-24">
+                     <div className="max-w-2xl">
+                         {/* Main Heading */}
+                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white drop-shadow-lg">
+                             Sell Gold for Cash with BRM Metals – Trusted UK Gold Buyers
+                         </h1>
 
-                        {/* Subheading */}
-                        <p className="text-lg md:text-xl text-white drop-shadow-md leading-relaxed">
-                            Sell your gold online or visit us in person at our London shop. Simply enter the weight and carat of your items into our sell gold form to receive a guaranteed price. We buy all gold-containing items, including unwanted jewellery such as necklaces and bracelets, as well as gold coins and bars. We also purchase silver, platinum, and palladium.
-                        </p>
-                    </div>
-                </div>
-            </section>
+                         {/* Subheading */}
+                         <p className="text-lg md:text-xl text-white drop-shadow-md leading-relaxed">
+                             Sell your gold online or visit us in person at our London shop. Simply enter the weight and carat of your items into our sell gold form to receive a guaranteed price. We buy all gold-containing items, including unwanted jewellery such as necklaces and bracelets, as well as gold coins and bars. We also purchase silver, platinum, and palladium.
+                         </p>
+                     </div>
+                 </div>
+             </section>
 
             {/* Guaranteed Prices Section */}
             <section className="py-16 bg-white">
@@ -760,136 +762,150 @@ export default function SellEstimate() {
             </section>
 
             {/* Today's Live Price Section */}
-            <section className="py-16 bg-white">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-                        Today's Gold Prices
-                    </h2>
+             <section className="py-16 bg-white">
+                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
+                         Today's Gold Prices
+                     </h2>
 
-                    {/* Gold Jewelry Prices */}
-                    <div className="mb-12">
-                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Gold Prices</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
-                                <p className="text-emerald-900 font-semibold mb-2">Gold 9ct</p>
-                                <p className="text-2xl font-bold text-amber-600">£32.75/g</p>
-                            </div>
-                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
-                                <p className="text-emerald-900 font-semibold mb-2">Gold 10ct</p>
-                                <p className="text-2xl font-bold text-amber-600">£36.42/g</p>
-                            </div>
-                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
-                                <p className="text-emerald-900 font-semibold mb-2">Gold 12ct</p>
-                                <p className="text-2xl font-bold text-amber-600">£43.67/g</p>
-                            </div>
-                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
-                                <p className="text-emerald-900 font-semibold mb-2">Gold 14ct</p>
-                                <p className="text-2xl font-bold text-amber-600">£51.09/g</p>
-                            </div>
-                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
-                                <p className="text-emerald-900 font-semibold mb-2">Gold 15ct</p>
-                                <p className="text-2xl font-bold text-amber-600">£54.59/g</p>
-                            </div>
-                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
-                                <p className="text-emerald-900 font-semibold mb-2">Gold 18ct</p>
-                                <p className="text-2xl font-bold text-amber-600">£65.50/g</p>
-                            </div>
-                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
-                                <p className="text-emerald-900 font-semibold mb-2">Gold 21ct</p>
-                                <p className="text-2xl font-bold text-amber-600">£76.42/g</p>
-                            </div>
-                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
-                                <p className="text-emerald-900 font-semibold mb-2">Gold 22ct</p>
-                                <p className="text-2xl font-bold text-amber-600">£80.00/g</p>
-                            </div>
-                            <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
-                                <p className="text-emerald-900 font-semibold mb-2">Gold 24ct</p>
-                                <p className="text-2xl font-bold text-amber-600">£87.34/g</p>
-                            </div>
-                        </div>
-                    </div>
+                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                         {/* Gold Jewelry Prices */}
+                         <div>
+                             <h3 className="text-xl font-bold text-emerald-900 mb-4">Gold Prices</h3>
+                             <div className="rounded-lg border border-emerald-200 overflow-hidden">
+                                 <table className="w-full text-sm">
+                                     <tbody>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">Gold 9ct</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£32.75/g</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">Gold 10ct</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£36.42/g</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">Gold 12ct</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£43.67/g</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">Gold 14ct</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£51.09/g</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">Gold 15ct</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£54.59/g</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">Gold 18ct</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£65.50/g</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">Gold 21ct</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£76.42/g</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">Gold 22ct</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£80.00/g</td>
+                                         </tr>
+                                         <tr className="hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">Gold 24ct</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£87.34/g</td>
+                                         </tr>
+                                     </tbody>
+                                 </table>
+                             </div>
+                         </div>
 
-                    {/* Gold Coin Prices */}
-                    <div className="mb-12">
-                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Gold Coin Prices</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
-                                <p className="text-emerald-900 font-semibold mb-2">Gold Sovereign - Mixed Years</p>
-                                <p className="text-2xl font-bold text-amber-600">£737.22</p>
-                            </div>
-                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
-                                <p className="text-emerald-900 font-semibold mb-2">Gold Half Sovereign</p>
-                                <p className="text-2xl font-bold text-amber-600">£364.81</p>
-                            </div>
-                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
-                                <p className="text-emerald-900 font-semibold mb-2">1 Oz Gold Krugerrand (Random Year)</p>
-                                <p className="text-2xl font-bold text-amber-600">£3,102.26</p>
-                            </div>
-                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
-                                <p className="text-emerald-900 font-semibold mb-2">1/2 Oz Gold Krugerrand (Mixed Years)</p>
-                                <p className="text-2xl font-bold text-amber-600">£1,550.67</p>
-                            </div>
-                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
-                                <p className="text-emerald-900 font-semibold mb-2">1 Oz Gold Britannia</p>
-                                <p className="text-2xl font-bold text-amber-600">£3,136.61</p>
-                            </div>
-                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
-                                <p className="text-emerald-900 font-semibold mb-2">1 Oz Gold Britannia - Pre 2012</p>
-                                <p className="text-2xl font-bold text-amber-600">£3,102.26</p>
-                            </div>
-                            <div className="bg-amber-50 rounded-lg p-6 border border-amber-200">
-                                <p className="text-emerald-900 font-semibold mb-2">1/2 Oz Gold Britannia - 24ct version</p>
-                                <p className="text-2xl font-bold text-amber-600">£1,552.14</p>
-                            </div>
-                        </div>
-                    </div>
+                         {/* Gold Coin Prices */}
+                         <div>
+                             <h3 className="text-xl font-bold text-emerald-900 mb-4">Gold Coin Prices</h3>
+                             <div className="rounded-lg border border-emerald-200 overflow-hidden">
+                                 <table className="w-full text-sm">
+                                     <tbody>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">Gold Sovereign</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£737.22</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">Gold Half Sovereign</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£364.81</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">1 Oz Krugerrand</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£3,102.26</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">1/2 Oz Krugerrand</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£1,550.67</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">1 Oz Britannia</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£3,136.61</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">1 Oz Britannia (Pre 2012)</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£3,102.26</td>
+                                         </tr>
+                                         <tr className="hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">1/2 Oz Britannia</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£1,552.14</td>
+                                         </tr>
+                                     </tbody>
+                                 </table>
+                             </div>
+                         </div>
 
-                    {/* Gold Bar Prices */}
-                    <div className="mb-12">
-                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Gold Bar Prices</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
-                                <p className="text-emerald-900 font-semibold mb-2">1g Gold Bar</p>
-                                <p className="text-2xl font-bold text-amber-600">£99.82</p>
-                            </div>
-                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
-                                <p className="text-emerald-900 font-semibold mb-2">5g Gold Bar</p>
-                                <p className="text-2xl font-bold text-amber-600">£499.08</p>
-                            </div>
-                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
-                                <p className="text-emerald-900 font-semibold mb-2">10g Gold Bar</p>
-                                <p className="text-2xl font-bold text-amber-600">£998.16</p>
-                            </div>
-                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
-                                <p className="text-emerald-900 font-semibold mb-2">20g Gold Bar</p>
-                                <p className="text-2xl font-bold text-amber-600">£1,996.32</p>
-                            </div>
-                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
-                                <p className="text-emerald-900 font-semibold mb-2">50g Gold Bar</p>
-                                <p className="text-2xl font-bold text-amber-600">£4,990.79</p>
-                            </div>
-                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
-                                <p className="text-emerald-900 font-semibold mb-2">100g Gold Bar</p>
-                                <p className="text-2xl font-bold text-amber-600">£9,981.58</p>
-                            </div>
-                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
-                                <p className="text-emerald-900 font-semibold mb-2">250g Gold Bar</p>
-                                <p className="text-2xl font-bold text-amber-600">£24,953.95</p>
-                            </div>
-                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
-                                <p className="text-emerald-900 font-semibold mb-2">500g Gold Bar</p>
-                                <p className="text-2xl font-bold text-amber-600">£49,907.90</p>
-                            </div>
-                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
-                                <p className="text-emerald-900 font-semibold mb-2">1000g Gold Bar</p>
-                                <p className="text-2xl font-bold text-amber-600">£99,815.80</p>
-                            </div>
-                            <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
-                                <p className="text-emerald-900 font-semibold mb-2">1 Oz Gold Bar</p>
-                                <p className="text-2xl font-bold text-amber-600">£3,104.27</p>
-                            </div>
-                        </div>
-                    </div>
+                         {/* Gold Bar Prices */}
+                         <div>
+                             <h3 className="text-xl font-bold text-emerald-900 mb-4">Gold Bar Prices</h3>
+                             <div className="rounded-lg border border-emerald-200 overflow-hidden">
+                                 <table className="w-full text-sm">
+                                     <tbody>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">1g Gold Bar</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£99.82</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">5g Gold Bar</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£499.08</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">10g Gold Bar</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£998.16</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">20g Gold Bar</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£1,996.32</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">50g Gold Bar</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£4,990.79</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">100g Gold Bar</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£9,981.58</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">250g Gold Bar</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£24,953.95</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">500g Gold Bar</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£49,907.90</td>
+                                         </tr>
+                                         <tr className="border-b border-emerald-100 hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">1000g Gold Bar</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£99,815.80</td>
+                                         </tr>
+                                         <tr className="hover:bg-emerald-50">
+                                             <td className="px-4 py-2 text-emerald-900">1 Oz Gold Bar</td>
+                                             <td className="px-4 py-2 text-right text-amber-600 font-semibold">£3,104.27</td>
+                                         </tr>
+                                     </tbody>
+                                 </table>
+                             </div>
+                         </div>
+                     </div>
 
                     {/* Price Note */}
                     <div className="mt-12 text-center">
