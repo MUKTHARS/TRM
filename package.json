@@ -1,7 +1,7 @@
 {
   "name": "brm-metal-frontend",
   "version": "1.0.0",
-  "description": "Frontend application for Raja Metal trading platform",
+  "description": "Frontend application for BRM Metals",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -7,14 +7,14 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: {
-    default: 'BRM Metal Trading Platform',
-    template: '%s | BRM Metal Trading Platform',
+    default: 'BRM Metals',
+    template: '%s | BRM Metals',
   },
   description: 'Professional metals trading platform with real-time pricing and secure transactions',
   keywords: ['metals', 'gold', 'silver', 'platinum', 'trading', 'investment', 'brm metal'],
-  authors: [{ name: 'BRM Metal Trading Platform' }],
-  creator: 'BRM Metal Trading Platform',
-  publisher: 'BRM Metal Trading Platform',
+  authors: [{ name: 'BRM Metals' }],
+  creator: 'BRM Metals',
+  publisher: 'BRM Metals',
   formatDetection: {
     email: false,
     address: false,
@@ -28,15 +28,15 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: process.env.NEXT_PUBLIC_APP_URL,
-    siteName: 'BRM Metal Trading Platform',
-    title: 'BRM Metal Trading Platform',
+    siteName: 'BRM Metals',
+    title: 'BRM Metals',
     description: 'Professional metals trading platform with real-time pricing and secure transactions',
     images: [
       {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'BRM Metal Trading Platform',
+        alt: 'BRM Metals',
       },
     ],
   },
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: process.env.NEXT_PUBLIC_TWITTER_HANDLE,
     creator: process.env.NEXT_PUBLIC_TWITTER_HANDLE,
-    title: 'BRM Metal Trading Platform',
+    title: 'BRM Metals',
     description: 'Professional metals trading platform with real-time pricing and secure transactions',
     images: ['/images/twitter-image.jpg'],
   },
@@ -104,7 +104,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         
         {/* Add meta tags for PWA */}
-        <meta name="application-name" content="BRM Metal Trading Platform" />
+        <meta name="application-name" content="BRM Metals" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="BRM Metal" />
