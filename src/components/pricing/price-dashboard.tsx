@@ -103,45 +103,62 @@ export function PriceDashboard({
 }: PriceDashboardProps) {
     const [priceData, setPriceData] = useState<PriceData[]>(getInitialPriceData());
     const [selectedMetal, setSelectedMetal] = useState(0);
-    const [isLoading, setIsLoading] = useState(true);
-    const [lastUpdate, setLastUpdate] = useState(new Date());
     const [alerts, setAlerts] = useState<any[]>([]);
-    const { fetchCurrentPrices, transformPriceData } = usePrices();
+    const { prices: metalPrices, loading: isLoading, lastFetched, fetchCurrentPrices } = usePrices();
 
-    // Transform API prices to display format
-    const transformApiPrices = (apiPrices: any[]): PriceData[] => {
-        return apiPrices.map((price) => ({
-            metal: price.metal,
-            price: price.price,
-            change: price.change,
-            changePercent: price.changePercent,
-            high24h: price.high24h,
-            low24h: price.low24h,
-            volume: price.volume || 0,
-            lastUpdate: new Date(price.lastUpdate),
-            symbol: price.symbol,
-            icon: price.icon,
-            marketCap: undefined,
-            supply: undefined
-        }));
-    };
+    // Convert MetalPrice[] to PriceData[] format
+    const convertMetalPricesToPriceData = (metalPrices: any[]): PriceData[] => {
+        const metalMap: { [key: string]: { icon: string; symbol: string } } = {
+            'Gold': { icon: '🥇', symbol: 'XAU/GBP' },
+            'Silver': { icon: '🥈', symbol: 'XAG/GBP' },
+            'Platinum': { icon: '🏅', symbol: 'XPT/GBP' },
+            'Palladium': { icon: '⚪', symbol: 'XPD/GBP' },
+        };
 
-    // Fetch live prices from API
-    const refreshPrices = async () => {
-        setIsLoading(true);
-        try {
-            const apiPrices = await fetchCurrentPrices();
-            if (apiPrices && apiPrices.length > 0) {
-                const transformed = transformApiPrices(apiPrices);
-                setPriceData(transformed);
-                setLastUpdate(new Date());
+        // Group prices by main metal type
+        const grouped: { [key: string]: any[] } = {};
+        metalPrices.forEach((p) => {
+            const metalType = p.metalType?.split(' ')[0].toLowerCase();
+            if (metalType) {
+                if (!grouped[metalType]) grouped[metalType] = [];
+                grouped[metalType].push(p);
             }
-        } catch (error) {
-            console.error('Failed to fetch prices:', error);
-        } finally {
-            setIsLoading(false);
-        }
+        });
+
+        return Object.entries(grouped).map(([metalType, prices]) => {
+            const metalName = metalType.charAt(0).toUpperCase() + metalType.slice(1);
+            const avgPrice = prices.reduce((sum, p) => sum + (p.pricePerOunce || 0), 0) / prices.length;
+            const meta = metalMap[metalName] || { icon: '🪙', symbol: metalName };
+            
+            return {
+                metal: metalName,
+                price: avgPrice,
+                change: 0,
+                changePercent: 0,
+                high24h: avgPrice * 1.02,
+                low24h: avgPrice * 0.98,
+                volume: prices.length * 1000,
+                lastUpdate: new Date(prices[0].lastUpdated || new Date()),
+                symbol: meta.symbol,
+                icon: meta.icon,
+                marketCap: undefined,
+                supply: undefined
+            };
+        });
     };
+
+    // Refresh prices from API
+    const refreshPrices = async () => {
+        await fetchCurrentPrices();
+    };
+
+    // Update prices when metalPrices change
+    useEffect(() => {
+        if (metalPrices && metalPrices.length > 0) {
+            const converted = convertMetalPricesToPriceData(metalPrices);
+            setPriceData(converted);
+        }
+    }, [metalPrices]);
 
     // Load prices on mount and setup auto-refresh
     useEffect(() => {
@@ -174,7 +191,7 @@ export function PriceDashboard({
                 <div className="flex items-center space-x-4">
                     <div className="text-sm text-emerald-700 flex items-center">
                         <Clock className="w-4 h-4 mr-1" />
-                        Last updated: {lastUpdate.toLocaleTimeString()}
+                        Last updated: {lastFetched?.toLocaleTimeString() || 'Loading...'}
                     </div>
                     <Button
                         variant="outline"

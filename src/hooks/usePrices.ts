@@ -19,6 +19,10 @@ export interface PricesData {
   isUsingFallback: boolean;
 }
 
+export interface UsePricesReturn extends PricesData {
+  fetchCurrentPrices: () => Promise<MetalPrice[]>;
+}
+
 // Fallback prices for when backend is unavailable
 const FALLBACK_PRICES: MetalPrice[] = [
   // Gold Prices
@@ -54,7 +58,7 @@ const FALLBACK_PRICES: MetalPrice[] = [
   { id: 'bar_1oz', metalType: '1 Oz Gold Bar', pricePerGram: 0, pricePerOunce: 3104.27, lastUpdated: new Date().toISOString() },
 ];
 
-export function usePrices() {
+export function usePrices(): UsePricesReturn {
   const [data, setData] = useState<PricesData>({
     prices: FALLBACK_PRICES,
     loading: true,
@@ -63,47 +67,52 @@ export function usePrices() {
     isUsingFallback: true,
   });
 
-  useEffect(() => {
-    const fetchPrices = async () => {
-      try {
-        setData((prev) => ({ ...prev, loading: true, error: null }));
+  const fetchCurrentPrices = async () => {
+    try {
+      setData((prev) => ({ ...prev, loading: true, error: null }));
 
-        const response = await apiClient.get<{ prices: MetalPrice[] }>('/pricing/current');
+      const response = await apiClient.get<{ prices: MetalPrice[] }>('/pricing/current');
 
-        if (response.success && response.data?.prices) {
-          setData({
-            prices: response.data.prices,
-            loading: false,
-            error: null,
-            lastFetched: new Date(),
-            isUsingFallback: false,
-          });
-        } else {
-          throw new Error(response.message || 'Failed to fetch prices');
-        }
-      } catch (error) {
-        const errorMessage = error instanceof Error ? error.message : 'Failed to fetch prices';
-        console.error('Error fetching prices:', error);
-        // Use fallback prices instead of showing error
+      if (response.success && response.data?.prices) {
         setData({
-          prices: FALLBACK_PRICES,
+          prices: response.data.prices,
           loading: false,
           error: null,
-          lastFetched: null,
-          isUsingFallback: true,
+          lastFetched: new Date(),
+          isUsingFallback: false,
         });
+        return response.data.prices;
+      } else {
+        throw new Error(response.message || 'Failed to fetch prices');
       }
-    };
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Failed to fetch prices';
+      console.error('Error fetching prices:', error);
+      // Use fallback prices instead of showing error
+      setData({
+        prices: FALLBACK_PRICES,
+        loading: false,
+        error: null,
+        lastFetched: null,
+        isUsingFallback: true,
+      });
+      return FALLBACK_PRICES;
+    }
+  };
 
-    fetchPrices();
+  useEffect(() => {
+    fetchCurrentPrices();
 
     // Refresh prices every 5 minutes
-    const interval = setInterval(fetchPrices, 5 * 60 * 1000);
+    const interval = setInterval(fetchCurrentPrices, 5 * 60 * 1000);
 
     return () => clearInterval(interval);
   }, []);
 
-  return data;
+  return {
+    ...data,
+    fetchCurrentPrices,
+  };
 }
 
 /**

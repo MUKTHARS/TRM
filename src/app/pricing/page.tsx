@@ -89,63 +89,92 @@ const metals = [
 export default function PricingPage() {
   const [priceData, setPriceData] = useState(mockPriceData);
   const [selectedMetal, setSelectedMetal] = useState('gold');
-  const [isLoading, setIsLoading] = useState(true);
-  const [lastUpdate, setLastUpdate] = useState(new Date());
-  const { fetchCurrentPrices } = usePrices();
+  const { prices, loading: isLoading, lastFetched, fetchCurrentPrices } = usePrices();
 
-  const mapApiPricesToComponent = (apiPrices: any[]): typeof mockPriceData => {
+  const mapPricesToComponent = (allPrices: any[]): typeof mockPriceData => {
     const data = { ...mockPriceData };
     
-    const metalMap: { [key: string]: string } = {
-      'GOLD': 'gold',
-      'SILVER': 'silver',
-      'PLATINUM': 'platinum',
-      'PALLADIUM': 'palladium'
+    // Group prices by metal type (by first character or by name)
+    const goldPrices = allPrices.filter(p => p.metalType?.startsWith('G') || p.metalType?.toUpperCase().includes('GOLD'));
+    const silverPrices = allPrices.filter(p => p.metalType?.toUpperCase().includes('SILVER'));
+    const platinumPrices = allPrices.filter(p => p.metalType?.toUpperCase().includes('PLATINUM'));
+    const palladiumPrices = allPrices.filter(p => p.metalType?.toUpperCase().includes('PALLADIUM'));
+
+    const getAveragePrice = (prices: any[]) => {
+      if (prices.length === 0) return 0;
+      const total = prices.reduce((sum, p) => sum + (p.pricePerOunce || 0), 0);
+      return total / prices.length;
     };
 
-    apiPrices.forEach((price) => {
-      const metalKey = metalMap[price.metal?.toUpperCase()];
-      if (metalKey) {
-        data[metalKey as keyof typeof data] = {
-          current: price.price,
-          change: price.change,
-          changePercent: price.changePercent,
-          high24h: price.high24h,
-          low24h: price.low24h,
-          volume: 0,
-          lastUpdate: new Date(price.lastUpdate),
-          history: []
-        };
-      }
-    });
+    // Set gold data
+    if (goldPrices.length > 0) {
+      data.gold = {
+        current: getAveragePrice(goldPrices),
+        change: 0,
+        changePercent: 0,
+        high24h: getAveragePrice(goldPrices) * 1.02,
+        low24h: getAveragePrice(goldPrices) * 0.98,
+        volume: 0,
+        lastUpdate: goldPrices[0].lastUpdated ? new Date(goldPrices[0].lastUpdated) : new Date(),
+        history: []
+      };
+    }
+
+    // Set silver data
+    if (silverPrices.length > 0) {
+      data.silver = {
+        current: getAveragePrice(silverPrices),
+        change: 0,
+        changePercent: 0,
+        high24h: getAveragePrice(silverPrices) * 1.02,
+        low24h: getAveragePrice(silverPrices) * 0.98,
+        volume: 0,
+        lastUpdate: silverPrices[0].lastUpdated ? new Date(silverPrices[0].lastUpdated) : new Date(),
+        history: []
+      };
+    }
+
+    // Set platinum data
+    if (platinumPrices.length > 0) {
+      data.platinum = {
+        current: getAveragePrice(platinumPrices),
+        change: 0,
+        changePercent: 0,
+        high24h: getAveragePrice(platinumPrices) * 1.02,
+        low24h: getAveragePrice(platinumPrices) * 0.98,
+        volume: 0,
+        lastUpdate: platinumPrices[0].lastUpdated ? new Date(platinumPrices[0].lastUpdated) : new Date(),
+        history: []
+      };
+    }
+
+    // Set palladium data
+    if (palladiumPrices.length > 0) {
+      data.palladium = {
+        current: getAveragePrice(palladiumPrices),
+        change: 0,
+        changePercent: 0,
+        high24h: getAveragePrice(palladiumPrices) * 1.02,
+        low24h: getAveragePrice(palladiumPrices) * 0.98,
+        volume: 0,
+        lastUpdate: palladiumPrices[0].lastUpdated ? new Date(palladiumPrices[0].lastUpdated) : new Date(),
+        history: []
+      };
+    }
 
     return data;
   };
 
-  const refreshPrices = async () => {
-    setIsLoading(true);
-    try {
-      const apiPrices = await fetchCurrentPrices();
-      if (apiPrices && apiPrices.length > 0) {
-        const updatedData = mapApiPricesToComponent(apiPrices);
-        setPriceData(updatedData);
-      }
-    } catch (error) {
-      console.error('Failed to fetch prices:', error);
-    } finally {
-      setLastUpdate(new Date());
-      setIsLoading(false);
-    }
-  };
-
   useEffect(() => {
-    // Fetch prices on mount
-    refreshPrices();
+    if (prices && prices.length > 0) {
+      const updatedData = mapPricesToComponent(prices);
+      setPriceData(updatedData);
+    }
+  }, [prices]);
 
-    // Auto-refresh prices every 30 seconds
-    const interval = setInterval(refreshPrices, 30000);
-    return () => clearInterval(interval);
-  }, []);
+  const refreshPrices = async () => {
+    await fetchCurrentPrices();
+  };
 
   const selectedMetalData = priceData[selectedMetal as keyof typeof priceData];
 
@@ -166,7 +195,7 @@ export default function PricingPage() {
           <div className="flex items-center space-x-4">
             <div className="text-sm text-emerald-700 flex items-center">
               <Clock className="w-4 h-4 mr-1" />
-              Last updated: {lastUpdate.toLocaleTimeString()}
+              Last updated: {lastFetched?.toLocaleTimeString() || 'Loading...'}
             </div>
             <Button
               style={{ 

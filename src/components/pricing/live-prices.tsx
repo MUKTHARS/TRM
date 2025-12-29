@@ -90,23 +90,60 @@ export function LivePrices({
   const [isLoading, setIsLoading] = useState(false);
   const [lastUpdate, setLastUpdate] = useState(new Date());
   const [selectedMetal, setSelectedMetal] = useState(0);
-  const { fetchCurrentPrices, loading: apiLoading } = usePrices();
+  const { prices: metalPrices, loading: apiLoading, fetchCurrentPrices } = usePrices();
+
+  // Convert MetalPrice[] to PriceData[] format
+  const convertMetalPricesToPriceData = (metalPrices: any[]): PriceData[] => {
+    const metalMap: { [key: string]: { icon: string; symbol: string } } = {
+      'Gold': { icon: '🥇', symbol: 'XAU/GBP' },
+      'Silver': { icon: '🥈', symbol: 'XAG/GBP' },
+      'Platinum': { icon: '🏅', symbol: 'XPT/GBP' },
+      'Palladium': { icon: '⚪', symbol: 'XPD/GBP' },
+    };
+
+    // Group prices by main metal type
+    const grouped: { [key: string]: any[] } = {};
+    metalPrices.forEach((p) => {
+      const metalType = p.metalType?.split(' ')[0].toLowerCase();
+      if (metalType) {
+        if (!grouped[metalType]) grouped[metalType] = [];
+        grouped[metalType].push(p);
+      }
+    });
+
+    return Object.entries(grouped).map(([metalType, prices]) => {
+      const metalName = metalType.charAt(0).toUpperCase() + metalType.slice(1);
+      const avgPrice = prices.reduce((sum, p) => sum + (p.pricePerOunce || 0), 0) / prices.length;
+      const meta = metalMap[metalName] || { icon: '🪙', symbol: metalName };
+      
+      return {
+        metal: metalName,
+        price: avgPrice,
+        change: 0,
+        changePercent: 0,
+        high24h: avgPrice * 1.02,
+        low24h: avgPrice * 0.98,
+        volume: prices.length * 1000,
+        lastUpdate: new Date(prices[0].lastUpdated || new Date()),
+        symbol: meta.symbol,
+        icon: meta.icon
+      };
+    });
+  };
 
   // Fetch prices from API or simulate updates
   const updatePrices = async () => {
-    if (useApi) {
+    if (useApi && metalPrices.length > 0) {
       try {
-        const prices = await fetchCurrentPrices();
-        if (prices && prices.length > 0) {
-          setPriceData(prices);
+        const convertedPrices = convertMetalPricesToPriceData(metalPrices);
+        if (convertedPrices.length > 0) {
+          setPriceData(convertedPrices);
           setLastUpdate(new Date());
         } else {
-          // Fall back to simulation if API returns no data
           simulatePriceUpdates();
         }
       } catch (error) {
-        console.error('Failed to fetch prices from API:', error);
-        // Fall back to simulation
+        console.error('Failed to convert API prices:', error);
         simulatePriceUpdates();
       }
     } else {
@@ -141,9 +178,14 @@ export function LivePrices({
 
   const refreshPrices = async () => {
     setIsLoading(true);
-    await updatePrices();
+    await fetchCurrentPrices();
     setIsLoading(false);
   };
+
+  // Update prices when metalPrices change
+  useEffect(() => {
+    updatePrices();
+  }, [metalPrices]);
 
   useEffect(() => {
     if (autoRefresh) {
@@ -151,7 +193,7 @@ export function LivePrices({
       return () => clearInterval(interval);
     }
     return undefined;
-  }, [autoRefresh, refreshInterval]);
+  }, [autoRefresh, refreshInterval, metalPrices]);
 
   // Auto-rotate selected metal for hero variant
   useEffect(() => {
