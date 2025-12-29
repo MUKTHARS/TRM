@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,48 +7,48 @@
 @layer base {
   :root {
     --background: 255 255 255; /* White */
-    --foreground: 26 71 42; /* Emerald Green #1a472a */
+    --foreground: 0 0 0; /* Black #000000 */
     --card: 255 255 255; /* White */
-    --card-foreground: 26 71 42; /* Emerald Green */
+    --card-foreground: 0 0 0; /* Black */
     --popover: 255 255 255; /* White */
-    --popover-foreground: 26 71 42; /* Emerald Green */
-    --primary: 212 175 55; /* Gold #d4af37 */
-    --primary-foreground: 26 71 42; /* Emerald Green */
-    --secondary: 240 249 245; /* Light Emerald #f0f9f5 */
-    --secondary-foreground: 26 71 42; /* Emerald Green */
-    --muted: 240 249 245; /* Light Emerald #f0f9f5 */
-    --muted-foreground: 82 154 123; /* Medium Emerald #529a7b */
-    --accent: 212 175 55; /* Gold */
-    --accent-foreground: 26 71 42; /* Emerald Green */
+    --popover-foreground: 0 0 0; /* Black */
+    --primary: 0 0 0; /* Black */
+    --primary-foreground: 255 255 255; /* White */
+    --secondary: 240 249 245; /* Light Gray #f0f9f5 */
+    --secondary-foreground: 0 0 0; /* Black */
+    --muted: 240 249 245; /* Light Gray #f0f9f5 */
+    --muted-foreground: 100 100 100; /* Gray */
+    --accent: 0 0 0; /* Black */
+    --accent-foreground: 255 255 255; /* White */
     --destructive: 220 38 38; /* Red for errors */
     --destructive-foreground: 255 255 255; /* White */
-    --border: 212 212 216; /* Neutral border */
+    --border: 200 200 200; /* Neutral border */
     --input: 255 255 255; /* White */
-    --ring: 212 175 55; /* Gold */
+    --ring: 0 0 0; /* Black */
     --radius: 0.75rem;
     --font-scale: 0.7; /* Adjustable font size scale (0.7 = 70%) */
   }
 
   .dark {
-    --background: 26 71 42; /* Emerald Green */
+    --background: 20 20 20; /* Dark gray */
     --foreground: 255 255 255; /* White */
-    --card: 10 185 129; /* Bright Emerald #0ab981 */
+    --card: 30 30 30; /* Slightly lighter dark */
     --card-foreground: 255 255 255; /* White */
-    --popover: 26 71 42; /* Emerald Green */
+    --popover: 20 20 20; /* Dark gray */
     --popover-foreground: 255 255 255; /* White */
-    --primary: 212 175 55; /* Gold */
-    --primary-foreground: 26 71 42; /* Emerald Green */
-    --secondary: 38 105 72; /* Darker Emerald #266948 */
+    --primary: 255 255 255; /* White */
+    --primary-foreground: 0 0 0; /* Black */
+    --secondary: 50 50 50; /* Medium dark gray */
     --secondary-foreground: 255 255 255; /* White */
-    --muted: 38 105 72; /* Darker Emerald */
-    --muted-foreground: 168 230 207; /* Light Emerald */
-    --accent: 212 175 55; /* Gold */
-    --accent-foreground: 26 71 42; /* Emerald Green */
+    --muted: 50 50 50; /* Medium dark gray */
+    --muted-foreground: 180 180 180; /* Light gray */
+    --accent: 255 255 255; /* White */
+    --accent-foreground: 0 0 0; /* Black */
     --destructive: 220 38 38; /* Red */
     --destructive-foreground: 255 255 255; /* White */
-    --border: 82 154 123; /* Medium Emerald #529a7b */
-    --input: 26 71 42; /* Emerald Green */
-    --ring: 212 175 55; /* Gold */
+    --border: 80 80 80; /* Medium gray */
+    --input: 30 30 30; /* Dark gray */
+    --ring: 255 255 255; /* White */
   }
 
   * {
