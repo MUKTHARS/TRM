@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Suspense, lazy } from 'react';
 import { Header } from './header';
+import { Breadcrumbs } from '@/components/breadcrumbs/breadcrumbs';
 import { ClientProvider } from '@/components/providers/client-provider';
 
 const Footer = lazy(() => import('./footer').then(module => ({ default: module.Footer })));
@@ -22,6 +23,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
     <ClientProvider>
       <div className="min-h-screen flex flex-col bg-gradient-to-b from-white via-emerald-50/30 to-white">
         {mounted && <Header />}
+        {mounted && <Breadcrumbs />}
         <main className="flex-1 bg-white/50 backdrop-blur-sm">{children}</main>
       <Suspense 
         fallback={
