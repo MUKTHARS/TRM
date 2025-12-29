@@ -301,7 +301,7 @@ export function Header() {
                 <Button variant="ghost" className="text-emerald-800 hover:text-emerald-700 px-6" asChild>
                   <Link href="/login">Login</Link>
                 </Button>
-                <Button variant="premium" className="bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 hover:from-gold-500 hover:via-gold-400 hover:to-gold-500 text-emerald-900 shadow-lg hover:shadow-emerald-500/25 px-6 border border-gold-300" asChild>
+                <Button variant="premium" className="bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 hover:from-yellow-500 hover:via-yellow-400 hover:to-yellow-500 text-emerald-900 shadow-lg hover:shadow-yellow-400/50 px-6 border border-gold-300" asChild>
                   <Link href="/register" className="flex items-center space-x-2">
                     <User className="w-4 h-4" />
                     <span className="font-semibold">Register Now</span>
@@ -362,7 +362,7 @@ export function Header() {
                     Login
                   </Link>
                 </Button>
-                <Button variant="premium" className="flex-1 bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 hover:from-gold-500 hover:via-gold-400 hover:to-gold-500 text-emerald-900 shadow-lg hover:shadow-emerald-500/25 border border-gold-300" asChild>
+                <Button variant="premium" className="flex-1 bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 hover:from-yellow-500 hover:via-yellow-400 hover:to-yellow-500 text-emerald-900 shadow-lg hover:shadow-yellow-400/50 border border-gold-300" asChild>
                   <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center space-x-2">
                     <User className="w-4 h-4" />
                     <span className="font-semibold">Register Now</span>
