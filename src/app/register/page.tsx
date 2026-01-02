@@ -250,8 +250,8 @@ export default function RegisterPage() {
                           <div
                             key={level}
                             className={`h-2 flex-1 rounded ${level <= passwordStrength.strength
-                                ? passwordStrength.color
-                                : 'bg-emerald-100'
+                              ? passwordStrength.color
+                              : 'bg-emerald-100'
                               }`}
                           />
                         ))}
@@ -411,16 +411,7 @@ export default function RegisterPage() {
                     <p className="text-sm text-red-500">{errors.agreeToTerms.message}</p>
                   )}
 
-                  <div className="flex items-start">
-                    <input
-                      {...register('subscribeNewsletter')}
-                      type="checkbox"
-                      className="mt-1 h-4 w-4 text-emerald-600 focus:ring-emerald-500 border-emerald-300 rounded"
-                    />
-                    <label htmlFor="subscribeNewsletter" className="ml-2 text-sm text-emerald-800">
-                      Subscribe to our newsletter for updates and special offers
-                    </label>
-                  </div>
+
                 </div>
 
                 {/* Submit Button */}

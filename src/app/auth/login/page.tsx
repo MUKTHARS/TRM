@@ -22,12 +22,14 @@ type LoginFormData = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
   const router = useRouter();
   const { login, isLoading, error, clearError } = useAuthStore();
 
   const {
     register,
     handleSubmit,
+    getValues,
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -35,6 +37,23 @@ export default function LoginPage() {
       rememberMe: false,
     },
   });
+
+  // Watch for unverified email errors and redirect immediately
+  React.useEffect(() => {
+    if (error) {
+      if (
+        error.includes('not verified') ||
+        error.includes('verify your email') ||
+        error.includes('EMAIL_NOT_VERIFIED')
+      ) {
+        const email = getValues('email');
+        if (email) {
+          toast.error('Email not verified. Redirecting...');
+          router.push(`/auth/verify-email?email=${encodeURIComponent(email)}`);
+        }
+      }
+    }
+  }, [error, router, getValues]);
 
   const onSubmit = async (data: LoginFormData) => {
     try {
@@ -68,15 +87,34 @@ export default function LoginPage() {
       // Redirect to appropriate dashboard
       router.push(redirectPath);
     } catch (error: any) {
+      alert(error)
       // Check if email verification is required
-      if (error.response?.data?.code === 'EMAIL_NOT_VERIFIED') {
-        toast.error('Please verify your email before logging in.');
-        router.push(`/auth/verify-otp?email=${encodeURIComponent(data.email)}`);
+      console.log('Login Error Caught:', error);
+      console.log('Error Code:', error.response?.data?.code);
+      console.log('Error Message:', error.message);
+
+      // Check code or message content (just in case code isn't propagated correctly)
+      if (
+        error.response?.data?.code === 'EMAIL_NOT_VERIFIED' ||
+        error.response?.code === 'EMAIL_NOT_VERIFIED' ||
+        error?.code === 'EMAIL_NOT_VERIFIED' ||
+        error.message?.includes('not verified') ||
+        error.response?.data?.message?.includes('not verified') ||
+        error.response?.data?.message?.includes('verify your email')
+      ) {
+        toast.error('Email not verified. Redirecting to verification...');
+        const emailToVerify = data.email;
+        router.push(`/auth/verify-email?email=${encodeURIComponent(emailToVerify)}`);
         return;
       }
       // Other errors are handled by the store and displayed via toast
     }
   };
+
+  if (error) {
+    console.log('Render Error:', error);
+    console.log('Render UnverifiedEmail:', unverifiedEmail);
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-white flex flex-col justify-center py-12 sm:px-6 lg:px-8">
@@ -179,9 +217,25 @@ export default function LoginPage() {
             </div>
 
             {/* Error message */}
+            {/* Error message */}
             {error && (
               <div className="bg-amber-50 border border-amber-200 rounded-md p-3">
                 <p className="text-sm text-amber-800">{error}</p>
+              </div>
+            )}
+
+            {/* Verification Link - Shown when email is unverified */}
+            {(unverifiedEmail || (error && (error.includes('not verified') || error.includes('verify your email')))) && (
+              <div className="bg-blue-50 border border-blue-200 rounded-md p-3 mt-4">
+                <p className="text-sm text-blue-800 mb-2">
+                  Your email needs verification to access your account.
+                </p>
+                <Link
+                  href={`/auth/verify-email?email=${encodeURIComponent(unverifiedEmail || getValues('email'))}`}
+                  className="text-sm font-bold text-blue-600 hover:text-blue-800 underline flex items-center"
+                >
+                  Click here to verify your email <ArrowRight className="ml-1 w-3 h-3" />
+                </Link>
               </div>
             )}
 

@@ -336,16 +336,7 @@ export default function RegisterPage() {
                 <p className="form-error text-amber-600">{errors.agreeToTerms.message}</p>
               )}
 
-              <div className="flex items-start">
-                <input
-                  {...register('subscribeNewsletter')}
-                  type="checkbox"
-                  className="h-4 w-4 text-amber-500 focus:ring-amber-500 border-emerald-300 rounded mt-1"
-                />
-                <label htmlFor="subscribeNewsletter" className="ml-2 block text-sm text-emerald-800">
-                  Subscribe to our newsletter for market updates and exclusive offers
-                </label>
-              </div>
+
             </div>
 
             {/* Error message */}

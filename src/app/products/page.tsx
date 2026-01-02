@@ -3,14 +3,14 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { 
-  Search, 
-  Filter, 
-  Grid, 
-  List, 
-  Star, 
-  ShoppingCart, 
-  Heart, 
+import {
+  Search,
+  Filter,
+  Grid,
+  List,
+  Star,
+  ShoppingCart,
+  Heart,
   X,
   ChevronDown,
   ChevronUp,
@@ -60,43 +60,6 @@ interface FilterState {
   featured: boolean | null;
   sortBy: string;
 }
-
-// Mock data - will be replaced with API call
-const generateMockProducts = (count: number = 24): Product[] => {
-  const metals: string[] = ['Gold', 'Silver', 'Platinum', 'Palladium'];
-  const categories: string[] = ['coins', 'bars', 'jewellery'];
-  const weights: string[] = ['1 oz', '5 oz', '10 oz', '100 oz', '1 kg'];
-  const purities: string[] = ['99.9%', '99.99%', '22k', '24k'];
-  
-  return Array.from({ length: count }, (_, i): Product => {
-    const metal: string = metals[i % metals.length]!;
-    const category: string = categories[i % categories.length]!;
-    const weight: string = weights[i % weights.length]!;
-    const purity: string = purities[i % purities.length]!;
-    
-    return {
-      id: `product-${i + 1}`,
-      name: `${metal} ${category === 'coins' ? 'Coin' : category === 'bars' ? 'Bar' : 'Piece'} ${weight}`,
-      price: 100 + Math.random() * 20000,
-      originalPrice: Math.random() > 0.5 ? 100 + Math.random() * 21000 : undefined,
-      metal: metal,
-      metalType: metal.toUpperCase(),
-      weight: weight,
-      purity: purity,
-      year: 2020 + (i % 5),
-      rating: 4 + Math.random(),
-      reviews: Math.floor(Math.random() * 200),
-      inStock: Math.random() > 0.2,
-      image: `/images/products/${category}-${i % 10}.jpg`,
-      description: `Premium ${metal.toLowerCase()} ${category} with exceptional quality.`,
-      category: category,
-      featured: i < 6,
-      sku: `SKU-${1000 + i}`
-    };
-  });
-};
-
-const mockProducts = generateMockProducts(48);
 
 const metals = ['Gold', 'Silver', 'Platinum', 'Palladium', 'Copper'];
 const categories = ['Coins', 'Bars', 'Jewellery'];
@@ -214,9 +177,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
                 />
               ) : (
                 <div className="text-center p-4">
-                   <div className="w-12 h-12 mx-auto mb-2 bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-full flex items-center justify-center">
-                     <Sparkles className="w-6 h-6 text-amber-200" />
-                   </div>
+                  <div className="w-12 h-12 mx-auto mb-2 bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-full flex items-center justify-center">
+                    <Sparkles className="w-6 h-6 text-amber-200" />
+                  </div>
                   <p className="text-xs text-emerald-700">{product.metal}</p>
                 </div>
               )}
@@ -245,12 +208,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
               <div className="flex items-start justify-between mb-2">
                 <div className="flex-1">
                   <div className="flex items-center space-x-2 mb-2">
-                    <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                      product.metal === 'Gold' ? 'bg-gradient-to-r from-amber-300 to-amber-400 text-emerald-900' :
+                    <span className={`px-2 py-1 text-xs font-medium rounded-full ${product.metal === 'Gold' ? 'bg-gradient-to-r from-amber-300 to-amber-400 text-emerald-900' :
                       product.metal === 'Silver' ? 'bg-gradient-to-r from-slate-300 to-slate-400 text-slate-800' :
-                      product.metal === 'Platinum' ? 'bg-gradient-to-r from-gray-300 to-gray-400 text-gray-800' :
-                      'bg-gradient-to-r from-emerald-300 to-emerald-400 text-emerald-900'
-                    }`}>
+                        product.metal === 'Platinum' ? 'bg-gradient-to-r from-gray-300 to-gray-400 text-gray-800' :
+                          'bg-gradient-to-r from-emerald-300 to-emerald-400 text-emerald-900'
+                      }`}>
                       {product.metal}
                     </span>
                     {product.rating && (
@@ -308,10 +270,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
                 </div>
               </div>
               <div className="flex space-x-2">
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   size="sm"
-                  style={{ 
+                  style={{
                     borderColor: '#d4af37',
                     color: '#1a472a'
                   }}
@@ -333,7 +295,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
                   />
                   <Button
                     size="sm"
-                    style={{ 
+                    style={{
                       backgroundColor: '#d4af37', // Gold
                       color: '#1a472a' // Emerald Green text
                     }}
@@ -373,7 +335,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
               <p className="text-xs text-emerald-700">{product.metal}</p>
             </div>
           )}
-          
+
           {/* Badges */}
           <div className="absolute top-2 left-2 flex flex-col space-y-2">
             {product.featured && (
@@ -388,7 +350,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
               </div>
             )}
           </div>
-          
+
           {!product.inStock && (
             <div className="absolute top-2 right-2 bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-medium">
               Out of Stock
@@ -399,7 +361,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
               {`Available: ${product.availableQuantity ?? 0}`}
             </div>
           )}
-          
+
           <button
             onClick={() => setIsWishlisted(!isWishlisted)}
             className="absolute top-2 right-2 p-2 bg-white rounded-full shadow-md hover:bg-emerald-50 opacity-0 group-hover:opacity-100 transition-opacity border border-emerald-200"
@@ -408,15 +370,14 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
           </button>
         </div>
       </div>
-      
+
       <div className="p-4">
         <div className="flex items-center justify-between mb-2">
-          <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-            product.metal === 'Gold' ? 'bg-gradient-to-r from-amber-300 to-amber-400 text-emerald-900' :
+          <span className={`px-2 py-1 text-xs font-medium rounded-full ${product.metal === 'Gold' ? 'bg-gradient-to-r from-amber-300 to-amber-400 text-emerald-900' :
             product.metal === 'Silver' ? 'bg-gradient-to-r from-slate-300 to-slate-400 text-slate-800' :
-            product.metal === 'Platinum' ? 'bg-gradient-to-r from-gray-300 to-gray-400 text-gray-800' :
-            'bg-gradient-to-r from-emerald-300 to-emerald-400 text-emerald-900'
-          }`}>
+              product.metal === 'Platinum' ? 'bg-gradient-to-r from-gray-300 to-gray-400 text-gray-800' :
+                'bg-gradient-to-r from-emerald-300 to-emerald-400 text-emerald-900'
+            }`}>
             {product.metal}
           </span>
           {product.rating && (
@@ -428,15 +389,15 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
             </div>
           )}
         </div>
-        
+
         <h3 className="text-lg font-semibold text-emerald-900 mb-2">
           {product.name}
         </h3>
-        
+
         <div className="text-sm text-emerald-700 mb-3">
           <span>{product.weight} • {product.purity}</span>
         </div>
-        
+
         <div className="flex items-center justify-between mb-4">
           <div>
             <span className="text-2xl font-bold text-emerald-900">
@@ -449,16 +410,16 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
             )}
           </div>
         </div>
-        
+
         <div className="flex space-x-2">
-          <Button 
-            size="sm" 
+          <Button
+            size="sm"
             variant="outline"
-            style={{ 
+            style={{
               borderColor: '#d4af37',
               color: '#1a472a'
             }}
-            className="flex-1" 
+            className="flex-1"
             asChild
           >
             <Link href={`/products/${product.id}`}>
@@ -475,9 +436,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
               disabled={!product.inStock}
               className="w-16 px-2 py-1 border border-emerald-300 rounded text-sm text-emerald-900"
             />
-            <Button 
+            <Button
               size="sm"
-              style={{ 
+              style={{
                 backgroundColor: '#d4af37', // Gold
                 color: '#1a472a' // Emerald Green text
               }}
@@ -506,7 +467,7 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPage
   const pages = useMemo(() => {
     const pageNumbers: (number | string)[] = [];
     const maxVisible = 5;
-    
+
     if (totalPages <= maxVisible) {
       for (let i = 1; i <= totalPages; i++) {
         pageNumbers.push(i);
@@ -534,7 +495,7 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPage
         pageNumbers.push(totalPages);
       }
     }
-    
+
     return pageNumbers;
   }, [currentPage, totalPages]);
 
@@ -549,7 +510,7 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPage
       >
         Previous
       </button>
-      
+
       {pages.map((page, index) => {
         if (page === 'ellipsis') {
           return (
@@ -558,22 +519,21 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPage
             </span>
           );
         }
-        
+
         return (
           <button
             key={page}
             onClick={() => onPageChange(page as number)}
-            className={`px-4 py-2 border rounded-md text-sm font-medium transition-colors ${
-              currentPage === page
-                ? 'bg-emerald-600 text-white border-emerald-600'
-                : 'border-emerald-300 text-emerald-900 bg-white hover:bg-emerald-50'
-            }`}
+            className={`px-4 py-2 border rounded-md text-sm font-medium transition-colors ${currentPage === page
+              ? 'bg-emerald-600 text-white border-emerald-600'
+              : 'border-emerald-300 text-emerald-900 bg-white hover:bg-emerald-50'
+              }`}
           >
             {page}
           </button>
         );
       })}
-      
+
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
@@ -587,11 +547,11 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPage
 
 export default function ProductsPage() {
   const searchParams = useSearchParams();
-  const [products, setProducts] = useState<Product[]>(mockProducts);
-  const [loading, setLoading] = useState(false);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const debouncedSearch = useDebounce(searchTerm, 300);
-  
+
   const [filters, setFilters] = useState<FilterState>({
     search: '',
     metal: [],
@@ -607,14 +567,61 @@ export default function ProductsPage() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  
+
   const { addToCart } = useCartStore();
+
+  // Fetch products
+  useEffect(() => {
+    const fetchProducts = async () => {
+      setLoading(true);
+      try {
+        const response = await apiClient.get('/products');
+        // Backend returns: { success: true, data: { products: [...], pagination: ... } }
+        // apiClient.get returns the body, so response is { success: true, data: { ... } }
+        const productsData = response.data?.products || response.data?.data?.products || [];
+
+        if (Array.isArray(productsData)) {
+          const mappedProducts = productsData.map((p: any) => ({
+            id: p.id,
+            name: p.name,
+            price: Number(p.price),
+            originalPrice: undefined, // Backend doesn't have original price yet
+            metal: p.metalType ? p.metalType.charAt(0) + p.metalType.slice(1).toLowerCase() : 'Unknown',
+            metalType: p.metalType,
+            weight: `${p.weight} ${p.unit || 'oz'}`,
+            purity: p.purity || 'N/A',
+            year: undefined,
+            rating: 5, // Mock rating
+            reviews: 0,
+            inStock: (p.inventory?.quantity || 0) > 0,
+            outOfStock: (p.inventory?.quantity || 0) === 0,
+            availableQuantity: p.inventory?.quantity || 0,
+            image: p.images?.[0] || '',
+            images: p.images || [],
+            description: p.description || '',
+            category: p.category?.name || 'Uncategorized',
+            categoryId: p.categoryId,
+            featured: p.isFeatured || false,
+            sku: p.sku
+          }));
+          setProducts(mappedProducts);
+        }
+      } catch (error) {
+        console.error('Failed to fetch products:', error);
+        toast.error('Failed to load products');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, []);
 
   // Initialize from URL params
   useEffect(() => {
     const metalParam = searchParams.get('metalType');
     const searchParam = searchParams.get('search');
-    
+
     if (metalParam) {
       setFilters(prev => ({ ...prev, metal: [metalParam] }));
     }
@@ -658,8 +665,8 @@ export default function ProductsPage() {
 
     // Category filter
     if (filters.category.length > 0) {
-      filtered = filtered.filter(product => 
-        filters.category.some(cat => 
+      filtered = filtered.filter(product =>
+        filters.category.some(cat =>
           product.category.toLowerCase() === cat.toLowerCase()
         )
       );
@@ -983,11 +990,10 @@ export default function ProductsPage() {
               </div>
             ) : paginatedProducts.length > 0 ? (
               <>
-                <div className={`grid gap-6 ${
-                  viewMode === 'grid'
-                    ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-                    : 'grid-cols-1'
-                }`}>
+                <div className={`grid gap-6 ${viewMode === 'grid'
+                  ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                  : 'grid-cols-1'
+                  }`}>
                   {paginatedProducts.map((product) => (
                     <ProductCard
                       key={product.id}
@@ -1009,10 +1015,10 @@ export default function ProductsPage() {
                 <h3 className="text-lg font-medium text-emerald-900 mb-2">No products found</h3>
                 <p className="text-emerald-700 mb-4">Try adjusting your search or filter criteria</p>
                 {activeFilterCount > 0 && (
-                  <Button 
-                    onClick={clearFilters} 
+                  <Button
+                    onClick={clearFilters}
                     variant="outline"
-                    style={{ 
+                    style={{
                       borderColor: '#d4af37',
                       color: '#1a472a'
                     }}

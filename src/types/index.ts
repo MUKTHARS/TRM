@@ -188,6 +188,13 @@ export interface Address extends BaseEntity {
 }
 
 // Payment types
+export enum PaymentGateway {
+  STRIPE = 'STRIPE',
+  PAYPAL = 'PAYPAL',
+  SQUARE = 'SQUARE',
+  WORLDPAY = 'WORLDPAY',
+}
+
 export enum PaymentMethod {
   CREDIT_CARD = 'CREDIT_CARD',
   DEBIT_CARD = 'DEBIT_CARD',

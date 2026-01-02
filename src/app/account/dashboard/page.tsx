@@ -80,7 +80,9 @@ export default function CustomerDashboardPage() {
     try {
       setLoading(true);
       const response = await apiClient.get('/dashboard/customer');
-      setStats(response.data);
+      // backend returns { success: true, data: stats }
+      const statsData = response.data?.data || response.data;
+      setStats(statsData);
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Failed to load dashboard stats');
     } finally {

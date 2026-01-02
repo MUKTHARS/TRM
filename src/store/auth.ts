@@ -76,6 +76,7 @@ export const useAuthStore = create<AuthState>()(
             isLoading: false,
             error: errorMessage,
           });
+          // Throw the original error so the UI component can access response data (like codes)
           throw error;
         }
       },
@@ -147,12 +148,14 @@ export const useAuthStore = create<AuthState>()(
             throw new Error('Invalid response from server');
           }
 
-          // Store tokens (refresh token is in HTTP-only cookie)
-          apiClient.setTokens(accessToken, '');
+          // Auto-login disabled to enforce manual login flow
+          // if (accessToken) {
+          //   apiClient.setTokens(accessToken, '');
+          // }
 
           set({
-            user,
-            isAuthenticated: true,
+            // user, // Don't set user until actual login
+            isAuthenticated: false,
             isLoading: false,
             error: null,
           });

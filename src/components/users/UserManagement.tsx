@@ -2,12 +2,31 @@
 
 import { useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
+import {
+  Search,
+  Plus,
+  Edit2,
+  Trash2,
+  Shield,
+  CheckCircle,
+  XCircle,
+  MoreVertical,
+  Eye,
+  EyeOff,
+  User as UserIcon,
+  Mail,
+  Lock,
+  Phone,
+  Calendar
+} from "lucide-react";
+import { toast } from "react-hot-toast";
 
 interface UserItem {
   id: string;
   email: string;
   firstName: string;
   lastName: string;
+  phoneNumber?: string;
   role: string;
   isActive: boolean;
   isApproved: boolean;
@@ -16,9 +35,12 @@ interface UserItem {
 
 const initialForm = {
   email: "",
+  password: "",
   firstName: "",
   lastName: "",
-  role: "staff",
+  role: "USER", // Default to USER enum match if possible, or lowercase if backend expects it
+  phoneNumber: "",
+  dateOfBirth: ""
 };
 
 export default function UserManagement() {
@@ -29,7 +51,7 @@ export default function UserManagement() {
   const [editMode, setEditMode] = useState(false);
   const [form, setForm] = useState(initialForm);
   const [selectedUser, setSelectedUser] = useState<UserItem | null>(null);
-  const [reviewModalOpen, setReviewModalOpen] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     fetchUsers();
@@ -39,12 +61,10 @@ export default function UserManagement() {
     setLoading(true);
     try {
       const response = await apiClient.get<any>(`/users?search=${encodeURIComponent(search)}`);
-      // Backend returns standard ApiResponse: { success, message, data: { users, pagination } }
-      // apiClient unwrap returns response.data, so we have the ApiResponse object.
-      // So users are in response.data.users
-      setUsers(response.data?.users || []);
+      setUsers(response.data?.data?.users || response.data?.users || []);
     } catch (error) {
       console.error("Failed to fetch users", error);
+      toast.error("Failed to fetch users");
       setUsers([]);
     }
     setLoading(false);
@@ -53,6 +73,7 @@ export default function UserManagement() {
   function openAddModal() {
     setEditMode(false);
     setForm(initialForm);
+    setShowPassword(false);
     setModalOpen(true);
   }
 
@@ -60,9 +81,12 @@ export default function UserManagement() {
     setEditMode(true);
     setForm({
       email: user.email,
+      password: "", // Password usually not editable directly here or optional
       firstName: user.firstName,
       lastName: user.lastName,
       role: user.role,
+      phoneNumber: user.phoneNumber || "",
+      dateOfBirth: ""
     });
     setSelectedUser(user);
     setModalOpen(true);
@@ -73,14 +97,21 @@ export default function UserManagement() {
     setLoading(true);
     try {
       if (editMode && selectedUser) {
-        await apiClient.put(`/users/admin/${selectedUser.id}`, form);
+        // Remove password if empty in edit mode
+        const payload = { ...form };
+        if (!payload.password) delete (payload as any).password;
+
+        await apiClient.put(`/users/admin/${selectedUser.id}`, payload);
+        toast.success("User updated successfully");
       } else {
         await apiClient.post('/users', form);
+        toast.success("User created successfully");
       }
       setModalOpen(false);
       fetchUsers();
-    } catch (error) {
+    } catch (error: any) {
       console.error("Failed to save user", error);
+      toast.error(error.response?.data?.message || "Failed to save user");
     }
     setLoading(false);
   }
@@ -90,162 +121,272 @@ export default function UserManagement() {
     setLoading(true);
     try {
       await apiClient.delete(`/users/admin/${userId}`);
+      toast.success("User deleted successfully");
       fetchUsers();
     } catch (error) {
       console.error("Failed to delete user", error);
-    }
-    setLoading(false);
-  }
-
-  function openReviewModal(user: UserItem) {
-    setSelectedUser(user);
-    setReviewModalOpen(true);
-  }
-
-  async function handleApprove(userId: string) {
-    setLoading(true);
-    try {
-      await apiClient.put(`/users/${userId}/role`, { role: 'user', isApproved: true }); // Verify API endpoint for approve/reject?
-      // Wait, the original code used /users/${userId}/approve
-      // But looking at user.routes.ts, there is NO /approve endpoint!
-      // I need to implement it or use updateUser to set isActive/isApproved.
-      // The user.routes.ts has:
-      // PUT /api/v1/users/admin/:userId
-      // PUT /api/v1/users/:userId/role
-
-      // Let's assume for now we use the admin update endpoint to set properties, 
-      // OR maybe I should check if there's a specific KYC or approval route.
-      // The user asked about "Admin KYC Management" in previous turn.
-      // But here it's "User Management".
-
-      // Checking the route list again...
-      // I don't see approve/reject routes in user.routes.ts.
-      // I recall `updateUser` (PUT /admin/:userId) takes `updateUserSchema`.
-      // Let's stick to replacing the fetch calls for now, but I might need to fix the endpoints too if they don't exist.
-      // The original code had `/users/${userId}/approve`. This likely failed with 404 before 401.
-      // I will map it to `apiClient.post(...)` for now to fix the AUTH issue, and if it 404s, I'll fix the route next.
-      // Actually, better to use the generic update endpoint if I can't confirm the route exists.
-      // But let's look at `handleSave` first.
-
-      await apiClient.post(`/users/${userId}/approve`);
-      setReviewModalOpen(false);
-      fetchUsers();
-    } catch (error) {
-      console.error("Failed to approve user", error);
-    }
-    setLoading(false);
-  }
-
-  async function handleReject(userId: string) {
-    setLoading(true);
-    try {
-      await apiClient.post(`/users/${userId}/reject`);
-      setReviewModalOpen(false);
-      fetchUsers();
-    } catch (error) {
-      console.error("Failed to reject user", error);
+      toast.error("Failed to delete user");
     }
     setLoading(false);
   }
 
   return (
-    <div>
-      <div className="flex items-center gap-4 mb-4">
-        <input
-          type="text"
-          placeholder="Search by email or name..."
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-          className="border rounded px-3 py-2 w-64"
-        />
-        <button className="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700" onClick={openAddModal}>Add User</button>
-      </div>
-      <div className="overflow-x-auto bg-white rounded shadow">
-        <table className="min-w-full">
-          <thead>
-            <tr className="bg-emerald-50">
-              <th className="px-4 py-2 text-left">Email</th>
-              <th className="px-4 py-2 text-left">Name</th>
-              <th className="px-4 py-2 text-left">Role</th>
-              <th className="px-4 py-2 text-left">Active</th>
-              <th className="px-4 py-2 text-left">Approved</th>
-              <th className="px-4 py-2 text-left">Created</th>
-              <th className="px-4 py-2 text-left">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr><td colSpan={7} className="text-center py-8">Loading...</td></tr>
-            ) : users.length === 0 ? (
-              <tr><td colSpan={7} className="text-center py-8">No users found.</td></tr>
-            ) : (
-              users.map(user => (
-                <tr key={user.id} className="border-b">
-                  <td className="px-4 py-2">{user.email}</td>
-                  <td className="px-4 py-2">{user.firstName} {user.lastName}</td>
-                  <td className="px-4 py-2">{user.role}</td>
-                  <td className="px-4 py-2">{user.isActive ? "Yes" : "No"}</td>
-                  <td className="px-4 py-2">{user.isApproved ? "Yes" : "No"}</td>
-                  <td className="px-4 py-2">{new Date(user.createdAt).toLocaleDateString()}</td>
-                  <td className="px-4 py-2 flex gap-2">
-                    <button className="text-blue-600 hover:underline" onClick={() => openEditModal(user)}>Edit</button>
-                    <button className="text-red-600 hover:underline" onClick={() => handleDelete(user.id)}>Delete</button>
-                    {user.role === "user" && !user.isApproved && (
-                      <button className="text-green-600 hover:underline" onClick={() => openReviewModal(user)}>Review</button>
-                    )}
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
-      {/* Modal for Add/Edit */}
-      {modalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50">
-          <form className="bg-white p-6 rounded shadow-lg min-w-[320px]" onSubmit={handleSave}>
-            <div className="text-lg font-bold mb-4">{editMode ? "Edit" : "Add"} User</div>
-            <div className="mb-2">
-              <label className="block mb-1">Email</label>
-              <input type="email" className="border rounded px-3 py-2 w-full" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} required placeholder="Email address" title="Email address" />
-            </div>
-            <div className="mb-2">
-              <label className="block mb-1">First Name</label>
-              <input type="text" className="border rounded px-3 py-2 w-full" value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} required placeholder="First name" title="First name" />
-            </div>
-            <div className="mb-2">
-              <label className="block mb-1">Last Name</label>
-              <input type="text" className="border rounded px-3 py-2 w-full" value={form.lastName} onChange={e => setForm(f => ({ ...f, lastName: e.target.value }))} required placeholder="Last name" title="Last name" />
-            </div>
-            <div className="mb-2">
-              <label className="block mb-1">Role</label>
-              <select value={form.role} onChange={e => setForm(f => ({ ...f, role: e.target.value }))} className="border rounded px-3 py-2 w-full" required title="User role">
-                <option value="admin">Admin</option>
-                <option value="staff">Staff</option>
-              </select>
-            </div>
-            <div className="flex gap-2 mt-4">
-              <button type="submit" className="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700">Save</button>
-              <button type="button" className="bg-gray-300 px-4 py-2 rounded" onClick={() => setModalOpen(false)}>Cancel</button>
-            </div>
-          </form>
+    <div className="p-6 space-y-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">User Management</h1>
+          <p className="text-gray-500 text-sm mt-1">Manage system users, roles, and permissions</p>
         </div>
-      )}
-      {/* Modal for review/approve/reject */}
-      {reviewModalOpen && selectedUser && (
-        <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50">
-          <div className="bg-white p-6 rounded shadow-lg min-w-[320px]">
-            <div className="text-lg font-bold mb-4">Review User</div>
-            <div className="mb-2">Email: {selectedUser.email}</div>
-            <div className="mb-2">Name: {selectedUser.firstName} {selectedUser.lastName}</div>
-            <div className="mb-2">Role: {selectedUser.role}</div>
-            <div className="mb-2">Active: {selectedUser.isActive ? "Yes" : "No"}</div>
-            <div className="mb-2">Approved: {selectedUser.isApproved ? "Yes" : "No"}</div>
-            <div className="flex gap-2 mt-4">
-              <button className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" onClick={() => handleApprove(selectedUser.id)}>Approve</button>
-              <button className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700" onClick={() => handleReject(selectedUser.id)}>Reject</button>
-              <button className="bg-gray-300 px-4 py-2 rounded" onClick={() => setReviewModalOpen(false)}>Cancel</button>
+        <button
+          onClick={openAddModal}
+          className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2.5 rounded-lg hover:bg-emerald-700 transition-colors shadow-sm font-medium"
+        >
+          <Plus className="w-4 h-4" />
+          Add User
+        </button>
+      </div>
+
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="p-4 border-b border-gray-100 bg-gray-50/50 flex items-center gap-4">
+          <div className="relative flex-1 max-w-md">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <input
+              type="text"
+              placeholder="Search users by name or email..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition-all text-sm"
+            />
+          </div>
+          {/* Add user filter/sort controls here if needed */}
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
+              <tr>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Role</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Joined</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {loading && users.length === 0 ? (
+                <tr><td colSpan={5} className="text-center py-12 text-gray-500">Loading users...</td></tr>
+              ) : users.length === 0 ? (
+                <tr><td colSpan={5} className="text-center py-12 text-gray-500">No users found matching your search.</td></tr>
+              ) : (
+                users.map(user => (
+                  <tr key={user.id} className="hover:bg-gray-50 transition-colors group">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center">
+                        <div className="h-10 w-10 flex-shrink-0 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 font-bold">
+                          {user.firstName[0]}{user.lastName[0]}
+                        </div>
+                        <div className="ml-4">
+                          <div className="text-sm font-medium text-gray-900">{user.firstName} {user.lastName}</div>
+                          <div className="text-sm text-gray-500">{user.email}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${user.role === 'ADMIN' ? 'bg-purple-50 text-purple-700 border-purple-200' :
+                          user.role === 'STAFF' ? 'bg-blue-50 text-blue-700 border-blue-200' :
+                            'bg-gray-50 text-gray-700 border-gray-200'
+                        }`}>
+                        {user.role}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex flex-col gap-1">
+                        <span className={`inline-flex items-center gap-1 text-xs font-medium ${user.isActive ? 'text-green-600' : 'text-red-600'}`}>
+                          {user.isActive ? <CheckCircle className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
+                          {user.isActive ? 'Active' : 'Inactive'}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      {new Date(user.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <div className="flex items-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button
+                          onClick={() => openEditModal(user)}
+                          className="text-gray-400 hover:text-emerald-600 transition-colors"
+                          title="Edit User"
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => handleDelete(user.id)}
+                          className="text-gray-400 hover:text-red-600 transition-colors"
+                          title="Delete User"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {modalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setModalOpen(false)}></div>
+          <div className="relative bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+              <h2 className="text-lg font-semibold text-gray-900">{editMode ? "Edit User" : "Add New User"}</h2>
+              <button
+                onClick={() => setModalOpen(false)}
+                className="text-gray-400 hover:text-gray-500 transition-colors"
+              >
+                <XCircle className="w-5 h-5" />
+              </button>
             </div>
+
+            <form onSubmit={handleSave} className="p-6 space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+                    <UserIcon className="w-3.5 h-3.5 text-gray-400" />
+                    First Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all"
+                    placeholder="John"
+                    value={form.firstName}
+                    onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))}
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+                    <UserIcon className="w-3.5 h-3.5 text-gray-400" />
+                    Last Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all"
+                    placeholder="Doe"
+                    value={form.lastName}
+                    onChange={e => setForm(f => ({ ...f, lastName: e.target.value }))}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5 text-gray-400" />
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  required
+                  className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all"
+                  placeholder="john.doe@example.com"
+                  value={form.email}
+                  disabled={editMode}
+                  onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-gray-400" />
+                  Phone Number (Optional)
+                </label>
+                <input
+                  type="tel"
+                  className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all"
+                  placeholder="+1 (555) 000-0000"
+                  value={form.phoneNumber}
+                  onChange={e => setForm(f => ({ ...f, phoneNumber: e.target.value }))}
+                />
+              </div>
+
+              {(!editMode || !selectedUser) && (
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-gray-400" />
+                    Password
+                    <span className="text-gray-400 font-normal ml-auto text-xs">{editMode ? "(Leave blank to keep current)" : "(Required)"}</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      required={!editMode}
+                      className="w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all"
+                      placeholder="••••••••"
+                      value={form.password}
+                      onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+                  <Shield className="w-3.5 h-3.5 text-gray-400" />
+                  System Role
+                </label>
+                <div className="grid grid-cols-3 gap-3">
+                  {["ADMIN", "STAFF", "USER"].map((role) => (
+                    <label
+                      key={role}
+                      className={`
+                        relative flex items-center justify-center py-2.5 px-3 rounded-lg border cursor-pointer transition-all
+                        ${form.role === role
+                          ? 'bg-emerald-50 border-emerald-200 text-emerald-700 font-medium ring-1 ring-emerald-500/20'
+                          : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
+                        }
+                      `}
+                    >
+                      <input
+                        type="radio"
+                        name="role"
+                        value={role}
+                        checked={form.role === role}
+                        onChange={e => setForm(f => ({ ...f, role: e.target.value }))}
+                        className="sr-only"
+                      />
+                      <span className="text-sm capitalize">{role.toLowerCase()}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-4 flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  className="flex-1 px-4 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 px-4 py-2.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium transition-colors shadow-sm disabled:opacity-70 disabled:cursor-not-allowed"
+                  disabled={loading}
+                >
+                  {loading ? "Saving..." : (editMode ? "Update User" : "Create User")}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

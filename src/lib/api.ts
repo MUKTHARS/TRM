@@ -77,6 +77,16 @@ class ApiClient {
         const originalRequest = error.config;
 
         if (error.response?.status === 401 && !originalRequest._retry) {
+          // Don't attempt to refresh token if the error came from the login endpoint itself
+          if (originalRequest.url?.includes('/auth/login')) {
+            return Promise.reject(error);
+          }
+
+          // Don't redirect if we are already on the login page
+          if (typeof window !== 'undefined' && window.location.pathname === '/login') {
+            return Promise.reject(error);
+          }
+
           if (this.isRefreshing) {
             return new Promise((resolve, reject) => {
               this.failedQueue.push({ resolve, reject });
@@ -99,8 +109,8 @@ class ApiClient {
           } catch (refreshError) {
             this.processQueue(refreshError, null);
             this.clearTokens();
-            // Redirect to login
-            if (typeof window !== 'undefined') {
+            // Redirect to login only if not already there
+            if (typeof window !== 'undefined' && window.location.pathname !== '/login' && window.location.pathname !== '/auth/login') {
               window.location.href = '/login';
             }
             return Promise.reject(refreshError);

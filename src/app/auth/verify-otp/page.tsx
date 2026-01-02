@@ -70,7 +70,7 @@ export default function VerifyOTPPage() {
   const handlePaste = (e: React.ClipboardEvent) => {
     e.preventDefault();
     const pastedData = e.clipboardData.getData('text').trim();
-    
+
     if (/^\d{6}$/.test(pastedData)) {
       const digits = pastedData.split('');
       const newOtp = [...otp];
@@ -80,10 +80,10 @@ export default function VerifyOTPPage() {
         }
       });
       setOtp(newOtp);
-      
+
       // Focus last input
       inputRefs.current[5]?.focus();
-      
+
       // Auto-verify
       handleVerify(pastedData);
     }
@@ -91,7 +91,7 @@ export default function VerifyOTPPage() {
 
   const handleVerify = async (otpValue?: string) => {
     const otpString = otpValue || otp.join('');
-    
+
     if (otpString.length !== 6) {
       toast.error('Please enter a 6-digit OTP');
       return;
@@ -100,12 +100,12 @@ export default function VerifyOTPPage() {
     setIsVerifying(true);
     try {
       await verifyOTP(email, otpString);
-      toast.success('Email verified successfully! Welcome to Precious Metals Platform.');
-      router.push('/account/profile');
+      toast.success('Email verified successfully! Please log in to continue.');
+      router.push('/auth/login');
     } catch (error: any) {
       const errorMessage = error.response?.data?.message || error.message || 'OTP verification failed';
       toast.error(errorMessage);
-      
+
       // Clear OTP on error
       setOtp(['', '', '', '', '', '']);
       inputRefs.current[0]?.focus();
@@ -125,7 +125,7 @@ export default function VerifyOTPPage() {
       await resendOTP(email);
       toast.success('OTP sent successfully! Please check your email.');
       setCountdown(60);
-      
+
       // Start countdown again
       const timer = setInterval(() => {
         setCountdown((prev) => {

@@ -129,7 +129,7 @@ export function Header() {
   const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
 
   const router = useRouter();
-  const { user, isAuthenticated, logout } = useAuthStore();
+  const { user, isAuthenticated, logout, isAdmin } = useAuthStore();
   const { itemCount } = useCartStore();
   const { currentCurrency, setCurrency } = useCurrencyStore();
 
@@ -266,7 +266,7 @@ export function Header() {
                       </div>
 
                       <Link
-                        href="/account/profile"
+                        href={isAdmin() ? "/dashboard" : "/account/dashboard"}
                         className="flex items-center space-x-2 px-4 py-2 text-sm text-emerald-800 hover:bg-emerald-50 transition-colors"
                         onClick={() => setUserMenuOpen(false)}
                       >
