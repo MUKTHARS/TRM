@@ -135,7 +135,7 @@ export default function InventoryManagement() {
     setIsCreatingNewProduct(true);
     setForm({ productId: "", productName: "", quantity: 0, reservedQuantity: 0, lowStockThreshold: 10, file: null });
     setNewProductForm({
-      name: "", sku: "", categoryId: categories.length > 0 ? categories[0].id : "", price: 0, weight: 0,
+      name: "", sku: "", categoryId: categories.length > 0 ? (categories[0]?.id || "") : "", price: 0, weight: 0,
       purity: "24K", metalType: "GOLD", description: "",
       initialQuantity: 0, lowStockThreshold: 10, imageUrlInput: "", file: null
     });

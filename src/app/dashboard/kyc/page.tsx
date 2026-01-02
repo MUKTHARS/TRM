@@ -6,7 +6,8 @@ import { apiClient } from '@/lib/api';
 import { toast } from 'react-hot-toast';
 import {
   Search, Filter, CheckCircle, XCircle, Clock, Eye,
-  FileText, User, AlertCircle
+  FileText, User, AlertCircle, X, ChevronLeft, ChevronRight,
+  ShieldCheck
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import DashboardLayout from '@/components/layout/DashboardLayout';
@@ -37,17 +38,17 @@ interface KYCUser {
 }
 
 const STATUS_COLORS = {
-  PENDING: 'bg-yellow-100 text-yellow-800 border-yellow-300',
-  UNDER_REVIEW: 'bg-blue-100 text-blue-800 border-blue-300',
-  VERIFIED: 'bg-green-100 text-green-800 border-green-300',
-  REJECTED: 'bg-red-100 text-red-800 border-red-300',
-  NOT_APPLICABLE: 'bg-gray-100 text-gray-800 border-gray-300',
+  PENDING: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+  UNDER_REVIEW: 'bg-blue-100 text-blue-800 border-blue-200',
+  VERIFIED: 'bg-green-100 text-green-800 border-green-200',
+  REJECTED: 'bg-red-100 text-red-800 border-red-200',
+  NOT_APPLICABLE: 'bg-gray-100 text-gray-800 border-gray-200',
 };
 
 const DOCUMENT_STATUS_COLORS = {
-  PENDING: 'bg-yellow-100 text-yellow-800',
-  APPROVED: 'bg-green-100 text-green-800',
-  REJECTED: 'bg-red-100 text-red-800',
+  PENDING: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+  APPROVED: 'bg-green-100 text-green-800 border-green-200',
+  REJECTED: 'bg-red-100 text-red-800 border-red-200',
 };
 
 export default function AdminKYCPage() {
@@ -170,43 +171,43 @@ export default function AdminKYCPage() {
 
   return (
     <DashboardLayout>
-      <div className="p-6">
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">KYC Management</h1>
-          <p className="text-gray-600">Review and manage customer KYC documents</p>
+      <div className="p-6 space-y-6">
+        <div className="flex justify-between items-center">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">KYC Management</h1>
+            <p className="text-gray-500 text-sm mt-1">Review and manage customer identity verification</p>
+          </div>
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-lg shadow p-4 mb-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Search</label>
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <div className="md:col-span-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
                 <input
                   type="text"
-                  placeholder="Search by name or email..."
+                  placeholder="Search user name, email..."
                   value={searchTerm}
                   onChange={(e) => {
                     setSearchTerm(e.target.value);
                     setPagination({ ...pagination, page: 1 });
                   }}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                  className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition-all text-sm"
                 />
               </div>
             </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">KYC Status</label>
+            <div className="md:col-span-3">
               <select
                 value={statusFilter}
                 onChange={(e) => {
                   setStatusFilter(e.target.value);
                   setPagination({ ...pagination, page: 1 });
                 }}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:border-emerald-500 outline-none text-gray-600"
               >
-                <option value="all">All Statuses</option>
+                <option value="all">All KYC Statuses</option>
                 <option value="PENDING">Pending</option>
                 <option value="UNDER_REVIEW">Under Review</option>
                 <option value="VERIFIED">Verified</option>
@@ -214,107 +215,112 @@ export default function AdminKYCPage() {
               </select>
             </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Document Status</label>
+            <div className="md:col-span-3">
               <select
                 value={documentStatusFilter}
                 onChange={(e) => {
                   setDocumentStatusFilter(e.target.value);
                   setPagination({ ...pagination, page: 1 });
                 }}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:border-emerald-500 outline-none text-gray-600"
               >
-                <option value="all">All Documents</option>
+                <option value="all">All Document Statuses</option>
                 <option value="PENDING">Pending</option>
                 <option value="APPROVED">Approved</option>
                 <option value="REJECTED">Rejected</option>
               </select>
             </div>
 
-            <div className="flex items-end">
+            <div className="md:col-span-2">
               <Button
                 onClick={loadUsers}
-                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white"
+                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
               >
                 <Filter className="w-4 h-4 mr-2" />
-                Apply Filters
+                Filter
               </Button>
             </div>
           </div>
         </div>
 
         {/* Users List */}
-        <div className="bg-white rounded-lg shadow">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           {loading ? (
-            <div className="p-8 text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mx-auto"></div>
-              <p className="mt-4 text-gray-600">Loading...</p>
+            <div className="p-12 text-center">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600 mx-auto"></div>
+              <p className="mt-4 text-gray-500 text-sm">Loading users...</p>
             </div>
           ) : users.length === 0 ? (
-            <div className="p-8 text-center text-gray-500">No users found</div>
+            <div className="p-12 text-center text-gray-500">
+              <ShieldCheck className="w-12 h-12 text-gray-300 mx-auto mb-3" />
+              <p>No KYC records found matching criteria</p>
+            </div>
           ) : (
             <>
               <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead className="bg-gray-50 border-b border-gray-200">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
                     <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        User
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                        User Info
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                         KYC Status
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                         Documents
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                         Actions
                       </th>
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
                     {users.map((user) => (
-                      <tr key={user.id} className="hover:bg-gray-50">
+                      <tr key={user.id} className="hover:bg-gray-50 transition-colors">
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="flex items-center">
                             <div className="flex-shrink-0 h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center">
-                              <User className="w-6 h-6 text-emerald-600" />
+                              <User className="w-5 h-5 text-emerald-600" />
                             </div>
                             <div className="ml-4">
                               <div className="text-sm font-medium text-gray-900">
                                 {user.firstName} {user.lastName}
                               </div>
-                              <div className="text-sm text-gray-500">{user.email}</div>
+                              <div className="text-xs text-gray-500">{user.email}</div>
                             </div>
                           </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <span
-                            className={`px-3 py-1 rounded-full text-xs font-medium border flex items-center gap-1 w-fit ${STATUS_COLORS[user.kycStatus]}`}
+                            className={`px-2.5 py-0.5 rounded-full text-xs font-medium border flex items-center gap-1.5 w-fit ${STATUS_COLORS[user.kycStatus]}`}
                           >
                             {getStatusIcon(user.kycStatus)}
                             {user.kycStatus.replace('_', ' ')}
                           </span>
                         </td>
                         <td className="px-6 py-4">
-                          <div className="text-sm text-gray-900">
-                            {user.documents.length} document(s)
-                          </div>
-                          <div className="text-xs text-gray-500">
-                            {user.documents.filter(d => d.status === 'PENDING').length} pending
+                          <div className="flex flex-col gap-1">
+                            <div className="text-sm text-gray-900 flex items-center gap-1">
+                              <FileText className="w-3.5 h-3.5 text-gray-400" />
+                              {user.documents.length} Total
+                            </div>
+                            {user.documents.some(d => d.status === 'PENDING') && (
+                              <span className="text-xs text-amber-600 font-medium">Attention Needed</span>
+                            )}
                           </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                          <Button
+                          <button
                             onClick={() => {
                               setSelectedUser(user);
                               loadUserDetails(user.id);
                             }}
-                            className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                            className="text-emerald-600 hover:text-emerald-800 flex items-center gap-1 transition-colors"
                           >
-                            <Eye className="w-4 h-4 mr-2" />
+                            <Eye className="w-4 h-4" />
                             Review
-                          </Button>
+                          </button>
                         </td>
                       </tr>
                     ))}
@@ -324,27 +330,27 @@ export default function AdminKYCPage() {
 
               {/* Pagination */}
               {pagination.totalPages > 1 && (
-                <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
-                  <div className="text-sm text-gray-700">
+                <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between bg-gray-50">
+                  <div className="text-sm text-gray-500">
                     Showing {((pagination.page - 1) * pagination.limit) + 1} to{' '}
                     {Math.min(pagination.page * pagination.limit, pagination.total)} of{' '}
                     {pagination.total} results
                   </div>
                   <div className="flex gap-2">
-                    <Button
+                    <button
                       onClick={() => setPagination({ ...pagination, page: pagination.page - 1 })}
                       disabled={pagination.page === 1}
-                      className="bg-gray-200 hover:bg-gray-300 text-gray-700"
+                      className="p-2 border border-gray-300 rounded-lg text-gray-500 hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
-                      Previous
-                    </Button>
-                    <Button
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
                       onClick={() => setPagination({ ...pagination, page: pagination.page + 1 })}
                       disabled={pagination.page >= pagination.totalPages}
-                      className="bg-gray-200 hover:bg-gray-300 text-gray-700"
+                      className="p-2 border border-gray-300 rounded-lg text-gray-500 hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
-                      Next
-                    </Button>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
               )}
@@ -354,93 +360,114 @@ export default function AdminKYCPage() {
 
         {/* User Details Modal */}
         {selectedUser && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-              <div className="p-6 border-b border-gray-200">
-                <div className="flex items-center justify-between">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setSelectedUser(null)}></div>
+            <div className="relative bg-white rounded-2xl shadow-xl w-full max-w-3xl max-h-[85vh] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
+              <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between flex-shrink-0 bg-white z-10">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold">
+                    {selectedUser.firstName[0]}{selectedUser.lastName[0]}
+                  </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-900">
+                    <h2 className="text-lg font-bold text-gray-900">
                       {selectedUser.firstName} {selectedUser.lastName}
                     </h2>
-                    <p className="text-gray-600">{selectedUser.email}</p>
+                    <p className="text-sm text-gray-500">{selectedUser.email}</p>
                   </div>
-                  <button
-                    onClick={() => setSelectedUser(null)}
-                    className="text-gray-400 hover:text-gray-600"
-                  >
-                    <XCircle className="w-6 h-6" />
-                  </button>
                 </div>
-                <div className="mt-4">
+                <button
+                  onClick={() => setSelectedUser(null)}
+                  className="text-gray-400 hover:text-gray-500"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto p-6 bg-gray-50/50">
+                <div className="mb-6 flex items-center justify-between">
+                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide">KYC Status</h3>
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-medium border ${STATUS_COLORS[selectedUser.kycStatus]}`}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border flex items-center gap-1.5 ${STATUS_COLORS[selectedUser.kycStatus]}`}
                   >
+                    {getStatusIcon(selectedUser.kycStatus)}
                     {selectedUser.kycStatus.replace('_', ' ')}
                   </span>
                 </div>
-              </div>
 
-              <div className="p-6">
                 {selectedUser.documents.length === 0 ? (
-                  <p className="text-gray-500 text-center py-8">No documents uploaded</p>
+                  <div className="text-center py-12 border-2 border-dashed border-gray-200 rounded-xl">
+                    <FileText className="w-10 h-10 text-gray-300 mx-auto mb-2" />
+                    <p className="text-gray-500">No documents uploaded yet</p>
+                  </div>
                 ) : (
                   <div className="space-y-4">
                     {selectedUser.documents.map((doc) => (
                       <div
                         key={doc.id}
-                        className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50"
+                        className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm transition-shadow hover:shadow-md"
                       >
-                        <div className="flex items-start justify-between">
+                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                           <div className="flex-1">
-                            <div className="flex items-center gap-3 mb-2">
-                              <FileText className="w-5 h-5 text-gray-400" />
+                            <div className="flex items-start gap-4">
+                              <div className="p-3 bg-blue-50 rounded-lg">
+                                <FileText className="w-6 h-6 text-blue-600" />
+                              </div>
                               <div>
-                                <h3 className="font-medium text-gray-900">{doc.fileName}</h3>
-                                <p className="text-sm text-gray-500">{doc.documentType.replace('_', ' ')}</p>
+                                <h3 className="font-semibold text-gray-900">{doc.fileName}</h3>
+                                <p className="text-xs font-medium text-gray-500 uppercase mt-1">{doc.documentType.replace('_', ' ')}</p>
+
+                                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs text-gray-500">
+                                  <span>Uploaded: {new Date(doc.createdAt).toLocaleDateString()}</span>
+                                  {doc.reviewedAt && (
+                                    <span>Reviewed: {new Date(doc.reviewedAt).toLocaleDateString()}</span>
+                                  )}
+                                </div>
+
+                                {doc.rejectionReason && (
+                                  <div className="mt-3 p-3 bg-red-50 border border-red-100 rounded-lg text-sm text-red-800 flex items-start gap-2">
+                                    <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                                    <div>
+                                      <span className="font-semibold">Rejected:</span> {doc.rejectionReason}
+                                    </div>
+                                  </div>
+                                )}
+
+                                <div className="mt-4">
+                                  <a
+                                    href={doc.documentUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center text-sm font-medium text-emerald-600 hover:text-emerald-700 hover:underline"
+                                  >
+                                    View Document <Eye className="w-3.5 h-3.5 ml-1.5" />
+                                  </a>
+                                </div>
                               </div>
-                            </div>
-                            <div className="flex items-center gap-4 text-sm text-gray-600 mt-2">
-                              <span>Uploaded: {new Date(doc.createdAt).toLocaleDateString()}</span>
-                              {doc.reviewedAt && (
-                                <span>Reviewed: {new Date(doc.reviewedAt).toLocaleDateString()}</span>
-                              )}
-                            </div>
-                            {doc.rejectionReason && (
-                              <div className="mt-2 p-2 bg-red-50 border border-red-200 rounded text-sm text-red-800">
-                                Rejection Reason: {doc.rejectionReason}
-                              </div>
-                            )}
-                            <div className="mt-2">
-                              <a
-                                href={doc.documentUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-emerald-600 hover:text-emerald-700 text-sm font-medium"
-                              >
-                                View Document →
-                              </a>
                             </div>
                           </div>
-                          <div className="flex items-center gap-2 ml-4">
+
+                          <div className="flex flex-col items-end gap-3 min-w-[140px]">
                             <span
-                              className={`px-3 py-1 rounded-full text-xs font-medium ${DOCUMENT_STATUS_COLORS[doc.status]}`}
+                              className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${DOCUMENT_STATUS_COLORS[doc.status] || 'bg-gray-100 text-gray-600'}`}
                             >
                               {doc.status}
                             </span>
+
                             {doc.status === 'PENDING' && (
-                              <div className="flex gap-2">
+                              <div className="flex flex-col w-full gap-2 mt-1">
                                 <Button
                                   onClick={() => handleApprove(doc.id, selectedUser.id)}
-                                  className="bg-green-600 hover:bg-green-700 text-white text-xs px-3 py-1"
+                                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs h-8"
                                 >
-                                  <CheckCircle className="w-3 h-3 mr-1" />
+                                  <CheckCircle className="w-3 h-3 mr-1.5" />
                                   Approve
                                 </Button>
                                 <Button
                                   onClick={() => setShowRejectModal({ documentId: doc.id, userId: selectedUser.id })}
-                                  className="bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1"
+                                  variant="outline"
+                                  className="w-full text-red-600 border-red-200 hover:bg-red-50 text-xs h-8"
                                 >
-                                  <XCircle className="w-3 h-3 mr-1" />
+                                  <XCircle className="w-3 h-3 mr-1.5" />
                                   Reject
                                 </Button>
                               </div>
@@ -458,38 +485,47 @@ export default function AdminKYCPage() {
 
         {/* Reject Modal */}
         {showRejectModal && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4">Reject Document</h3>
-              <div className="mb-4">
+          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowRejectModal(null)}></div>
+            <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-md p-6 animate-in fade-in zoom-in-95 duration-200">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-red-100 rounded-full text-red-600">
+                  <AlertCircle className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900">Reject Document</h3>
+              </div>
+
+              <div className="mb-6">
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Rejection Reason (required, min 10 characters)
+                  Rejection Reason <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   value={rejectionReason}
                   onChange={(e) => setRejectionReason(e.target.value)}
                   rows={4}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
-                  placeholder="Please provide a detailed reason for rejection..."
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all resize-none"
+                  placeholder="Please explain why this document is being rejected (min 10 chars)..."
                 />
+                <p className="text-xs text-gray-500 mt-1 text-right">{rejectionReason.length} chars</p>
               </div>
-              <div className="flex gap-2 justify-end">
-                <Button
+
+              <div className="flex gap-3 justify-end">
+                <button
                   onClick={() => {
                     setShowRejectModal(null);
                     setRejectionReason('');
                   }}
-                  className="bg-gray-200 hover:bg-gray-300 text-gray-700"
+                  className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 font-medium text-sm"
                 >
                   Cancel
-                </Button>
-                <Button
+                </button>
+                <button
                   onClick={handleReject}
                   disabled={rejecting !== null || !rejectionReason.trim() || rejectionReason.trim().length < 10}
-                  className="bg-red-600 hover:bg-red-700 text-white"
+                  className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                 >
-                  {rejecting ? 'Rejecting...' : 'Reject Document'}
-                </Button>
+                  {rejecting ? 'Rejecting...' : 'Confirm Rejection'}
+                </button>
               </div>
             </div>
           </div>
@@ -498,4 +534,3 @@ export default function AdminKYCPage() {
     </DashboardLayout>
   );
 }
-
