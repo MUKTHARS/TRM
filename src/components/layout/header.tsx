@@ -53,8 +53,6 @@ function LivePriceDisplay() {
     };
 
     fetchPrices();
-    // Update prices every 30 seconds
-    const priceInterval = setInterval(fetchPrices, 30000);
 
     // Update time every second
     const updateTime = () => {
@@ -68,7 +66,6 @@ function LivePriceDisplay() {
     const timeInterval = setInterval(updateTime, 1000);
 
     return () => {
-      clearInterval(priceInterval);
       clearInterval(timeInterval);
     };
   }, []);

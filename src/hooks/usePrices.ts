@@ -101,12 +101,9 @@ export function usePrices(): UsePricesReturn {
   };
 
   useEffect(() => {
+    // Fetch prices only on component mount
+    // Prices are updated on backend twice daily (8 AM and 8 PM)
     fetchCurrentPrices();
-
-    // Refresh prices every 5 minutes
-    const interval = setInterval(fetchCurrentPrices, 5 * 60 * 1000);
-
-    return () => clearInterval(interval);
   }, []);
 
   return {
