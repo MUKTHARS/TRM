@@ -1,4 +1,4 @@
-# BRM Metal Frontend
+# BRM Metal Frontend 
 
 A modern, responsive frontend application for BRM Metals built with Next.js 14, React 18, and TypeScript. This application provides a comprehensive e-commerce experience for precious metals trading with real-time pricing, product catalog, shopping cart, and user authentication.
 
