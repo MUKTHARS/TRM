@@ -1,9 +1,13 @@
 name: CI/CD Frontend Deploy to AWS EC2
 
-on:
-  push:
-    branches:
-      - dev
+# Temporarily disabled to save GitHub Actions minutes
+# on:
+#   push:
+#     branches:
+#       - dev
+
+# To re-enable: uncomment the above lines
+on: workflow_dispatch  # Manual trigger only
 
 jobs:
   build-and-deploy:
