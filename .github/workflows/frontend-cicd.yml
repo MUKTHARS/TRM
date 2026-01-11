@@ -1,13 +1,34 @@
 name: CI/CD Frontend Deploy to AWS EC2
 
-# Temporarily disabled to save GitHub Actions minutes
-# on:
-#   push:
-#     branches:
-#       - dev
+# Optimized to save GitHub Actions minutes
+on:
+  # Manual trigger - always available
+  workflow_dispatch:
+  
+  # Auto-trigger only when actual code changes (saves minutes)
+  push:
+    branches:
+      - dev
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'app/**'
+      - 'components/**'
+      - 'pages/**'
+      - 'styles/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.js'
+      - '.env.dev'
+      - '.env.production'
+      # Ignore changes to docs, README, etc.
+      - '!**.md'
+      - '!.github/**'
 
-# To re-enable: uncomment the above lines
-on: workflow_dispatch  # Manual trigger only
+# Cancel old runs when new push happens (saves minutes)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:

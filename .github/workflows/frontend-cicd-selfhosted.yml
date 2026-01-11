@@ -1,0 +1,89 @@
+name: CI/CD Frontend Deploy (Self-Hosted)
+
+# This workflow runs on your EC2 server = UNLIMITED FREE MINUTES!
+on:
+  workflow_dispatch:  # Manual trigger
+  
+  push:
+    branches:
+      - dev
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'app/**'
+      - 'components/**'
+      - 'pages/**'
+      - 'styles/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.js'
+      - '.env.dev'
+      - '.env.production'
+      - '!**.md'
+
+# Cancel old runs to save resources
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted  # 🎉 Runs on YOUR EC2 = FREE!
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+          cache: 'npm'
+
+      - name: Select environment
+        run: |
+          BRANCH="${GITHUB_REF#refs/heads/}"
+          echo "Deploying branch: $BRANCH"
+          
+          if [ "$BRANCH" = "dev" ]; then
+            cp .env.dev .env
+          else
+            cp .env.production .env
+          fi
+          
+          echo "Using API URL:"
+          grep NEXT_PUBLIC_API_URL .env
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Deploy to local directory
+        run: |
+          # Clean up old deployment
+          sudo rm -rf /home/ubuntu/brm_metal_frontend
+          sudo mkdir -p /home/ubuntu/brm_metal_frontend
+          
+          # Copy build files
+          sudo cp -r .next public package.json package-lock.json next.config.js ecosystem.config.js .env /home/ubuntu/brm_metal_frontend/
+          
+          # Set correct permissions
+          sudo chown -R ubuntu:ubuntu /home/ubuntu/brm_metal_frontend
+
+      - name: Install production dependencies and restart
+        run: |
+          cd /home/ubuntu/brm_metal_frontend
+          npm ci --omit=dev --prefer-offline
+          pm2 delete brm-frontend || true
+          pm2 start ecosystem.config.js
+          pm2 save
+          pm2 status
+
+      - name: Deployment summary
+        run: |
+          echo "✅ Frontend deployed successfully!"
+          echo "📦 Build size: $(du -sh /home/ubuntu/brm_metal_frontend/.next | cut -f1)"
+          echo "🚀 PM2 status:"
+          pm2 status brm-frontend
