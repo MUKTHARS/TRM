@@ -5,25 +5,24 @@ on:
   # Manual trigger - available once billing is fixed
   workflow_dispatch:
   
-  # Auto-trigger DISABLED to prevent billing errors
-  # Uncomment after fixing billing OR setting up self-hosted runner
-  # push:
-  #   branches:
-  #     - dev
-  #   paths:
-  #     - 'src/**'
-  #     - 'public/**'
-  #     - 'app/**'
-  #     - 'components/**'
-  #     - 'pages/**'
-  #     - 'styles/**'
-  #     - 'package.json'
-  #     - 'package-lock.json'
-  #     - 'next.config.js'
-  #     - '.env.dev'
-  #     - '.env.production'
-  #     - '!**.md'
-  #     - '!.github/**'
+  # Auto-trigger on dev branch
+  push:
+    branches:
+      - dev
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'app/**'
+      - 'components/**'
+      - 'pages/**'
+      - 'styles/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.js'
+      - '.env.dev'
+      - '.env.production'
+      - '!**.md'
+      - '!.github/**'
 
 # Cancel old runs when new push happens (saves minutes)
 concurrency:
