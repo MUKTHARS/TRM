@@ -702,49 +702,81 @@ export default function HomePage() {
     </div>
 </section>
  {/* Buy Jewellry */}
-                <section className="py-8 bg-white">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="mb-8">
-                            <h2 className="text-3xl lg:text-4xl font-bold text-emerald-900 mb-2">
-                                Buy Jewellery   
-                            </h2>
-                        </div>
+         {/* Buy Jewellry */}
+<section className="py-8 bg-white">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+            <h2 className="text-3xl lg:text-4xl font-bold text-emerald-900 mb-2">
+                Buy Jewellery
+            </h2>
+        </div>
 
-                        {/* Products Image Grid */}
-                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr">
-                            {[
-                                { image: goldJewels, category: 'Buy Gold Jewels' },
-                                { image: silverJewels, category: 'Buy Silver Jewels' },
-                                { image: platinumJewels, category: 'Buy Platinum Jewels' },
-                                // { image: goldCoin4, category: 'Silver Coins' },
-                                // { image: goldCoin3, category: 'Silver Bars' },
-                                // { image: goldCoin5, category: 'Platinum Bars & Coins' }
-                            ].map((product, index) => (
-                                <div key={index} className="flex flex-col">
-                                    <div className="group relative w-full aspect-square rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 bg-white flex items-center justify-center mb-3 flex-shrink-0 h-80">
-                                        <Image
-                                            src={product.image}
-                                            alt={product.category}
-                                            width={300}
-                                            height={300}
-                                            className="w-auto h-auto max-h-full max-w-full group-hover:scale-110 transition-transform duration-300"
-                                        />
-                                    </div>
-                                    
-                                    {/* Category Button */}
-                                    <Link
-                                        href="/products"
-                                        className="w-full mt-auto"
-                                    >
-                                        <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-4 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 text-base h-14 flex items-center justify-center">
-                                            {product.category}
-                                        </button>
-                                    </Link>
-                                </div>
-                            ))}
-                        </div>
+        {/* Products Image Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr">
+            {[
+                { 
+                    image: goldJewels, 
+                    category: 'Gold Jewellery',
+                    description: 'Exquisite gold jewellery pieces including engagement rings, wedding bands, and custom designs. Premium quality craftsmanship with timeless appeal.',
+                    linkText: 'All Gold Jewellery →'
+                },
+                { 
+                    image: silverJewels, 
+                    category: 'Silver Jewellery',
+                    description: 'Elegant silver jewellery featuring contemporary designs and classic styles. Perfect for everyday wear and special occasions.',
+                    linkText: 'All Silver Jewellery →'
+                },
+                { 
+                    image: platinumJewels, 
+                    category: 'Platinum Jewellery',
+                    description: 'Luxurious platinum jewellery known for its durability and brilliant white finish. Ideal for heirloom-quality engagement and wedding rings.',
+                    linkText: 'All Platinum Jewellery →'
+                }
+            ].map((product, index) => (
+                <div key={index} className="flex flex-col">
+                    <div className="group relative w-full aspect-square rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 bg-white flex items-center justify-center mb-3 flex-shrink-0 h-80">
+                        <Image
+                            src={product.image}
+                            alt={product.category}
+                            width={300}
+                            height={300}
+                            className="w-auto h-auto max-h-full max-w-full group-hover:scale-110 transition-transform duration-300"
+                        />
                     </div>
-                </section>
+                    
+                    {/* Category and Description */}
+                    <div className="mb-4">
+                        <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                            {/* {product.category} */}
+                        </h3>
+                        <p className="text-emerald-700 leading-relaxed mb-4">
+                            {product.description}
+                        </p>
+                    </div>
+                    
+                    {/* Category Button with Link */}
+                    <div className="mt-auto flex flex-col gap-3">
+                        <Link
+                            href="/products"
+                            className="w-full"
+                        >
+                            <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-4 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 text-base h-14 flex items-center justify-center">
+                                {product.category}
+                            </button>
+                        </Link>
+                        
+                        <Link
+                            href="/products"
+                            className="text-emerald-700 hover:text-emerald-900 font-medium text-sm flex items-center hover:underline"
+                        >
+                            {/* {product.linkText} */}
+                        </Link>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
                 {/* Buy Gold Coins and Bars Section */}
                 <section className="py-8 bg-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
