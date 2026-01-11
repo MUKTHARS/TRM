@@ -263,6 +263,18 @@ Testing setup includes:
 - **Prettier**: Code formatting with Tailwind plugin
 - **TypeScript**: Strict type checking
 
+## 🚀 CI/CD Deployment
+
+The frontend is automatically deployed to AWS EC2 using GitHub Actions:
+
+- **Trigger**: Automatic deployment on any push to the `dev` branch
+- **Workflow**: `.github/workflows/frontend-cicd.yml`
+- **Process**:
+  1. Builds the Next.js application
+  2. Copies build files and dependencies to EC2
+  3. Starts the frontend service with PM2
+  4. Manages environment configuration for dev/production
+
 ## 🔍 Performance Optimizations
 
 - **Code Splitting**: Automatic code splitting by Next.js
