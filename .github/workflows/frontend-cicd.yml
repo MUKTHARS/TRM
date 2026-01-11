@@ -1,29 +1,29 @@
 name: CI/CD Frontend Deploy to AWS EC2
 
-# Optimized to save GitHub Actions minutes
+# DISABLED: Waiting for billing fix or self-hosted runner setup
 on:
-  # Manual trigger - always available
+  # Manual trigger - available once billing is fixed
   workflow_dispatch:
   
-  # Auto-trigger only when actual code changes (saves minutes)
-  push:
-    branches:
-      - dev
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'app/**'
-      - 'components/**'
-      - 'pages/**'
-      - 'styles/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'next.config.js'
-      - '.env.dev'
-      - '.env.production'
-      # Ignore changes to docs, README, etc.
-      - '!**.md'
-      - '!.github/**'
+  # Auto-trigger DISABLED to prevent billing errors
+  # Uncomment after fixing billing OR setting up self-hosted runner
+  # push:
+  #   branches:
+  #     - dev
+  #   paths:
+  #     - 'src/**'
+  #     - 'public/**'
+  #     - 'app/**'
+  #     - 'components/**'
+  #     - 'pages/**'
+  #     - 'styles/**'
+  #     - 'package.json'
+  #     - 'package-lock.json'
+  #     - 'next.config.js'
+  #     - '.env.dev'
+  #     - '.env.production'
+  #     - '!**.md'
+  #     - '!.github/**'
 
 # Cancel old runs when new push happens (saves minutes)
 concurrency:
