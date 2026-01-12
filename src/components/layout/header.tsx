@@ -111,10 +111,12 @@ const navigation = [
     name: 'Services',
     href: '/services',
     children: [
-      { name: 'Metal Storage', href: '/services/storage' },
-      { name: 'Secure Transport', href: '/services/transport' },
-      { name: 'Metal Authentication', href: '/services/authentication' },
-      { name: 'Investment Advisory', href: '/services/advisory' },
+      { name: 'Refining', href: '/services/refining' },
+      { name: 'Scrap', href: '/services/scrap' },
+      // { name: 'Metal Authentication', href: '/services/authentication' },
+      // { name: 'Investment Advisory', href: '/services/advisory' },
+      // { name: 'Metal Storage', href: '/services/storage' },
+      // { name: 'Secure Transport', href: '/services/transport' },
     ],
   },
 ];
