@@ -150,7 +150,7 @@ setup_env() {
 install_dependencies() {
     log "Installing dependencies..."
     
-    npm ci --prefer-offline --no-audit || error "Failed to install dependencies"
+    npm ci --prefer-offline --no-audit --ignore-scripts || error "Failed to install dependencies"
     
     log "✅ Dependencies installed"
 }
