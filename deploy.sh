@@ -53,9 +53,10 @@ check_lock() {
 pre_deployment_checks() {
     log "Running pre-deployment checks..."
     
-    # Check git status
+    # Check git status and stash any local changes
     if [ -n "$(git status --porcelain)" ]; then
-        error "Git working directory is dirty. Commit or stash changes before deploying."
+        log "Stashing local changes..."
+        git stash || error "Failed to stash changes"
     fi
     
     # Check if dev branch exists
