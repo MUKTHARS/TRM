@@ -168,7 +168,7 @@ build_project() {
 }
 
 get_pm2_pid() {
-    pm2 list --no-colors | grep "brm-frontend" | awk '{print $2}' | head -1
+    pm2 list 2>/dev/null | grep "brm-frontend" | grep -v "grep" | awk '{print $2}' | head -1 || true
 }
 
 healthcheck() {
@@ -191,20 +191,43 @@ healthcheck() {
 restart_pm2() {
     log "Restarting PM2 process..."
     
+    # Ensure logs directory exists
+    mkdir -p "$SCRIPT_DIR/logs"
+    
     # Get current PM2 ID
     PM2_ID=$(get_pm2_pid)
     
     if [ -z "$PM2_ID" ]; then
         log "Starting new PM2 process..."
-        pm2 start ecosystem.config.js --update-env || error "Failed to start PM2 process"
+        log "Using ecosystem config: $SCRIPT_DIR/ecosystem.config.js"
+        
+        # Check if ecosystem.config.js exists
+        if [ ! -f "$SCRIPT_DIR/ecosystem.config.js" ]; then
+            error "ecosystem.config.js not found at $SCRIPT_DIR"
+        fi
+        
+        # Start PM2 with explicit environment
+        cd "$SCRIPT_DIR"
+        if pm2 start ecosystem.config.js --env production --update-env 2>&1 | tee /tmp/pm2_start_frontend.log; then
+            log "✅ PM2 process started successfully"
+        else
+            cat /tmp/pm2_start_frontend.log
+            error "Failed to start PM2 process"
+        fi
+        rm -f /tmp/pm2_start_frontend.log
     else
         log "Restarting existing PM2 process (ID: $PM2_ID)..."
-        pm2 restart "brm-frontend" --update-env || error "Failed to restart PM2 process"
+        if pm2 restart "brm-frontend" --update-env 2>&1; then
+            log "✅ PM2 process restarted successfully"
+        else
+            error "Failed to restart PM2 process"
+        fi
     fi
     
+    # Save PM2 process list
     pm2 save || warning "Failed to save PM2 process list"
     
-    log "✅ PM2 process restarted"
+    log "✅ PM2 process management completed"
 }
 
 post_deployment_checks() {
