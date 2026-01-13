@@ -193,6 +193,7 @@ export enum PaymentGateway {
   PAYPAL = 'PAYPAL',
   SQUARE = 'SQUARE',
   WORLDPAY = 'WORLDPAY',
+  MANUAL = 'MANUAL',
 }
 
 export enum PaymentMethod {

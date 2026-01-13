@@ -21,44 +21,44 @@ export default function RefiningPage() {
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
               <span className="text-white block mb-2 drop-shadow-lg">Professional</span>
-              <span 
+              <span
                 className="block bg-gradient-to-r from-amber-200 via-amber-100 to-white bg-clip-text text-transparent font-serif"
                 style={{ color: 'transparent' }}
               >
                 Metals Refining
               </span>
             </h1>
-            
+
             <p className="text-xl lg:text-2xl text-emerald-100 leading-relaxed max-w-4xl mx-auto mb-8">
-              Transform your precious metals with our state-of-the-art refining services. 
+              Transform your precious metals with our state-of-the-art refining services.
               Get maximum value from your gold, silver, platinum, and palladium.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                size="xl" 
-                style={{ 
+              <Button
+                size="xl"
+                style={{
                   backgroundColor: '#d4af37', // Gold
                   color: '#1a472a' // Emerald Green text
                 }}
-                className="group shadow-2xl hover:bg-amber-500" 
+                className="group shadow-2xl hover:bg-amber-500"
                 asChild
               >
-                <Link href="/contact">
+                <Link href="/services/refining/quote">
                   <Recycle className="mr-2 w-5 h-5" />
                   Get Quote Now
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
-              
-              <Button 
-                size="xl" 
-                style={{ 
+
+              <Button
+                size="xl"
+                style={{
                   backgroundColor: 'rgba(255, 255, 255, 0.1)',
                   borderColor: 'rgba(255, 255, 255, 0.2)',
                   color: 'white'
                 }}
-                className="hover:bg-white/20 border backdrop-blur-sm" 
+                className="hover:bg-white/20 border backdrop-blur-sm"
                 asChild
               >
                 <Link href="/pricing">
@@ -79,7 +79,7 @@ export default function RefiningPage() {
               Our Refining Services
             </h2>
             <p className="text-xl text-emerald-800 max-w-3xl mx-auto leading-relaxed">
-              Advanced refining technology combined with decades of expertise to deliver 
+              Advanced refining technology combined with decades of expertise to deliver
               the highest purity and maximum recovery rates.
             </p>
           </div>
@@ -124,11 +124,11 @@ export default function RefiningPage() {
               }
             ].map((service, index) => (
               <div key={index} className="group">
-                <div 
+                <div
                   className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 border border-emerald-100"
                   style={{ borderColor: '#d4eee1' }}
                 >
-                  <div 
+                  <div
                     className="w-16 h-16 bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
                   >
                     <service.icon className="w-8 h-8 text-amber-200" />
@@ -203,7 +203,7 @@ export default function RefiningPage() {
         style={{ backgroundColor: '#1a472a' }}
       >
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/20 via-transparent to-emerald-900/25"></div>
-        
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
@@ -212,32 +212,32 @@ export default function RefiningPage() {
             <p className="text-xl lg:text-2xl mb-8 opacity-90 max-w-3xl mx-auto leading-relaxed">
               Get a free quote today and discover the true value of your precious metals.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <Button 
-                size="xl" 
-                style={{ 
+              <Button
+                size="xl"
+                style={{
                   backgroundColor: '#d4af37', // Gold
                   color: '#1a472a' // Emerald Green text
                 }}
-                className="hover:bg-amber-500 shadow-lg" 
+                className="hover:bg-amber-500 shadow-lg"
                 asChild
               >
-                <Link href="/contact">
+                <Link href="/services/refining/quote">
                   <Recycle className="mr-2 w-5 h-5" />
                   Get Free Quote
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
               </Button>
-              
-              <Button 
-                size="xl" 
-                style={{ 
+
+              <Button
+                size="xl"
+                style={{
                   borderColor: 'white',
                   color: 'white',
                   backgroundColor: 'transparent'
                 }}
-                className="hover:bg-white hover:text-emerald-900" 
+                className="hover:bg-white hover:text-emerald-900"
                 asChild
               >
                 <Link href="/services">

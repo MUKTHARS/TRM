@@ -65,6 +65,9 @@ export default function AdminKYCPage() {
   const [rejecting, setRejecting] = useState<string | null>(null);
   const [rejectionReason, setRejectionReason] = useState('');
   const [showRejectModal, setShowRejectModal] = useState<{ documentId: string; userId: string } | null>(null);
+  const [showStatusRejectModal, setShowStatusRejectModal] = useState<boolean>(false);
+  const [statusRejectionReason, setStatusRejectionReason] = useState<string>('');
+  const [updatingStatus, setUpdatingStatus] = useState<boolean>(false);
 
   useEffect(() => {
     loadUsers();
@@ -152,6 +155,41 @@ export default function AdminKYCPage() {
       toast.error(error.response?.data?.message || 'Failed to reject document');
     } finally {
       setRejecting(null);
+    }
+  };
+
+  const handleUpdateStatus = async (status: 'VERIFIED' | 'REJECTED') => {
+    if (!selectedUser) return;
+
+    if (status === 'VERIFIED') {
+      if (!confirm('Are you sure you want to approve this user\'s KYC application? This will grant them full access.')) {
+        return;
+      }
+    }
+
+    if (status === 'REJECTED') {
+      if (!statusRejectionReason.trim() || statusRejectionReason.trim().length < 5) {
+        toast.error('Please provide a rejection reason (at least 5 characters)');
+        return;
+      }
+    }
+
+    try {
+      setUpdatingStatus(true);
+      await apiClient.post('/kyc/admin/status', {
+        userId: selectedUser.id,
+        status,
+        rejectionReason: status === 'REJECTED' ? statusRejectionReason : undefined
+      });
+      toast.success(`User KYC Status updated to ${status}`);
+      setShowStatusRejectModal(false);
+      setStatusRejectionReason('');
+      loadUserDetails(selectedUser.id);
+      loadUsers();
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || 'Failed to update user status');
+    } finally {
+      setUpdatingStatus(false);
     }
   };
 
@@ -384,6 +422,33 @@ export default function AdminKYCPage() {
               </div>
 
               <div className="flex-1 overflow-y-auto p-6 bg-gray-50/50">
+                <div className="flex items-start justify-between gap-4 mb-8 bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                  <div>
+                    <h3 className="text-base font-semibold text-gray-900 mb-1">Application Decision</h3>
+                    <p className="text-sm text-gray-500 max-w-md">
+                      Review the documents below before making a final decision. Approving the application will grant the user verified status.
+                    </p>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Button
+                      onClick={() => setShowStatusRejectModal(true)}
+                      variant="outline"
+                      className="text-red-600 border-red-200 hover:bg-red-50"
+                      disabled={selectedUser.kycStatus === 'REJECTED'}
+                    >
+                      <XCircle className="w-4 h-4 mr-2" />
+                      Reject Application
+                    </Button>
+                    <Button
+                      onClick={() => handleUpdateStatus('VERIFIED')}
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                      disabled={selectedUser.kycStatus === 'VERIFIED'}
+                    >
+                      <CheckCircle className="w-4 h-4 mr-2" />
+                      Approve Application
+                    </Button>
+                  </div>
+                </div>
                 <div className="mb-6 flex items-center justify-between">
                   <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide">KYC Status</h3>
                   <span
@@ -525,6 +590,51 @@ export default function AdminKYCPage() {
                   className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                 >
                   {rejecting ? 'Rejecting...' : 'Confirm Rejection'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Status Reject Modal */}
+        {showStatusRejectModal && (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowStatusRejectModal(false)}></div>
+            <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-md p-6 animate-in fade-in zoom-in-95 duration-200">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-red-100 rounded-full text-red-600">
+                  <AlertCircle className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900">Reject Application</h3>
+              </div>
+              <p className="text-sm text-gray-600 mb-6"> This will mark the user's KYC application as rejected. They will need to resubmit documents to try again.</p>
+
+              <div className="mb-6">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Rejection Reason <span className="text-red-500">*</span>
+                </label>
+                <textarea
+                  value={statusRejectionReason}
+                  onChange={(e) => setStatusRejectionReason(e.target.value)}
+                  rows={4}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all resize-none"
+                  placeholder="Please explain why the application is being rejected..."
+                />
+              </div>
+
+              <div className="flex gap-3 justify-end">
+                <button
+                  onClick={() => setShowStatusRejectModal(false)}
+                  className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 font-medium text-sm"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={() => handleUpdateStatus('REJECTED')}
+                  disabled={updatingStatus || !statusRejectionReason.trim()}
+                  className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+                >
+                  {updatingStatus ? 'Updating...' : 'Confirm Rejection'}
                 </button>
               </div>
             </div>

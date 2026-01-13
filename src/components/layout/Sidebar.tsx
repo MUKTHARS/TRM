@@ -30,7 +30,6 @@ const adminLinks = [
   { label: "KYC Management", href: "/dashboard/kyc", icon: Shield, description: "Verify Identities" },
   { label: "Audit Logs", href: "/dashboard/audit", icon: FileCheck, description: "System Activity" },
   { label: "Communications", href: "/dashboard/communications", icon: MessageSquare, description: "Messages & Support" },
-  { label: "Settings", href: "/dashboard/settings", icon: Settings, description: "System Configuration" },
   { label: "Reports", href: "/dashboard/reports", icon: BarChart3, description: "Analytics & Export" },
 ];
 

@@ -5,12 +5,12 @@ import DashboardLayout from '@/components/layout/DashboardLayout';
 import { useAuthGuard } from '@/lib/useAuthGuard';
 import { UserRole } from '@/types';
 import { apiClient } from '@/lib/api';
-import { 
-  Users, 
-  ShoppingCart, 
-  Package, 
-  FileText, 
-  AlertCircle, 
+import {
+  Users,
+  ShoppingCart,
+  Package,
+  FileText,
+  AlertCircle,
   TrendingUp,
   DollarSign,
   Clock
@@ -21,6 +21,14 @@ interface DashboardStats {
   totalCustomers: {
     active: number;
     inactive: number;
+    total: number;
+  };
+  userRoles?: {
+    admin: number;
+    staff: number;
+    manager: number;
+    customer: number;
+    guest: number;
     total: number;
   };
   kycPending: number;
@@ -48,7 +56,7 @@ export const dynamic = 'force-dynamic';
 
 export default function DashboardPage() {
   useAuthGuard([UserRole.ADMIN, UserRole.STAFF, UserRole.MANAGER]);
-  
+
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -90,9 +98,9 @@ export default function DashboardPage() {
 
   const statCards = [
     {
-      title: 'Total Customers',
-      value: stats.totalCustomers.total,
-      subtitle: `${stats.totalCustomers.active} active`,
+      title: 'Total Users',
+      value: stats.userRoles?.total || stats.totalCustomers.total,
+      subtitle: `${stats.totalCustomers.active} active customers`,
       icon: Users,
       color: 'bg-blue-500',
       textColor: 'text-blue-600',
@@ -162,6 +170,38 @@ export default function DashboardPage() {
             );
           })}
         </div>
+
+        {/* User Distribution */}
+        {stats.userRoles && (
+          <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
+            <h3 className="text-lg font-semibold text-emerald-900 mb-4 flex items-center">
+              <Users className="mr-2 h-5 w-5 text-blue-600" />
+              User Distribution
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <p className="text-xs text-gray-500 uppercase font-semibold">Admin</p>
+                <p className="text-2xl font-bold text-gray-800">{stats.userRoles.admin}</p>
+              </div>
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <p className="text-xs text-gray-500 uppercase font-semibold">Staff</p>
+                <p className="text-2xl font-bold text-gray-800">{stats.userRoles.staff}</p>
+              </div>
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <p className="text-xs text-gray-500 uppercase font-semibold">Manager</p>
+                <p className="text-2xl font-bold text-gray-800">{stats.userRoles.manager}</p>
+              </div>
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <p className="text-xs text-gray-500 uppercase font-semibold">Customer</p>
+                <p className="text-2xl font-bold text-gray-800">{stats.userRoles.customer}</p>
+              </div>
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <p className="text-xs text-gray-500 uppercase font-semibold">Guest</p>
+                <p className="text-2xl font-bold text-gray-800">{stats.userRoles.guest}</p>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Order Status Breakdown */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

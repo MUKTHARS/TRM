@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, CreditCard, Shield, Truck, CheckCircle } from 'lucide-react';
+import { ArrowLeft, CreditCard, Shield, Truck, CheckCircle, Landmark, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 import ErrorBoundary from '@/components/shared/ErrorBoundary';
@@ -41,6 +41,13 @@ export default function CheckoutPage() {
     expiryDate: '',
     cvv: '',
     cardHolder: '',
+  });
+
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(PaymentMethod.CREDIT_CARD);
+  const [bankTransferData, setBankTransferData] = useState({
+    transactionRefId: '',
+    file: null as File | null,
+    previewUrl: ''
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -111,22 +118,60 @@ export default function CheckoutPage() {
 
     setIsProcessing(true);
     try {
-      // Mock payment processing via Backend
-      const paymentPayload = {
+      let paymentPayload: any = {
         orderId: orderId,
-        paymentMethod: PaymentMethod.CREDIT_CARD,
-        paymentGateway: PaymentGateway.STRIPE, // Or mocked
+        paymentMethod: paymentMethod,
         amount: finalTotal,
         currency: 'USD'
       };
 
+      if (paymentMethod === PaymentMethod.BANK_TRANSFER) {
+        if (!bankTransferData.transactionRefId || !bankTransferData.file) {
+          toast.error('Please provide transaction reference and upload proof.');
+          setIsProcessing(false);
+          return;
+        }
+
+        // Upload Proof
+        const formData = new FormData();
+        formData.append('file', bankTransferData.file);
+
+        let proofUrl = '';
+        try {
+          const uploadResponse = await apiClient.post('/upload', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' }
+          });
+          proofUrl = uploadResponse.data.data.url;
+        } catch (uploadErr) {
+          console.error("Upload failed", uploadErr);
+          toast.error("Failed to upload payment proof.");
+          setIsProcessing(false);
+          return;
+        }
+
+        paymentPayload = {
+          ...paymentPayload,
+          paymentGateway: PaymentGateway.MANUAL,
+          paymentProof: proofUrl,
+          transactionRefId: bankTransferData.transactionRefId
+        };
+
+      } else {
+        // Credit Card
+        paymentPayload = {
+          ...paymentPayload,
+          paymentMethod: PaymentMethod.CREDIT_CARD,
+          paymentGateway: PaymentGateway.STRIPE,
+        };
+      }
+
       const paymentResponse = await apiClient.post('/payment/process', paymentPayload);
 
       if (paymentResponse.data.success) {
-        setFinalOrder(paymentResponse.data); // Actually store order details if response has them, or fetch order
+        setFinalOrder(paymentResponse.data);
         setStep(3);
         clearCart();
-        toast.success('Order placed successfully!');
+        toast.success(paymentMethod === PaymentMethod.BANK_TRANSFER ? 'Order placed! Waiting for verification.' : 'Order placed successfully!');
       } else {
         toast.error('Payment failed: ' + paymentResponse.data.status);
       }
@@ -403,61 +448,153 @@ export default function CheckoutPage() {
               <div className="bg-white rounded-lg shadow-sm border border-emerald-100 p-6">
                 <h2 className="text-xl font-semibold text-emerald-900 mb-6">Payment Information</h2>
 
-                <div className="space-y-6">
-                  <div>
-                    <label className="form-label text-emerald-800">Card Number</label>
-                    <div className="relative">
-                      <input
-                        type="text"
-                        name="cardNumber"
-                        value={paymentData.cardNumber}
-                        onChange={handlePaymentChange}
-                        className="form-input pl-10 border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
-                        placeholder="1234 5678 9012 3456"
-                      />
-                      <CreditCard className="absolute left-3 top-2.5 h-5 w-5 text-amber-500" />
+                {/* Payment Method Selection */}
+                <div className="flex gap-4 mb-6">
+                  <div
+                    className={`flex-1 border rounded-xl p-4 cursor-pointer transition-all ${paymentMethod === PaymentMethod.CREDIT_CARD ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-500' : 'border-gray-200 hover:border-amber-300'}`}
+                    onClick={() => setPaymentMethod(PaymentMethod.CREDIT_CARD)}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={`p-2 rounded-full ${paymentMethod === PaymentMethod.CREDIT_CARD ? 'bg-amber-500 text-white' : 'bg-gray-100 text-gray-500'}`}>
+                        <CreditCard className="w-5 h-5" />
+                      </div>
+                      <span className="font-semibold text-emerald-900">Credit Card</span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="form-label text-emerald-800">Expiry Date</label>
-                      <input
-                        type="text"
-                        name="expiryDate"
-                        value={paymentData.expiryDate}
-                        onChange={handlePaymentChange}
-                        className="form-input border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
-                        placeholder="MM/YY"
-                      />
+                  <div
+                    className={`flex-1 border rounded-xl p-4 cursor-pointer transition-all ${paymentMethod === PaymentMethod.BANK_TRANSFER ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-500' : 'border-gray-200 hover:border-amber-300'}`}
+                    onClick={() => setPaymentMethod(PaymentMethod.BANK_TRANSFER)}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={`p-2 rounded-full ${paymentMethod === PaymentMethod.BANK_TRANSFER ? 'bg-amber-500 text-white' : 'bg-gray-100 text-gray-500'}`}>
+                        <Landmark className="w-5 h-5" />
+                      </div>
+                      <span className="font-semibold text-emerald-900">Bank Transfer</span>
                     </div>
-                    <div>
-                      <label className="form-label text-emerald-800">CVV</label>
-                      <input
-                        type="text"
-                        name="cvv"
-                        value={paymentData.cvv}
-                        onChange={handlePaymentChange}
-                        className="form-input border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
-                        placeholder="123"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="form-label text-emerald-800">Cardholder Name</label>
-                    <input
-                      type="text"
-                      name="cardHolder"
-                      value={paymentData.cardHolder}
-                      onChange={handlePaymentChange}
-                      className="form-input border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
-                      placeholder="Enter cardholder name"
-                    />
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between">
+                {paymentMethod === PaymentMethod.CREDIT_CARD ? (
+                  <div className="space-y-6">
+                    <div>
+                      <label className="form-label text-emerald-800">Card Number</label>
+                      <div className="relative">
+                        <input
+                          type="text"
+                          name="cardNumber"
+                          value={paymentData.cardNumber}
+                          onChange={handlePaymentChange}
+                          className="form-input pl-10 border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
+                          placeholder="1234 5678 9012 3456"
+                        />
+                        <CreditCard className="absolute left-3 top-2.5 h-5 w-5 text-amber-500" />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="form-label text-emerald-800">Expiry Date</label>
+                        <input
+                          type="text"
+                          name="expiryDate"
+                          value={paymentData.expiryDate}
+                          onChange={handlePaymentChange}
+                          className="form-input border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
+                          placeholder="MM/YY"
+                        />
+                      </div>
+                      <div>
+                        <label className="form-label text-emerald-800">CVV</label>
+                        <input
+                          type="text"
+                          name="cvv"
+                          value={paymentData.cvv}
+                          onChange={handlePaymentChange}
+                          className="form-input border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
+                          placeholder="123"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="form-label text-emerald-800">Cardholder Name</label>
+                      <input
+                        type="text"
+                        name="cardHolder"
+                        value={paymentData.cardHolder}
+                        onChange={handlePaymentChange}
+                        className="form-input border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
+                        placeholder="Enter cardholder name"
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-6 animate-in fade-in">
+                    <div className="bg-blue-50 border border-blue-100 rounded-lg p-4">
+                      <h4 className="font-semibold text-blue-900 mb-2">Bank Account Details</h4>
+                      <p className="text-sm text-blue-800 mb-1"><span className="font-medium">Bank Name:</span> BRM Metal Bank</p>
+                      <p className="text-sm text-blue-800 mb-1"><span className="font-medium">Account Number:</span> 1234567890</p>
+                      <p className="text-sm text-blue-800 mb-1"><span className="font-medium">Routing Number:</span> 098765432</p>
+                      <p className="text-sm text-blue-800"><span className="font-medium">Ref Code:</span> {orderId?.slice(0, 8).toUpperCase()}</p>
+                    </div>
+
+                    <div>
+                      <label className="form-label text-emerald-800">Transaction Reference ID</label>
+                      <input
+                        type="text"
+                        value={bankTransferData.transactionRefId}
+                        onChange={(e) => setBankTransferData({ ...bankTransferData, transactionRefId: e.target.value })}
+                        className="form-input border-emerald-200 focus:border-amber-500 focus:ring-amber-500"
+                        placeholder="Enter bank transaction ID"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="form-label text-emerald-800">Upload Payment Proof</label>
+                      <div className="flex items-center gap-4">
+                        {bankTransferData.previewUrl ? (
+                          <div className="relative h-20 w-20 rounded-lg overflow-hidden border border-emerald-200">
+                            <img src={bankTransferData.previewUrl} alt="Preview" className="h-full w-full object-cover" />
+                            <button
+                              onClick={() => setBankTransferData({ ...bankTransferData, file: null, previewUrl: '' })}
+                              className="absolute top-0 right-0 bg-red-500 text-white p-0.5 rounded-bl"
+                            >
+                              x
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="h-20 w-20 rounded-lg bg-emerald-50 flex items-center justify-center border border-dashed border-emerald-300 text-emerald-400">
+                            <Upload className="w-6 h-6" />
+                          </div>
+                        )}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                              setBankTransferData({
+                                ...bankTransferData,
+                                file: file,
+                                previewUrl: URL.createObjectURL(file)
+                              });
+                            }
+                          }}
+                          className="block w-full text-sm text-slate-500
+                             file:mr-4 file:py-2 file:px-4
+                             file:rounded-full file:border-0
+                             file:text-sm file:font-semibold
+                             file:bg-emerald-50 file:text-emerald-700
+                             hover:file:bg-emerald-100
+                           "
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="mt-8 flex items-center justify-between">
                   {/* Warning: Moving back to step 1 creates a new order if not handled carefully, ideally backend handles draft orders. For now, we assume linear flow. */}
                   <Button
                     variant="outline"

@@ -263,6 +263,12 @@ export default function KYCPage() {
                   </p>
                 )}
 
+                {kycStatus?.kycStatus === 'REJECTED' && (
+                  <p className={`${statusConfig.text} mb-3`}>
+                    Your KYC verification was rejected. Please review the reason below and upload corrected documents to re-apply.
+                  </p>
+                )}
+
                 {kycStatus?.kycRejectionReason && (
                   <div className="mt-4 p-4 bg-red-100 border-2 border-red-300 rounded-xl">
                     <p className="text-sm font-semibold text-red-900 mb-1">Rejection Reason:</p>
