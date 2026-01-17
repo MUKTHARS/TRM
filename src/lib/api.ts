@@ -1,5 +1,6 @@
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { toast } from 'react-hot-toast';
+import { API_BASE_URL as configApiUrl } from './config';
 
 // Types
 export interface ApiResponse<T = any> {
@@ -25,7 +26,7 @@ export interface PaginatedResponse<T> {
 }
 
 // API Configuration
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
+const API_BASE_URL = configApiUrl;
 const API_TIMEOUT = parseInt(process.env.NEXT_PUBLIC_API_TIMEOUT || '10000');
 
 // Token management
@@ -61,9 +62,22 @@ class ApiClient {
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
         }
+
+        // Detailed Request Logging
+        const isDev = process.env.NODE_ENV !== 'production';
+        if (true) { // Always log as per user request, or condition on isDev
+          console.groupCollapsed(`🚀 Request: [${config.method?.toUpperCase()}] ${config.url}`);
+          console.log('URL:', config.baseURL ? `${config.baseURL}${config.url}` : config.url);
+          console.log('Headers:', config.headers);
+          if (config.params) console.log('Params:', config.params);
+          if (config.data) console.log('Body:', config.data);
+          console.groupEnd();
+        }
+
         return config;
       },
       (error) => {
+        console.error('❌ Request Error:', error);
         return Promise.reject(error);
       }
     );
@@ -71,10 +85,32 @@ class ApiClient {
     // Response interceptor
     this.client.interceptors.response.use(
       (response: AxiosResponse<ApiResponse>) => {
+        // Detailed Response Logging
+        if (true) {
+          const { config } = response;
+          console.groupCollapsed(`✅ Response: [${response.status}] ${config.url}`);
+          console.log('Data:', response.data);
+          console.log('Headers:', response.headers);
+          console.groupEnd();
+        }
         return response;
       },
       async (error) => {
         const originalRequest = error.config;
+
+        // Detailed Error Logging
+        console.groupCollapsed(`🚨 API Error: ${error.message} (${originalRequest?.url})`);
+        if (error.response) {
+          console.log('Status:', error.response.status);
+          console.log('Data:', error.response.data);
+          console.log('Headers:', error.response.headers);
+        } else if (error.request) {
+          console.log('No response received:', error.request);
+        } else {
+          console.log('Error setup:', error.message);
+        }
+        console.log('Config:', originalRequest);
+        console.groupEnd();
 
         if (error.response?.status === 401 && !originalRequest._retry) {
           // Don't attempt to refresh token if the error came from the login endpoint itself

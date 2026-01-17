@@ -21,6 +21,7 @@ import { PriceTicker } from '@/components/pricing/price-ticker';
 import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
 import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
+import { API_BASE_URL, CONTACT_INFO } from '@/lib/config';
 import logoImage from '@/assets/BRM Metals v5.png';
 
 // Live price display component
@@ -34,8 +35,7 @@ function LivePriceDisplay() {
     // Fetch prices from API
     const fetchPrices = async () => {
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
-        const response = await fetch(`${apiUrl}/pricing/current`);
+        const response = await fetch(`${API_BASE_URL}/pricing/current`);
         if (response.ok) {
           const result = await response.json();
           if (result.success && result.data?.prices) {
@@ -159,7 +159,7 @@ export function Header() {
               </span> */}
               <span className="flex items-center space-x-2 text-white hover:text-gold-300 transition-colors">
                 <span className="text-gold-400">📧</span>
-                <span className="hover:text-gold-300 transition-colors">admin@brmmetals.co.uk</span>
+                <span className="hover:text-gold-300 transition-colors">{CONTACT_INFO.email}</span>
               </span>
             </div>
             <div className="hidden sm:flex items-center space-x-4 text-xs font-medium">

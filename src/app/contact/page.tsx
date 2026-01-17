@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Mail, Phone, MapPin, Clock, MessageCircle, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { CONTACT_INFO } from '@/lib/config';
 import MainLayout from '@/components/layout/main-layout';
 
 export default function ContactPage() {
@@ -46,7 +47,7 @@ export default function ContactPage() {
               </Button>
               
               <Button size="xl" variant="professional" className="hover:bg-emerald-600/20 border border-amber-200/20 backdrop-blur-sm text-white" asChild>
-                <Link href="mailto:admin@brmmetals.co.uk">
+                <Link href={`mailto:${CONTACT_INFO.email}`}>
                     <Mail className="mr-2 w-5 h-5" />
                     Send Email
                   </Link>
@@ -80,8 +81,8 @@ export default function ContactPage() {
               {
                 icon: Mail,
                 title: 'Email',
-                primary: 'admin@brmmetals.co.uk',
-                secondary: 'admin@brmmetals.co.uk',
+                primary: CONTACT_INFO.email,
+                secondary: CONTACT_INFO.supportEmail,
                 description: '24/7 email support'
               },
               {

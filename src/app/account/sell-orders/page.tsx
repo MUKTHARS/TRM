@@ -50,9 +50,12 @@ export default function SellOrdersPage() {
         try {
             setLoading(true);
             const response = await apiClient.get('/sell-orders');
-            // Handle both direct array and nested data structure
-            const ordersData = Array.isArray(response.data) ? response.data : (response.data?.data || []);
-            setOrders(ordersData);
+            // Handle pagination object { orders: [], pagination: {} } or direct array
+            const responseData = response.data;
+            const ordersList = Array.isArray(responseData)
+                ? responseData
+                : (responseData?.orders || responseData?.data || []);
+            setOrders(ordersList);
         } catch (error: any) {
             toast.error(error.response?.data?.message || 'Failed to load sell orders');
             setOrders([]); // Set empty array on error

@@ -2,6 +2,7 @@
 import React from 'react';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { CONTACT_INFO } from '@/lib/config';
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -88,10 +89,10 @@ export default class ErrorBoundary extends React.Component<ErrorBoundaryProps, E
                 <p className="text-sm text-emerald-600">
                   Still having issues? Contact our support team at{' '}
                   <a 
-                    href="mailto:admin@brmmetals.co.uk" 
+                    href={`mailto:${CONTACT_INFO.email}`} 
                     className="text-emerald-700 hover:text-emerald-800 font-medium underline decoration-gold-500 hover:decoration-emerald-700 transition-colors"
                   >
-                    admin@brmmetals.co.uk
+                    {CONTACT_INFO.email}
                   </a>
                 </p>
               </div>

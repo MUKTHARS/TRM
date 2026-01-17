@@ -16,6 +16,7 @@ import {
   Clock,
   Sparkles
 } from 'lucide-react';
+import { CONTACT_INFO } from '@/lib/config';
 import logoImage from '@/assets/BRM Metals v5.png';
 
 const footerLinks = {
@@ -138,7 +139,7 @@ export function Footer() {
                   <Mail className="w-5 h-5 text-amber-300" />
                 </div>
                 <span className="text-emerald-100 group-hover:text-white transition-colors">
-                    admin@brmmetals.co.uk
+                    {CONTACT_INFO.email}
                   </span>
               </div>
               <div className="flex items-start space-x-3 group">

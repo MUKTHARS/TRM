@@ -141,7 +141,7 @@ export default function CheckoutPage() {
           const uploadResponse = await apiClient.post('/upload', formData, {
             headers: { 'Content-Type': 'multipart/form-data' }
           });
-          proofUrl = uploadResponse.data.data.url;
+          proofUrl = uploadResponse.data.url;
         } catch (uploadErr) {
           console.error("Upload failed", uploadErr);
           toast.error("Failed to upload payment proof.");
@@ -167,13 +167,13 @@ export default function CheckoutPage() {
 
       const paymentResponse = await apiClient.post('/payment/process', paymentPayload);
 
-      if (paymentResponse.data.success) {
+      if (paymentResponse.success) {
         setFinalOrder(paymentResponse.data);
         setStep(3);
         clearCart();
         toast.success(paymentMethod === PaymentMethod.BANK_TRANSFER ? 'Order placed! Waiting for verification.' : 'Order placed successfully!');
       } else {
-        toast.error('Payment failed: ' + paymentResponse.data.status);
+        toast.error('Payment failed: ' + paymentResponse.message);
       }
     } catch (error: any) {
       console.error('Payment error:', error);

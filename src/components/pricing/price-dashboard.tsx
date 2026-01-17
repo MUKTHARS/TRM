@@ -129,7 +129,7 @@ export function PriceDashboard({
             const metalName = metalType.charAt(0).toUpperCase() + metalType.slice(1);
             const avgPrice = prices.reduce((sum, p) => sum + (p.pricePerOunce || 0), 0) / prices.length;
             const meta = metalMap[metalName] || { icon: '🪙', symbol: metalName };
-            
+
             return {
                 metal: metalName,
                 price: avgPrice,
@@ -216,17 +216,17 @@ export function PriceDashboard({
                         <div
                             key={item.metal}
                             className={`bg-white rounded-2xl shadow-lg border border-emerald-100 p-6 cursor-pointer transition-all duration-300 ${isSelected
-                                    ? 'ring-2 ring-emerald-500 shadow-xl scale-105'
-                                    : 'hover:shadow-xl hover:-translate-y-1'
+                                ? 'ring-2 ring-emerald-500 shadow-xl scale-105'
+                                : 'hover:shadow-xl hover:-translate-y-1'
                                 }`}
                             onClick={() => setSelectedMetal(index)}
                         >
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex items-center space-x-3">
                                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-lg ${item.metal === 'Gold' ? 'bg-gradient-to-br from-gold-400 to-gold-600' :
-                                            item.metal === 'Silver' ? 'bg-gradient-to-br from-gray-400 to-gray-600' :
-                                                item.metal === 'Platinum' ? 'bg-gradient-to-br from-emerald-400 to-emerald-600' :
-                                                    'bg-gradient-to-br from-gray-400 to-gray-600'
+                                        item.metal === 'Silver' ? 'bg-gradient-to-br from-gray-400 to-gray-600' :
+                                            item.metal === 'Platinum' ? 'bg-gradient-to-br from-emerald-400 to-emerald-600' :
+                                                'bg-gradient-to-br from-gray-400 to-gray-600'
                                         }`}>
                                         <span className="text-xl">{item.icon}</span>
                                     </div>

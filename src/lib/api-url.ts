@@ -5,7 +5,9 @@
  * Use this helper instead of hardcoding '/api/...' paths.
  */
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
+import { API_BASE_URL as configApiUrl } from './config';
+
+const API_BASE_URL = configApiUrl;
 
 /**
  * Constructs a full API URL from a relative path

@@ -7,8 +7,8 @@ import MainLayout from '@/components/layout/main-layout';
 import { formatPrice } from '@/lib/currency';
 import { usePrices } from '@/hooks/usePrices';
 
-// Default mock data fallback - only used if API fails
-const mockPriceData = {
+// Default initial state
+const defaultPriceData = {
   gold: {
     current: 0,
     change: 0,
@@ -52,34 +52,34 @@ const mockPriceData = {
 };
 
 const metals = [
-  { 
-    key: 'gold', 
-    name: 'Gold', 
-    symbol: 'XAU/EUR', 
+  {
+    key: 'gold',
+    name: 'Gold',
+    symbol: 'XAU/EUR',
     color: 'emerald',
     icon: '🥇',
     unit: 'oz'
   },
-  { 
-    key: 'silver', 
-    name: 'Silver', 
-    symbol: 'XAG/EUR', 
+  {
+    key: 'silver',
+    name: 'Silver',
+    symbol: 'XAG/EUR',
     color: 'emerald',
     icon: '🥈',
     unit: 'oz'
   },
-  { 
-    key: 'platinum', 
-    name: 'Platinum', 
-    symbol: 'XPT/EUR', 
+  {
+    key: 'platinum',
+    name: 'Platinum',
+    symbol: 'XPT/EUR',
     color: 'emerald',
     icon: '🏅',
     unit: 'oz'
   },
-  { 
-    key: 'palladium', 
-    name: 'Palladium', 
-    symbol: 'XPD/EUR', 
+  {
+    key: 'palladium',
+    name: 'Palladium',
+    symbol: 'XPD/EUR',
     color: 'emerald',
     icon: '⚪',
     unit: 'oz'
@@ -87,13 +87,13 @@ const metals = [
 ];
 
 export default function PricingPage() {
-  const [priceData, setPriceData] = useState(mockPriceData);
+  const [priceData, setPriceData] = useState(defaultPriceData);
   const [selectedMetal, setSelectedMetal] = useState('gold');
   const { prices, loading: isLoading, lastFetched, fetchCurrentPrices } = usePrices();
 
-  const mapPricesToComponent = (allPrices: any[]): typeof mockPriceData => {
-    const data = { ...mockPriceData };
-    
+  const mapPricesToComponent = (allPrices: any[]): typeof defaultPriceData => {
+    const data = { ...defaultPriceData };
+
     // Group prices by metal type (by first character or by name)
     const goldPrices = allPrices.filter(p => p.metalType?.startsWith('G') || p.metalType?.toUpperCase().includes('GOLD'));
     const silverPrices = allPrices.filter(p => p.metalType?.toUpperCase().includes('SILVER'));
@@ -191,14 +191,14 @@ export default function PricingPage() {
               Real-time market prices updated every 30 seconds
             </p>
           </div>
-          
+
           <div className="flex items-center space-x-4">
             <div className="text-sm text-emerald-700 flex items-center">
               <Clock className="w-4 h-4 mr-1" />
               Last updated: {lastFetched?.toLocaleTimeString() || 'Loading...'}
             </div>
             <Button
-              style={{ 
+              style={{
                 borderColor: '#d4af37',
                 color: '#1a472a'
               }}
@@ -218,17 +218,16 @@ export default function PricingPage() {
           {metals.map((metal) => {
             const data = priceData[metal.key as keyof typeof priceData];
             const isPositive = data.change >= 0;
-            
+
             return (
               <div
-                 key={metal.key}
-                 className={`bg-white rounded-lg shadow-md p-6 cursor-pointer transition-all duration-200 border border-emerald-100 ${
-                   selectedMetal === metal.key 
-                     ? `ring-2 ring-emerald-500 shadow-lg` 
-                     : 'hover:shadow-lg hover:border-emerald-300'
-                 }`}
-                 onClick={() => setSelectedMetal(metal.key)}
-               >
+                key={metal.key}
+                className={`bg-white rounded-lg shadow-md p-6 cursor-pointer transition-all duration-200 border border-emerald-100 ${selectedMetal === metal.key
+                  ? `ring-2 ring-emerald-500 shadow-lg`
+                  : 'hover:shadow-lg hover:border-emerald-300'
+                  }`}
+                onClick={() => setSelectedMetal(metal.key)}
+              >
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center space-x-3">
                     <span className="text-2xl">{metal.icon}</span>
@@ -243,7 +242,7 @@ export default function PricingPage() {
                     <TrendingDown className="w-5 h-5 text-red-400" />
                   )}
                 </div>
-                
+
                 <div className="space-y-2">
                   <div className="text-2xl font-bold text-emerald-900">
                     {formatPrice(data.current)}
@@ -251,10 +250,9 @@ export default function PricingPage() {
                       /{metal.unit}
                     </span>
                   </div>
-                  
-                  <div className={`flex items-center space-x-2 text-sm ${
-                    isPositive ? 'text-emerald-600' : 'text-red-400'
-                  }`}>
+
+                  <div className={`flex items-center space-x-2 text-sm ${isPositive ? 'text-emerald-600' : 'text-red-400'
+                    }`}>
                     <span>
                       {isPositive ? '+' : ''}{formatPrice(data.change)}
                     </span>
@@ -262,7 +260,7 @@ export default function PricingPage() {
                       ({isPositive ? '+' : ''}{data.changePercent.toFixed(2)}%)
                     </span>
                   </div>
-                  
+
                   <div className="text-xs text-emerald-700 space-y-1">
                     <div>High: {formatPrice(data.high24h)}</div>
                     <div>Low: {formatPrice(data.low24h)}</div>
@@ -284,7 +282,7 @@ export default function PricingPage() {
               <span className="text-sm text-emerald-700">24H Chart</span>
             </div>
           </div>
-          
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Price Stats */}
             <div className="space-y-4">
@@ -295,27 +293,25 @@ export default function PricingPage() {
                     {formatPrice(selectedMetalData.current)}
                   </div>
                 </div>
-                
-                <div className={`rounded-lg p-4 border ${
-                  selectedMetalData.change >= 0 
-                    ? 'bg-emerald-50 border-emerald-100' 
-                    : 'bg-red-50 border-red-100'
-                }`}>
-                  <div className="text-sm text-emerald-700 mb-1">24H Change</div>
-                  <div className={`text-2xl font-bold ${
-                    selectedMetalData.change >= 0 ? 'text-emerald-600' : 'text-red-400'
+
+                <div className={`rounded-lg p-4 border ${selectedMetalData.change >= 0
+                  ? 'bg-emerald-50 border-emerald-100'
+                  : 'bg-red-50 border-red-100'
                   }`}>
+                  <div className="text-sm text-emerald-700 mb-1">24H Change</div>
+                  <div className={`text-2xl font-bold ${selectedMetalData.change >= 0 ? 'text-emerald-600' : 'text-red-400'
+                    }`}>
                     {selectedMetalData.change >= 0 ? '+' : ''}{selectedMetalData.changePercent.toFixed(2)}%
                   </div>
                 </div>
-                
+
                 <div className="bg-emerald-50 rounded-lg p-4 border border-emerald-100">
                   <div className="text-sm text-emerald-700 mb-1">24H High</div>
                   <div className="text-xl font-semibold text-emerald-900">
                     {formatPrice(selectedMetalData.high24h)}
                   </div>
                 </div>
-                
+
                 <div className="bg-emerald-50 rounded-lg p-4 border border-emerald-100">
                   <div className="text-sm text-emerald-700 mb-1">24H Low</div>
                   <div className="text-xl font-semibold text-emerald-900">
@@ -323,7 +319,7 @@ export default function PricingPage() {
                   </div>
                 </div>
               </div>
-              
+
               <div className="bg-emerald-50 rounded-lg p-4 border border-emerald-100">
                 <div className="text-sm text-emerald-700 mb-1">24H Volume</div>
                 <div className="text-xl font-semibold text-emerald-900">
@@ -331,7 +327,7 @@ export default function PricingPage() {
                 </div>
               </div>
             </div>
-            
+
             {/* Simple Price Chart */}
             <div className="bg-emerald-50 rounded-lg p-4 border border-emerald-100">
               <div className="text-sm text-emerald-700 mb-4">Price Movement (Last 5 Hours)</div>
@@ -356,7 +352,7 @@ export default function PricingPage() {
           <h2 className="text-xl font-semibold text-emerald-900 mb-4">
             Market Analysis
           </h2>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <h3 className="font-medium text-emerald-900 mb-2">Market Trends</h3>
@@ -367,7 +363,7 @@ export default function PricingPage() {
                 <li>• Palladium volatility continues due to automotive demand</li>
               </ul>
             </div>
-            
+
             <div>
               <h3 className="font-medium text-emerald-900 mb-2">Key Factors</h3>
               <ul className="space-y-2 text-sm text-emerald-800">
