@@ -8,6 +8,7 @@ import { apiClient } from '@/lib/api';
 import { toast } from 'react-hot-toast';
 import Link from 'next/link';
 import AccountLayout from '@/components/layout/AccountLayout';
+import { PageLoader } from '@/components/ui/page-loader';
 import {
   ShoppingCart,
   Package,
@@ -129,14 +130,7 @@ export default function CustomerDashboardPage() {
   if (loading || isChecking) {
     return (
       <AccountLayout>
-        <div className="animate-pulse space-y-6">
-          <div className="h-8 bg-emerald-200 rounded w-1/3"></div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-32 bg-white rounded-2xl shadow-lg"></div>
-            ))}
-          </div>
-        </div>
+        <PageLoader />
       </AccountLayout>
     );
   }

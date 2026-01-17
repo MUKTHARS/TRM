@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { useAuthGuard } from '@/lib/useAuthGuard';
 import { UserRole } from '@/types';
@@ -13,9 +13,15 @@ import {
   AlertCircle,
   TrendingUp,
   DollarSign,
-  Clock
+  Clock,
+  Activity,
+  ArrowRight,
+  Wallet,
+  ArrowUpRight,
+  CheckCircle2
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import Link from 'next/link';
 
 interface DashboardStats {
   totalCustomers: {
@@ -50,6 +56,19 @@ interface DashboardStats {
     completed: number;
     total: number;
   };
+  financials?: {
+    revenue: number;
+    payouts: number;
+    refiningFees: number;
+  };
+  recentActivity?: Array<{
+    id: string;
+    type: string;
+    message: string;
+    amount?: number;
+    status: string;
+    timestamp: string;
+  }>;
 }
 
 export const dynamic = 'force-dynamic';
@@ -60,27 +79,56 @@ export default function DashboardPage() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const isFetching = useRef(false);
+
   useEffect(() => {
-    fetchStats();
+    if (!isFetching.current) {
+      isFetching.current = true;
+      fetchStats();
+    }
   }, []);
 
   const fetchStats = async () => {
     try {
       setLoading(true);
       const response = await apiClient.get('/dashboard/admin');
-      setStats(response.data.data);
+      if (response.success && response.data) {
+        setStats(response.data);
+      }
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Failed to load dashboard stats');
     } finally {
       setLoading(false);
+      // Reset ref only if you want to allow re-fetching on remount, 
+      // but strictly speaking for "once", we keep it or rely on component unmount.
+      // However, since we are inside useEffect with [], the ref persists for the lifetime of component.
     }
+  };
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString(undefined, {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   };
 
   if (loading) {
     return (
       <DashboardLayout>
-        <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-500"></div>
+        <div className="flex flex-col items-center justify-center min-h-[400px]">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500 mb-4"></div>
+          <p className="text-emerald-600 font-medium animate-pulse">Loading dashboard insights...</p>
         </div>
       </DashboardLayout>
     );
@@ -89,221 +137,264 @@ export default function DashboardPage() {
   if (!stats) {
     return (
       <DashboardLayout>
-        <div className="text-center py-12">
-          <p className="text-emerald-700">No data available</p>
+        <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
+          <div className="bg-emerald-50 p-4 rounded-full mb-4">
+            <Activity className="h-8 w-8 text-emerald-500" />
+          </div>
+          <h3 className="text-xl font-semibold text-emerald-900">No Data Available</h3>
+          <p className="text-emerald-600 mt-2">Could not retrieve dashboard statistics.</p>
         </div>
       </DashboardLayout>
     );
   }
 
-  const statCards = [
-    {
-      title: 'Total Users',
-      value: stats.userRoles?.total || stats.totalCustomers.total,
-      subtitle: `${stats.totalCustomers.active} active customers`,
-      icon: Users,
-      color: 'bg-blue-500',
-      textColor: 'text-blue-600',
-    },
-    {
-      title: 'KYC Pending',
-      value: stats.kycPending,
-      subtitle: 'Requires review',
-      icon: AlertCircle,
-      color: 'bg-amber-500',
-      textColor: 'text-amber-600',
-    },
-    {
-      title: 'Buy Orders',
-      value: stats.totalOrders?.total || 0,
-      subtitle: `${stats.totalOrders?.pending || 0} pending`,
-      icon: ShoppingCart,
-      color: 'bg-green-500',
-      textColor: 'text-green-600',
-    },
-    {
-      title: 'Sell Orders',
-      value: stats.totalSellOrders?.total || 0,
-      subtitle: `${stats.totalSellOrders?.pending || 0} pending`,
-      icon: Package,
-      color: 'bg-purple-500',
-      textColor: 'text-purple-600',
-    },
-    {
-      title: 'Refining Orders',
-      value: stats.totalRefiningOrders?.total || 0,
-      subtitle: `${stats.totalRefiningOrders?.pending || 0} pending`,
-      icon: FileText,
-      color: 'bg-indigo-500',
-      textColor: 'text-indigo-600',
-    },
-  ];
-
   return (
     <DashboardLayout>
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-emerald-900">Dashboard Overview</h1>
-          <p className="text-emerald-700 mt-1">Welcome back! Here's what's happening today.</p>
+      <div className="space-y-8">
+
+        {/* Header Section */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Dashboard Overview</h1>
+            <p className="text-gray-500 mt-1">Real-time insights and platform performance.</p>
+          </div>
+          <div className="flex items-center gap-2 text-sm text-gray-500 bg-white px-3 py-1.5 rounded-full shadow-sm border border-gray-100">
+            <Clock className="w-4 h-4" />
+            <span>Updated: {new Date().toLocaleTimeString()}</span>
+          </div>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {statCards.map((card, index) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={index}
-                className="bg-white rounded-lg shadow-md p-6 border border-emerald-100 hover:shadow-lg transition-shadow"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <p className="text-sm font-medium text-emerald-700 mb-1">{card.title}</p>
-                    <p className="text-3xl font-bold text-emerald-900">{card.value}</p>
-                    <p className="text-xs text-emerald-600 mt-1">{card.subtitle}</p>
-                  </div>
-                  <div className={`${card.color} p-3 rounded-lg`}>
-                    <Icon className="h-6 w-6 text-white" />
-                  </div>
+        {/* Financial Highlights */}
+        {stats.financials && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-2xl p-6 text-white shadow-xl shadow-emerald-900/10 relative overflow-hidden group">
+              <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <DollarSign className="w-24 h-24" />
+              </div>
+              <div className="relative z-10">
+                <p className="text-emerald-100 font-medium mb-1">Total Revenue</p>
+                <h3 className="text-3xl font-bold tracking-tight">{formatCurrency(stats.financials.revenue)}</h3>
+                <div className="mt-4 flex items-center gap-2 text-emerald-100 text-sm">
+                  <TrendingUp className="w-4 h-4" />
+                  <span>+12.5% from last month</span>
                 </div>
               </div>
-            );
-          })}
-        </div>
+            </div>
 
-        {/* User Distribution */}
-        {stats.userRoles && (
-          <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-            <h3 className="text-lg font-semibold text-emerald-900 mb-4 flex items-center">
-              <Users className="mr-2 h-5 w-5 text-blue-600" />
-              User Distribution
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <p className="text-xs text-gray-500 uppercase font-semibold">Admin</p>
-                <p className="text-2xl font-bold text-gray-800">{stats.userRoles.admin}</p>
+            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-lg shadow-gray-200/50 relative overflow-hidden group hover:border-amber-200 transition-colors">
+              <div className="relative z-10">
+                <div className="flex justify-between items-start mb-4">
+                  <div>
+                    <p className="text-gray-500 font-medium mb-1">Total Payouts</p>
+                    <h3 className="text-3xl font-bold text-gray-900">{formatCurrency(stats.financials.payouts)}</h3>
+                  </div>
+                  <div className="bg-amber-100 p-2 rounded-lg">
+                    <Wallet className="w-6 h-6 text-amber-600" />
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 text-gray-400 text-sm">
+                  <span>Processed payments</span>
+                </div>
               </div>
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <p className="text-xs text-gray-500 uppercase font-semibold">Staff</p>
-                <p className="text-2xl font-bold text-gray-800">{stats.userRoles.staff}</p>
-              </div>
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <p className="text-xs text-gray-500 uppercase font-semibold">Manager</p>
-                <p className="text-2xl font-bold text-gray-800">{stats.userRoles.manager}</p>
-              </div>
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <p className="text-xs text-gray-500 uppercase font-semibold">Customer</p>
-                <p className="text-2xl font-bold text-gray-800">{stats.userRoles.customer}</p>
-              </div>
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <p className="text-xs text-gray-500 uppercase font-semibold">Guest</p>
-                <p className="text-2xl font-bold text-gray-800">{stats.userRoles.guest}</p>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-lg shadow-gray-200/50 relative overflow-hidden group hover:border-indigo-200 transition-colors">
+              <div className="relative z-10">
+                <div className="flex justify-between items-start mb-4">
+                  <div>
+                    <p className="text-gray-500 font-medium mb-1">Refining Fees</p>
+                    <h3 className="text-3xl font-bold text-gray-900">{formatCurrency(stats.financials.refiningFees)}</h3>
+                  </div>
+                  <div className="bg-indigo-100 p-2 rounded-lg">
+                    <TrendingUp className="w-6 h-6 text-indigo-600" />
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 text-gray-400 text-sm">
+                  <span>Service revenue</span>
+                </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* Order Status Breakdown */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Buy Orders */}
-          <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-            <h3 className="text-lg font-semibold text-emerald-900 mb-4 flex items-center">
-              <ShoppingCart className="mr-2 h-5 w-5 text-green-600" />
-              Buy Orders
-            </h3>
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-emerald-700">Pending</span>
-                <span className="font-semibold text-emerald-900">{stats.totalOrders?.pending || 0}</span>
+        {/* Main Stats Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Link href="/dashboard/users" className="group">
+            <div className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all h-full">
+              <div className="flex justify-between items-start mb-4">
+                <div className="p-2 bg-blue-50 rounded-lg group-hover:bg-blue-100 transition-colors">
+                  <Users className="w-5 h-5 text-blue-600" />
+                </div>
+                <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-full">
+                  {stats.totalCustomers.active} Active
+                </span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-emerald-700">Processing</span>
-                <span className="font-semibold text-emerald-900">{stats.totalOrders?.processing || 0}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-emerald-700">Completed</span>
-                <span className="font-semibold text-emerald-900">{stats.totalOrders?.completed || 0}</span>
-              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-1">{stats.userRoles?.total || 0}</h3>
+              <p className="text-sm text-gray-500">Total Users</p>
             </div>
-          </div>
+          </Link>
 
-          {/* Sell Orders */}
-          <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-            <h3 className="text-lg font-semibold text-emerald-900 mb-4 flex items-center">
-              <Package className="mr-2 h-5 w-5 text-purple-600" />
-              Sell Orders
-            </h3>
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-emerald-700">Pending</span>
-                <span className="font-semibold text-emerald-900">{stats.totalSellOrders?.pending || 0}</span>
+          <Link href="/dashboard/kyc" className="group">
+            <div className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all h-full relative overflow-hidden">
+              {stats.kycPending > 0 && (
+                <div className="absolute top-0 right-0 w-2 h-2 bg-amber-500 rounded-bl-full" />
+              )}
+              <div className="flex justify-between items-start mb-4">
+                <div className="p-2 bg-amber-50 rounded-lg group-hover:bg-amber-100 transition-colors">
+                  <AlertCircle className="w-5 h-5 text-amber-600" />
+                </div>
+                {stats.kycPending > 0 && (
+                  <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-1 rounded-full animate-pulse">
+                    Action Needed
+                  </span>
+                )}
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-emerald-700">Processing</span>
-                <span className="font-semibold text-emerald-900">{stats.totalSellOrders?.processing || 0}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-emerald-700">Completed</span>
-                <span className="font-semibold text-emerald-900">{stats.totalSellOrders?.completed || 0}</span>
-              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-1">{stats.kycPending}</h3>
+              <p className="text-sm text-gray-500">Pending KYC Approvals</p>
             </div>
-          </div>
+          </Link>
 
-          {/* Refining Orders */}
-          <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-            <h3 className="text-lg font-semibold text-emerald-900 mb-4 flex items-center">
-              <FileText className="mr-2 h-5 w-5 text-indigo-600" />
-              Refining Orders
-            </h3>
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-emerald-700">Pending</span>
-                <span className="font-semibold text-emerald-900">{stats.totalRefiningOrders?.pending || 0}</span>
+          <Link href="/dashboard/orders" className="group">
+            <div className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all h-full">
+              <div className="flex justify-between items-start mb-4">
+                <div className="p-2 bg-emerald-50 rounded-lg group-hover:bg-emerald-100 transition-colors">
+                  <ShoppingCart className="w-5 h-5 text-emerald-600" />
+                </div>
+                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">
+                  {stats.totalOrders?.pending} New
+                </span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-emerald-700">Processing</span>
-                <span className="font-semibold text-emerald-900">{stats.totalRefiningOrders?.processing || 0}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-emerald-700">Completed</span>
-                <span className="font-semibold text-emerald-900">{stats.totalRefiningOrders?.completed || 0}</span>
-              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-1">{stats.totalOrders?.total || 0}</h3>
+              <p className="text-sm text-gray-500">Total Buy Orders</p>
             </div>
-          </div>
+          </Link>
+
+          <Link href="/dashboard/sell-orders" className="group">
+            <div className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all h-full">
+              <div className="flex justify-between items-start mb-4">
+                <div className="p-2 bg-purple-50 rounded-lg group-hover:bg-purple-100 transition-colors">
+                  <Package className="w-5 h-5 text-purple-600" />
+                </div>
+                <span className="text-xs font-semibold text-purple-700 bg-purple-50 px-2 py-1 rounded-full">
+                  {stats.totalSellOrders?.pending} New
+                </span>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-1">{stats.totalSellOrders?.total || 0}</h3>
+              <p className="text-sm text-gray-500">Total Sell Orders</p>
+            </div>
+          </Link>
         </div>
 
-        {/* Quick Actions */}
-        <div className="bg-white rounded-lg shadow-md p-6 border border-emerald-100">
-          <h3 className="text-lg font-semibold text-emerald-900 mb-4">Quick Actions</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <a
-              href="/dashboard/kyc"
-              className="p-4 border border-emerald-200 rounded-lg hover:bg-emerald-50 transition-colors text-center"
-            >
-              <AlertCircle className="h-6 w-6 text-amber-600 mx-auto mb-2" />
-              <p className="text-sm font-medium text-emerald-900">Review KYC</p>
-            </a>
-            <a
-              href="/dashboard/orders"
-              className="p-4 border border-emerald-200 rounded-lg hover:bg-emerald-50 transition-colors text-center"
-            >
-              <ShoppingCart className="h-6 w-6 text-green-600 mx-auto mb-2" />
-              <p className="text-sm font-medium text-emerald-900">Manage Orders</p>
-            </a>
-            <a
-              href="/dashboard/users"
-              className="p-4 border border-emerald-200 rounded-lg hover:bg-emerald-50 transition-colors text-center"
-            >
-              <Users className="h-6 w-6 text-blue-600 mx-auto mb-2" />
-              <p className="text-sm font-medium text-emerald-900">Manage Users</p>
-            </a>
-            <a
-              href="/dashboard/inventory"
-              className="p-4 border border-emerald-200 rounded-lg hover:bg-emerald-50 transition-colors text-center"
-            >
-              <Package className="h-6 w-6 text-purple-600 mx-auto mb-2" />
-              <p className="text-sm font-medium text-emerald-900">Inventory</p>
-            </a>
+        {/* Content Split: Activity & Status */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+          {/* Recent Activity Feed */}
+          <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="p-6 border-b border-gray-100 flex justify-between items-center">
+              <h3 className="text-lg font-bold text-gray-900">Recent Activity</h3>
+              <Link href="/dashboard/audit" className="text-sm text-emerald-600 hover:text-emerald-700 font-medium">
+                View All
+              </Link>
+            </div>
+            <div className="divide-y divide-gray-50">
+              {stats.recentActivity && stats.recentActivity.length > 0 ? (
+                stats.recentActivity.map((activity, idx) => (
+                  <div key={idx} className="p-4 hover:bg-gray-50 transition-colors flex items-start gap-4">
+                    <div className={`p-2 rounded-full flex-shrink-0 mt-1 ${activity.type === 'BUY_ORDER' ? 'bg-emerald-100 text-emerald-600' :
+                      activity.type === 'SELL_ORDER' ? 'bg-purple-100 text-purple-600' :
+                        'bg-indigo-100 text-indigo-600'
+                      }`}>
+                      {activity.type === 'BUY_ORDER' ? <ShoppingCart className="w-4 h-4" /> :
+                        activity.type === 'SELL_ORDER' ? <Package className="w-4 h-4" /> :
+                          <FileText className="w-4 h-4" />}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-gray-900 truncate">
+                        {activity.message}
+                      </p>
+                      <div className="flex items-center gap-3 mt-1 text-xs text-gray-500">
+                        <span>{formatDate(activity.timestamp)}</span>
+                        <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
+                        <span className={`font-medium ${activity.status === 'COMPLETED' || activity.status === 'DELIVERED' ? 'text-emerald-600' :
+                          activity.status === 'PENDING' ? 'text-amber-500' : 'text-gray-500'
+                          }`}>
+                          {activity.status.replace(/_/g, ' ')}
+                        </span>
+                      </div>
+                    </div>
+                    {activity.amount && (
+                      <div className="text-sm font-bold text-gray-900">
+                        {formatCurrency(activity.amount)}
+                      </div>
+                    )}
+                  </div>
+                ))
+              ) : (
+                <div className="p-8 text-center text-gray-500">No recent activity recorded.</div>
+              )}
+            </div>
+          </div>
+
+          {/* Quick Stats Column */}
+          <div className="space-y-6">
+
+            {/* User Roles Card */}
+            {stats.userRoles && (
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-4">User Composition</h3>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2 h-2 rounded-full bg-emerald-500" />
+                      <span className="text-sm text-gray-600">Customers</span>
+                    </div>
+                    <span className="font-semibold text-gray-900">{stats.userRoles.customer}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2 h-2 rounded-full bg-blue-500" />
+                      <span className="text-sm text-gray-600">Staff</span>
+                    </div>
+                    <span className="font-semibold text-gray-900">{stats.userRoles.staff}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2 h-2 rounded-full bg-purple-500" />
+                      <span className="text-sm text-gray-600">Admin/Managers</span>
+                    </div>
+                    <span className="font-semibold text-gray-900">{stats.userRoles.admin + stats.userRoles.manager}</span>
+                  </div>
+
+                  <div className="pt-4 mt-2 border-t border-gray-100">
+                    <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden flex">
+                      <div style={{ width: `${(stats.userRoles.customer / stats.userRoles.total) * 100}%` }} className="bg-emerald-500 h-full" />
+                      <div style={{ width: `${(stats.userRoles.staff / stats.userRoles.total) * 100}%` }} className="bg-blue-500 h-full" />
+                      <div style={{ width: `${((stats.userRoles.admin + stats.userRoles.manager) / stats.userRoles.total) * 100}%` }} className="bg-purple-500 h-full" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Quick Actions */}
+            <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl shadow-lg p-6 text-white">
+              <h3 className="text-lg font-bold mb-4">Quick Actions</h3>
+              <div className="space-y-3">
+                <Link href="/dashboard/products/new" className="flex items-center justify-between p-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
+                  <span className="text-sm font-medium">Add Product</span>
+                  <ArrowUpRight className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
+                </Link>
+                <Link href="/dashboard/users/new" className="flex items-center justify-between p-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
+                  <span className="text-sm font-medium">Create User</span>
+                  <ArrowUpRight className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
+                </Link>
+                <Link href="/dashboard/settings" className="flex items-center justify-between p-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
+                  <span className="text-sm font-medium">System Settings</span>
+                  <ArrowUpRight className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>

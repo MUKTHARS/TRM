@@ -170,7 +170,7 @@ export default function QuoteDetailsPage() {
             <DashboardLayout>
                 <div className="text-center py-12">
                     <h2 className="text-xl font-semibold text-gray-700">Quote not found</h2>
-                    <Link href="/dashboard/refining-orders" className="text-emerald-600 hover:underline mt-2 inline-block">
+                    <Link href="/dashboard/orders" className="text-emerald-600 hover:underline mt-2 inline-block">
                         Back to List
                     </Link>
                 </div>
@@ -185,7 +185,7 @@ export default function QuoteDetailsPage() {
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
                         <Link
-                            href="/dashboard/refining-orders"
+                            href="/dashboard/orders"
                             className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
                         >
                             <ArrowLeft className="w-5 h-5 text-gray-500" />
@@ -194,8 +194,8 @@ export default function QuoteDetailsPage() {
                             <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
                                 {quote.quoteNumber}
                                 <span className={`text-sm px-3 py-1 rounded-full border ${quote.status === 'COMPLETED' ? 'bg-green-100 text-green-800 border-green-200' :
-                                        quote.status === 'PENDING' ? 'bg-yellow-100 text-yellow-800 border-yellow-200' :
-                                            'bg-gray-100 text-gray-800 border-gray-200'
+                                    quote.status === 'PENDING' ? 'bg-yellow-100 text-yellow-800 border-yellow-200' :
+                                        'bg-gray-100 text-gray-800 border-gray-200'
                                     }`}>
                                     {quote.status}
                                 </span>
@@ -241,10 +241,10 @@ export default function QuoteDetailsPage() {
                                         <div className="flex justify-between items-center py-2 border-b border-gray-100">
                                             <span className="text-gray-600 text-sm">Urgency</span>
                                             <span className={`px-2 py-0.5 rounded text-xs font-semibold ${quote.urgency === 'rush' ? 'bg-red-100 text-red-800' :
-                                                    quote.urgency === 'expedited' ? 'bg-orange-100 text-orange-800' :
-                                                        'bg-blue-100 text-blue-800'
+                                                quote.urgency === 'expedited' ? 'bg-orange-100 text-orange-800' :
+                                                    'bg-blue-100 text-blue-800'
                                                 }`}>
-                                                {quote.urgency.toUpperCase()}
+                                                {quote.urgency?.toUpperCase() || 'STANDARD'}
                                             </span>
                                         </div>
                                     </div>

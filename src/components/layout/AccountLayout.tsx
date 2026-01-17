@@ -12,8 +12,8 @@ import {
     FileText,
     User,
     Shield,
-    CreditCard,
     ChevronRight,
+    MapPin,
 } from 'lucide-react';
 
 interface AccountLayoutProps {
@@ -30,24 +30,10 @@ const ACCOUNT_NAV_ITEMS = [
     },
     {
         id: 'orders',
-        label: 'Buy Orders',
+        label: 'All Orders',
         href: '/account/orders',
         icon: ShoppingCart,
-        description: 'Purchase History',
-    },
-    {
-        id: 'sell-orders',
-        label: 'Sell Orders',
-        href: '/account/sell-orders',
-        icon: Package,
-        description: 'Selling History',
-    },
-    {
-        id: 'refining-orders',
-        label: 'Refining Orders',
-        href: '/account/refining-orders',
-        icon: FileText,
-        description: 'Refining History',
+        description: 'Manage All Orders',
     },
     {
         id: 'kyc',
@@ -57,11 +43,11 @@ const ACCOUNT_NAV_ITEMS = [
         description: 'Identity Verification',
     },
     {
-        id: 'payments',
-        label: 'Payment Methods',
-        href: '/account/payments',
-        icon: CreditCard,
-        description: 'Payment Management',
+        id: 'addresses',
+        label: 'Addresses',
+        href: '/account/addresses',
+        icon: MapPin,
+        description: 'Manage Addresses',
     },
     {
         id: 'profile',
@@ -135,7 +121,7 @@ export default function AccountLayout({ children }: AccountLayoutProps) {
                     </div>
 
                     {/* Content */}
-                    <div className="lg:col-span-3">
+                    <div className="lg:col-span-3 min-h-[600px]">
                         {children}
                     </div>
                 </div>

@@ -22,10 +22,8 @@ import {
 const adminLinks = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, description: "Overview & Stats" },
   { label: "Order Management", href: "/dashboard/orders", icon: ShoppingCart, description: "Track & Process Orders" },
-  { label: "Sell Orders", href: "/dashboard/sell-orders", icon: Package, description: "Manage Sell Requests" },
-  { label: "Refining Orders", href: "/dashboard/refining-orders", icon: FileText, description: "Manage Refining Jobs" },
   { label: "Inventory Management", href: "/dashboard/inventory", icon: Package, description: "Stock & Products" },
-  { label: "Quotes Management", href: "/dashboard/quotes", icon: FileText, description: "Price Quotes" },
+  // { label: "Quotes Management", href: "/dashboard/quotes", icon: FileText, description: "Price Quotes" },
   { label: "User Management", href: "/dashboard/users", icon: Users, description: "Customers & Staff" },
   { label: "KYC Management", href: "/dashboard/kyc", icon: Shield, description: "Verify Identities" },
   { label: "Audit Logs", href: "/dashboard/audit", icon: FileCheck, description: "System Activity" },
@@ -34,19 +32,15 @@ const adminLinks = [
 ];
 
 const staffLinks = [
-  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, description: "Overview & Stats" },
-  { label: "Sell Orders", href: "/dashboard/sell-orders", icon: Package, description: "Process Sell Requests" },
-  { label: "Refining Orders", href: "/dashboard/refining-orders", icon: FileText, description: "Process Refining" },
+  { label: "Order Management", href: "/dashboard/orders", icon: ShoppingCart, description: "Track & Process Orders" },
   { label: "Inventory Management", href: "/dashboard/inventory", icon: Package, description: "View Inventory" },
 ];
 
 const customerLinks = [
   { label: "Dashboard", href: "/account/dashboard", icon: LayoutDashboard, description: "Overview & Stats" },
-  { label: "Buy Orders", href: "/account/orders", icon: ShoppingCart, description: "Purchase History" },
-  { label: "Sell Orders", href: "/account/sell-orders", icon: Package, description: "Selling History" },
-  { label: "Refining Orders", href: "/account/refining-orders", icon: FileText, description: "Refining History" },
+  { label: "Orders", href: "/account/orders", icon: ShoppingCart, description: "Manage All Orders" },
   { label: "KYC Verification", href: "/account/kyc", icon: Shield, description: "Identity Verification" },
-  { label: "Payment Methods", href: "/account/payments", icon: CreditCard, description: "Payment Management" },
+  // { label: "Payment Methods", href: "/account/payments", icon: CreditCard, description: "Payment Management" },
   { label: "Profile", href: "/account/profile", icon: Users, description: "Account Settings" },
 ];
 
@@ -79,7 +73,13 @@ export default function Sidebar() {
   };
 
   const links = getLinks();
-  const isActive = (href: string) => pathname === href || pathname?.startsWith(href + '/');
+  const isActive = (href: string) => {
+    // For dashboard root pages, require exact match to avoid highlighting it when on subpages
+    if (href === '/dashboard' || href === '/account/dashboard') {
+      return pathname === href;
+    }
+    return pathname === href || pathname?.startsWith(href + '/');
+  };
 
   return (
     <aside className="bg-white rounded-2xl shadow-lg border border-emerald-100 overflow-hidden">

@@ -7,10 +7,12 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AccountLayout from '@/components/layout/AccountLayout';
+import { PageLoader } from '@/components/ui/page-loader';
 import { useAuthStore } from '@/store/auth';
 import { toast } from 'react-hot-toast';
 import { useAuthGuard } from '@/lib/useAuthGuard';
 import Link from 'next/link';
+
 
 export default function ProfilePage() {
   useAuthGuard();
@@ -21,8 +23,8 @@ export default function ProfilePage() {
   const tabs = [
     { id: 'profile', label: 'Profile', icon: User },
     { id: 'security', label: 'Security', icon: Lock },
-    { id: 'notifications', label: 'Notifications', icon: Bell },
-    { id: 'payment', label: 'Payment Methods', icon: CreditCard },
+    // { id: 'notifications', label: 'Notifications', icon: Bell },
+    // { id: 'payment', label: 'Payment Methods', icon: CreditCard },
   ];
 
   const getKYCStatusBadge = () => {
@@ -47,12 +49,7 @@ export default function ProfilePage() {
   if (isLoading) {
     return (
       <AccountLayout>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="animate-pulse space-y-6">
-            <div className="h-8 bg-emerald-200 rounded w-1/4"></div>
-            <div className="h-64 bg-white rounded-xl shadow-lg"></div>
-          </div>
-        </div>
+        <PageLoader />
       </AccountLayout>
     );
   }
@@ -391,8 +388,8 @@ export default function ProfilePage() {
     switch (activeTab) {
       case 'profile': return <ProfileTab />;
       case 'security': return <SecurityTab />;
-      case 'notifications': return <NotificationsTab />;
-      case 'payment': return <PaymentTab />;
+      // case 'notifications': return <NotificationsTab />;
+      // case 'payment': return <PaymentTab />;
       default: return <ProfileTab />;
     }
   };
@@ -415,8 +412,8 @@ export default function ProfilePage() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${activeTab === tab.id
-                  ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-lg'
-                  : 'bg-white text-emerald-800 hover:bg-emerald-50 border border-emerald-100'
+                ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-lg'
+                : 'bg-white text-emerald-800 hover:bg-emerald-50 border border-emerald-100'
                 }`}
             >
               <tab.icon className="w-5 h-5" />

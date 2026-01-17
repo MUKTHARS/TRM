@@ -6,7 +6,6 @@ export const dynamic = "force-dynamic";
 export default function InventoryPage() {
   return (
     <DashboardLayout>
-      <div className="text-2xl font-bold mb-4">Inventory Management</div>
       <InventoryManagement />
     </DashboardLayout>
   );

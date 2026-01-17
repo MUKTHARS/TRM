@@ -4,6 +4,7 @@ import { useAuthStore } from '@/store/auth';
 import { useAuthGuard } from '@/lib/useAuthGuard';
 import { UserRole } from '@/types';
 import AccountLayout from '@/components/layout/AccountLayout';
+import { PageLoader } from '@/components/ui/page-loader';
 import {
     CreditCard,
     Plus,
@@ -23,10 +24,7 @@ export default function PaymentMethodsPage() {
     if (isChecking) {
         return (
             <AccountLayout>
-                <div className="animate-pulse space-y-6">
-                    <div className="h-8 bg-emerald-200 rounded w-1/3"></div>
-                    <div className="h-64 bg-white rounded-2xl shadow-lg"></div>
-                </div>
+                <PageLoader />
             </AccountLayout>
         );
     }

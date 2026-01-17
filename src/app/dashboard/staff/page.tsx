@@ -1,15 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { useAuthGuard } from '@/lib/useAuthGuard';
 import { UserRole } from '@/types';
 import { apiClient } from '@/lib/api';
-import { 
-  Users, 
-  ShoppingCart, 
-  Package, 
-  FileText, 
+import {
+  Users,
+  ShoppingCart,
+  Package,
+  FileText,
   AlertCircle,
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
@@ -45,19 +45,26 @@ export const dynamic = 'force-dynamic';
 
 export default function StaffDashboardPage() {
   useAuthGuard([UserRole.STAFF]);
-  
+
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const isFetching = useRef(false);
+
   useEffect(() => {
-    fetchStats();
+    if (!isFetching.current) {
+      isFetching.current = true;
+      fetchStats();
+    }
   }, []);
 
   const fetchStats = async () => {
     try {
       setLoading(true);
       const response = await apiClient.get('/dashboard/admin');
-      setStats(response.data.data);
+      if (response.success && response.data) {
+        setStats(response.data);
+      }
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Failed to load dashboard stats');
     } finally {

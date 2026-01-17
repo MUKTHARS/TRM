@@ -24,10 +24,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
         // This logic should ideally only run when specifically needed, 
         // e.g., if user is on login page BUT is authenticated, redirect them out.
         if (pathname === '/login' || pathname === '/register') {
-            if (user.roles.includes(UserRole.ADMIN) || user.roles.includes(UserRole.MANAGER) || user.roles.includes(UserRole.STAFF)) {
+            if (user.roles.includes(UserRole.STAFF)) {
+                router.push('/dashboard/orders');
+            } else if (user.roles.some(role => [UserRole.ADMIN, UserRole.MANAGER].includes(role))) {
                 router.push('/dashboard');
-            } else {
-                router.push('/account/profile');
+            } else if (user.roles.includes(UserRole.CUSTOMER)) {
+                router.push('/account/dashboard');
             }
         }
     }, [isAuthenticated, user, pathname, router]);

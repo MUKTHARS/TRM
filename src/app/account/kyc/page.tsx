@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AccountLayout from '@/components/layout/AccountLayout';
+import { PageLoader } from '@/components/ui/page-loader';
 
 interface KYCStatus {
   kycStatus: 'PENDING' | 'UNDER_REVIEW' | 'VERIFIED' | 'REJECTED' | 'NOT_APPLICABLE';
@@ -193,12 +194,7 @@ export default function KYCPage() {
   if (loading) {
     return (
       <AccountLayout>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="animate-pulse space-y-6">
-            <div className="h-8 bg-emerald-200 rounded w-1/3"></div>
-            <div className="h-64 bg-white rounded-2xl shadow-lg"></div>
-          </div>
-        </div>
+        <PageLoader />
       </AccountLayout>
     );
   }
