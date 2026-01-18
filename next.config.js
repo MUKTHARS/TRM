@@ -43,7 +43,11 @@ const nextConfig = {
 
   // API rewrites to proxy requests to backend
   async rewrites() {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
+    const apiHost = process.env.NEXT_PUBLIC_API_HOST || 'localhost';
+    const apiPort = process.env.NEXT_PUBLIC_API_PORT || '3001';
+    const apiProtocol = process.env.NEXT_PUBLIC_API_PROTOCOL || 'http';
+    const apiVersion = process.env.NEXT_PUBLIC_API_VERSION || 'v1';
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || `${apiProtocol}://${apiHost}:${apiPort}/api/${apiVersion}`;
     return {
       beforeFiles: [
         {

@@ -5,7 +5,12 @@
  * Use this helper instead of hardcoding '/api/...' paths.
  */
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
+const API_HOST = process.env.NEXT_PUBLIC_API_HOST || 'localhost';
+const API_PORT = process.env.NEXT_PUBLIC_API_PORT || '3001';
+const API_PROTOCOL = process.env.NEXT_PUBLIC_API_PROTOCOL || 'http';
+const API_VERSION = process.env.NEXT_PUBLIC_API_VERSION || 'v1';
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || `${API_PROTOCOL}://${API_HOST}:${API_PORT}/api/${API_VERSION}`;
 
 /**
  * Constructs a full API URL from a relative path
