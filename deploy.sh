@@ -208,7 +208,7 @@ restart_pm2() {
         
         # Start PM2 with explicit environment
         cd "$SCRIPT_DIR"
-        if pm2 start ecosystem.config.js --env production --update-env 2>&1 | tee /tmp/pm2_start_frontend.log; then
+        if pm2 start ecosystem.config.js --env development --update-env 2>&1 | tee /tmp/pm2_start_frontend.log; then
             log "✅ PM2 process started successfully"
         else
             cat /tmp/pm2_start_frontend.log

@@ -21,7 +21,10 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL(APP_URL),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL || 
+    `${process.env.NEXT_PUBLIC_APP_PROTOCOL || 'http'}://${process.env.NEXT_PUBLIC_APP_HOST || 'localhost'}:${process.env.NEXT_PUBLIC_APP_PORT || '3000'}`
+  ),
   alternates: {
     canonical: '/',
   },

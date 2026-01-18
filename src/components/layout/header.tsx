@@ -35,7 +35,12 @@ function LivePriceDisplay() {
     // Fetch prices from API
     const fetchPrices = async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/pricing/current`);
+        const apiHost = process.env.NEXT_PUBLIC_API_HOST || 'localhost';
+        const apiPort = process.env.NEXT_PUBLIC_API_PORT || '3001';
+        const apiProtocol = process.env.NEXT_PUBLIC_API_PROTOCOL || 'http';
+        const apiVersion = process.env.NEXT_PUBLIC_API_VERSION || 'v1';
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || `${apiProtocol}://${apiHost}:${apiPort}/api/${apiVersion}`;
+        const response = await fetch(`${apiUrl}/pricing/current`);
         if (response.ok) {
           const result = await response.json();
           if (result.success && result.data?.prices) {
