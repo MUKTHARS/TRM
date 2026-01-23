@@ -320,7 +320,7 @@ export default function SellEstimate() {
                     <div className="max-w-2xl">
                         {/* Main Heading */}
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white drop-shadow-lg">
-                            Sell Gold for Cash with BRM Metals – Trusted UK Gold Buyers
+                            Sell Gold with BRM Metals – Trusted UK Gold Buyers
                         </h1>
 
                         {/* Subheading */}
@@ -481,7 +481,7 @@ export default function SellEstimate() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Scrap Gold Card */}
             <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
-                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                 onClick={() => router.push('/sell')}>
                 <h3 className="text-xl font-bold text-emerald-900 mb-3">
                     Sell Scrap Gold
                 </h3>
@@ -505,7 +505,7 @@ export default function SellEstimate() {
 
             {/* Gold Pack Card */}
             <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
-                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                 onClick={() => router.push('/sell')}>
                 <h3 className="text-xl font-bold text-emerald-900 mb-3">
                     Order Gold Pack
                 </h3>
@@ -529,12 +529,12 @@ export default function SellEstimate() {
 
             {/* Jewellery Card */}
             <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
-                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                 onClick={() => router.push('/sell/gold-jewellery')}>
                 <h3 className="text-xl font-bold text-emerald-900 mb-3">
                     Sell Jewellery
                 </h3>
                 <p className="text-emerald-700 mb-6">
-                    Sell unwanted jewellery for cash.
+                    Sell unwanted jewellery.
                 </p>
                 <div className="w-full">
                     <Button
@@ -553,12 +553,12 @@ export default function SellEstimate() {
 
             {/* Gold Coins Card */}
             <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
-                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                 onClick={() => router.push('/sell/gold-coins')}>
                 <h3 className="text-xl font-bold text-emerald-900 mb-3">
                     Sell Gold Coins
                 </h3>
                 <p className="text-emerald-700 mb-6">
-                    Sell gold coins for cash.
+                    Sell gold coins.
                 </p>
                 <div className="w-full">
                     <Button
@@ -577,12 +577,12 @@ export default function SellEstimate() {
 
             {/* Gold Bars Card */}
             <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
-                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                 onClick={() => router.push('/sell/gold-bars')}>
                 <h3 className="text-xl font-bold text-emerald-900 mb-3">
                     Sell Gold Bars
                 </h3>
                 <p className="text-emerald-700 mb-6">
-                    Sell your gold bars for cash.
+                    Sell your gold bars.
                 </p>
                 <div className="w-full">
                     <Button
@@ -601,12 +601,12 @@ export default function SellEstimate() {
 
             {/* Watches Card */}
             <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
-                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                 onClick={() => router.push('/sell/watches')}>
                 <h3 className="text-xl font-bold text-emerald-900 mb-3">
                     Sell Watches
                 </h3>
                 <p className="text-emerald-700 mb-6">
-                    Sell gold watches for cash.
+                    Sell gold watches.
                 </p>
                 <div className="w-full">
                     <Button
@@ -625,7 +625,7 @@ export default function SellEstimate() {
 
             {/* Dental Gold Card */}
             <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
-                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                 onClick={() => router.push('/sell/dental-gold')}>
                 <h3 className="text-xl font-bold text-emerald-900 mb-3">
                     Sell Dental Gold
                 </h3>
@@ -649,7 +649,7 @@ export default function SellEstimate() {
 
             {/* Compare Us Card */}
             <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
-                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                 onClick={() => router.push('/sell')}>
                 <h3 className="text-xl font-bold text-emerald-900 mb-3">
                     Compare Us
                 </h3>

@@ -100,13 +100,13 @@ const navigation = [
     href: '/sell',
     children: [
       { name: 'Sell Gold Online', href: '/sell?metalType=GOLD' },
-      { name: 'Sell Gold Coins', href: '/sell?metalType=GOLD_COINS' },
-      { name: 'Sell Gold Bars', href: '/sell?metalType=GOLD_BARS' },
-      { name: 'Sell Gold Jewellery', href: '/sell?metalType=GOLD_JEWELLERY' },
-      { name: 'Sell Watches', href: '/sell?metalType=WATCHES' },
-      { name: 'Sell Dental Gold', href: '/sell?metalType=DENTAL_GOLD' },
-      { name: 'Sell Silver', href: '/sell?metalType=SILVER' },
-      
+      { name: 'Sell Gold Coins', href: '/sell/gold-coins' },
+      { name: 'Sell Gold Bars', href: '/sell/gold-bars' },
+      { name: 'Sell Gold Jewellery', href: '/sell/gold-jewellery' },
+      { name: 'Sell Watches', href: '/sell/watches' },
+      { name: 'Sell Dental Gold', href: '/sell/dental-gold' },
+      { name: 'Sell Silver', href: '/sell/silver' },
+
       // { name: 'Sell Platinum', href: '/sell?metalType=PLATINUM' },
       // { name: 'How It Works', href: '/sell/process' },
     ],
