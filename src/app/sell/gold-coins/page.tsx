@@ -293,52 +293,47 @@ export default function SellGoldCoins() {
                                 {/* Section Content */}
                                 {expandedSections.has(section.id) && (
                                     <div className="border-t border-emerald-100 p-6">
-                                        <div className="overflow-x-auto">
-                                            <table className="w-full text-sm">
-                                                <thead>
-                                                    <tr className="border-b border-emerald-200">
-                                                        <th className="text-left py-3 px-4 font-medium text-emerald-900">
-                                                            Item
-                                                        </th>
-                                                        <th className="text-right py-3 px-4 font-medium text-emerald-900 w-32">
-                                                            Each
-                                                        </th>
-                                                        <th className="text-right py-3 px-4 font-medium text-emerald-900 w-40">
-                                                            {section.type === 'quantity' ? 'Quantity' : 'Weight (g)'}
-                                                        </th>
-                                                        <th className="text-right py-3 px-4 font-medium text-emerald-900 w-32">
-                                                            Total
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    {section.rows.map((row) => (
-                                                        <tr key={row.id} className="border-b border-emerald-100 hover:bg-emerald-50 transition-colors">
-                                                            <td className="py-3 px-4 text-emerald-900">
-                                                                {row.name}
-                                                            </td>
-                                                            <td className="text-right py-3 px-4 text-amber-600 font-semibold">
-                                                                {formatPrice(row.price)}
-                                                            </td>
-                                                            <td className="text-right py-3 px-4">
-                                                                <input
-                                                                    type="number"
-                                                                    min="0"
-                                                                    step={section.type === 'weight' ? "0.001" : "1"}
-                                                                    value={rowValues[row.id] || ''}
-                                                                    onChange={(e) => updateValue(row.id, e.target.value)}
-                                                                    className="w-full px-3 py-2 rounded border border-emerald-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-right text-emerald-900"
-                                                                    placeholder={section.type === 'weight' ? "0.000" : "0"}
-                                                                />
-                                                            </td>
-                                                            <td className="text-right py-3 px-4 font-semibold text-emerald-900">
-                                                                {formatPrice(calculateTotal(row.id, rowValues[row.id] || ''))}
-                                                            </td>
-                                                        </tr>
-                                                    ))}
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                       <div className="overflow-x-auto">
+    <table className="w-full text-sm">
+        <thead>
+            <tr className="bg-emerald-800 text-white">
+                <th className="text-left py-3 px-4 font-medium">Item</th>
+                <th className="text-right py-3 px-4 font-medium w-32">Price</th>
+                <th className="text-right py-3 px-4 font-medium w-40">Qty</th>
+                <th className="text-right py-3 px-4 font-medium w-32">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {section.rows.map((row, index) => (
+                <tr 
+                    key={row.id} 
+                    className={`${index % 2 === 0 ? 'bg-white' : 'bg-emerald-50'} border-b border-emerald-100`}
+                >
+                    <td className="py-3 px-4 text-emerald-900 font-medium">
+                        {row.name}
+                    </td>
+                    <td className="text-right py-3 px-4 text-amber-600 font-bold">
+                        {formatPrice(row.price)}
+                    </td>
+                    <td className="text-right py-3 px-4">
+                        <input
+                            type="number"
+                            min="0"
+                            step="1"
+                            value={rowValues[row.id] || ''}
+                            onChange={(e) => updateValue(row.id, e.target.value)}
+                            className="w-20 px-3 py-2 rounded border border-emerald-300 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-right text-emerald-900 font-medium"
+                            placeholder="0"
+                        />
+                    </td>
+                    <td className="text-right py-3 px-4 font-bold text-emerald-900">
+                        {formatPrice(calculateTotal(row.id, rowValues[row.id] || ''))}
+                    </td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+</div>
                                     </div>
                                 )}
                             </div>
