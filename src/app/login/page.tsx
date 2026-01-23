@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { UserRole } from '@/types';
-import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2, ShieldCheck, TrendingUp, Truck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 import { useAuthStore } from '@/store/auth';
@@ -60,230 +60,183 @@ export default function LoginPage() {
 
   return (
     <MainLayout>
-      <div className="min-h-[calc(100vh-64px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="w-full max-w-4xl bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
-          {/* Header Section */}
-          <div className="bg-white border-b border-gray-100 px-8 py-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">B</span>
+      <div className="min-h-[calc(100vh-64px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+
+        <div className="w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row animate-in fade-in zoom-in-95 duration-500 border border-gray-100">
+
+          {/* Left Side - Content/Hero */}
+          <div className="lg:w-1/2 bg-gradient-to-br from-emerald-900 to-emerald-950 p-12 text-white flex flex-col justify-between relative overflow-hidden">
+            {/* Background Effects */}
+            <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-amber-500/20 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl"></div>
+
+            <div className="relative z-10">
+              <div className="flex items-center gap-3 mb-8">
+                <div className="bg-white/10 p-2 rounded-lg backdrop-blur-sm">
+                  <ShieldCheck className="w-6 h-6 text-amber-400" />
                 </div>
-                <span className="text-lg font-semibold text-gray-900">BRM Metals</span>
+                <span className="font-semibold tracking-wide text-emerald-100/90">BRM METAL</span>
               </div>
-              <div className="text-sm text-gray-500">
-                Professional Trading Platform
+
+              <h2 className="text-4xl font-bold mb-6 leading-tight">
+                Premium Metal Trading <span className="text-amber-400">Platform</span>
+              </h2>
+              <p className="text-emerald-100/80 text-lg leading-relaxed mb-8">
+                Access real-time pricing, secure storage, and instant execution for Gold, Silver, and Platinum trading.
+              </p>
+
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="bg-emerald-800/50 p-3 rounded-xl">
+                    <TrendingUp className="w-6 h-6 text-amber-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg">Real-Time Analytics</h3>
+                    <p className="text-sm text-emerald-200/70 mt-1">Live market data and advanced charting for informed decisions.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="bg-emerald-800/50 p-3 rounded-xl">
+                    <ShieldCheck className="w-6 h-6 text-amber-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg">Bank-Grade Security</h3>
+                    <p className="text-sm text-emerald-200/70 mt-1">Your assets are protected by industry-leading security protocols.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="bg-emerald-800/50 p-3 rounded-xl">
+                    <Truck className="w-6 h-6 text-amber-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg">Secure Logistics</h3>
+                    <p className="text-sm text-emerald-200/70 mt-1">Fully insured and tracked delivery across the globe.</p>
+                  </div>
+                </div>
               </div>
             </div>
+
+
           </div>
 
-          <div className="flex flex-col lg:flex-row">
-            {/* Left Side - Branding */}
-            <div className="lg:w-2/5 bg-gradient-to-b from-emerald-50 to-white p-8 border-r border-gray-100">
-              <div className="h-full flex flex-col justify-center">
-                <div className="mb-8">
-                  <h1 className="text-2xl font-bold text-gray-900 mb-2">
-                    Secure Access
-                  </h1>
-                  <p className="text-gray-600">
-                    Sign in to your BRM Metals account to manage your precious metals portfolio.
-                  </p>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
-                      <div className="w-4 h-4 bg-emerald-600 rounded-full"></div>
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-gray-900">Real-time Pricing</h3>
-                      <p className="text-sm text-gray-500">Live market data updates</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
-                      <div className="w-4 h-4 bg-emerald-600 rounded-full"></div>
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-gray-900">Secure Storage</h3>
-                      <p className="text-sm text-gray-500">Bank-grade security</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
-                      <div className="w-4 h-4 bg-emerald-600 rounded-full"></div>
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-gray-900">Global Delivery</h3>
-                      <p className="text-sm text-gray-500">Fully insured logistics</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-8 border-t border-gray-200">
-                  <p className="text-sm text-gray-500">
-                    Need help?{' '}
-                    <a href="mailto:support@brmmetals.com" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                      Contact support
-                    </a>
-                  </p>
-                </div>
+          {/* Right Side - Login Form */}
+          <div className="lg:w-1/2 p-8 sm:p-12 flex flex-col justify-center bg-white">
+            <div className="max-w-md mx-auto w-full">
+              <div className="mb-10">
+                <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
+                <p className="text-gray-500">Please enter your details to sign in.</p>
               </div>
-            </div>
 
-            {/* Right Side - Login Form */}
-            <div className="lg:w-3/5 p-8">
-              <div className="max-w-md mx-auto">
-                <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-gray-900">Sign in to your account</h2>
-                  <p className="text-gray-500 mt-1">Enter your credentials to continue</p>
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                {/* Email */}
+                <div className="space-y-2">
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 ml-1">
+                    Email Address
+                  </label>
+                  <div className="relative group/input">
+                    <input
+                      {...register('email')}
+                      type="email"
+                      autoComplete="email"
+                      className="w-full px-5 py-3.5 pl-12 rounded-xl bg-gray-50 border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-gray-900 placeholder-gray-400 outline-none transition-all duration-300"
+                      placeholder="Enter your email"
+                    />
+                    <Mail className="absolute left-4 top-3.5 h-5 w-5 text-gray-400 group-focus-within/input:text-emerald-500 transition-colors" />
+                  </div>
+                  {errors.email && (
+                    <p className="text-sm text-red-500 ml-1 animate-in slide-in-from-left-2">{errors.email.message}</p>
+                  )}
                 </div>
 
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                  {/* Email */}
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                      Email Address
+                {/* Password */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label htmlFor="password" className="block text-sm font-medium text-gray-700 ml-1">
+                      Password
                     </label>
-                    <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Mail className="h-5 w-5 text-gray-400" />
-                      </div>
-                      <input
-                        {...register('email')}
-                        type="email"
-                        autoComplete="email"
-                        className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
-                        placeholder="name@company.com"
-                      />
-                    </div>
-                    {errors.email && (
-                      <p className="mt-2 text-sm text-red-600">{errors.email.message}</p>
-                    )}
-                  </div>
-
-                  {/* Password */}
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-                        Password
-                      </label>
-                      <Link
-                        href="/forgot-password"
-                        className="text-sm font-medium text-emerald-600 hover:text-emerald-500 transition-colors"
-                      >
-                        Forgot password?
-                      </Link>
-                    </div>
-                    <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Lock className="h-5 w-5 text-gray-400" />
-                      </div>
-                      <input
-                        {...register('password')}
-                        type={showPassword ? 'text' : 'password'}
-                        autoComplete="current-password"
-                        className="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
-                        placeholder="Enter your password"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                      >
-                        {showPassword ? (
-                          <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                        ) : (
-                          <Eye className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                        )}
-                      </button>
-                    </div>
-                    {errors.password && (
-                      <p className="mt-2 text-sm text-red-600">{errors.password.message}</p>
-                    )}
-                  </div>
-
-                  {/* Remember me */}
-                  <div className="flex items-center">
-                    <input
-                      {...register('rememberMe')}
-                      type="checkbox"
-                      className="h-4 w-4 text-emerald-600 focus:ring-emerald-500 border-gray-300 rounded"
-                    />
-                    <label className="ml-2 block text-sm text-gray-700">
-                      Remember this device for 30 days
-                    </label>
-                  </div>
-
-                  {/* Error message */}
-                  {error && (
-                    <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                      <div className="flex">
-                        <div className="flex-shrink-0">
-                          <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-                          </svg>
-                        </div>
-                        <div className="ml-3">
-                          <p className="text-sm text-red-700">{error}</p>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Submit button */}
-                  <Button
-                    type="submit"
-                    className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-colors"
-                    disabled={isLoading}
-                  >
-                    {isLoading ? (
-                      <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                    ) : null}
-                    {isLoading ? 'Signing in...' : 'Sign in'}
-                    {!isLoading && <ArrowRight className="ml-2 h-5 w-5" />}
-                  </Button>
-
-                  {/* Divider */}
-                  <div className="relative">
-                    <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-gray-300"></div>
-                    </div>
-                    <div className="relative flex justify-center text-sm">
-                      <span className="px-2 bg-white text-gray-500">New to BRM Metals?</span>
-                    </div>
-                  </div>
-
-                  {/* Register link */}
-                  <div>
                     <Link
-                      href="/register"
-                      className="w-full flex justify-center py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-colors"
+                      href="/forgot-password"
+                      className="text-sm font-medium text-emerald-600 hover:text-emerald-700 transition-colors hover:underline"
                     >
-                      Create an account
+                      Forgot password?
                     </Link>
                   </div>
-                </form>
+                  <div className="relative group/input">
+                    <input
+                      {...register('password')}
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete="current-password"
+                      className="w-full px-5 py-3.5 pl-12 pr-12 rounded-xl bg-gray-50 border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-gray-900 placeholder-gray-400 outline-none transition-all duration-300"
+                      placeholder="Enter your password"
+                    />
+                    <Lock className="absolute left-4 top-3.5 h-5 w-5 text-gray-400 group-focus-within/input:text-emerald-500 transition-colors" />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-4 top-3.5 text-gray-400 hover:text-emerald-600 transition-colors"
+                    >
+                      {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                    </button>
+                  </div>
+                  {errors.password && (
+                    <p className="text-sm text-red-500 ml-1 animate-in slide-in-from-left-2">{errors.password.message}</p>
+                  )}
+                </div>
 
-                {/* Legal notice */}
-                <div className="mt-8 pt-6 border-t border-gray-200">
-                  <p className="text-xs text-gray-500 text-center">
-                    By signing in, you agree to our{' '}
-                    <a href="#" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                      Terms of Service
-                    </a>{' '}
-                    and{' '}
-                    <a href="#" className="text-emerald-600 hover:text-emerald-700 font-medium">
-                      Privacy Policy
-                    </a>
-                    .
+                {/* Remember me */}
+                <div className="flex items-center pt-1">
+                  <label className="flex items-center cursor-pointer group/check select-none">
+                    <div className="relative flex items-center">
+                      <input
+                        {...register('rememberMe')}
+                        type="checkbox"
+                        className="peer sr-only"
+                      />
+                      <div className="w-5 h-5 border-2 border-gray-300 rounded bg-white peer-checked:bg-emerald-500 peer-checked:border-emerald-500 transition-all flex items-center justify-center">
+                        <svg className="w-3.5 h-3.5 text-white opacity-0 peer-checked:opacity-100 transition-opacity" viewBox="0 0 12 12" fill="none">
+                          <path d="M10 3L4.5 8.5L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
+                      <span className="ml-2.5 text-sm text-gray-600 group-hover/check:text-gray-900 transition-colors">
+                        Remember me for 30 days
+                      </span>
+                    </div>
+                  </label>
+                </div>
+
+                {/* Error message */}
+                {error && (
+                  <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-3 animate-in shake">
+                    <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                    <p className="text-sm text-red-600">{error}</p>
+                  </div>
+                )}
+
+                {/* Submit button */}
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-bold shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 hover:-translate-y-0.5 transition-all duration-300 rounded-xl py-6"
+                  disabled={isLoading}
+                >
+                  {isLoading ? <Loader2 className="w-5 h-5 animate-spin mr-2" /> : null}
+                  {isLoading ? 'Signing in...' : 'Sign In'}
+                  {!isLoading && <ArrowRight className="ml-2 h-5 w-5" />}
+                </Button>
+
+                {/* Register link */}
+                <div className="text-center pt-6 mt-6">
+                  <p className="text-sm text-gray-500">
+                    Don't have an account?{' '}
+                    <Link href="/register" className="text-emerald-600 hover:text-emerald-700 font-semibold transition-colors">
+                      Create an account
+                    </Link>
                   </p>
                 </div>
-              </div>
+              </form>
             </div>
           </div>
+
         </div>
       </div>
     </MainLayout>
