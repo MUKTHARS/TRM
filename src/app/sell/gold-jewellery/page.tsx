@@ -1,0 +1,481 @@
+'use client';
+
+import React, { useState, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
+import { ChevronDown, ArrowRight, FileText, Diamond, Gem, Crown, Heart } from 'lucide-react';
+import { useCurrencyStore } from '@/store/currency';
+import MainLayout from '@/components/layout/main-layout';
+import { Button } from '@/components/ui/button';
+import { toast } from 'react-hot-toast';
+
+interface CalculatorRow {
+    id: string;
+    name: string;
+    pricePerGram: number;
+    weight?: string;
+}
+
+interface Section {
+    id: string;
+    title: string;
+    rows: CalculatorRow[];
+}
+
+const jewellerySections: Section[] = [
+    {
+        id: 'gold-jewellery',
+        title: 'Gold Jewellery',
+        rows: [
+            { id: 'g9ct', name: 'Gold 9ct Jewellery', pricePerGram: 32.75, weight: '' },
+            { id: 'g10ct', name: 'Gold 10ct Jewellery', pricePerGram: 36.42, weight: '' },
+            { id: 'g12ct', name: 'Gold 12ct Jewellery', pricePerGram: 43.67, weight: '' },
+            { id: 'g14ct', name: 'Gold 14ct Jewellery', pricePerGram: 51.09, weight: '' },
+            { id: 'g15ct', name: 'Gold 15ct Jewellery', pricePerGram: 54.59, weight: '' },
+            { id: 'g18ct', name: 'Gold 18ct Jewellery', pricePerGram: 65.50, weight: '' },
+            { id: 'g21ct', name: 'Gold 21ct Jewellery', pricePerGram: 76.42, weight: '' },
+            { id: 'g22ct', name: 'Gold 22ct Jewellery', pricePerGram: 80.00, weight: '' },
+            { id: 'g24ct', name: 'Gold 24ct Jewellery', pricePerGram: 87.34, weight: '' }
+        ]
+    },
+    {
+        id: 'jewellery-types',
+        title: 'Jewellery Types',
+        rows: [
+            { id: 'necklaces', name: 'Gold Necklaces', pricePerGram: 65.50, weight: '' },
+            { id: 'bracelets', name: 'Gold Bracelets', pricePerGram: 65.50, weight: '' },
+            { id: 'rings', name: 'Gold Rings', pricePerGram: 65.50, weight: '' },
+            { id: 'earrings', name: 'Gold Earrings', pricePerGram: 65.50, weight: '' },
+            { id: 'chains', name: 'Gold Chains', pricePerGram: 65.50, weight: '' },
+            { id: 'pendants', name: 'Gold Pendants', pricePerGram: 65.50, weight: '' },
+            { id: 'brooches', name: 'Gold Brooches', pricePerGram: 65.50, weight: '' },
+            { id: 'bangles', name: 'Gold Bangles', pricePerGram: 65.50, weight: '' }
+        ]
+    },
+    {
+        id: 'hallmarked-jewellery',
+        title: 'Hallmarked Jewellery',
+        rows: [
+            { id: 'hallmark-9ct', name: 'Hallmarked 9ct Gold', pricePerGram: 33.00, weight: '' },
+            { id: 'hallmark-14ct', name: 'Hallmarked 14ct Gold', pricePerGram: 51.50, weight: '' },
+            { id: 'hallmark-18ct', name: 'Hallmarked 18ct Gold', pricePerGram: 66.00, weight: '' },
+            { id: 'hallmark-22ct', name: 'Hallmarked 22ct Gold', pricePerGram: 80.50, weight: '' }
+        ]
+    }
+];
+
+export default function SellGoldJewellery() {
+    const { formatPrice } = useCurrencyStore();
+    const router = useRouter();
+    const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['gold-jewellery']));
+    const [rowValues, setRowValues] = useState<Record<string, string>>({});
+
+    const calculateTotal = (rowId: string, value: string): number => {
+        const numValue = parseFloat(value) || 0;
+        if (numValue <= 0) return 0;
+
+        const allRows = jewellerySections.flatMap(sec => 
+            sec.rows.map(row => ({ ...row, sectionId: sec.id }))
+        );
+        const row = allRows.find(r => r.id === rowId);
+        if (!row) return 0;
+
+        return row.pricePerGram * numValue;
+    };
+
+    const toggleSection = (sectionId: string) => {
+        const newExpanded = new Set(expandedSections);
+        if (newExpanded.has(sectionId)) {
+            newExpanded.delete(sectionId);
+        } else {
+            newExpanded.add(sectionId);
+        }
+        setExpandedSections(newExpanded);
+    };
+
+    const updateValue = (rowId: string, value: string) => {
+        setRowValues(prev => ({ ...prev, [rowId]: value }));
+    };
+
+    const totalPrice = useMemo(() => {
+        let total = 0;
+        Object.entries(rowValues).forEach(([rowId, value]) => {
+            total += calculateTotal(rowId, value);
+        });
+        return total;
+    }, [rowValues]);
+
+    const handleProceed = () => {
+        if (totalPrice === 0) {
+            toast.error('Please add at least one item with weight');
+            return;
+        }
+
+        const allRows = jewellerySections.flatMap(sec => 
+            sec.rows.map(row => ({ ...row, sectionId: sec.id }))
+        );
+
+        const items = Object.entries(rowValues)
+            .filter(([_, value]) => parseFloat(value) > 0)
+            .map(([rowId, value]) => {
+                const row = allRows.find(r => r.id === rowId);
+                const numValue = parseFloat(value);
+                const total = calculateTotal(rowId, value);
+
+                return {
+                    metalType: 'Gold',
+                    form: 'Jewellery',
+                    condition: 'Used',
+                    weight: numValue,
+                    purity: row?.name.includes('9ct') ? '375' : 
+                           row?.name.includes('14ct') ? '585' :
+                           row?.name.includes('18ct') ? '750' :
+                           row?.name.includes('22ct') ? '916' : '999',
+                    quantity: 1,
+                    estimatedValue: total,
+                    description: row?.name
+                };
+            });
+
+        sessionStorage.setItem('sellRequestData', JSON.stringify({
+            totalValue: totalPrice,
+            items,
+            itemType: 'gold-jewellery'
+        }));
+
+        router.push('/sell/request');
+    };
+
+    return (
+        <MainLayout>
+            {/* Hero Banner */}
+            <section className="relative w-full min-h-[500px] bg-cover bg-center flex items-center"
+                style={{
+                    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(/gold-jewellery-banner.jpg)',
+                    backgroundPosition: 'center',
+                    backgroundSize: 'cover'
+                }}
+            >
+                <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+                    <div className="max-w-3xl">
+                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
+                            Sell Gold Jewellery
+                        </h1>
+                        <p className="text-xl text-white mb-8 leading-relaxed">
+                            Turn your unwanted gold jewellery into cash today. We buy all types of gold jewellery including rings, necklaces, bracelets, earrings, and more. Get top prices based on weight and purity.
+                        </p>
+                        <div className="flex flex-col sm:flex-row gap-4">
+                            {/* <Button
+                                size="lg"
+                                style={{
+                                    backgroundColor: '#d4af37',
+                                    color: '#1a472a'
+                                }}
+                                className="hover:bg-amber-500 shadow-lg px-8"
+                                onClick={() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' })}
+                            >
+                                Get Instant Quote
+                                <ArrowRight className="w-5 h-5 ml-2" />
+                            </Button>
+                            <Button
+                                variant="outline"
+                                className="border-white text-white hover:bg-white/10 px-8"
+                                onClick={() => router.push('/sell/process')}
+                            >
+                                <FileText className="w-4 h-4 mr-2" />
+                                How It Works
+                            </Button> */}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Why Sell Jewellery to Us */}
+            <section className="py-16 bg-emerald-50">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
+                        Why Sell Gold Jewellery to BRM Metals?
+                    </h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <div className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 text-center">
+                            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <Diamond className="w-8 h-8 text-amber-600" />
+                            </div>
+                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                                Best Prices for Jewellery
+                            </h3>
+                            <p className="text-emerald-700">
+                                We pay top prices for all gold jewellery regardless of style, age, or condition.
+                            </p>
+                        </div>
+
+                        <div className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 text-center">
+                            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <Gem className="w-8 h-8 text-amber-600" />
+                            </div>
+                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                                Gemstone Removal
+                            </h3>
+                            <p className="text-emerald-700">
+                                We carefully remove gemstones and return them to you if requested.
+                            </p>
+                        </div>
+
+                        <div className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 text-center">
+                            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <Crown className="w-8 h-8 text-amber-600" />
+                            </div>
+                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                                All Jewellery Accepted
+                            </h3>
+                            <p className="text-emerald-700">
+                                Broken, damaged, or out-of-style jewellery accepted. We pay for the gold content.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Calculator Section */}
+            <section id="calculator" className="py-16 bg-white">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-12">
+                        <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-4">
+                            Gold Jewellery Calculator
+                        </h2>
+                        <p className="text-lg text-emerald-700 max-w-3xl mx-auto">
+                            Enter the weight of your gold jewellery to get an instant guaranteed price quote. Prices are per gram based on carat purity.
+                        </p>
+                    </div>
+
+                    <div className="space-y-6 mb-12">
+                        {jewellerySections.map((section) => (
+                            <div key={section.id} className="bg-white rounded-lg shadow-lg border border-emerald-100">
+                                <button
+                                    type="button"
+                                    onClick={() => toggleSection(section.id)}
+                                    className="w-full px-6 py-4 flex items-center justify-between hover:bg-emerald-50 transition-colors cursor-pointer"
+                                >
+                                    <h3 className="text-lg font-semibold text-emerald-900">
+                                        {section.title}
+                                    </h3>
+                                    <ChevronDown
+                                        className={`w-5 h-5 text-emerald-600 transition-transform ${
+                                            expandedSections.has(section.id) ? 'rotate-180' : ''
+                                        }`}
+                                    />
+                                </button>
+
+                                {expandedSections.has(section.id) && (
+                                    <div className="border-t border-emerald-100 p-6">
+                                       <div className="overflow-x-auto">
+    <table className="w-full text-sm">
+        <thead>
+            <tr className="bg-emerald-800 text-white">
+                <th className="text-left py-3 px-4 font-medium">Jewellery Type</th>
+                <th className="text-right py-3 px-4 font-medium w-32">Per Gram</th>
+                <th className="text-right py-3 px-4 font-medium w-40">Weight (g)</th>
+                <th className="text-right py-3 px-4 font-medium w-32">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {section.rows.map((row, index) => (
+                <tr 
+                    key={row.id} 
+                    className={`${index % 2 === 0 ? 'bg-white' : 'bg-emerald-50'} border-b border-emerald-100`}
+                >
+                    <td className="py-3 px-4 text-emerald-900 font-medium">
+                        {row.name}
+                    </td>
+                    <td className="text-right py-3 px-4 text-amber-600 font-bold">
+                        {formatPrice(row.pricePerGram)}
+                    </td>
+                    <td className="text-right py-3 px-4">
+                        <input
+                            type="number"
+                            min="0"
+                            step="0.1"
+                            value={rowValues[row.id] || ''}
+                            onChange={(e) => updateValue(row.id, e.target.value)}
+                            className="w-20 px-3 py-2 rounded border border-emerald-300 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-right text-emerald-900 font-medium"
+                            placeholder="0.0"
+                        />
+                    </td>
+                    <td className="text-right py-3 px-4 font-bold text-emerald-900">
+                        {formatPrice(calculateTotal(row.id, rowValues[row.id] || ''))}
+                    </td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+</div>
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Total Section */}
+                    <div className="bg-gradient-to-r from-amber-500 to-amber-600 rounded-lg p-8 shadow-lg border border-amber-400 mb-8">
+                        <div className="text-center">
+                            <h3 className="text-lg font-medium text-white mb-3">
+                                Total Estimated Value
+                            </h3>
+                            <div className="text-5xl font-bold text-white">
+                                {formatPrice(totalPrice)}
+                            </div>
+                            <p className="text-amber-100 text-sm mt-2">
+                                Guaranteed price for 7 days. No obligation to sell.
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                        <Button
+                            variant="outline"
+                            style={{
+                                borderColor: '#d4af37',
+                                color: '#1a472a'
+                            }}
+                            onClick={() => router.push('/sell/process')}
+                            className="flex items-center"
+                        >
+                            <FileText className="w-4 h-4 mr-2" />
+                            How It Works
+                        </Button>
+                        <Button
+                            size="lg"
+                            style={{
+                                backgroundColor: '#d4af37',
+                                color: '#1a472a'
+                            }}
+                            className="hover:bg-amber-500 shadow-lg px-8 flex items-center"
+                            onClick={handleProceed}
+                            disabled={totalPrice === 0}
+                        >
+                            Continue to Sell
+                            <ArrowRight className="w-5 h-5 ml-2" />
+                        </Button>
+                    </div>
+                </div>
+            </section>
+
+            {/* Jewellery We Buy */}
+            <section className="py-16 bg-emerald-50">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
+                        Gold Jewellery We Buy
+                    </h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {[
+                            { name: 'Wedding Rings', icon: '💍', desc: 'Gold wedding and engagement rings' },
+                            { name: 'Necklaces', icon: '📿', desc: 'All types of gold necklaces and chains' },
+                            { name: 'Bracelets', icon: '🪢', desc: 'Gold bracelets and bangles' },
+                            { name: 'Earrings', icon: '📎', desc: 'Gold earrings, studs, and hoops' },
+                            { name: 'Pendants', icon: '🔗', desc: 'Gold pendants and lockets' },
+                            { name: 'Brooches', icon: '🧷', desc: 'Gold brooches and pins' },
+                            { name: 'Charms', icon: '🔮', desc: 'Gold charms and charm bracelets' },
+                            { name: 'Antique Jewellery', icon: '🏺', desc: 'Vintage and antique gold pieces' },
+                        ].map((item, index) => (
+                            <div key={index} className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 hover:shadow-xl transition-shadow text-center">
+                                <div className="text-4xl mb-4">{item.icon}</div>
+                                <h3 className="text-lg font-bold text-emerald-900 mb-2">{item.name}</h3>
+                                <p className="text-emerald-700 text-sm">{item.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Process Section */}
+            <section className="py-16 bg-white">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
+                        How to Sell Your Gold Jewellery
+                    </h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div className="text-center">
+                            <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <span className="text-3xl font-bold text-amber-600">1</span>
+                            </div>
+                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Weigh Your Jewellery</h3>
+                            <p className="text-emerald-700">
+                                Use kitchen scales to weigh your jewellery. Don't worry about exact weight - we'll verify it.
+                            </p>
+                        </div>
+
+                        <div className="text-center">
+                            <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <span className="text-3xl font-bold text-amber-600">2</span>
+                            </div>
+                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Get Your Quote</h3>
+                            <p className="text-emerald-700">
+                                Enter the weight and carat into our calculator for an instant guaranteed price.
+                            </p>
+                        </div>
+
+                        <div className="text-center">
+                            <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <span className="text-3xl font-bold text-amber-600">3</span>
+                            </div>
+                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Send & Get Paid</h3>
+                            <p className="text-emerald-700">
+                                Use our free insured postage pack and receive same-day payment.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* FAQ Section */}
+            <section className="py-16 bg-emerald-50">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div className="space-y-6 max-w-4xl mx-auto">
+                        <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
+                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                                Do you buy jewellery with gemstones?
+                            </h3>
+                            <p className="text-emerald-700">
+                                Yes! We buy jewellery with gemstones. We carefully remove the stones and return them to you if requested, or include them in the valuation if they have value. Diamonds and precious stones are assessed separately.
+                            </p>
+                        </div>
+
+                        <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
+                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                                What if I don't know the carat of my jewellery?
+                            </h3>
+                            <p className="text-emerald-700">
+                                No problem! Use our calculator with your best estimate, or select multiple carats if you're unsure. We'll test and verify the purity when we receive your items and adjust the price accordingly.
+                            </p>
+                        </div>
+
+                        <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
+                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                                Do you buy broken or damaged jewellery?
+                            </h3>
+                            <p className="text-emerald-700">
+                                Absolutely! We pay for the gold content regardless of condition. Broken chains, single earrings, damaged rings - all are welcome. The value is based on weight and purity, not condition.
+                            </p>
+                        </div>
+
+                        <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
+                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                                How do I know if my jewellery is gold?
+                            </h3>
+                            <p className="text-emerald-700">
+                                Look for hallmarks (tiny stamps) inside rings or on clasps. Common marks include 9K, 14K, 18K, 22K, 375, 585, 750, 916. If there are no marks, it may still be gold - we can test it for you.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </MainLayout>
+    );
+}

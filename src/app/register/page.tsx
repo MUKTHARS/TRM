@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Eye, EyeOff, Mail, Lock, User, Phone, Calendar, ArrowRight, Shield, CheckCircle, MapPin, Loader2, Globe, ShieldCheck, Award } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, User, Phone, Calendar, ArrowRight, Loader2, MapPin, Shield, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 import { useAuthStore } from '@/store/auth';
@@ -142,69 +142,10 @@ export default function RegisterPage() {
   return (
     <MainLayout>
       <div className="min-h-[calc(100vh-64px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-
-        <div className="w-full max-w-6xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row animate-in fade-in zoom-in-95 duration-500 border border-gray-100">
-
-          {/* Left Side - Content/Hero (Join Us benefits) */}
-          <div className="lg:w-5/12 bg-gradient-to-br from-emerald-900 to-emerald-950 p-12 text-white flex flex-col justify-between relative overflow-hidden">
-            {/* Background Effects */}
-            <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-amber-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl"></div>
-
-            <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="bg-white/10 p-2 rounded-lg backdrop-blur-sm">
-                  <Shield className="w-6 h-6 text-amber-400" />
-                </div>
-                <span className="font-semibold tracking-wide text-emerald-100/90">BRM METAL</span>
-              </div>
-
-              <h2 className="text-4xl font-bold mb-6 leading-tight">
-                Join the Elite <span className="text-amber-400">Traders</span>
-              </h2>
-              <p className="text-emerald-100/80 text-lg leading-relaxed mb-10">
-                Create your free account today and start trading with confidence in the world's most secure market.
-              </p>
-
-              <div className="space-y-8">
-                <div className="flex items-center gap-4">
-                  <div className="bg-emerald-800/50 p-3 rounded-full shrink-0">
-                    <Globe className="w-6 h-6 text-amber-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg">Global Market Access</h3>
-                    <p className="text-sm text-emerald-200/70">Trade instantly on international markets.</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="bg-emerald-800/50 p-3 rounded-full shrink-0">
-                    <Award className="w-6 h-6 text-amber-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg">Certified Quality</h3>
-                    <p className="text-sm text-emerald-200/70">100% verified purity on all metals.</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="bg-emerald-800/50 p-3 rounded-full shrink-0">
-                    <ShieldCheck className="w-6 h-6 text-amber-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg">Insured Storage</h3>
-                    <p className="text-sm text-emerald-200/70">Secure vaults with full insurance coverage.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-
-          </div>
-
-
-          {/* Right Side - Register Form */}
-          <div className="lg:w-7/12 p-8 sm:p-12 bg-white overflow-y-auto max-h-[90vh] custom-scrollbar">
-            <div className="max-w-xl mx-auto w-full">
-              <div className="mb-8 text-center lg:text-left">
+        <div className="w-full max-w-4xl bg-white rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-500 border border-gray-100">
+          <div className="p-8 sm:p-10 bg-white">
+            <div className="max-w-2xl mx-auto w-full">
+              <div className="mb-8 text-center">
                 <h1 className="text-3xl font-bold text-gray-900 mb-2">
                   {step === 'REGISTER' ? 'Create Account' : 'Verify Your Email'}
                 </h1>
