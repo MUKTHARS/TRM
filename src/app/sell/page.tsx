@@ -391,234 +391,288 @@ export default function SellEstimate() {
                     </div>
 
                     {/* How Would You Like to Sell Section */}
-                    <h3 className="text-2xl font-bold text-emerald-900 mb-8">How Would You Like to Sell?</h3>
+<h3 className="text-2xl font-bold text-emerald-900 mb-8">How Would You Like to Sell?</h3>
 
-                    {/* Two Tile Section */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        {/* Online Tile */}
-                        <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
-                            <h3 className="text-xl font-bold text-emerald-900 mb-4">
-                                Lock in your guaranteed price today
-                            </h3>
-                            <p className="text-emerald-700 mb-6">
-                                Use our online calculator to get an instant price guarantee. Enter your items' weight and carat, and we'll lock in your price for 7 days.
-                            </p>
-                            <Button
-                                size="lg"
-                                style={{
-                                    backgroundColor: '#d4af37',
-                                    color: '#1a472a'
-                                }}
-                                className="w-full hover:bg-amber-500 shadow-md"
-                            >
-                                Sell Your Gold Now
-                                <ArrowRight className="w-5 h-5 ml-2" />
-                            </Button>
-                        </div>
+{/* Three Tile Section */}
+<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {/* Book a Doorstep Pick-Up */}
+    <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
+        <h3 className="text-xl font-bold text-emerald-900 mb-4">
+            Book a Doorstep Pick-Up
+        </h3>
+        <p className="text-emerald-700 mb-6">
+            Prefer a hands-free experience? Let our expert team come to you. 
+            Our experienced professionals will visit your location at a time that fits your 
+            schedule. From collection to handling, everything is managed securely, discreetly, 
+            and professionally, giving you complete peace of mind.
+        </p>
+        <Button
+            size="lg"
+            variant="outline"
+            style={{
+                borderColor: '#d4af37',
+                color: '#1a472a'
+            }}
+            className="w-full hover:bg-amber-50"
+        >
+            <MapPin className="w-5 h-5 mr-2" />
+            Book a Doorstep Pick up
+        </Button>
+    </div>
 
-                        {/* Door Step Pickup Tile */}
-                        <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
-                            <h3 className="text-xl font-bold text-emerald-900 mb-4">
-                                If you prefer an expert to visit to pick up your items
-                            </h3>
-                            <p className="text-emerald-700 mb-6">
-                                Our experienced team can visit you at a time that suits your schedule. We handle everything securely and professionally.
-                            </p>
-                            <Button
-                                size="lg"
-                                variant="outline"
-                                style={{
-                                    borderColor: '#d4af37',
-                                    color: '#1a472a'
-                                }}
-                                className="w-full hover:bg-amber-50"
-                            >
-                                <MapPin className="w-5 h-5 mr-2" />
-                                Book a Door Step Pick up
-                            </Button>
-                        </div>
-                    </div>
+    {/* Arrange a Collection */}
+    <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
+        <h3 className="text-xl font-bold text-emerald-900 mb-4">
+            Arrange a Collection
+        </h3>
+        <p className="text-emerald-700 mb-6">
+            Easy, convenient, and without leaving your home. Book a collection directly 
+            from your doorstep. Choose a day that suits you, print your label, and Royal 
+            Mail will collect your parcel at your convenience. Simple, reliable, and fully tracked.
+        </p>
+        <Button
+            size="lg"
+            style={{
+                backgroundColor: '#d4af37',
+                color: '#1a472a'
+            }}
+            className="w-full hover:bg-amber-500 shadow-md"
+        >
+            <Home className="w-5 h-5 mr-2" />
+            Arrange Collection
+        </Button>
+    </div>
+
+    {/* Send Your Items to Us */}
+    <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
+        <h3 className="text-xl font-bold text-emerald-900 mb-4">
+            Send Your Items to Us
+        </h3>
+        <p className="text-emerald-700 mb-6">
+            Post your items securely from your local Royal Mail Post Office. Use Royal 
+            Mail's Special Delivery service to send your items safely. While postage costs 
+            are not covered (typically £7–£10 depending on weight), this service includes 
+            full tracking and insurance ranging from £500 to £2,500 with next-day delivery.
+        </p>
+        <Button
+            size="lg"
+            variant="outline"
+            style={{
+                borderColor: '#d4af37',
+                color: '#1a472a'
+            }}
+            className="w-full hover:bg-amber-50"
+        >
+            <ArrowRight className="w-5 h-5 mr-2" />
+            Send Items Now
+        </Button>
+    </div>
+</div>
                 </div>
             </section>
 
-            {/* Product Catalog Section */}
-            <section className="py-16 bg-white">
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-                        Our Services
-                    </h2>
+         {/* Product Catalog Section */}
+<section className="py-16 bg-white">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
+            Our Services
+        </h2>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {/* Scrap Gold Card */}
-                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
-                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                                Sell Scrap Gold
-                            </h3>
-                            <p className="text-emerald-700 mb-6">
-                                Sell your gold - top prices paid.
-                            </p>
-                            <Button
-                                variant="outline"
-                                style={{
-                                    borderColor: '#d4af37',
-                                    color: '#1a472a'
-                                }}
-                                className="w-full"
-                            >
-                                Learn More
-                                <ArrowRight className="w-4 h-4 ml-2" />
-                            </Button>
-                        </div>
-
-                        {/* Gold Pack Card */}
-                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
-                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                                Order Gold Pack
-                            </h3>
-                            <p className="text-emerald-700 mb-6">
-                                Order a gold pack online
-                            </p>
-                            <Button
-                                variant="outline"
-                                style={{
-                                    borderColor: '#d4af37',
-                                    color: '#1a472a'
-                                }}
-                                className="w-full"
-                            >
-                                Learn More
-                                <ArrowRight className="w-4 h-4 ml-2" />
-                            </Button>
-                        </div>
-
-                        {/* Jewellery Card */}
-                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
-                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                                Sell Jewellery
-                            </h3>
-                            <p className="text-emerald-700 mb-6">
-                                Sell unwanted jewellery for cash.
-                            </p>
-                            <Button
-                                variant="outline"
-                                style={{
-                                    borderColor: '#d4af37',
-                                    color: '#1a472a'
-                                }}
-                                className="w-full"
-                            >
-                                Learn More
-                                <ArrowRight className="w-4 h-4 ml-2" />
-                            </Button>
-                        </div>
-
-                        {/* Gold Coins Card */}
-                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
-                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                                Sell Gold Coins
-                            </h3>
-                            <p className="text-emerald-700 mb-6">
-                                Sell gold coins for cash.
-                            </p>
-                            <Button
-                                variant="outline"
-                                style={{
-                                    borderColor: '#d4af37',
-                                    color: '#1a472a'
-                                }}
-                                className="w-full"
-                            >
-                                Learn More
-                                <ArrowRight className="w-4 h-4 ml-2" />
-                            </Button>
-                        </div>
-
-                        {/* Gold Bars Card */}
-                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
-                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                                Sell Gold Bars
-                            </h3>
-                            <p className="text-emerald-700 mb-6">
-                                Sell your gold bars for cash.
-                            </p>
-                            <Button
-                                variant="outline"
-                                style={{
-                                    borderColor: '#d4af37',
-                                    color: '#1a472a'
-                                }}
-                                className="w-full"
-                            >
-                                Learn More
-                                <ArrowRight className="w-4 h-4 ml-2" />
-                            </Button>
-                        </div>
-
-                        {/* Watches Card */}
-                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
-                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                                Sell Watches
-                            </h3>
-                            <p className="text-emerald-700 mb-6">
-                                Sell gold watches for cash.
-                            </p>
-                            <Button
-                                variant="outline"
-                                style={{
-                                    borderColor: '#d4af37',
-                                    color: '#1a472a'
-                                }}
-                                className="w-full"
-                            >
-                                Learn More
-                                <ArrowRight className="w-4 h-4 ml-2" />
-                            </Button>
-                        </div>
-
-                        {/* Dental Gold Card */}
-                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
-                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                                Sell Dental Gold
-                            </h3>
-                            <p className="text-emerald-700 mb-6">
-                                Sell dental gold - fast payment.
-                            </p>
-                            <Button
-                                variant="outline"
-                                style={{
-                                    borderColor: '#d4af37',
-                                    color: '#1a472a'
-                                }}
-                                className="w-full"
-                            >
-                                Learn More
-                                <ArrowRight className="w-4 h-4 ml-2" />
-                            </Button>
-                        </div>
-
-                        {/* Compare Us Card */}
-                        <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100">
-                            <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                                Compare Us
-                            </h3>
-                            <p className="text-emerald-700 mb-6">
-                                Compare us with other buyers.
-                            </p>
-                            <Button
-                                variant="outline"
-                                style={{
-                                    borderColor: '#d4af37',
-                                    color: '#1a472a'
-                                }}
-                                className="w-full"
-                            >
-                                Learn More
-                                <ArrowRight className="w-4 h-4 ml-2" />
-                            </Button>
-                        </div>
-                    </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Scrap Gold Card */}
+            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                    Sell Scrap Gold
+                </h3>
+                <p className="text-emerald-700 mb-6">
+                    Sell your gold - top prices paid.
+                </p>
+                <div className="w-full">
+                    <Button
+                        variant="outline"
+                        style={{
+                            borderColor: '#d4af37',
+                            color: '#1a472a'
+                        }}
+                        className="w-full"
+                    >
+                        Sell Gold
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
                 </div>
-            </section>
+            </div>
+
+            {/* Gold Pack Card */}
+            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                    Order Gold Pack
+                </h3>
+                <p className="text-emerald-700 mb-6">
+                    Order a gold pack online
+                </p>
+                <div className="w-full">
+                    <Button
+                        variant="outline"
+                        style={{
+                            borderColor: '#d4af37',
+                            color: '#1a472a'
+                        }}
+                        className="w-full"
+                    >
+                        Sell Gold
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                </div>
+            </div>
+
+            {/* Jewellery Card */}
+            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                    Sell Jewellery
+                </h3>
+                <p className="text-emerald-700 mb-6">
+                    Sell unwanted jewellery for cash.
+                </p>
+                <div className="w-full">
+                    <Button
+                        variant="outline"
+                        style={{
+                            borderColor: '#d4af37',
+                            color: '#1a472a'
+                        }}
+                        className="w-full"
+                    >
+                       Sell Gold
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                </div>
+            </div>
+
+            {/* Gold Coins Card */}
+            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                    Sell Gold Coins
+                </h3>
+                <p className="text-emerald-700 mb-6">
+                    Sell gold coins for cash.
+                </p>
+                <div className="w-full">
+                    <Button
+                        variant="outline"
+                        style={{
+                            borderColor: '#d4af37',
+                            color: '#1a472a'
+                        }}
+                        className="w-full"
+                    >
+                       Sell Gold
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                </div>
+            </div>
+
+            {/* Gold Bars Card */}
+            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                    Sell Gold Bars
+                </h3>
+                <p className="text-emerald-700 mb-6">
+                    Sell your gold bars for cash.
+                </p>
+                <div className="w-full">
+                    <Button
+                        variant="outline"
+                        style={{
+                            borderColor: '#d4af37',
+                            color: '#1a472a'
+                        }}
+                        className="w-full"
+                    >
+                        Sell Gold
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                </div>
+            </div>
+
+            {/* Watches Card */}
+            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                    Sell Watches
+                </h3>
+                <p className="text-emerald-700 mb-6">
+                    Sell gold watches for cash.
+                </p>
+                <div className="w-full">
+                    <Button
+                        variant="outline"
+                        style={{
+                            borderColor: '#d4af37',
+                            color: '#1a472a'
+                        }}
+                        className="w-full"
+                    >
+                       Sell Gold
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                </div>
+            </div>
+
+            {/* Dental Gold Card */}
+            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                    Sell Dental Gold
+                </h3>
+                <p className="text-emerald-700 mb-6">
+                    Sell dental gold - fast payment.
+                </p>
+                <div className="w-full">
+                    <Button
+                        variant="outline"
+                        style={{
+                            borderColor: '#d4af37',
+                            color: '#1a472a'
+                        }}
+                        className="w-full"
+                    >
+                        Sell Gold
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                </div>
+            </div>
+
+            {/* Compare Us Card */}
+            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                <h3 className="text-xl font-bold text-emerald-900 mb-3">
+                    Compare Us
+                </h3>
+                <p className="text-emerald-700 mb-6">
+                    Compare us with other buyers.
+                </p>
+                <div className="w-full">
+                    <Button
+                        variant="outline"
+                        style={{
+                            borderColor: '#d4af37',
+                            color: '#1a472a'
+                        }}
+                        className="w-full"
+                    >
+                       Sell Gold
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
             {/* Product Catalog / Calculator Form */}
             <section className="py-16 bg-gradient-to-b from-white to-emerald-50">

@@ -295,8 +295,8 @@ export default function HomePage() {
                 <section className="py-6 bg-gradient-to-b from-white to-white relative overflow-hidden">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                            {/* Left: Free Gold Pack Card */}
-                            <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 hover:border-amber-300 hover:shadow-xl transition-all duration-300">
+                          
+                            {/* <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 hover:border-amber-300 hover:shadow-xl transition-all duration-300">
                                 <div className="flex flex-col items-start justify-between p-8 gap-6 h-full">
                                     <div className="space-y-4 flex-1">
                                         <div className="inline-flex items-center space-x-2 bg-amber-50 px-4 py-2 rounded-full">
@@ -326,10 +326,10 @@ export default function HomePage() {
                                         </Link>
                                     </Button>
                                 </div>
-                            </div>
+                            </div> */}
 
-                            {/* Right: Guaranteed Prices Card */}
-                            <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 hover:border-emerald-300 hover:shadow-xl transition-all duration-300">
+                          
+                            {/* <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 hover:border-emerald-300 hover:shadow-xl transition-all duration-300">
                                 <div className="p-8 space-y-4 h-full flex flex-col">
                                     <div>
                                         <div className="inline-flex items-center space-x-2 bg-emerald-50 px-4 py-2 rounded-full mb-3">
@@ -339,9 +339,9 @@ export default function HomePage() {
                                         <h3 className="text-2xl font-bold text-emerald-900">Guaranteed Prices</h3>
                                     </div>
 
-                                    {/* Horizontal Gold Carats and Coins Layout */}
+                                
                                     <div className="flex flex-wrap gap-2 flex-1">
-                                        {/* Gold Carats */}
+                                        
                                         {[
                                             { carat: '9ct', price: '£31.86/G' },
                                             { carat: '14ct', price: '£49.70/G' },
@@ -357,7 +357,7 @@ export default function HomePage() {
                                             </div>
                                         ))}
 
-                                        {/* Coins */}
+                                       
                                         {[
                                             { name: 'Sovereign', price: '£717.13' },
                                             { name: 'Krugerrand', price: '£3017.72' },
@@ -370,14 +370,14 @@ export default function HomePage() {
                                         ))}
                                     </div>
 
-                                    {/* Info Message */}
+                                 
                                     <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
                                         <p className="text-xs text-emerald-800">
                                             We show the real price we pay for your gold — no hidden fees, no misleading headlines, no volume pricing!
                                         </p>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                         </div>
                     </div>
                 </section>
