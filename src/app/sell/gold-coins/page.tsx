@@ -213,52 +213,109 @@ style={{
                 </div>
             </section>
 
-            {/* Why Sell Gold Coins to Us */}
-            <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-                        Why Sell Gold Coins to BRM Metals?
-                    </h2>
+{/* Why Sell Gold Coins to Us */}
+<section className="py-20 relative">
+    {/* Container background matching the services section */}
+    <div className="absolute inset-0">
+        <div 
+            className="absolute inset-0 bg-cover bg-center opacity-5"
+            style={{
+                backgroundImage: 'url(/gold-texture-bg.jpg)',
+                backgroundBlendMode: 'overlay'
+            }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
+    </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-                        <div className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 text-center">
-                            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <Shield className="w-8 h-8 text-amber-600" />
-                            </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
-                                Trusted & Secure
-                            </h3>
-                            <p className="text-emerald-700">
-                                Thousands of 5-star reviews. Fully insured service with CCTV surveillance at our BRM Metals facility.
-                            </p>
-                        </div>
+    <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
+            Why Sell Gold Coins to BRM Metals?
+        </h2>
 
-                        <div className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 text-center">
-                            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <Truck className="w-8 h-8 text-amber-600" />
-                            </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
-                                Free Insured Delivery
-                            </h3>
-                            <p className="text-emerald-700">
-                                Free fully insured postage packs. Tracked and secure delivery to our London office.
-                            </p>
-                        </div>
-
-                        <div className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 text-center">
-                            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <Clock className="w-8 h-8 text-amber-600" />
-                            </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
-                                Same-Day Payment
-                            </h3>
-                            <p className="text-emerald-700">
-                                Receive payment the same day via Faster Payments once your coins are verified.
-                            </p>
-                        </div>
-                    </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            {/* Trusted & Secure Card */}
+            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden">
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div 
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                        style={{
+                            backgroundImage: 'url(/cards_coin.webp',
+                            opacity: '0.4'
+                        }}
+                    ></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
                 </div>
-            </section>
+                
+                <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[280px]">
+                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-gold-500/90 to-amber-600/90 backdrop-blur-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border-2 border-white/30">
+                        <Shield className="w-10 h-10 text-white" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-4">
+                        Trusted & Secure
+                    </h3>
+                    <p className="text-white/95 drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                        Thousands of 5-star reviews. Fully insured service with CCTV surveillance at our BRM Metals facility.
+                    </p>
+                </div>
+            </div>
+
+            {/* Free Insured Delivery Card */}
+            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden">
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div 
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                        style={{
+                            backgroundImage: 'url(/cards_coin.webp)',
+                            opacity: '0.4'
+                        }}
+                    ></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                </div>
+                
+                <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[280px]">
+                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-gold-600/90 to-emerald-700/90 backdrop-blur-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border-2 border-white/30">
+                        <Truck className="w-10 h-10 text-white" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-4">
+                        Free Insured Delivery
+                    </h3>
+                    <p className="text-white/95 drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                        Free fully insured postage packs. Tracked and secure delivery to our London office.
+                    </p>
+                </div>
+            </div>
+
+            {/* Same-Day Payment Card */}
+            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden">
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div 
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                        style={{
+                            backgroundImage: 'url(/cards_coin.webp)',
+                            opacity: '0.4'
+                        }}
+                    ></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                </div>
+                
+                <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[280px]">
+                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-gold-500/90 to-amber-600/90 backdrop-blur-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border-2 border-white/30">
+                        <Clock className="w-10 h-10 text-white" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-4">
+                        Same-Day Payment
+                    </h3>
+                    <p className="text-white/95 drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                        Receive payment the same day via Faster Payments once your coins are verified.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
             {/* Calculator Section */}
             <section id="calculator" className="py-16 bg-white">
@@ -387,33 +444,96 @@ style={{
                 </div>
             </section>
 
-            {/* Coins We Buy */}
-            <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-                        Gold Coins We Buy
-                    </h2>
+{/* Coins We Buy */}
+<section className="py-20 relative">
+    {/* Container background matching previous sections */}
+    <div className="absolute inset-0">
+        <div 
+            className="absolute inset-0 bg-cover bg-center opacity-5"
+            style={{
+                backgroundImage: 'url(/gold-texture-bg.jpg)',
+                backgroundBlendMode: 'overlay'
+            }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
+    </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {[
-                            { name: 'Gold Sovereigns', price: 'From £718.09', icon: '👑' },
-                            { name: 'Gold Britannias', price: 'From £3,055.20', icon: '🦁' },
-                            { name: 'Gold Krugerrands', price: 'From £3,021.75', icon: '🦘' },
-                            { name: 'Gold Maple Leafs', price: 'From £3,023.71', icon: '🍁' },
-                            { name: 'Gold American Eagles', price: 'From £2,895.61', icon: '🦅' },
-                            { name: 'Gold Philharmonics', price: 'From £3,023.71', icon: '🎻' },
-                            { name: 'Gold Pandas', price: 'From £3,023.71', icon: '🐼' },
-                            { name: 'Gold Nuggets', price: 'From £3,023.71', icon: '💎' },
-                        ].map((coin, index) => (
-                            <div key={index} className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 hover:shadow-xl transition-shadow text-center">
-                                <div className="text-4xl mb-4">{coin.icon}</div>
-                                <h3 className="text-lg font-bold text-emerald-900 mb-2">{coin.name}</h3>
-                                <p className="text-amber-600 font-semibold">{coin.price}</p>
-                            </div>
-                        ))}
+    <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
+            Gold Coins We Buy
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+                { 
+                    name: 'Gold Sovereigns', 
+                    price: 'From £718.09', 
+                    image: '/gold_soverig.webp'
+                },
+                { 
+                    name: 'Gold Britannias', 
+                    price: 'From £3,055.20', 
+                    image: '/gold_brittania.jpg'
+                },
+                { 
+                    name: 'Gold Krugerrands', 
+                    price: 'From £3,021.75', 
+                    image: '/gold_krugerrands.jpg'
+                },
+                { 
+                    name: 'Gold Maple Leafs', 
+                    price: 'From £3,023.71', 
+                    image: '/gold_mapples.webp'
+                },
+                { 
+                    name: 'Gold American Eagles', 
+                    price: 'From £2,895.61', 
+                    image: '/gold_american_eagles.webp'
+                },
+                { 
+                    name: 'Gold Philharmonics', 
+                    price: 'From £3,023.71', 
+                    image: '/gold_philharmonics.jpg'
+                },
+                { 
+                    name: 'Gold Pandas', 
+                    price: 'From £3,023.71', 
+                    image: '/gold_pandas.jpeg'
+                },
+                { 
+                    name: 'Gold Nuggets', 
+                    price: 'From £3,023.71', 
+                    image: '/gold_nuggets.webp'
+                },
+            ].map((coin, index) => (
+                <div key={index} className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden">
+                    {/* Background Image with Overlay */}
+                    <div className="absolute inset-0">
+                        <div 
+                            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                            style={{
+                                backgroundImage: `url(${coin.image})`,
+                                opacity: '0.4'
+                            }}
+                        ></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                    </div>
+                    
+                    <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[220px]">
+                        <div className="flex-1 flex flex-col justify-center">
+                            <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-3">
+                                {coin.name}
+                            </h3>
+                            <p className="text-amber-200 font-semibold text-lg drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                                {coin.price}
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </section>
+            ))}
+        </div>
+    </div>
+</section>
 
             {/* Process Section */}
             <section className="py-16 bg-white">

@@ -310,7 +310,7 @@ export default function SellGoldPage() {
 <section 
   className="relative text-white py-16"
   style={{
-    backgroundImage: 'url(/sell_gold_page.jpg)',
+    backgroundImage: 'url(/sell_gold_bars.avif)',
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat'
@@ -323,7 +323,7 @@ export default function SellGoldPage() {
     <div className="text-center">
       <h1 className="text-4xl md:text-5xl font-bold mb-6">Sell Gold</h1>
       <h2 className="text-2xl md:text-3xl font-semibold mb-8">
-        Sell Gold for Cash to the UK's Top Rated Gold Buyers
+        Sell Gold to the UK's Top Rated Gold Buyers
       </h2>
       <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8">
         Sell gold online or in person in our London shop. Simply enter the weights and carats of your items into our sell gold form to get a Guaranteed Gold Price. We buy any item that contains gold. This includes unwanted gold jewellery (like necklaces and bracelets) as well as gold coins and bars, silver, platinum and palladium.
@@ -460,8 +460,200 @@ export default function SellGoldPage() {
               </div>
             ))}
           </div>
+          
         </div>
       </section>
+
+{/* Product/Service Cards Section */}
+{/* <section className="py-16 bg-white">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 className="text-3xl font-bold text-emerald-900 mb-12 text-center">
+      Our Gold Selling Services
+    </h2>
+    
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* Sell Scrap Gold *
+      <div className="bg-emerald-50 rounded-xl shadow-lg p-6 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100 group"
+           onClick={() => router.push('/sell/sell-gold-calculator')}>
+        <div className="mb-4 h-48 bg-gradient-to-br from-amber-400 to-amber-600 rounded-lg flex items-center justify-center">
+          <div className="text-white text-center p-4">
+            <Package className="h-16 w-16 mx-auto mb-3" />
+            <span className="font-bold text-lg">Sell Gold Online</span>
+          </div>
+        </div>
+        <h3 className="text-xl font-bold text-emerald-900 mb-3">Sell Gold Online</h3>
+        <p className="text-emerald-700 mb-6">
+          Sell your gold - top prices paid.
+        </p>
+        <Button
+          variant="outline"
+          className="w-full border-amber-500 text-emerald-900 hover:bg-amber-50 group-hover:border-amber-600 group-hover:text-emerald-900"
+        >
+          Sell Gold
+          <ArrowRight className="w-4 h-4 ml-2" />
+        </Button>
+      </div>
+
+      {/* Order Gold Pack *
+      <div className="bg-emerald-50 rounded-xl shadow-lg p-6 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100 group"
+           onClick={() => router.push('/sell/sell-gold-calculator')}>
+        <div className="mb-4 h-48 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-lg flex items-center justify-center">
+          <div className="text-white text-center p-4">
+            <Package className="h-16 w-16 mx-auto mb-3" />
+            <span className="font-bold text-lg">Order Gold Pack</span>
+          </div>
+        </div>
+        <h3 className="text-xl font-bold text-emerald-900 mb-3">Order Gold Pack</h3>
+        <p className="text-emerald-700 mb-6">
+          Order a gold pack online
+        </p>
+        <Button
+          variant="outline"
+          className="w-full border-amber-500 text-emerald-900 hover:bg-amber-50 group-hover:border-amber-600 group-hover:text-emerald-900"
+        >
+          Sell Gold
+          <ArrowRight className="w-4 h-4 ml-2" />
+        </Button>
+      </div>
+
+      {/* Sell Jewellery *
+      <div className="bg-emerald-50 rounded-xl shadow-lg p-6 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100 group"
+           onClick={() => router.push('/sell/sell-gold-calculator')}>
+        <div className="mb-4 h-48 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-lg flex items-center justify-center">
+          <div className="text-white text-center p-4">
+            <div className="text-4xl mb-3">💎</div>
+            <span className="font-bold text-lg">Sell Jewellery</span>
+          </div>
+        </div>
+        <h3 className="text-xl font-bold text-emerald-900 mb-3">Sell Jewellery</h3>
+        <p className="text-emerald-700 mb-6">
+          Sell unwanted jewellery for cash.
+        </p>
+        <Button
+          variant="outline"
+          className="w-full border-amber-500 text-emerald-900 hover:bg-amber-50 group-hover:border-amber-600 group-hover:text-emerald-900"
+        >
+          Sell Gold
+          <ArrowRight className="w-4 h-4 ml-2" />
+        </Button>
+      </div>
+
+      {/* Sell Gold Coins *
+      <div className="bg-emerald-50 rounded-xl shadow-lg p-6 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100 group"
+           onClick={() => router.push('/sell/sell-gold-calculator')}>
+        <div className="mb-4 h-48 bg-gradient-to-br from-amber-300 to-amber-500 rounded-lg flex items-center justify-center">
+          <div className="text-white text-center p-4">
+            <div className="text-4xl mb-3">🪙</div>
+            <span className="font-bold text-lg">Sell Gold Coins</span>
+          </div>
+        </div>
+        <h3 className="text-xl font-bold text-emerald-900 mb-3">Sell Gold Coins</h3>
+        <p className="text-emerald-700 mb-6">
+          Sell gold coins for cash.
+        </p>
+        <Button
+          variant="outline"
+          className="w-full border-amber-500 text-emerald-900 hover:bg-amber-50 group-hover:border-amber-600 group-hover:text-emerald-900"
+        >
+          Sell Gold
+          <ArrowRight className="w-4 h-4 ml-2" />
+        </Button>
+      </div>
+
+      {/* Sell Gold Bars *
+      <div className="bg-emerald-50 rounded-xl shadow-lg p-6 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100 group"
+           onClick={() => router.push('/sell/sell-gold-calculator')}>
+        <div className="mb-4 h-48 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-lg flex items-center justify-center">
+          <div className="text-white text-center p-4">
+            <div className="text-4xl mb-3">🥇</div>
+            <span className="font-bold text-lg">Sell Gold Bars</span>
+          </div>
+        </div>
+        <h3 className="text-xl font-bold text-emerald-900 mb-3">Sell Gold Bars</h3>
+        <p className="text-emerald-700 mb-6">
+          Sell your gold bars for cash.
+        </p>
+        <Button
+          variant="outline"
+          className="w-full border-amber-500 text-emerald-900 hover:bg-amber-50 group-hover:border-amber-600 group-hover:text-emerald-900"
+        >
+          Sell Gold
+          <ArrowRight className="w-4 h-4 ml-2" />
+        </Button>
+      </div>
+
+      {/* Sell Watches *
+      <div className="bg-emerald-50 rounded-xl shadow-lg p-6 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100 group"
+           onClick={() => router.push('/sell/sell-gold-calculator')}>
+        <div className="mb-4 h-48 bg-gradient-to-br from-gray-400 to-gray-600 rounded-lg flex items-center justify-center">
+          <div className="text-white text-center p-4">
+            <div className="text-4xl mb-3">⌚</div>
+            <span className="font-bold text-lg">Sell Watches</span>
+          </div>
+        </div>
+        <h3 className="text-xl font-bold text-emerald-900 mb-3">Sell Watches</h3>
+        <p className="text-emerald-700 mb-6">
+          Sell gold watches for cash.
+        </p>
+        <Button
+          variant="outline"
+          className="w-full border-amber-500 text-emerald-900 hover:bg-amber-50 group-hover:border-amber-600 group-hover:text-emerald-900"
+        >
+          Sell Gold
+          <ArrowRight className="w-4 h-4 ml-2" />
+        </Button>
+      </div>
+
+      {/* Sell Dental Gold *
+      <div className="bg-emerald-50 rounded-xl shadow-lg p-6 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100 group"
+           onClick={() => router.push('/sell/sell-gold-calculator')}>
+        <div className="mb-4 h-48 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
+          <div className="text-white text-center p-4">
+            <div className="text-4xl mb-3">🦷</div>
+            <span className="font-bold text-lg">Sell Dental Gold</span>
+          </div>
+        </div>
+        <h3 className="text-xl font-bold text-emerald-900 mb-3">Sell Dental Gold</h3>
+        <p className="text-emerald-700 mb-6">
+          Sell dental gold - fast payment.
+        </p>
+        <Button
+          variant="outline"
+          className="w-full border-amber-500 text-emerald-900 hover:bg-amber-50 group-hover:border-amber-600 group-hover:text-emerald-900"
+        >
+          Sell Gold
+          <ArrowRight className="w-4 h-4 ml-2" />
+        </Button>
+      </div>
+
+      {/* Compare Us *
+      <div className="bg-emerald-50 rounded-xl shadow-lg p-6 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100 group"
+           onClick={() => router.push('/sell/sell-gold-calculator')}>
+        <div className="mb-4 h-48 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-lg flex items-center justify-center">
+          <div className="text-white text-center p-4">
+            <div className="text-4xl mb-3">📊</div>
+            <span className="font-bold text-lg">Sell Silver</span>
+          </div>
+        </div>
+        <h3 className="text-xl font-bold text-emerald-900 mb-3">Sell Silver</h3>
+        <p className="text-emerald-700 mb-6">
+          Compare us with other buyers.
+        </p>
+        <Button
+          variant="outline"
+          className="w-full border-amber-500 text-emerald-900 hover:bg-amber-50 group-hover:border-amber-600 group-hover:text-emerald-900"
+        >
+          Sell Gold
+          <ArrowRight className="w-4 h-4 ml-2" />
+        </Button>
+      </div>
+    </div>
+  </div>
+</section> */}
+
+
+
+
 
             {/* Calculator Section */}
             <section className="py-16 bg-gradient-to-b from-white to-emerald-50">
@@ -753,7 +945,7 @@ export default function SellGoldPage() {
                   Yes! We provide fully insured gold postage bags covering up to £2,500, ensuring that your valuables are tracked, insured, and secure when you send them to us—giving you peace of mind. As a trusted gold buyer, we are proud to have thousands of 5-star reviews from satisfied customers.
                 </p>
                 <p>
-                  Our mission is to offer a transparent, hassle-free, and best-value gold selling service, so you receive top prices for your gold and precious metals. All items are processed under CCTV surveillance at our secure facility in BRM Metals, London's renowned jewellery district.
+                  Our mission is to offer a transparent, hassle-free, and best-value gold selling service, so you receive top prices for your gold and precious metals. All items are processed under CCTV surveillance at our secure facility in Hatton Garden, London's renowned jewellery district.
                 </p>
                 <p>
                   If you choose not to use our insured pre-paid gold bags, we highly recommend using Royal Mail Special Delivery, which ensures your valuables remain insured and trackable throughout the journey.
@@ -776,7 +968,7 @@ export default function SellGoldPage() {
                     If you are selling gold worth more than £2,500, we recommend splitting your items into two separate parcels to ensure full insurance coverage and safe delivery.
                   </p>
                   <p>
-                    For those selling larger volumes of gold, such as gold coins and gold bars, you are welcome to visit our BRM Metals store in London—no appointment necessary. Our expert team is ready to provide you with a professional, transparent, and secure gold-selling experience.
+                    For those selling larger volumes of gold, such as gold coins and gold bars, you are welcome to visit our Hatton Garden store in London—no appointment necessary. Our expert team is ready to provide you with a professional, transparent, and secure gold-selling experience.
                   </p>
                 </div>
               </div>

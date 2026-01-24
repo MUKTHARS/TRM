@@ -435,34 +435,95 @@ export default function SellSilver() {
             </section>
 
             {/* Silver Items We Buy */}
-            <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-                        Silver Items We Buy
-                    </h2>
+<section className="py-20 relative">
+    {/* Container background matching previous sections */}
+    <div className="absolute inset-0">
+        <div 
+            className="absolute inset-0 bg-cover bg-center opacity-5"
+            style={{
+                backgroundImage: 'url(/gold-texture-bg.jpg)',
+                backgroundBlendMode: 'overlay'
+            }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
+    </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {[
-                            { name: 'Sterling Jewellery', desc: '925 silver jewellery', icon: '💍', color: 'bg-slate-100' },
-                            { name: 'Silver Coins', desc: 'Investment & collectible coins', icon: '🪙', color: 'bg-slate-100' },
-                            { name: 'Silver Bars', desc: '1oz to 10kg bars', icon: '🥈', color: 'bg-slate-100' },
-                            { name: 'Silverware', desc: 'Flatware & hollowware', icon: '🍴', color: 'bg-slate-100' },
-                            { name: 'Silver Tea Sets', desc: 'Complete tea services', icon: '🫖', color: 'bg-slate-100' },
-                            { name: 'Silver Candlesticks', desc: 'Pairs and singles', icon: '🕯️', color: 'bg-slate-100' },
-                            { name: 'Silver Trays', desc: 'Serving trays & bowls', icon: '🥘', color: 'bg-slate-100' },
-                            { name: 'Silver Scrap', desc: 'All silver scrap', icon: '⚒️', color: 'bg-slate-100' },
-                        ].map((item, index) => (
-                            <div key={index} className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 hover:shadow-xl transition-shadow text-center">
-                                <div className={`${item.color} w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4`}>
-                                    <div className="text-2xl">{item.icon}</div>
-                                </div>
-                                <h3 className="text-lg font-bold text-emerald-900 mb-2">{item.name}</h3>
-                                <p className="text-emerald-700 text-sm">{item.desc}</p>
-                            </div>
-                        ))}
+    <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
+            Silver Items We Buy
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+                { 
+                    name: 'Sterling Jewellery', 
+                    desc: '925 silver jewellery',
+                    image: '/silver_items/sterling.jpg'
+                },
+                { 
+                    name: 'Silver Coins', 
+                    desc: 'Investment & collectible coins',
+                    image: '/silver_items/coins.jpg'
+                },
+                { 
+                    name: 'Silver Bars', 
+                    desc: '1oz to 10kg bars',
+                    image: '/silver_items/silver_bars.webp'
+                },
+                { 
+                    name: 'Silverware', 
+                    desc: 'Flatware & hollowware',
+                    image: '/silver_items/silverware.jpg'
+                },
+                { 
+                    name: 'Silver Tea Sets', 
+                    desc: 'Complete tea services',
+                    image: '/silver_items/silver_sets.webp'
+                },
+                { 
+                    name: 'Silver Candlesticks', 
+                    desc: 'Pairs and singles',
+                    image: '/silver_items/candlesticks.jpg'
+                },
+                { 
+                    name: 'Silver Trays', 
+                    desc: 'Serving trays & bowls',
+                    image: '/silver_items/OIP.webp'
+                },
+                { 
+                    name: 'Silver Scrap', 
+                    desc: 'All silver scrap',
+                    image: '/silver_items/scrap.webp'
+                },
+            ].map((item, index) => (
+                <div key={index} className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden">
+                    {/* Background Image with Overlay */}
+                    <div className="absolute inset-0">
+                        <div 
+                            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                            style={{
+                                backgroundImage: `url(${item.image})`,
+                                opacity: '0.4'
+                            }}
+                        ></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                    </div>
+                    
+                    <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[220px]">
+                        <div className="flex-1 flex flex-col justify-center">
+                            <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-3">
+                                {item.name}
+                            </h3>
+                            <p className="text-white/90 text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                                {item.desc}
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </section>
+            ))}
+        </div>
+    </div>
+</section>
 
             {/* Process Section */}
             <section className="py-16 bg-white">

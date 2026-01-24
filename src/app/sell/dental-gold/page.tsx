@@ -367,33 +367,96 @@ export default function SellDentalGold() {
                 </div>
             </section>
 
-            {/* Dental Items We Buy */}
-            <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-                        Dental Gold We Buy
-                    </h2>
+           {/* Dental Items We Buy */}
+<section className="py-20 relative">
+    {/* Container background matching previous sections */}
+    <div className="absolute inset-0">
+        <div 
+            className="absolute inset-0 bg-cover bg-center opacity-5"
+            style={{
+                backgroundImage: 'url(/gold-texture-bg.jpg)',
+                backgroundBlendMode: 'overlay'
+            }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
+    </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {[
-                            { name: 'Gold Crowns', desc: 'Single and multiple unit crowns', icon: '🦷' },
-                            { name: 'Bridges', desc: 'Fixed dental bridges of all sizes', icon: '🌉' },
-                            { name: 'Inlays/Onlays', desc: 'Gold fillings and restorations', icon: '🔧' },
-                            { name: 'Dentures', desc: 'Full and partial gold dentures', icon: '😁' },
-                            { name: 'Implants', desc: 'Gold implant components', icon: '⚙️' },
-                            { name: 'Orthodontic', desc: 'Gold wires, brackets, bands', icon: '🦷' },
-                            { name: 'Dental Scrap', desc: 'Mixed dental laboratory scrap', icon: '🧪' },
-                            { name: 'Porcelain-Fused', desc: 'PFM crowns and bridges', icon: '🍶' },
-                        ].map((item, index) => (
-                            <div key={index} className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 hover:shadow-xl transition-shadow text-center">
-                                <div className="text-4xl mb-4">{item.icon}</div>
-                                <h3 className="text-lg font-bold text-emerald-900 mb-2">{item.name}</h3>
-                                <p className="text-emerald-700 text-sm">{item.desc}</p>
-                            </div>
-                        ))}
+    <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
+            Dental Gold We Buy
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+                { 
+                    name: 'Gold Crowns', 
+                    desc: 'Single and multiple unit crowns',
+                    image: '/dental_gold/gold_crowns.webp'
+                },
+                { 
+                    name: 'Bridges', 
+                    desc: 'Fixed dental bridges of all sizes',
+                    image: '/dental_gold/bridges.jpg'
+                },
+                { 
+                    name: 'Inlays/Onlays', 
+                    desc: 'Gold fillings and restorations',
+                    image: '/dental_gold/inlayes.jpg'
+                },
+                { 
+                    name: 'Dentures', 
+                    desc: 'Full and partial gold dentures',
+                    image: '/dental_gold/dentures.jpg'
+                },
+                { 
+                    name: 'Implants', 
+                    desc: 'Gold implant components',
+                    image: '/dental_gold/implant.webp'
+                },
+                { 
+                    name: 'Orthodontic', 
+                    desc: 'Gold wires, brackets, bands',
+                    image: '/dental_gold/orthodonic.webp'
+                },
+                { 
+                    name: 'Dental Scrap', 
+                    desc: 'Mixed dental laboratory scrap',
+                    image: '/dental_gold/dental_scrap.webp'
+                },
+                { 
+                    name: 'Porcelain-Fused', 
+                    desc: 'PFM crowns and bridges',
+                    image: '/dental_gold/porslein.webp'
+                },
+            ].map((item, index) => (
+                <div key={index} className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden">
+                    {/* Background Image with Overlay */}
+                    <div className="absolute inset-0">
+                        <div 
+                            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                            style={{
+                                backgroundImage: `url(${item.image})`,
+                                opacity: '0.4'
+                            }}
+                        ></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                    </div>
+                    
+                    <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[220px]">
+                        <div className="flex-1 flex flex-col justify-center">
+                            <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-3">
+                                {item.name}
+                            </h3>
+                            <p className="text-white/90 text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                                {item.desc}
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </section>
+            ))}
+        </div>
+    </div>
+</section>
 
             {/* Process Section */}
             <section className="py-16 bg-white">
