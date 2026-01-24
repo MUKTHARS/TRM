@@ -172,11 +172,12 @@ export default function SellGoldCoins() {
         <MainLayout>
             {/* Hero Banner */}
             <section className="relative w-full min-h-[500px] bg-cover bg-center flex items-center"
-                style={{
-                    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(/gold-coins-banner.jpg)',
-                    backgroundPosition: 'center',
-                    backgroundSize: 'cover'
-                }}
+style={{
+    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(/sell_gold_coins.avif)',
+    backgroundPosition: 'center',
+    backgroundSize: 'cover',
+    backgroundAttachment: 'fixed'
+}}
             >
                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
@@ -228,7 +229,7 @@ export default function SellGoldCoins() {
                                 Trusted & Secure
                             </h3>
                             <p className="text-emerald-700">
-                                Thousands of 5-star reviews. Fully insured service with CCTV surveillance at our Hatton Garden facility.
+                                Thousands of 5-star reviews. Fully insured service with CCTV surveillance at our BRM Metals facility.
                             </p>
                         </div>
 
@@ -438,7 +439,7 @@ export default function SellGoldCoins() {
                             </div>
                             <h3 className="text-xl font-bold text-emerald-900 mb-4">Send Your Coins</h3>
                             <p className="text-emerald-700">
-                                Use our free insured postage pack or visit us in Hatton Garden, London.
+                                Use our free insured postage pack or visit us in BRM Metals, London.
                             </p>
                         </div>
 

@@ -149,11 +149,12 @@ export default function SellGoldJewellery() {
         <MainLayout>
             {/* Hero Banner */}
             <section className="relative w-full min-h-[500px] bg-cover bg-center flex items-center"
-                style={{
-                    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(/gold-jewellery-banner.jpg)',
-                    backgroundPosition: 'center',
-                    backgroundSize: 'cover'
-                }}
+               style={{
+    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(/sell_gold_jewellry.avif)',
+    backgroundPosition: 'center',
+    backgroundSize: 'cover',
+    backgroundAttachment: 'fixed'
+}}
             >
                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">

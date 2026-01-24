@@ -145,7 +145,7 @@ export default function SellDentalGold() {
             {/* Hero Banner */}
             <section className="relative w-full min-h-[500px] bg-cover bg-center flex items-center"
                 style={{
-                    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(/dental-gold-banner.jpg)',
+                    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(/sell_dental_gold.avif)',
                     backgroundPosition: 'center',
                     backgroundSize: 'cover'
                 }}

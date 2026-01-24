@@ -480,7 +480,7 @@ export default function SellEstimate() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Scrap Gold Card */}
             <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
-                 onClick={() => router.push('/sell')}>
+                 onClick={() => router.push('/sell/sell-gold-calculator')}>
                 <h3 className="text-xl font-bold text-emerald-900 mb-3">
                     Sell Scrap Gold
                 </h3>
@@ -854,7 +854,7 @@ export default function SellEstimate() {
                                     </p>
 
                                     <p className="leading-relaxed">
-                                        All items are processed under CCTV surveillance at our secure facility in Hatton Garden, London's renowned jewellery district. If you choose not to use our insured prepaid gold packs, we strongly recommend Royal Mail Special Delivery to ensure your items remain fully insured and trackable throughout transit.
+                                        All items are processed under CCTV surveillance at our secure facility in BRM Metals, London's renowned jewellery district. If you choose not to use our insured prepaid gold packs, we strongly recommend Royal Mail Special Delivery to ensure your items remain fully insured and trackable throughout transit.
                                     </p>
 
                                     <p className="leading-relaxed font-semibold">
@@ -876,7 +876,7 @@ export default function SellEstimate() {
                                 </p>
 
                                 <p className="leading-relaxed">
-                                    For customers selling larger quantities, including gold coins and bars, you're welcome to visit our Hatton Garden store in London. No appointment is required, and our experienced team will provide a professional, secure, and transparent valuation.
+                                    For customers selling larger quantities, including gold coins and bars, you're welcome to visit our BRM Metals store in London. No appointment is required, and our experienced team will provide a professional, secure, and transparent valuation.
                                 </p>
                             </div>
                         </div>
