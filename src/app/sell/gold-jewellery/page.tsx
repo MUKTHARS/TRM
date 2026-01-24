@@ -149,11 +149,12 @@ export default function SellGoldJewellery() {
         <MainLayout>
             {/* Hero Banner */}
             <section className="relative w-full min-h-[500px] bg-cover bg-center flex items-center"
-                style={{
-                    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(/gold-jewellery-banner.jpg)',
-                    backgroundPosition: 'center',
-                    backgroundSize: 'cover'
-                }}
+               style={{
+    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(/sell_gold_jewellry.avif)',
+    backgroundPosition: 'center',
+    backgroundSize: 'cover',
+    backgroundAttachment: 'fixed'
+}}
             >
                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
@@ -361,33 +362,96 @@ export default function SellGoldJewellery() {
                 </div>
             </section>
 
-            {/* Jewellery We Buy */}
-            <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-                        Gold Jewellery We Buy
-                    </h2>
+{/* Jewellery We Buy */}
+<section className="py-20 relative">
+    {/* Container background matching previous sections */}
+    <div className="absolute inset-0">
+        <div 
+            className="absolute inset-0 bg-cover bg-center opacity-5"
+            style={{
+                backgroundImage: 'url(/gold-texture-bg.jpg)',
+                backgroundBlendMode: 'overlay'
+            }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
+    </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {[
-                            { name: 'Wedding Rings', icon: '💍', desc: 'Gold wedding and engagement rings' },
-                            { name: 'Necklaces', icon: '📿', desc: 'All types of gold necklaces and chains' },
-                            { name: 'Bracelets', icon: '🪢', desc: 'Gold bracelets and bangles' },
-                            { name: 'Earrings', icon: '📎', desc: 'Gold earrings, studs, and hoops' },
-                            { name: 'Pendants', icon: '🔗', desc: 'Gold pendants and lockets' },
-                            { name: 'Brooches', icon: '🧷', desc: 'Gold brooches and pins' },
-                            { name: 'Charms', icon: '🔮', desc: 'Gold charms and charm bracelets' },
-                            { name: 'Antique Jewellery', icon: '🏺', desc: 'Vintage and antique gold pieces' },
-                        ].map((item, index) => (
-                            <div key={index} className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 hover:shadow-xl transition-shadow text-center">
-                                <div className="text-4xl mb-4">{item.icon}</div>
-                                <h3 className="text-lg font-bold text-emerald-900 mb-2">{item.name}</h3>
-                                <p className="text-emerald-700 text-sm">{item.desc}</p>
-                            </div>
-                        ))}
+    <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
+            Gold Jewellery We Buy
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+                { 
+                    name: 'Wedding Rings', 
+                    desc: 'Gold wedding and engagement rings',
+                    image: '/gold_jewellery/gold_rings.avif'
+                },
+                { 
+                    name: 'Necklaces', 
+                    desc: 'All types of gold necklaces and chains',
+                    image: '/gold_jewellery/cards_gold_jewellery.jpg'
+                },
+                { 
+                    name: 'Bracelets', 
+                    desc: 'Gold bracelets and bangles',
+                    image: '/gold_jewellery/cards_gold_bracelets.webp'
+                },
+                { 
+                    name: 'Earrings', 
+                    desc: 'Gold earrings, studs, and hoops',
+                    image: '/gold_jewellery/cards_earrings.png'
+                },
+                { 
+                    name: 'Pendants', 
+                    desc: 'Gold pendants and lockets',
+                    image: '/gold_jewellery/cards_pendants.webp'
+                },
+                { 
+                    name: 'Brooches', 
+                    desc: 'Gold brooches and pins',
+                    image: '/gold_jewellery/cards_grooches.webp'
+                },
+                { 
+                    name: 'Charms', 
+                    desc: 'Gold charms and charm bracelets',
+                    image: '/gold_jewellery/gold_charms.webp'
+                },
+                { 
+                    name: 'Antique Jewellery', 
+                    desc: 'Vintage and antique gold pieces',
+                    image: '/gold_jewellery/cards_antique_jewellery.jpg'
+                },
+            ].map((item, index) => (
+                <div key={index} className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden">
+                    {/* Background Image with Overlay */}
+                    <div className="absolute inset-0">
+                        <div 
+                            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                            style={{
+                                backgroundImage: `url(${item.image})`,
+                                opacity: '0.4'
+                            }}
+                        ></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                    </div>
+                    
+                    <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[220px]">
+                        <div className="flex-1 flex flex-col justify-center">
+                            <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-3">
+                                {item.name}
+                            </h3>
+                            <p className="text-white/90 text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                                {item.desc}
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </section>
+            ))}
+        </div>
+    </div>
+</section>
 
             {/* Process Section */}
             <section className="py-16 bg-white">

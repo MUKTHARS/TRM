@@ -189,10 +189,11 @@ export default function SellWatches() {
             {/* Hero Banner */}
             <section className="relative w-full min-h-[500px] bg-cover bg-center flex items-center"
                 style={{
-                    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(/watches-banner.jpg)',
-                    backgroundPosition: 'center',
-                    backgroundSize: 'cover'
-                }}
+    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(/sell_watches.avif)',
+    backgroundPosition: 'center',
+    backgroundSize: 'cover',
+    backgroundAttachment: 'fixed'
+}}
             >
                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
@@ -400,28 +401,30 @@ export default function SellWatches() {
                 </div>
             </section>
 
-            {/* Brands We Buy */}
-            <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-                        Watch Brands We Buy
-                    </h2>
+         {/* Brands We Buy */}
+<section className="py-16 bg-emerald-50">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-8 text-center">
+            Watch Brands We Buy
+        </h2>
 
-                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                        {[
-                            'Rolex', 'Omega', 'Cartier', 'Breitling', 'Tag Heuer', 'Patek Philippe',
-                            'Audemars Piguet', 'IWC', 'Panerai', 'Hublot', 'Longines', 'Tudor',
-                            'Gucci', 'Dior', 'Chanel', 'Emporio Armani', 'Hugo Boss', 'Michael Kors',
-                            'Seiko', 'Citizen', 'Casio', 'Fossil', 'Swatch', 'Timex'
-                        ].map((brand, index) => (
-                            <div key={index} className="bg-white rounded-lg shadow p-4 border border-emerald-100 hover:shadow-md transition-shadow text-center">
-                                <div className="text-2xl mb-2">⌚</div>
-                                <h3 className="text-sm font-bold text-emerald-900">{brand}</h3>
-                            </div>
-                        ))}
-                    </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            {[
+                'Rolex', 'Omega', 'Cartier', 'Breitling', 
+                'Tag Heuer', 'Patek Philippe', 'Audemars Piguet', 'IWC',
+                'Panerai', 'Hublot', 'Longines', 'Tudor',
+                'Gucci', 'Dior', 'Chanel', 'Emporio Armani',
+                'Hugo Boss', 'Michael Kors', 'Seiko', 'Citizen',
+                'Casio', 'Fossil', 'Swatch', 'Timex'
+            ].map((brand, index) => (
+                <div key={index} className="flex items-center gap-2 bg-white/80 px-4 py-3 rounded-lg border border-emerald-100 hover:bg-white hover:shadow-sm transition-all">
+                    <div className="w-2 h-2 flex-shrink-0"></div>
+                    <h3 className="text-sm font-medium text-emerald-900">{brand}</h3>
                 </div>
-            </section>
+            ))}
+        </div>
+    </div>
+</section>
 
             {/* Process Section */}
             <section className="py-16 bg-white">

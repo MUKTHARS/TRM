@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronDown, ArrowRight, FileText, MapPin, Home } from 'lucide-react';
+import { ChevronDown, ArrowRight, FileText, MapPin, Home, Shield, Package } from 'lucide-react';
 import { useCurrencyStore } from '@/store/currency';
 import MainLayout from '@/components/layout/main-layout';
 import { Button } from '@/components/ui/button';
@@ -470,205 +470,311 @@ export default function SellEstimate() {
                 </div>
             </section>
 
-         {/* Product Catalog Section */}
-<section className="py-16 bg-white">
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-            Our Services
-        </h2>
+{/* Product Catalog Section */}
+<section className="py-20 relative">
+    {/* Subtle background image with overlay */}
+    <div className="absolute inset-0">
+        <div 
+            className="absolute inset-0 bg-cover bg-center opacity-5"
+            style={{
+                backgroundImage: 'url(/sell_gold_bars.avif)',
+                backgroundBlendMode: 'overlay'
+            }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-white/95 to-emerald-50/90"></div>
+    </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-4">
+                Our Gold Buying Services
+            </h2>
+            <p className="text-lg text-emerald-700 max-w-3xl mx-auto">
+                We offer specialized services for every type of gold item. Click any service below to get started.
+            </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Scrap Gold Card */}
-            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
-                 onClick={() => router.push('/sell')}>
-                <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                    Sell Scrap Gold
-                </h3>
-                <p className="text-emerald-700 mb-6">
-                    Sell your gold - top prices paid.
-                </p>
-                <div className="w-full">
-                    <Button
-                        variant="outline"
+            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden"
+                 onClick={() => router.push('/sell/sell-gold-calculator')}>
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div 
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                         style={{
-                            borderColor: '#d4af37',
-                            color: '#1a472a'
+                            backgroundImage: 'url(/sell_gold_page.jpg)',
+                            opacity: '0.4'
                         }}
-                        className="w-full"
-                    >
-                        Sell Gold
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
+                    ></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                </div>
+                
+                <div className="relative p-6 h-full flex flex-col min-h-[180px]">
+                    <div className="mb-4">
+                        <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-2">
+                            Sell Scrap Gold
+                        </h3>
+                        <p className="text-white text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                            Broken or unwanted gold items? Get top prices for your scrap gold.
+                        </p>
+                    </div>
+                    <div className="mt-auto pt-4">
+                        <div className="flex items-center text-amber-200 font-medium drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] group-hover:text-amber-100 transition-colors">
+                            <span>Start Selling</span>
+                            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {/* Gold Pack Card */}
-            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden"
                  onClick={() => router.push('/sell')}>
-                <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                    Order Gold Pack
-                </h3>
-                <p className="text-emerald-700 mb-6">
-                    Order a gold pack online
-                </p>
-                <div className="w-full">
-                    <Button
-                        variant="outline"
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div 
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                         style={{
-                            borderColor: '#d4af37',
-                            color: '#1a472a'
+                            backgroundImage: 'url(/order_pack.png)',
+                            opacity: '0.4'
                         }}
-                        className="w-full"
-                    >
-                        Sell Gold
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
+                    ></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                </div>
+                
+                <div className="relative p-6 h-full flex flex-col min-h-[180px]">
+                    <div className="mb-4">
+                        <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-2">
+                            Order Gold Pack
+                        </h3>
+                        <p className="text-white text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                            Free, fully-insured shipping pack delivered to your door.
+                        </p>
+                    </div>
+                    <div className="mt-auto pt-4">
+                        <div className="flex items-center text-amber-200 font-medium drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] group-hover:text-amber-100 transition-colors">
+                            <span>Order Now</span>
+                            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {/* Jewellery Card */}
-            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden"
                  onClick={() => router.push('/sell/gold-jewellery')}>
-                <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                    Sell Jewellery
-                </h3>
-                <p className="text-emerald-700 mb-6">
-                    Sell unwanted jewellery.
-                </p>
-                <div className="w-full">
-                    <Button
-                        variant="outline"
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div 
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                         style={{
-                            borderColor: '#d4af37',
-                            color: '#1a472a'
+                            backgroundImage: 'url(/sell_gold_jewellry.avif)',
+                            opacity: '0.4'
                         }}
-                        className="w-full"
-                    >
-                       Sell Gold
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
+                    ></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                </div>
+                
+                <div className="relative p-6 h-full flex flex-col min-h-[180px]">
+                    <div className="mb-4">
+                        <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-2">
+                            Sell Jewellery
+                        </h3>
+                        <p className="text-white text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                            Rings, necklaces, bracelets, and earrings. Any condition accepted.
+                        </p>
+                    </div>
+                    <div className="mt-auto pt-4">
+                        <div className="flex items-center text-amber-200 font-medium drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] group-hover:text-amber-100 transition-colors">
+                            <span>Get Quote</span>
+                            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {/* Gold Coins Card */}
-            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden"
                  onClick={() => router.push('/sell/gold-coins')}>
-                <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                    Sell Gold Coins
-                </h3>
-                <p className="text-emerald-700 mb-6">
-                    Sell gold coins.
-                </p>
-                <div className="w-full">
-                    <Button
-                        variant="outline"
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div 
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                         style={{
-                            borderColor: '#d4af37',
-                            color: '#1a472a'
+                            backgroundImage: 'url(/sell_gold_coins.avif)',
+                            opacity: '0.4'
                         }}
-                        className="w-full"
-                    >
-                       Sell Gold
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
+                    ></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                </div>
+                
+                <div className="relative p-6 h-full flex flex-col min-h-[180px]">
+                    <div className="mb-4">
+                        <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-2">
+                            Gold Coins
+                        </h3>
+                        <p className="text-white text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                            Sovereigns, Britannias, Krugerrands, and all bullion coins.
+                        </p>
+                    </div>
+                    <div className="mt-auto pt-4">
+                        <div className="flex items-center text-amber-200 font-medium drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] group-hover:text-amber-100 transition-colors">
+                            <span>Sell Coins</span>
+                            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {/* Gold Bars Card */}
-            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden"
                  onClick={() => router.push('/sell/gold-bars')}>
-                <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                    Sell Gold Bars
-                </h3>
-                <p className="text-emerald-700 mb-6">
-                    Sell your gold bars.
-                </p>
-                <div className="w-full">
-                    <Button
-                        variant="outline"
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div 
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                         style={{
-                            borderColor: '#d4af37',
-                            color: '#1a472a'
+                            backgroundImage: 'url(/sell_gold_bars.avif)',
+                            opacity: '0.4'
                         }}
-                        className="w-full"
-                    >
-                        Sell Gold
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
+                    ></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                </div>
+                
+                <div className="relative p-6 h-full flex flex-col min-h-[180px]">
+                    <div className="mb-4">
+                        <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-2">
+                            Gold Bars
+                        </h3>
+                        <p className="text-white text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                            1g to 1kg bars. PAMP, Credit Suisse, and all major brands.
+                        </p>
+                    </div>
+                    <div className="mt-auto pt-4">
+                        <div className="flex items-center text-amber-200 font-medium drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] group-hover:text-amber-100 transition-colors">
+                            <span>Value Bars</span>
+                            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {/* Watches Card */}
-            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden"
                  onClick={() => router.push('/sell/watches')}>
-                <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                    Sell Watches
-                </h3>
-                <p className="text-emerald-700 mb-6">
-                    Sell gold watches.
-                </p>
-                <div className="w-full">
-                    <Button
-                        variant="outline"
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div 
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                         style={{
-                            borderColor: '#d4af37',
-                            color: '#1a472a'
+                            backgroundImage: 'url(/sell_watches.avif)',
+                            opacity: '0.4'
                         }}
-                        className="w-full"
-                    >
-                       Sell Gold
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
+                    ></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                </div>
+                
+                <div className="relative p-6 h-full flex flex-col min-h-[180px]">
+                    <div className="mb-4">
+                        <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-2">
+                            Luxury Watches
+                        </h3>
+                        <p className="text-white text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                            Rolex, Omega, Cartier, and all gold & luxury watches.
+                        </p>
+                    </div>
+                    <div className="mt-auto pt-4">
+                        <div className="flex items-center text-amber-200 font-medium drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] group-hover:text-amber-100 transition-colors">
+                            <span>Watch Value</span>
+                            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {/* Dental Gold Card */}
-            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden"
                  onClick={() => router.push('/sell/dental-gold')}>
-                <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                    Sell Dental Gold
-                </h3>
-                <p className="text-emerald-700 mb-6">
-                    Sell dental gold - fast payment.
-                </p>
-                <div className="w-full">
-                    <Button
-                        variant="outline"
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div 
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                         style={{
-                            borderColor: '#d4af37',
-                            color: '#1a472a'
+                            backgroundImage: 'url(/sell_dental_gold.avif)',
+                            opacity: '0.4'
                         }}
-                        className="w-full"
-                    >
-                        Sell Gold
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
+                    ></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                </div>
+                
+                <div className="relative p-6 h-full flex flex-col min-h-[180px]">
+                    <div className="mb-4">
+                        <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-2">
+                            Dental Gold
+                        </h3>
+                        <p className="text-white text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                            Crowns, bridges, and dental scrap. High-purity gold content.
+                        </p>
+                    </div>
+                    <div className="mt-auto pt-4">
+                        <div className="flex items-center text-amber-200 font-medium drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] group-hover:text-amber-100 transition-colors">
+                            <span>Sell Now</span>
+                            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {/* Compare Us Card */}
-            <div className="bg-emerald-50 rounded-xl shadow-lg p-8 border border-emerald-200 hover:shadow-xl transition-shadow cursor-pointer hover:bg-emerald-100"
+            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden"
                  onClick={() => router.push('/sell')}>
-                <h3 className="text-xl font-bold text-emerald-900 mb-3">
-                    Compare Us
-                </h3>
-                <p className="text-emerald-700 mb-6">
-                    Compare us with other buyers.
-                </p>
-                <div className="w-full">
-                    <Button
-                        variant="outline"
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div 
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                         style={{
-                            borderColor: '#d4af37',
-                            color: '#1a472a'
+                            backgroundImage: 'url(/sell_silver.avif)',
+                            opacity: '0.4'
                         }}
-                        className="w-full"
-                    >
-                       Sell Gold
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
+                    ></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                </div>
+                
+                <div className="relative p-6 h-full flex flex-col min-h-[180px]">
+                    <div className="mb-4">
+                        <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-2">
+                            Why Choose Us
+                        </h3>
+                        <p className="text-white text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                            Compare our prices, service, and reviews with other buyers.
+                        </p>
+                    </div>
+                    <div className="mt-auto pt-4">
+                        <div className="flex items-center text-amber-200 font-medium drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] group-hover:text-amber-100 transition-colors">
+                            <span>Compare Now</span>
+                            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                    </div>
                 </div>
             </div>
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-12 text-center">
+            <p className="text-emerald-700 mb-4">
+                Not sure which service is right for you?
+            </p>
+            <Button
+                variant="outline"
+                className="border-emerald-600 text-emerald-700 hover:bg-emerald-50 px-8"
+                onClick={() => router.push('/contact')}
+            >
+                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                Talk to Our Experts
+            </Button>
         </div>
     </div>
 </section>
@@ -854,7 +960,7 @@ export default function SellEstimate() {
                                     </p>
 
                                     <p className="leading-relaxed">
-                                        All items are processed under CCTV surveillance at our secure facility in Hatton Garden, London's renowned jewellery district. If you choose not to use our insured prepaid gold packs, we strongly recommend Royal Mail Special Delivery to ensure your items remain fully insured and trackable throughout transit.
+                                        All items are processed under CCTV surveillance at our secure facility in BRM Metals, London's renowned jewellery district. If you choose not to use our insured prepaid gold packs, we strongly recommend Royal Mail Special Delivery to ensure your items remain fully insured and trackable throughout transit.
                                     </p>
 
                                     <p className="leading-relaxed font-semibold">
@@ -876,7 +982,7 @@ export default function SellEstimate() {
                                 </p>
 
                                 <p className="leading-relaxed">
-                                    For customers selling larger quantities, including gold coins and bars, you're welcome to visit our Hatton Garden store in London. No appointment is required, and our experienced team will provide a professional, secure, and transparent valuation.
+                                    For customers selling larger quantities, including gold coins and bars, you're welcome to visit our BRM Metals store in London. No appointment is required, and our experienced team will provide a professional, secure, and transparent valuation.
                                 </p>
                             </div>
                         </div>

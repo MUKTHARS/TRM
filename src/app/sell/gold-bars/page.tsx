@@ -149,11 +149,12 @@ export default function SellGoldBars() {
         <MainLayout>
             {/* Hero Banner */}
             <section className="relative w-full min-h-[500px] bg-cover bg-center flex items-center"
-                style={{
-                    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(/gold-bars-banner.jpg)',
-                    backgroundPosition: 'center',
-                    backgroundSize: 'cover'
-                }}
+               style={{
+    backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(/sell_gold_bars.avif)',
+    backgroundPosition: 'center',
+    backgroundSize: 'cover',
+    backgroundAttachment: 'fixed'
+}}
             >
                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
@@ -361,34 +362,107 @@ export default function SellGoldBars() {
                 </div>
             </section>
 
-            {/* Bars We Buy */}
-            <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-                        Gold Bars We Buy
-                    </h2>
+          {/* Bars We Buy */}
+<section className="py-20 relative">
+    {/* Container background matching previous sections */}
+    <div className="absolute inset-0">
+        <div 
+            className="absolute inset-0 bg-cover bg-center opacity-5"
+            style={{
+                backgroundImage: 'url(/gold-texture-bg.jpg)',
+                backgroundBlendMode: 'overlay'
+            }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
+    </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {[
-                            { name: '1g - 20g Bars', weight: 'Small bars', price: 'From £97.23' },
-                            { name: '50g - 100g Bars', weight: 'Medium bars', price: 'From £4,861.27' },
-                            { name: '250g - 500g Bars', weight: 'Large bars', price: 'From £24,306.33' },
-                            { name: '1kg Bars', weight: 'Kilogram bars', price: 'From £97,225.33' },
-                            { name: 'PAMP Suisse', weight: 'Investment grade', price: 'Premium prices' },
-                            { name: 'Royal Mint', weight: 'UK minted', price: 'Premium prices' },
-                            { name: 'Perth Mint', weight: 'Australian mint', price: 'Premium prices' },
-                            { name: 'Credit Suisse', weight: 'Swiss refined', price: 'Premium prices' },
-                        ].map((bar, index) => (
-                            <div key={index} className="bg-white rounded-xl shadow-lg p-6 border border-emerald-100 hover:shadow-xl transition-shadow text-center">
-                                <div className="text-4xl mb-4">🪙</div>
-                                <h3 className="text-lg font-bold text-emerald-900 mb-2">{bar.name}</h3>
-                                <p className="text-emerald-700 text-sm mb-2">{bar.weight}</p>
-                                <p className="text-amber-600 font-semibold">{bar.price}</p>
-                            </div>
-                        ))}
+    <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
+            Gold Bars We Buy
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+                { 
+                    name: '1g - 20g Bars', 
+                    weight: 'Small bars', 
+                    price: 'From £97.23',
+                    image: '/card_gold_bars.webp'
+                },
+                { 
+                    name: '50g - 100g Bars', 
+                    weight: 'Medium bars', 
+                    price: 'From £4,861.27',
+                    image: '/card_gold_bars.webp'
+                },
+                { 
+                    name: '250g - 500g Bars', 
+                    weight: 'Large bars', 
+                    price: 'From £24,306.33',
+                    image: '/card_gold_bars.webp'
+                },
+                { 
+                    name: '1kg Bars', 
+                    weight: 'Kilogram bars', 
+                    price: 'From £97,225.33',
+                    image: '/card_gold_bars.webp'
+                },
+                { 
+                    name: 'PAMP Suisse', 
+                    weight: 'Investment grade', 
+                    price: 'Premium prices',
+                    image: '/card_gold_bars.webp'
+                },
+                { 
+                    name: 'Royal Mint', 
+                    weight: 'UK minted', 
+                    price: 'Premium prices',
+                    image: '/card_gold_bars.webp'
+                },
+                { 
+                    name: 'Perth Mint', 
+                    weight: 'Australian mint', 
+                    price: 'Premium prices',
+                    image: '/card_gold_bars.webp'
+                },
+                { 
+                    name: 'Credit Suisse', 
+                    weight: 'Swiss refined', 
+                    price: 'Premium prices',
+                    image: '/card_gold_bars.webp'
+                },
+            ].map((bar, index) => (
+                <div key={index} className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden">
+                    {/* Background Image with Overlay */}
+                    <div className="absolute inset-0">
+                        <div 
+                            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                            style={{
+                                backgroundImage: `url(${bar.image})`,
+                                opacity: '0.4'
+                            }}
+                        ></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                    </div>
+                    
+                    <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[220px]">
+                        <div className="flex-1 flex flex-col justify-center">
+                            <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-2">
+                                {bar.name}
+                            </h3>
+                            <p className="text-white/90 text-sm drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)] mb-3">
+                                {bar.weight}
+                            </p>
+                            <p className="text-amber-200 font-semibold text-lg drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                                {bar.price}
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </section>
+            ))}
+        </div>
+    </div>
+</section>
 
             {/* Process Section */}
             <section className="py-16 bg-white">

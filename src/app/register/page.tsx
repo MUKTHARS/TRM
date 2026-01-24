@@ -500,6 +500,7 @@ export default function RegisterPage() {
           </div>
         </div>
       </div>
+    {/* asdas */}
     </MainLayout>
   );
 }
