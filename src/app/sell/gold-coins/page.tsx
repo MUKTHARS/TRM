@@ -178,14 +178,14 @@ style={{
     backgroundSize: 'cover',
     backgroundAttachment: 'fixed'
 }}
-            >
+            ><div className="absolute inset-0 bg-black/45"></div>
                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
                             Sell Gold Coins
                         </h1>
                         <p className="text-xl text-white mb-8 leading-relaxed">
-                            Get top prices for your gold coins and bars. We buy all types of gold coins including Sovereigns, Britannias, Krugerrands, and more. Instant valuations and same-day payments.
+                            Get top prices for your gold coins. We buy all types of gold coins including Sovereigns, Britannias, Krugerrands, and more. Instant valuations and same-day payments.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4">
                             {/* <Button
@@ -234,7 +234,7 @@ style={{
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {/* Trusted & Secure Card */}
-            <div className="group relative rounded-xl shadow-md border border-emerald-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden">
+            <div className="group relative rounded-xl shadow-md border border-grey-200/80 hover:shadow-xl hover:border-amber-300 transition-all duration-300 cursor-pointer overflow-hidden">
                 {/* Background Image with Overlay */}
                 <div className="absolute inset-0">
                     <div 
@@ -243,14 +243,12 @@ style={{
                             backgroundImage: 'url(/cards_coin.webp',
                             opacity: '0.4'
                         }}
-                    ></div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                    ></div><div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
+                    {/* <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div> */}
                 </div>
                 
                 <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[280px]">
-                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-gold-500/90 to-amber-600/90 backdrop-blur-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border-2 border-white/30">
-                        <Shield className="w-10 h-10 text-white" />
-                    </div>
+                   
                     <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-4">
                         Trusted & Secure
                     </h3>
@@ -271,13 +269,12 @@ style={{
                             opacity: '0.4'
                         }}
                     ></div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
+                    {/* <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div> */}
                 </div>
                 
                 <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[280px]">
-                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-gold-600/90 to-emerald-700/90 backdrop-blur-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border-2 border-white/30">
-                        <Truck className="w-10 h-10 text-white" />
-                    </div>
+
                     <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-4">
                         Free Insured Delivery
                     </h3>
@@ -297,14 +294,12 @@ style={{
                             backgroundImage: 'url(/cards_coin.webp)',
                             opacity: '0.4'
                         }}
-                    ></div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                    ></div><div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
+                    {/* <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div> */}
                 </div>
                 
                 <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[280px]">
-                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-gold-500/90 to-amber-600/90 backdrop-blur-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border-2 border-white/30">
-                        <Clock className="w-10 h-10 text-white" />
-                    </div>
+                   
                     <h3 className="text-xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mb-4">
                         Same-Day Payment
                     </h3>
@@ -515,8 +510,8 @@ style={{
                                 backgroundImage: `url(${coin.image})`,
                                 opacity: '0.4'
                             }}
-                        ></div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                        ></div><div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
+                        {/* <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div> */}
                     </div>
                     
                     <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[220px]">

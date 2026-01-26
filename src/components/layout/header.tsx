@@ -103,7 +103,7 @@ const navigation = [
       { name: 'Sell Gold Coins', href: '/sell/gold-coins' },
       { name: 'Sell Gold Bars', href: '/sell/gold-bars' },
       { name: 'Sell Gold Jewellery', href: '/sell/gold-jewellery' },
-      { name: 'Sell Watches', href: '/sell/watches' },
+      // { name: 'Sell Watches', href: '/sell/watches' },
       { name: 'Sell Dental Gold', href: '/sell/dental-gold' },
       { name: 'Sell Silver', href: '/sell/silver' },
 

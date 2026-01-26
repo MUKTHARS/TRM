@@ -205,7 +205,7 @@ export default function SellSilver() {
     backgroundSize: 'cover',
     backgroundAttachment: 'fixed'
 }}
-            >
+            ><div className="absolute inset-0 bg-black/45"></div>
                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
@@ -449,7 +449,7 @@ export default function SellSilver() {
     </div>
 
     <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
+        <h2 className="text-4xl md:text-5xl font-bold text-grey-600 mb-12 text-center">
             Silver Items We Buy
         </h2>
 
@@ -506,7 +506,8 @@ export default function SellSilver() {
                                 opacity: '0.4'
                             }}
                         ></div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
+                        {/* <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div> */}
                     </div>
                     
                     <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[220px]">
