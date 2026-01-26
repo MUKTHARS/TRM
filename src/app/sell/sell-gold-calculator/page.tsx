@@ -328,9 +328,9 @@ export default function SellGoldPage() {
       <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8">
         Sell gold online or in person in our London shop. Simply enter the weights and carats of your items into our sell gold form to get a Guaranteed Gold Price. We buy any item that contains gold. This includes unwanted gold jewellery (like necklaces and bracelets) as well as gold coins and bars, silver, platinum and palladium.
       </p>
-      <div className="bg-amber-500 text-emerald-900 font-bold py-2 px-6 rounded-full inline-block mb-8">
+      {/* <div className="bg-amber-500 text-emerald-900 font-bold py-2 px-6 rounded-full inline-block mb-8">
         PRICES GUARANTEED FOR 7 DAYS
-      </div>
+      </div> */}
     </div>
   </div>
 </section>
