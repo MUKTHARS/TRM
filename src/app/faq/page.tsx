@@ -240,9 +240,7 @@ export default function HelpAdvicePage() {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="flex justify-center mb-6">
-              <div className="w-16 h-16 bg-emerald-700 rounded-full flex items-center justify-center">
-                <HelpCircle className="w-8 h-8 text-amber-300" />
-              </div>
+
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               Help & Advice Centre

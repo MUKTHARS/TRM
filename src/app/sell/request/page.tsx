@@ -245,7 +245,7 @@ export default function SellRequestPage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
+                {/* <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
                   <h2 className="text-xl font-bold text-emerald-900 mb-6 flex items-center">
                     <Truck className="w-5 h-5 mr-2 text-emerald-600" />
                     Shipping Address
@@ -324,7 +324,7 @@ export default function SellRequestPage() {
                       />
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
                   <h2 className="text-xl font-bold text-emerald-900 mb-6 flex items-center">
