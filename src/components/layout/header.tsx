@@ -115,15 +115,17 @@ const navigation = [
 
 
   {
-    name: 'Buy',
+    name: 'Buy Gold & Silver',
     href: '/products',
     children: [
-      { name: 'Buy Bullion', href: '/products?metalType=Bullion' },
-      { name: 'Buy Gold Bars', href: '/products?metalType=GOLD_BARS' },
-      { name: 'Buy Gold Sovereigns', href: '/products?metalType=GOLD_SOVEREIGNS' },
-      { name: 'Buy Gold Krugerrands', href: '/products?metalType=GOLD_KRUGERRANDS' },
-      { name: 'Buy Gold Britannias', href: '/products?metalType=GOLD_BRITANNIAS' },
-      { name: 'Buy Gold - The Royal Mint Collection', href: '/products?metalType=GOLD_ROYAL_MINT' },
+      // { name: 'Buy Bullion', href: '/products?metalType=Bullion' },
+      // { name: 'Buy Gold Bars', href: '/products?metalType=GOLD_BARS' },
+      // { name: 'Buy Gold Sovereigns', href: '/products?metalType=GOLD_SOVEREIGNS' },
+      // { name: 'Buy Gold Krugerrands', href: '/products?metalType=GOLD_KRUGERRANDS' },
+      // { name: 'Buy Gold Britannias', href: '/products?metalType=GOLD_BRITANNIAS' },
+      // { name: 'Buy Gold - The Royal Mint Collection', href: '/products?metalType=GOLD_ROYAL_MINT' },
+      { name: 'Buy Gold', href: '/products?metalType=Gold' },
+      { name: 'Buy Silver', href: '/products?metalType=Silver' },
       { name: 'Buy Jewellery', href: '/products?metalType=' },
       // { name: 'View All Products', href: '/products' },
     ],
@@ -153,6 +155,11 @@ const navigation = [
       // { name: 'Metal Storage', href: '/services/storage' },
       // { name: 'Secure Transport', href: '/services/transport' },
     ],
+  },
+    {
+    name: 'FAQ',
+    href: '/faq',
+
   },
 ];
 
