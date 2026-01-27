@@ -91,25 +91,43 @@ function LivePriceDisplay() {
 }
 
 
+
+
+
 const navigation = [
   {
     name: 'Sell',
     href: '/sell',
     children: [
-      { name: 'Sell Gold', href: '/sell?metalType=GOLD' },
-      { name: 'Sell Silver', href: '/sell?metalType=SILVER' },
-      { name: 'Sell Platinum', href: '/sell?metalType=PLATINUM' },
-      { name: 'How It Works', href: '/sell/process' },
+      { name: 'Sell Gold Online', href: '/sell?metalType=GOLD' },
+      { name: 'Sell Gold Coins', href: '/sell/gold-coins' },
+      { name: 'Sell Gold Bars', href: '/sell/gold-bars' },
+      { name: 'Sell Gold Jewellery', href: '/sell/gold-jewellery' },
+      // { name: 'Sell Watches', href: '/sell/watches' },
+      { name: 'Sell Dental Gold', href: '/sell/dental-gold' },
+      { name: 'Sell Silver', href: '/sell/silver' },
+
+      // { name: 'Sell Platinum', href: '/sell?metalType=PLATINUM' },
+      // { name: 'How It Works', href: '/sell/process' },
     ],
   },
+
+
+
   {
-    name: 'Buy',
+    name: 'Buy Gold & Silver',
     href: '/products',
     children: [
-      { name: 'Gold', href: '/products?metalType=GOLD' },
-      { name: 'Silver', href: '/products?metalType=SILVER' },
-      { name: 'Platinum', href: '/products?metalType=PLATINUM' },
-      { name: 'View All Products', href: '/products' },
+      // { name: 'Buy Bullion', href: '/products?metalType=Bullion' },
+      // { name: 'Buy Gold Bars', href: '/products?metalType=GOLD_BARS' },
+      // { name: 'Buy Gold Sovereigns', href: '/products?metalType=GOLD_SOVEREIGNS' },
+      // { name: 'Buy Gold Krugerrands', href: '/products?metalType=GOLD_KRUGERRANDS' },
+      // { name: 'Buy Gold Britannias', href: '/products?metalType=GOLD_BRITANNIAS' },
+      // { name: 'Buy Gold - The Royal Mint Collection', href: '/products?metalType=GOLD_ROYAL_MINT' },
+      { name: 'Buy Gold', href: '/products?metalType=Gold' },
+      { name: 'Buy Silver', href: '/products?metalType=Silver' },
+      { name: 'Buy Jewellery', href: '/products?metalType=' },
+      // { name: 'View All Products', href: '/products' },
     ],
   },
   {
@@ -123,6 +141,25 @@ const navigation = [
       // { name: 'Metal Storage', href: '/services/storage' },
       // { name: 'Secure Transport', href: '/services/transport' },
     ],
+  },
+
+   {
+    name: 'Gold & Silver Prices',
+    href: '/prices',
+    children: [
+      { name: 'Gold Price Charts', href: '/prices/gold' },
+      { name: 'Silver Price Charts', href: '/prices/silver' },
+      { name: 'Other Precious Metals Price Charts', href: '/prices/other' },
+      // { name: 'Metal Authentication', href: '/services/authentication' },
+      // { name: 'Investment Advisory', href: '/services/advisory' },
+      // { name: 'Metal Storage', href: '/services/storage' },
+      // { name: 'Secure Transport', href: '/services/transport' },
+    ],
+  },
+    {
+    name: 'FAQ',
+    href: '/faq',
+
   },
 ];
 

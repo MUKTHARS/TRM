@@ -7,7 +7,7 @@
 # - FRONTEND_PORT: 3000 (default)
 # - BACKEND_HOST: localhost (default)
 # - BACKEND_PORT: 3001 (default)
-# - SERVER_NAME: 13.49.211.106 (default)
+# - SERVER_NAME: localhost (default)
 #
 # Usage: envsubst < nginx.conf.template > nginx.conf
 

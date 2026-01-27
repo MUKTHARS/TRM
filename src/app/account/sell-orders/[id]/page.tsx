@@ -132,9 +132,9 @@ export default function SellOrderDetailsPage() {
                         <Package className="w-8 h-8 text-purple-600" />
                         Sell Order #{order.orderNumber}
                     </h1>
-                    <div>
-                        {getStatusBadge(order.status)}
-                    </div>
+                   <div>
+  {getStatusBadge(order?.status || 'PENDING')}
+</div>
                 </div>
                 <p className="text-emerald-700 mt-2 flex items-center gap-2">
                     <Calendar className="w-4 h-4" />
