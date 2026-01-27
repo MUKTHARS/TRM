@@ -110,8 +110,8 @@ frontend/
 3. **Set up environment variables**:
    Create a `.env.local` file in the `frontend` directory:
    ```env
-   NEXT_PUBLIC_API_URL=http://13.49.211.1063000/api/v1
-   NEXT_PUBLIC_APP_URL=http://13.49.211.1063002
+   NEXT_PUBLIC_API_URL=http://13.49.211.106:3000/api/v1
+   NEXT_PUBLIC_APP_URL=http://13.49.211.106:3002
    NEXT_PUBLIC_APP_NAME=BRM Metals
    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
    ```
@@ -122,7 +122,7 @@ frontend/
    ```
 
 5. **Open your browser**:
-   Navigate to [http://13.49.211.1063002](http://13.49.211.1063002)
+   Navigate to [http://13.49.211.106:3002](http://13.49.211.106:3002)
 
 ## 📜 Available Scripts
 
