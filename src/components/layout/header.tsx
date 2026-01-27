@@ -143,19 +143,19 @@ const navigation = [
     ],
   },
 
-   {
-    name: 'Gold & Silver Prices',
-    href: '/prices',
-    children: [
-      { name: 'Gold Price Charts', href: '/prices/gold' },
-      { name: 'Silver Price Charts', href: '/prices/silver' },
-      { name: 'Other Precious Metals Price Charts', href: '/prices/other' },
-      // { name: 'Metal Authentication', href: '/services/authentication' },
-      // { name: 'Investment Advisory', href: '/services/advisory' },
-      // { name: 'Metal Storage', href: '/services/storage' },
-      // { name: 'Secure Transport', href: '/services/transport' },
-    ],
-  },
+  //  {
+  //   name: 'Gold & Silver Prices',
+  //   href: '/prices',
+  //   children: [
+  //     { name: 'Gold Price Charts', href: '/prices/gold' },
+  //     { name: 'Silver Price Charts', href: '/prices/silver' },
+  //     { name: 'Other Precious Metals Price Charts', href: '/prices/other' },
+  //     // { name: 'Metal Authentication', href: '/services/authentication' },
+  //     // { name: 'Investment Advisory', href: '/services/advisory' },
+  //     // { name: 'Metal Storage', href: '/services/storage' },
+  //     // { name: 'Secure Transport', href: '/services/transport' },
+  //   ],
+  // },
     {
     name: 'FAQ',
     href: '/faq',

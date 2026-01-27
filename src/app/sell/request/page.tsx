@@ -12,17 +12,13 @@ import {
   DollarSign,
   AlertCircle,
   Loader2,
-  ArrowRight,
-  Building,
-  CreditCard,
-  Lock,
-  Shield,
-  Banknote
+  ArrowRight
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 import { formatCurrency } from '@/lib/utils';
 import { toast } from 'react-hot-toast';
+import { apiClient } from '@/lib/api';
 
 interface SellItem {
   metalType: string;
@@ -52,30 +48,8 @@ export default function SellRequestPage() {
     zipCode: '',
     country: 'United Kingdom',
     paymentMethod: 'bank_transfer',
-    notes: '',
-    // Bank transfer details (UK specific)
-    bankDetails: {
-      accountHolderName: '',
-      accountNumber: '',
-      sortCode: '',
-      bankName: '',
-      reference: ''
-    }
+    notes: ''
   });
-
-  // Generate default reference
-  useEffect(() => {
-    if (requestData && !formData.bankDetails.reference) {
-      const ref = `BRM${Date.now().toString().slice(-6)}`;
-      setFormData(prev => ({
-        ...prev,
-        bankDetails: {
-          ...prev.bankDetails,
-          reference: ref
-        }
-      }));
-    }
-  }, [requestData]);
 
   useEffect(() => {
     // Load data from sessionStorage
@@ -92,32 +66,6 @@ export default function SellRequestPage() {
       router.push('/sell');
     }
   }, [router]);
-
-  const validateUKBankDetails = () => {
-    const { accountHolderName, accountNumber, sortCode } = formData.bankDetails;
-    
-    // Validate sort code (6 digits, can have hyphens: 12-34-56 or 123456)
-    const cleanSortCode = sortCode.replace(/-/g, '');
-    if (!/^\d{6}$/.test(cleanSortCode)) {
-      toast.error('Sort code must be 6 digits (e.g., 12-34-56 or 123456)');
-      return false;
-    }
-
-    // Validate account number (8 digits)
-    const cleanAccountNumber = accountNumber.replace(/\s/g, '');
-    if (!/^\d{8}$/.test(cleanAccountNumber)) {
-      toast.error('Account number must be 8 digits');
-      return false;
-    }
-
-    // Validate account holder name
-    if (!accountHolderName.trim()) {
-      toast.error('Account holder name is required');
-      return false;
-    }
-
-    return true;
-  };
 
   const handleNextStep = (e: React.FormEvent) => {
     e.preventDefault();
@@ -138,13 +86,6 @@ export default function SellRequestPage() {
       return;
     }
 
-    // Validate bank details if bank transfer selected
-    if (formData.paymentMethod === 'bank_transfer') {
-      if (!validateUKBankDetails()) {
-        return;
-      }
-    }
-
     // Save step 1 data to session storage
     const step1Data = {
       requestData,
@@ -161,7 +102,6 @@ export default function SellRequestPage() {
         country: formData.country
       },
       paymentMethod: formData.paymentMethod,
-      bankDetails: formData.paymentMethod === 'bank_transfer' ? formData.bankDetails : undefined,
       notes: formData.notes
     };
 
@@ -169,48 +109,6 @@ export default function SellRequestPage() {
     
     // Navigate to shipping method selection
     router.push('/sell/request/shipping');
-  };
-
-  // Format sort code as user types (12-34-56)
-  const handleSortCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.replace(/\D/g, '');
-    
-    if (value.length > 6) value = value.substring(0, 6);
-    
-    // Format with hyphens
-    if (value.length > 4) {
-      value = `${value.substring(0, 2)}-${value.substring(2, 4)}-${value.substring(4)}`;
-    } else if (value.length > 2) {
-      value = `${value.substring(0, 2)}-${value.substring(2)}`;
-    }
-    
-    setFormData({
-      ...formData,
-      bankDetails: {
-        ...formData.bankDetails,
-        sortCode: value
-      }
-    });
-  };
-
-  // Format account number as user types (spaces every 4 digits)
-  const handleAccountNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.replace(/\D/g, '');
-    
-    if (value.length > 8) value = value.substring(0, 8);
-    
-    // Add space after 4 digits for readability
-    if (value.length > 4) {
-      value = `${value.substring(0, 4)} ${value.substring(4)}`;
-    }
-    
-    setFormData({
-      ...formData,
-      bankDetails: {
-        ...formData.bankDetails,
-        accountNumber: value
-      }
-    });
   };
 
   if (!requestData) {
@@ -250,7 +148,7 @@ export default function SellRequestPage() {
                 <div className="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center">
                   <span className="font-bold">1</span>
                 </div>
-                <span className="text-sm mt-2 text-emerald-200">Contact & Payment</span>
+                <span className="text-sm mt-2 text-emerald-200">Contact Details</span>
               </div>
               <div className="flex-1 h-1 bg-emerald-700 mx-4"></div>
               <div className="flex flex-col items-center">
@@ -305,19 +203,6 @@ export default function SellRequestPage() {
                     * Final value determined after professional evaluation
                   </p>
                 </div>
-
-                {/* Secure Payment Notice */}
-                <div className="mt-6 p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <div className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-sm font-medium text-emerald-900">Secure Payment</p>
-                      <p className="text-xs text-emerald-700 mt-1">
-                        All payments processed securely. Bank details encrypted end-to-end.
-                      </p>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -325,7 +210,7 @@ export default function SellRequestPage() {
             <div className="lg:col-span-2">
               <form onSubmit={handleNextStep} className="space-y-6">
                 {/* Contact Information */}
-                {/* <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
+                <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
                   <h2 className="text-xl font-bold text-emerald-900 mb-6 flex items-center">
                     <FileText className="w-5 h-5 mr-2 text-emerald-600" />
                     Your Contact Information
@@ -376,10 +261,10 @@ export default function SellRequestPage() {
                   </div>
                 </div>
 
-                {/* Address Section *
+                {/* Address Section */}
                 <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
                   <h2 className="text-xl font-bold text-emerald-900 mb-6 flex items-center">
-                    <Building className="w-5 h-5 mr-2 text-emerald-600" />
+                    <Mail className="w-5 h-5 mr-2 text-emerald-600" />
                     Your Address
                   </h2>
 
@@ -443,10 +328,11 @@ export default function SellRequestPage() {
                         <option value="Scotland">Scotland</option>
                         <option value="Wales">Wales</option>
                         <option value="Northern Ireland">Northern Ireland</option>
+                        <option value="Other">Other</option>
                       </select>
                     </div>
                   </div>
-                </div> */}
+                </div>
 
                 {/* Payment Options */}
                 <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
@@ -455,7 +341,7 @@ export default function SellRequestPage() {
                     Payment Details
                   </h2>
 
-                  <div className="space-y-6">
+                  <div className="space-y-4">
                     <div>
                       <label className="block text-sm font-medium text-emerald-900 mb-2">
                         Preferred Payment Method *
@@ -466,164 +352,13 @@ export default function SellRequestPage() {
                         onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
                         className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
                       >
-                        <option value="bank_transfer">Bank Transfer (UK)</option>
+                        <option value="bank_transfer">Bank Transfer</option>
                         <option value="paypal">PayPal</option>
                         <option value="check">Cheque by Post</option>
                         <option value="cash">Cash (In-person only)</option>
                       </select>
                     </div>
 
-                    {/* Bank Transfer Details */}
-                    {formData.paymentMethod === 'bank_transfer' && (
-                      <div className="space-y-4">
-                        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                          <h3 className="font-bold text-blue-900 mb-2 flex items-center gap-2">
-                            <Banknote className="w-5 h-5 text-blue-600" />
-                            UK Bank Transfer Details
-                          </h3>
-                          <p className="text-sm text-blue-700">
-                            Provide your UK bank account details for secure payment. All details are encrypted.
-                          </p>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          <div>
-                            <label className="block text-sm font-medium text-emerald-900 mb-2">
-                              Account Holder Name *
-                            </label>
-                            <input
-                              type="text"
-                              required
-                              value={formData.bankDetails.accountHolderName}
-                              onChange={(e) => setFormData({
-                                ...formData,
-                                bankDetails: {
-                                  ...formData.bankDetails,
-                                  accountHolderName: e.target.value
-                                }
-                              })}
-                              className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                              placeholder="As shown on bank account"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-sm font-medium text-emerald-900 mb-2">
-                              Bank Name (Optional)
-                            </label>
-                            <input
-                              type="text"
-                              value={formData.bankDetails.bankName}
-                              onChange={(e) => setFormData({
-                                ...formData,
-                                bankDetails: {
-                                  ...formData.bankDetails,
-                                  bankName: e.target.value
-                                }
-                              })}
-                              className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                              placeholder="e.g., Barclays, HSBC"
-                            />
-                          </div>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          <div>
-                            <label className="block text-sm font-medium text-emerald-900 mb-2">
-                              Sort Code *
-                            </label>
-                            <input
-                              type="text"
-                              required
-                              value={formData.bankDetails.sortCode}
-                              onChange={handleSortCodeChange}
-                              pattern="\d{2}-\d{2}-\d{2}"
-                              className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900 font-mono"
-                              placeholder="12-34-56"
-                              maxLength={8}
-                            />
-                            <p className="text-xs text-emerald-600 mt-1">Format: 12-34-56</p>
-                          </div>
-
-                          <div>
-                            <label className="block text-sm font-medium text-emerald-900 mb-2">
-                              Account Number *
-                            </label>
-                            <input
-                              type="text"
-                              required
-                              value={formData.bankDetails.accountNumber}
-                              onChange={handleAccountNumberChange}
-                              pattern="\d{8}"
-                              className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900 font-mono"
-                              placeholder="12345678"
-                              maxLength={9}
-                            />
-                            <p className="text-xs text-emerald-600 mt-1">8 digits</p>
-                          </div>
-                        </div>
-
-                        <div>
-                          <label className="block text-sm font-medium text-emerald-900 mb-2">
-                            Payment Reference *
-                          </label>
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="text"
-                              required
-                              value={formData.bankDetails.reference}
-                              onChange={(e) => setFormData({
-                                ...formData,
-                                bankDetails: {
-                                  ...formData.bankDetails,
-                                  reference: e.target.value.toUpperCase()
-                                }
-                              })}
-                              className="flex-1 px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900 font-mono"
-                              placeholder="BRM123456"
-                              maxLength={20}
-                            />
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const ref = `BRM${Date.now().toString().slice(-6)}`;
-                                setFormData({
-                                  ...formData,
-                                  bankDetails: {
-                                    ...formData.bankDetails,
-                                    reference: ref
-                                  }
-                                });
-                              }}
-                              className="px-4 py-2.5 bg-emerald-100 text-emerald-700 rounded-lg font-medium hover:bg-emerald-200 transition-colors"
-                            >
-                              Generate
-                            </button>
-                          </div>
-                          <p className="text-xs text-emerald-600 mt-1">
-                            Include this reference when we send your payment
-                          </p>
-                        </div>
-
-                        {/* Bank Transfer Security Info */}
-                        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
-                          <div className="flex items-start gap-3">
-                            <Lock className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                            <div>
-                              <p className="font-medium text-emerald-900 mb-1">Bank Transfer Security</p>
-                              <ul className="text-xs text-emerald-700 space-y-1">
-                                <li>• Bank details are encrypted using AES-256 encryption</li>
-                                <li>• Payments typically processed within 24 hours of acceptance</li>
-                                <li>• We will send payment confirmation via email</li>
-                                <li>• For security, payment will be sent to the account holder name provided</li>
-                              </ul>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Additional Notes */}
                     <div>
                       <label className="block text-sm font-medium text-emerald-900 mb-2">
                         Additional Notes (Optional)
@@ -643,7 +378,7 @@ export default function SellRequestPage() {
                 <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-start space-x-3">
                   <AlertCircle className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
                   <div className="text-sm text-amber-800">
-                    <strong>Important:</strong> All bank details are securely encrypted. Please ensure your account details are correct. BRM Metals is not liable for payments sent to incorrect accounts. Payments are typically processed within 24 hours of acceptance.
+                    <strong>BRM Metals Commitment:</strong> All valuations are estimates. Final payment is determined after professional assay. If you're not satisfied with our offer, we return your items at no cost with full insurance coverage.
                   </div>
                 </div>
 
@@ -707,13 +442,17 @@ export default function SellRequestPage() {
 //   DollarSign,
 //   AlertCircle,
 //   Loader2,
-//   ArrowRight
+//   ArrowRight,
+//   Building,
+//   CreditCard,
+//   Lock,
+//   Shield,
+//   Banknote
 // } from 'lucide-react';
 // import { Button } from '@/components/ui/button';
 // import MainLayout from '@/components/layout/main-layout';
 // import { formatCurrency } from '@/lib/utils';
 // import { toast } from 'react-hot-toast';
-// import { apiClient } from '@/lib/api';
 
 // interface SellItem {
 //   metalType: string;
@@ -743,8 +482,30 @@ export default function SellRequestPage() {
 //     zipCode: '',
 //     country: 'United Kingdom',
 //     paymentMethod: 'bank_transfer',
-//     notes: ''
+//     notes: '',
+//     // Bank transfer details (UK specific)
+//     bankDetails: {
+//       accountHolderName: '',
+//       accountNumber: '',
+//       sortCode: '',
+//       bankName: '',
+//       reference: ''
+//     }
 //   });
+
+//   // Generate default reference
+//   useEffect(() => {
+//     if (requestData && !formData.bankDetails.reference) {
+//       const ref = `BRM${Date.now().toString().slice(-6)}`;
+//       setFormData(prev => ({
+//         ...prev,
+//         bankDetails: {
+//           ...prev.bankDetails,
+//           reference: ref
+//         }
+//       }));
+//     }
+//   }, [requestData]);
 
 //   useEffect(() => {
 //     // Load data from sessionStorage
@@ -762,6 +523,32 @@ export default function SellRequestPage() {
 //     }
 //   }, [router]);
 
+//   const validateUKBankDetails = () => {
+//     const { accountHolderName, accountNumber, sortCode } = formData.bankDetails;
+    
+//     // Validate sort code (6 digits, can have hyphens: 12-34-56 or 123456)
+//     const cleanSortCode = sortCode.replace(/-/g, '');
+//     if (!/^\d{6}$/.test(cleanSortCode)) {
+//       toast.error('Sort code must be 6 digits (e.g., 12-34-56 or 123456)');
+//       return false;
+//     }
+
+//     // Validate account number (8 digits)
+//     const cleanAccountNumber = accountNumber.replace(/\s/g, '');
+//     if (!/^\d{8}$/.test(cleanAccountNumber)) {
+//       toast.error('Account number must be 8 digits');
+//       return false;
+//     }
+
+//     // Validate account holder name
+//     if (!accountHolderName.trim()) {
+//       toast.error('Account holder name is required');
+//       return false;
+//     }
+
+//     return true;
+//   };
+
 //   const handleNextStep = (e: React.FormEvent) => {
 //     e.preventDefault();
 
@@ -776,10 +563,17 @@ export default function SellRequestPage() {
 //       return;
 //     }
 
-//     // if (!formData.address || !formData.city || !formData.zipCode || !formData.country) {
-//     //   toast.error('Please fill in all required address fields');
-//     //   return;
-//     // }
+//     if (!formData.address || !formData.city || !formData.zipCode || !formData.country) {
+//       toast.error('Please fill in all required address fields');
+//       return;
+//     }
+
+//     // Validate bank details if bank transfer selected
+//     if (formData.paymentMethod === 'bank_transfer') {
+//       if (!validateUKBankDetails()) {
+//         return;
+//       }
+//     }
 
 //     // Save step 1 data to session storage
 //     const step1Data = {
@@ -797,6 +591,7 @@ export default function SellRequestPage() {
 //         country: formData.country
 //       },
 //       paymentMethod: formData.paymentMethod,
+//       bankDetails: formData.paymentMethod === 'bank_transfer' ? formData.bankDetails : undefined,
 //       notes: formData.notes
 //     };
 
@@ -804,6 +599,48 @@ export default function SellRequestPage() {
     
 //     // Navigate to shipping method selection
 //     router.push('/sell/request/shipping');
+//   };
+
+//   // Format sort code as user types (12-34-56)
+//   const handleSortCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+//     let value = e.target.value.replace(/\D/g, '');
+    
+//     if (value.length > 6) value = value.substring(0, 6);
+    
+//     // Format with hyphens
+//     if (value.length > 4) {
+//       value = `${value.substring(0, 2)}-${value.substring(2, 4)}-${value.substring(4)}`;
+//     } else if (value.length > 2) {
+//       value = `${value.substring(0, 2)}-${value.substring(2)}`;
+//     }
+    
+//     setFormData({
+//       ...formData,
+//       bankDetails: {
+//         ...formData.bankDetails,
+//         sortCode: value
+//       }
+//     });
+//   };
+
+//   // Format account number as user types (spaces every 4 digits)
+//   const handleAccountNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+//     let value = e.target.value.replace(/\D/g, '');
+    
+//     if (value.length > 8) value = value.substring(0, 8);
+    
+//     // Add space after 4 digits for readability
+//     if (value.length > 4) {
+//       value = `${value.substring(0, 4)} ${value.substring(4)}`;
+//     }
+    
+//     setFormData({
+//       ...formData,
+//       bankDetails: {
+//         ...formData.bankDetails,
+//         accountNumber: value
+//       }
+//     });
 //   };
 
 //   if (!requestData) {
@@ -843,7 +680,7 @@ export default function SellRequestPage() {
 //                 <div className="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center">
 //                   <span className="font-bold">1</span>
 //                 </div>
-//                 <span className="text-sm mt-2 text-emerald-200">Contact Details</span>
+//                 <span className="text-sm mt-2 text-emerald-200">Contact & Payment</span>
 //               </div>
 //               <div className="flex-1 h-1 bg-emerald-700 mx-4"></div>
 //               <div className="flex flex-col items-center">
@@ -897,6 +734,19 @@ export default function SellRequestPage() {
 //                   <p className="text-xs text-emerald-600 mt-2">
 //                     * Final value determined after professional evaluation
 //                   </p>
+//                 </div>
+
+//                 {/* Secure Payment Notice */}
+//                 <div className="mt-6 p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
+//                   <div className="flex items-start gap-3">
+//                     <Shield className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+//                     <div>
+//                       <p className="text-sm font-medium text-emerald-900">Secure Payment</p>
+//                       <p className="text-xs text-emerald-700 mt-1">
+//                         All payments processed securely. Bank details encrypted end-to-end.
+//                       </p>
+//                     </div>
+//                   </div>
 //                 </div>
 //               </div>
 //             </div>
@@ -954,12 +804,12 @@ export default function SellRequestPage() {
 //                       />
 //                     </div>
 //                   </div>
-//                 </div> */}
+//                 </div>
 
-//                 {/* Address Section */}
-//                 {/* <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
+//                 {/* Address Section *
+//                 <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
 //                   <h2 className="text-xl font-bold text-emerald-900 mb-6 flex items-center">
-//                     <Mail className="w-5 h-5 mr-2 text-emerald-600" />
+//                     <Building className="w-5 h-5 mr-2 text-emerald-600" />
 //                     Your Address
 //                   </h2>
 
@@ -1023,7 +873,6 @@ export default function SellRequestPage() {
 //                         <option value="Scotland">Scotland</option>
 //                         <option value="Wales">Wales</option>
 //                         <option value="Northern Ireland">Northern Ireland</option>
-//                         <option value="Other">Other</option>
 //                       </select>
 //                     </div>
 //                   </div>
@@ -1036,7 +885,7 @@ export default function SellRequestPage() {
 //                     Payment Details
 //                   </h2>
 
-//                   <div className="space-y-4">
+//                   <div className="space-y-6">
 //                     <div>
 //                       <label className="block text-sm font-medium text-emerald-900 mb-2">
 //                         Preferred Payment Method *
@@ -1047,13 +896,164 @@ export default function SellRequestPage() {
 //                         onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
 //                         className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
 //                       >
-//                         <option value="bank_transfer">Bank Transfer</option>
+//                         <option value="bank_transfer">Bank Transfer (UK)</option>
 //                         <option value="paypal">PayPal</option>
 //                         <option value="check">Cheque by Post</option>
 //                         <option value="cash">Cash (In-person only)</option>
 //                       </select>
 //                     </div>
 
+//                     {/* Bank Transfer Details */}
+//                     {formData.paymentMethod === 'bank_transfer' && (
+//                       <div className="space-y-4">
+//                         <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+//                           <h3 className="font-bold text-blue-900 mb-2 flex items-center gap-2">
+//                             <Banknote className="w-5 h-5 text-blue-600" />
+//                             UK Bank Transfer Details
+//                           </h3>
+//                           <p className="text-sm text-blue-700">
+//                             Provide your UK bank account details for secure payment. All details are encrypted.
+//                           </p>
+//                         </div>
+
+//                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+//                           <div>
+//                             <label className="block text-sm font-medium text-emerald-900 mb-2">
+//                               Account Holder Name *
+//                             </label>
+//                             <input
+//                               type="text"
+//                               required
+//                               value={formData.bankDetails.accountHolderName}
+//                               onChange={(e) => setFormData({
+//                                 ...formData,
+//                                 bankDetails: {
+//                                   ...formData.bankDetails,
+//                                   accountHolderName: e.target.value
+//                                 }
+//                               })}
+//                               className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+//                               placeholder="As shown on bank account"
+//                             />
+//                           </div>
+
+//                           <div>
+//                             <label className="block text-sm font-medium text-emerald-900 mb-2">
+//                               Bank Name (Optional)
+//                             </label>
+//                             <input
+//                               type="text"
+//                               value={formData.bankDetails.bankName}
+//                               onChange={(e) => setFormData({
+//                                 ...formData,
+//                                 bankDetails: {
+//                                   ...formData.bankDetails,
+//                                   bankName: e.target.value
+//                                 }
+//                               })}
+//                               className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+//                               placeholder="e.g., Barclays, HSBC"
+//                             />
+//                           </div>
+//                         </div>
+
+//                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+//                           <div>
+//                             <label className="block text-sm font-medium text-emerald-900 mb-2">
+//                               Sort Code *
+//                             </label>
+//                             <input
+//                               type="text"
+//                               required
+//                               value={formData.bankDetails.sortCode}
+//                               onChange={handleSortCodeChange}
+//                               pattern="\d{2}-\d{2}-\d{2}"
+//                               className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900 font-mono"
+//                               placeholder="12-34-56"
+//                               maxLength={8}
+//                             />
+//                             <p className="text-xs text-emerald-600 mt-1">Format: 12-34-56</p>
+//                           </div>
+
+//                           <div>
+//                             <label className="block text-sm font-medium text-emerald-900 mb-2">
+//                               Account Number *
+//                             </label>
+//                             <input
+//                               type="text"
+//                               required
+//                               value={formData.bankDetails.accountNumber}
+//                               onChange={handleAccountNumberChange}
+//                               pattern="\d{8}"
+//                               className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900 font-mono"
+//                               placeholder="12345678"
+//                               maxLength={9}
+//                             />
+//                             <p className="text-xs text-emerald-600 mt-1">8 digits</p>
+//                           </div>
+//                         </div>
+
+//                         <div>
+//                           <label className="block text-sm font-medium text-emerald-900 mb-2">
+//                             Payment Reference *
+//                           </label>
+//                           <div className="flex items-center gap-2">
+//                             <input
+//                               type="text"
+//                               required
+//                               value={formData.bankDetails.reference}
+//                               onChange={(e) => setFormData({
+//                                 ...formData,
+//                                 bankDetails: {
+//                                   ...formData.bankDetails,
+//                                   reference: e.target.value.toUpperCase()
+//                                 }
+//                               })}
+//                               className="flex-1 px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900 font-mono"
+//                               placeholder="BRM123456"
+//                               maxLength={20}
+//                             />
+//                             <button
+//                               type="button"
+//                               onClick={() => {
+//                                 const ref = `BRM${Date.now().toString().slice(-6)}`;
+//                                 setFormData({
+//                                   ...formData,
+//                                   bankDetails: {
+//                                     ...formData.bankDetails,
+//                                     reference: ref
+//                                   }
+//                                 });
+//                               }}
+//                               className="px-4 py-2.5 bg-emerald-100 text-emerald-700 rounded-lg font-medium hover:bg-emerald-200 transition-colors"
+//                             >
+//                               Generate
+//                             </button>
+//                           </div>
+//                           <p className="text-xs text-emerald-600 mt-1">
+//                             Include this reference when we send your payment
+//                           </p>
+//                         </div>
+
+//                         {/* Bank Transfer Security Info */}
+//                         <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
+//                           <div className="flex items-start gap-3">
+//                             <Lock className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+//                             <div>
+//                               <p className="font-medium text-emerald-900 mb-1">Bank Transfer Security</p>
+//                               <ul className="text-xs text-emerald-700 space-y-1">
+//                                 <li>• Bank details are encrypted using AES-256 encryption</li>
+//                                 <li>• Payments typically processed within 24 hours of acceptance</li>
+//                                 <li>• We will send payment confirmation via email</li>
+//                                 <li>• For security, payment will be sent to the account holder name provided</li>
+//                               </ul>
+//                             </div>
+//                           </div>
+//                         </div>
+//                       </div>
+//                     )}
+
+//                     {/* Additional Notes */}
 //                     <div>
 //                       <label className="block text-sm font-medium text-emerald-900 mb-2">
 //                         Additional Notes (Optional)
@@ -1073,7 +1073,7 @@ export default function SellRequestPage() {
 //                 <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-start space-x-3">
 //                   <AlertCircle className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
 //                   <div className="text-sm text-amber-800">
-//                     <strong>BRM Metals Commitment:</strong> All valuations are estimates. Final payment is determined after professional assay. If you're not satisfied with our offer, we return your items at no cost with full insurance coverage.
+//                     <strong>Important:</strong> All bank details are securely encrypted. Please ensure your account details are correct. BRM Metals is not liable for payments sent to incorrect accounts. Payments are typically processed within 24 hours of acceptance.
 //                   </div>
 //                 </div>
 
