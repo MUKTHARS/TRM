@@ -317,7 +317,7 @@ export default function SellGoldPage() {
   }}
 >
   {/* Add dark overlay for better text readability */}
-  <div className="absolute inset-0 bg-black/30"></div>
+  <div className="absolute inset-0 bg-black/50"></div>
   
   <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="text-center">
@@ -756,7 +756,7 @@ export default function SellGoldPage() {
                   Yes! We provide fully insured gold postage bags covering up to £2,500, ensuring that your valuables are tracked, insured, and secure when you send them to us—giving you peace of mind. As a trusted gold buyer, we are proud to have thousands of 5-star reviews from satisfied customers.
                 </p>
                 <p>
-                  Our mission is to offer a transparent, hassle-free, and best-value gold selling service, so you receive top prices for your gold and precious metals. All items are processed under CCTV surveillance at our secure facility in Hatton Garden, London's renowned jewellery district.
+                  Our mission is to offer a transparent, hassle-free, and best-value gold selling service, so you receive top prices for your gold and precious metals. All items are processed under CCTV surveillance at our secure facility in BRM Metals, London's renowned jewellery district.
                 </p>
                 <p>
                   If you choose not to use our insured pre-paid gold bags, we highly recommend using Royal Mail Special Delivery, which ensures your valuables remain insured and trackable throughout the journey.
@@ -779,7 +779,7 @@ export default function SellGoldPage() {
                     If you are selling gold worth more than £2,500, we recommend splitting your items into two separate parcels to ensure full insurance coverage and safe delivery.
                   </p>
                   <p>
-                    For those selling larger volumes of gold, such as gold coins and gold bars, you are welcome to visit our Hatton Garden store in London—no appointment necessary. Our expert team is ready to provide you with a professional, transparent, and secure gold-selling experience.
+                    For those selling larger volumes of gold, such as gold coins and gold bars, you are welcome to visit our BRM Metals store in London—no appointment necessary. Our expert team is ready to provide you with a professional, transparent, and secure gold-selling experience.
                   </p>
                 </div>
               </div>

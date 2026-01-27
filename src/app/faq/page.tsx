@@ -180,7 +180,7 @@ const helpItems: HelpItem[] = [
   {
     id: 'store-location',
     question: 'Where is your store located?',
-    answer: 'BRM Metals, Hatton Garden, London. Nearest tube: Chancery Lane or Farringdon (7 min walk). Parking available at NCP Saffron Hill. Open Monday-Friday, 9am-5pm.',
+    answer: 'BRM Metals, London. Nearest tube: Chancery Lane or Farringdon (7 min walk). Parking available at NCP Saffron Hill. Open Monday-Friday, 9am-5pm.',
     category: 'general',
     icon: <MapPin className="w-5 h-5" />
   },
@@ -545,7 +545,7 @@ export default function HelpAdvicePage() {
                 <MapPin className="w-6 h-6 text-emerald-600" />
               </div>
               <h3 className="font-bold text-emerald-900 mb-2">Visit Us</h3>
-              <p className="text-emerald-600 text-sm mb-2">Hatton Garden, London</p>
+              <p className="text-emerald-600 text-sm mb-2">BRM Metals, London</p>
               <p className="text-emerald-800 font-bold">Mon-Fri: 9am-5pm</p>
               <p className="text-emerald-700 text-sm mt-1">No appointment needed</p>
             </div>
