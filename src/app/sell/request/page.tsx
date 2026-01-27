@@ -325,7 +325,7 @@ export default function SellRequestPage() {
             <div className="lg:col-span-2">
               <form onSubmit={handleNextStep} className="space-y-6">
                 {/* Contact Information */}
-                <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
+                {/* <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
                   <h2 className="text-xl font-bold text-emerald-900 mb-6 flex items-center">
                     <FileText className="w-5 h-5 mr-2 text-emerald-600" />
                     Your Contact Information
@@ -376,7 +376,7 @@ export default function SellRequestPage() {
                   </div>
                 </div>
 
-                {/* Address Section */}
+                {/* Address Section *
                 <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
                   <h2 className="text-xl font-bold text-emerald-900 mb-6 flex items-center">
                     <Building className="w-5 h-5 mr-2 text-emerald-600" />
@@ -446,7 +446,7 @@ export default function SellRequestPage() {
                       </select>
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 {/* Payment Options */}
                 <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
