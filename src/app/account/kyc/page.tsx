@@ -148,34 +148,72 @@ export default function KYCPage() {
 
     setSelectedFile(file);
   };
+const handleUpload = async () => {
+  if (!selectedFile || !selectedType) {
+    toast.error('Please select a document type and file');
+    return;
+  }
 
-  const handleUpload = async () => {
-    if (!selectedFile || !selectedType) {
-      toast.error('Please select a document type and file');
-      return;
+  try {
+    setUploading(true);
+    const formData = new FormData();
+    formData.append('document', selectedFile);
+    formData.append('documentType', selectedType);
+
+    // Use axios directly with proper headers
+    await apiClient.post('/kyc/documents', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+
+    toast.success('Document uploaded successfully');
+    setSelectedFile(null);
+    setSelectedType('');
+    if (document.getElementById('file-input')) {
+      (document.getElementById('file-input') as HTMLInputElement).value = '';
     }
-
-    try {
-      setUploading(true);
-      const formData = new FormData();
-      formData.append('document', selectedFile);
-      formData.append('documentType', selectedType);
-
-      await apiClient.post('/kyc/documents', formData);
-
-      toast.success('Document uploaded successfully');
-      setSelectedFile(null);
-      setSelectedType('');
-      if (document.getElementById('file-input')) {
-        (document.getElementById('file-input') as HTMLInputElement).value = '';
-      }
-      loadKYCStatus();
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || 'Failed to upload document');
-    } finally {
-      setUploading(false);
+    loadKYCStatus();
+  } catch (error: any) {
+    console.error('Upload error:', error);
+    console.error('Error response:', error.response);
+    
+    if (error.response?.data?.message) {
+      toast.error(error.response.data.message);
+    } else {
+      toast.error('Failed to upload document');
     }
-  };
+  } finally {
+    setUploading(false);
+  }
+};
+  // const handleUpload = async () => {
+  //   if (!selectedFile || !selectedType) {
+  //     toast.error('Please select a document type and file');
+  //     return;
+  //   }
+
+  //   try {
+  //     setUploading(true);
+  //     const formData = new FormData();
+  //     formData.append('document', selectedFile);
+  //     formData.append('documentType', selectedType);
+
+  //     await apiClient.post('/kyc/documents', formData);
+
+  //     toast.success('Document uploaded successfully');
+  //     setSelectedFile(null);
+  //     setSelectedType('');
+  //     if (document.getElementById('file-input')) {
+  //       (document.getElementById('file-input') as HTMLInputElement).value = '';
+  //     }
+  //     loadKYCStatus();
+  //   } catch (error: any) {
+  //     toast.error(error.response?.data?.message || 'Failed to upload document');
+  //   } finally {
+  //     setUploading(false);
+  //   }
+  // };
 
   const handleDelete = async (documentId: string) => {
     if (!confirm('Are you sure you want to delete this document?')) {

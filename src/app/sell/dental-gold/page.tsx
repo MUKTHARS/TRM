@@ -438,8 +438,8 @@ export default function SellDentalGold() {
                                 backgroundImage: `url(${item.image})`,
                                 opacity: '0.4'
                             }}
-                        ></div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div>
+                        ></div><div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
+                        {/* <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div> */}
                     </div>
                     
                     <div className="relative p-8 h-full flex flex-col items-center text-center min-h-[220px]">

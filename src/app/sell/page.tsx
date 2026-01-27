@@ -394,78 +394,81 @@ export default function SellEstimate() {
 
 {/* Three Tile Section */}
 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-    {/* Book a Doorstep Pick-Up */}
-    <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
-        <h3 className="text-xl font-bold text-emerald-900 mb-4">
-            Book a Doorstep Pick-Up
-        </h3>
-        <p className="text-emerald-700 mb-6">
-            Prefer a hands-free experience? Let our expert team come to you. 
-            Our experienced professionals will visit your location at a time that fits your 
-            schedule. From collection to handling, everything is managed securely, discreetly, 
-            and professionally, giving you complete peace of mind.
-        </p>
-        <Button
-            size="lg"
-            variant="outline"
-            style={{
-                borderColor: '#d4af37',
-                color: '#1a472a'
-            }}
-            className="w-full hover:bg-amber-50"
-        >
-            <MapPin className="w-5 h-5 mr-2" />
-            Book a Doorstep Pick up
-        </Button>
-    </div>
+{/* Book a Doorstep Pick-Up */}
+<div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
+    <h3 className="text-xl font-bold text-emerald-900 mb-4">
+        Book a Doorstep Pick-Up
+    </h3>
+    <p className="text-emerald-700 mb-6">
+        Prefer a hands-free experience? Let our expert team come to you. 
+        Our experienced professionals will visit your location at a time that fits your 
+        schedule. From collection to handling, everything is managed securely, discreetly, 
+        and professionally, giving you complete peace of mind.
+    </p>
+    <Button
+        size="lg"
+        variant="outline"
+        style={{
+            borderColor: '#d4af37',
+            color: '#1a472a'
+        }}
+        className="w-full hover:bg-amber-50"
+        onClick={() => router.push('/sell/sell-gold-calculator')}
+    >
+        <MapPin className="w-5 h-5 mr-2" />
+        Book a Doorstep Pick up
+    </Button>
+</div>
 
-    {/* Arrange a Collection */}
-    <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
-        <h3 className="text-xl font-bold text-emerald-900 mb-4">
-            Arrange a Collection
-        </h3>
-        <p className="text-emerald-700 mb-6">
-            Easy, convenient, and without leaving your home. Book a collection directly 
-            from your doorstep. Choose a day that suits you, print your label, and Royal 
-            Mail will collect your parcel at your convenience. Simple, reliable, and fully tracked.
-        </p>
-        <Button
-            size="lg"
-            style={{
-                backgroundColor: '#d4af37',
-                color: '#1a472a'
-            }}
-            className="w-full hover:bg-amber-500 shadow-md"
-        >
-            <Home className="w-5 h-5 mr-2" />
-            Arrange Collection
-        </Button>
-    </div>
+{/* Arrange a Collection */}
+<div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
+    <h3 className="text-xl font-bold text-emerald-900 mb-4">
+        Arrange a Collection
+    </h3>
+    <p className="text-emerald-700 mb-6">
+        Easy, convenient, and without leaving your home. Book a collection directly 
+        from your doorstep. Choose a day that suits you, print your label, and Royal 
+        Mail will collect your parcel at your convenience. Simple, reliable, and fully tracked.
+    </p>
+    <Button
+        size="lg"
+        style={{
+            backgroundColor: '#d4af37',
+            color: '#1a472a'
+        }}
+        className="w-full hover:bg-amber-500 shadow-md"
+        onClick={() => router.push('/sell/sell-gold-calculator')}
+    >
+        <Home className="w-5 h-5 mr-2" />
+        Arrange Collection
+    </Button>
+</div>
 
-    {/* Send Your Items to Us */}
-    <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
-        <h3 className="text-xl font-bold text-emerald-900 mb-4">
-            Send Your Items to Us
-        </h3>
-        <p className="text-emerald-700 mb-6">
-            Post your items securely from your local Royal Mail Post Office. Use Royal 
-            Mail's Special Delivery service to send your items safely. While postage costs 
-            are not covered (typically £7–£10 depending on weight), this service includes 
-            full tracking and insurance ranging from £500 to £2,500 with next-day delivery.
-        </p>
-        <Button
-            size="lg"
-            variant="outline"
-            style={{
-                borderColor: '#d4af37',
-                color: '#1a472a'
-            }}
-            className="w-full hover:bg-amber-50"
-        >
-            <ArrowRight className="w-5 h-5 mr-2" />
-            Send Items Now
-        </Button>
-    </div>
+{/* Send Your Items to Us */}
+<div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow">
+    <h3 className="text-xl font-bold text-emerald-900 mb-4">
+        Send Your Items to Us
+    </h3>
+    <p className="text-emerald-700 mb-6">
+        Post your items securely from your local Royal Mail Post Office. Use Royal 
+        Mail's Special Delivery service to send your items safely. While postage costs 
+        are not covered (typically £7–£10 depending on weight), this service includes 
+        full tracking and insurance ranging from £500 to £2,500 with next-day delivery.
+    </p>
+    <Button
+        size="lg"
+        variant="outline"
+        style={{
+            borderColor: '#d4af37',
+            color: '#1a472a'
+        }}
+        className="w-full hover:bg-amber-50"
+        onClick={() => router.push('/sell/sell-gold-calculator')}
+    >
+        <ArrowRight className="w-5 h-5 mr-2" />
+        Send Items Now
+    </Button>
+</div>
 </div>
                 </div>
             </section>
