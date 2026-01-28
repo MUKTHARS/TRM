@@ -116,17 +116,25 @@ class ApiClient {
         console.log('Config:', originalRequest);
         console.groupEnd();
 
+        // Handle 401 Unauthorized errors
         if (error.response?.status === 401 && !originalRequest._retry) {
           // Don't attempt to refresh token if the error came from the login endpoint itself
-          if (originalRequest.url?.includes('/auth/login')) {
+          if (originalRequest.url?.includes('/auth/login') || 
+              originalRequest.url?.includes('/auth/refresh') ||
+              originalRequest.url?.includes('/auth/logout')) {
             return Promise.reject(error);
           }
 
-          // Don't redirect if we are already on the login page
-          if (typeof window !== 'undefined' && window.location.pathname === '/login') {
+          const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
+          const isOnLoginPage = currentPath === '/login' || currentPath === '/auth/login' || currentPath === '/register';
+          
+          if (isOnLoginPage) {
             return Promise.reject(error);
           }
 
+          // Don't redirect for sell pages - let the frontend handle it
+          const isOnSellPage = currentPath.includes('/sell/request');
+          
           if (this.isRefreshing) {
             return new Promise((resolve, reject) => {
               this.failedQueue.push({ resolve, reject });
@@ -149,10 +157,17 @@ class ApiClient {
           } catch (refreshError) {
             this.processQueue(refreshError, null);
             this.clearTokens();
-            // Redirect to login only if not already there
-            if (typeof window !== 'undefined' && window.location.pathname !== '/login' && window.location.pathname !== '/auth/login') {
-              window.location.href = '/login';
+            
+            // Don't automatically redirect for sell pages
+            if (!isOnSellPage && typeof window !== 'undefined' && !isOnLoginPage) {
+              const returnUrl = encodeURIComponent(window.location.pathname + window.location.search);
+              // Show toast and redirect
+              toast.error('Session expired. Please login again.');
+              setTimeout(() => {
+                window.location.href = `/login?returnUrl=${returnUrl}`;
+              }, 1500);
             }
+            
             return Promise.reject(refreshError);
           } finally {
             this.isRefreshing = false;
@@ -216,35 +231,32 @@ class ApiClient {
   }
 
   async refreshToken(): Promise<string> {
-    // Try to get refresh token from cookie first, then localStorage
-    let refreshToken = this.getRefreshToken();
-
-    // If not in localStorage, try to get from cookie via API
-    if (!refreshToken) {
+    try {
       // The refresh token should be in HTTP-only cookie, so we don't need to send it
-      // The backend will read it from cookies
-    }
+      const response = await axios.post(`${API_BASE_URL}/auth/refresh`,
+        {}, // Empty body since token is in cookie
+        {
+          withCredentials: true, // Include cookies
+        }
+      );
 
-    const response = await axios.post(`${API_BASE_URL}/auth/refresh`,
-      refreshToken ? { refreshToken } : {}, // Only send if available
-      {
-        withCredentials: true, // Include cookies
+      // Backend returns: { success, message, data: { accessToken } }
+      const { accessToken } = response.data.data || {};
+
+      if (!accessToken) {
+        throw new Error('Failed to refresh token');
       }
-    );
 
-    // Backend returns: { success, message, data: { accessToken } }
-    const { accessToken } = response.data.data || {};
+      // Update access token (refresh token stays in HTTP-only cookie)
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(TOKEN_KEY, accessToken);
+      }
 
-    if (!accessToken) {
-      throw new Error('Failed to refresh token');
+      return accessToken;
+    } catch (error) {
+      console.error('Token refresh failed:', error);
+      throw error;
     }
-
-    // Update access token (refresh token stays in HTTP-only cookie)
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(TOKEN_KEY, accessToken);
-    }
-
-    return accessToken;
   }
 
   // HTTP methods
