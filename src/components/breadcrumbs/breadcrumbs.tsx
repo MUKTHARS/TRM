@@ -29,7 +29,7 @@ const routeLabels: Record<string, string> = {
   'pricing': 'Pricing',
   'products': 'Products',
   'register': 'Register',
-  'sell': 'Sell Metals',
+  'sell': 'Sell',
   'services': 'Services',
   'unauthorized': 'Unauthorized',
   // Sub-routes
