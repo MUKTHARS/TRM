@@ -333,19 +333,32 @@ export default function HomePage() {
                                     </div>
                                 </Link>
 
-                                {/* Secure Trading */}
-                                <div
-                                    className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-1 overflow-hidden"
-                                >
-                                    <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                    <div className="relative z-10">
-                                        <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-500 rounded-xl mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
-                                            <Lock className="w-6 h-6 text-white" />
-                                        </div>
-                                        <h3 className="font-bold text-emerald-900 mb-3 text-xl lg:text-2xl group-hover:text-emerald-700 transition-colors">SECURE TRADING</h3>
-                                        <p className="text-lg text-emerald-700 leading-relaxed">Bank-level security and encryption to protect your investments and personal information.</p>
-                                    </div>
-                                </div>
+                              {/* Secure Trading */}
+<Link
+  href="/sell"
+  className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-1 overflow-hidden"
+>
+  <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+  <div className="relative z-10">
+    <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-500 rounded-xl mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
+      <Lock className="w-6 h-6 text-white" />
+    </div>
+
+    <h3 className="font-bold text-emerald-900 mb-3 text-xl lg:text-2xl group-hover:text-emerald-700 transition-colors">
+      SECURE TRADING
+    </h3>
+
+    <p className="text-lg text-emerald-700 mb-4 leading-relaxed">
+      Trade with confidence using bank-level security, encryption, and strict data protection at every step.
+    </p>
+
+    <div className="inline-flex items-center text-amber-600 font-medium text-lg group-hover:translate-x-2 transition-transform">
+      <span>Learn more</span>
+      <ArrowRight className="ml-3 w-5 h-5" />
+    </div>
+  </div>
+</Link>
+
                             </div>
                         </div>
                     </div>
