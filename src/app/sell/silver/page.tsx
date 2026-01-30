@@ -206,12 +206,12 @@ export default function SellSilver() {
     backgroundAttachment: 'fixed'
 }}
             ><div className="absolute inset-0 bg-black/45"></div>
-                <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+                <div className="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
                             Sell Silver
                         </h1>
-                        <p className="text-xl text-white mb-8 leading-relaxed">
+                        <p className="text-2xl text-white mb-8 leading-relaxed">
                             Get top prices for all types of silver. We buy silver jewellery, coins, bars, silverware, and scrap silver. Quick valuations and same-day payments for your silver items.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4">
@@ -242,7 +242,7 @@ export default function SellSilver() {
 
             {/* Why Sell Silver to Us */}
             <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Why Sell Silver to BRM Metals?
                     </h2>
@@ -252,10 +252,10 @@ export default function SellSilver() {
                             <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Gem className="w-8 h-8 text-slate-600" />
                             </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Silver Specialists
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 Expert knowledge of silver markets and fair pricing for all silver items.
                             </p>
                         </div>
@@ -264,10 +264,10 @@ export default function SellSilver() {
                             <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Package className="w-8 h-8 text-slate-600" />
                             </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 All Silver Accepted
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 We buy jewellery, coins, bars, silverware, and all silver scrap.
                             </p>
                         </div>
@@ -276,10 +276,10 @@ export default function SellSilver() {
                             <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Shield className="w-8 h-8 text-slate-600" />
                             </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Accurate Testing
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 Professional XRF testing to determine exact silver purity and value.
                             </p>
                         </div>
@@ -289,12 +289,12 @@ export default function SellSilver() {
 
             {/* Calculator Section */}
             <section id="calculator" className="py-16 bg-white">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-4">
                             Silver Valuation Calculator
                         </h2>
-                        <p className="text-lg text-emerald-700 max-w-3xl mx-auto">
+                        <p className="text-xl text-emerald-700 max-w-3xl mx-auto">
                             Enter the weight or quantity of your silver items to get an instant guaranteed price quote. Prices based on current silver spot price.
                         </p>
                     </div>
@@ -307,7 +307,7 @@ export default function SellSilver() {
                                     onClick={() => toggleSection(section.id)}
                                     className="w-full px-6 py-4 flex items-center justify-between hover:bg-emerald-50 transition-colors cursor-pointer"
                                 >
-                                    <h3 className="text-lg font-semibold text-emerald-900">
+                                    <h3 className="text-2xl font-semibold text-emerald-900">
                                         {section.title}
                                     </h3>
                                     <ChevronDown
@@ -320,7 +320,7 @@ export default function SellSilver() {
                                 {expandedSections.has(section.id) && (
                                     <div className="border-t border-emerald-100 p-6">
                                       <div className="overflow-x-auto">
-    <table className="w-full text-sm">
+    <table className="w-full text-lg">
         <thead>
             <tr className="bg-emerald-800 text-white">
                 <th className="text-left py-3 px-4 font-medium">Silver Item</th>
@@ -397,9 +397,9 @@ export default function SellSilver() {
                             <div className="text-5xl font-bold text-white">
                                 {formatPrice(totalPrice)}
                             </div>
-                            <p className="text-amber-100 text-sm mt-2">
+                            {/* <p className="text-amber-100 text-sm mt-2">
                                 Guaranteed price for 7 days. No obligation to sell.
-                            </p>
+                            </p> */}
                         </div>
                     </div>
 
@@ -448,7 +448,7 @@ export default function SellSilver() {
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
     </div>
 
-    <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-4xl md:text-5xl font-bold text-grey-600 mb-12 text-center">
             Silver Items We Buy
         </h2>
@@ -503,7 +503,7 @@ export default function SellSilver() {
                             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                             style={{
                                 backgroundImage: `url(${item.image})`,
-                                opacity: '0.4'
+                                // opacity: '0.4'
                             }}
                         ></div>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
@@ -528,38 +528,41 @@ export default function SellSilver() {
 
             {/* Process Section */}
             <section className="py-16 bg-white">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         How to Sell Your Silver
                     </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         <div className="text-center">
-                            <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            {/* <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6"> */}
                                 <span className="text-3xl font-bold text-slate-600">1</span>
                             </div>
-                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Identify Your Silver</h3>
-                            <p className="text-emerald-700">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-4">Identify Your Silver</h3>
+                            <p className="text-base text-emerald-700">
                                 Look for hallmarks: 925 for sterling, 999 for pure silver, or other purity marks.
                             </p>
                         </div>
 
                         <div className="text-center">
-                            <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            {/* <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6"> */}
                                 <span className="text-3xl font-bold text-slate-600">2</span>
                             </div>
-                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Get Your Quote</h3>
-                            <p className="text-emerald-700">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-4">Get Your Quote</h3>
+                            <p className="text-base text-emerald-700">
                                 Use our calculator for an instant valuation based on weight and purity.
                             </p>
                         </div>
 
                         <div className="text-center">
-                            <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            {/* <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6"> */}
                                 <span className="text-3xl font-bold text-slate-600">3</span>
                             </div>
-                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Send & Get Paid</h3>
-                            <p className="text-emerald-700">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-4">Send & Get Paid</h3>
+                            <p className="text-base text-emerald-700">
                                 Use our free insured delivery and receive same-day payment after testing.
                             </p>
                         </div>
@@ -569,53 +572,53 @@ export default function SellSilver() {
 
             {/* FAQ Section */}
             <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Frequently Asked Questions
                     </h2>
 
                     <div className="space-y-6 max-w-4xl mx-auto">
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 How do I know if my silver is real?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 Look for hallmarks: 925 (sterling), 999 (pure), 800, 835, 900, or 958. Sterling silver is marked 925, meaning 92.5% pure silver. If unsure, we can test it for you.
                             </p>
                         </div>
 
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Do silver-plated items have value?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 Silver-plated items have minimal silver value as they only have a thin layer of silver over base metal. We can test them, but value is much lower than solid silver.
                             </p>
                         </div>
 
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Are silver coins worth more than scrap?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 Yes, silver coins often carry a premium over scrap value due to their collectibility, condition, and mint status. We assess coins individually for maximum value.
                             </p>
                         </div>
 
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 How is silver testing done?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 We use X-ray fluorescence (XRF) testing which is non-destructive and accurately determines silver purity without damaging your items.
                             </p>
                         </div>
 
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 What's the difference between sterling and pure silver?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 Sterling silver is 92.5% pure (925 fineness) mixed with copper for durability. Pure silver is 99.9% pure (999 fineness) and is softer. We pay accordingly for each purity level.
                             </p>
                         </div>
@@ -625,14 +628,14 @@ export default function SellSilver() {
 
             {/* Silver Purity Guide */}
             <section className="py-16 bg-white">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Silver Purity Guide
                     </h2>
 
                     <div className="bg-slate-50 rounded-xl shadow-lg p-8 border border-slate-200">
                         <div className="overflow-x-auto">
-                            <table className="w-full text-sm">
+                            <table className="w-full text-base">
                                 <thead>
                                     <tr className="border-b border-slate-300">
                                         <th className="text-left py-3 px-4 font-medium text-emerald-900">Purity Mark</th>

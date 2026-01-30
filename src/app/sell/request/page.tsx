@@ -18,7 +18,8 @@ import {
   Shield,
   User,
   Hash,
-  Banknote
+  Banknote,
+  MapPin
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
@@ -363,7 +364,7 @@ export default function SellRequestPage() {
                           </div>
                         </div>
 
-                        <div
+                        {/* <div
                           onClick={() => setFormData({ ...formData, paymentMethod: 'paypal' })}
                           className={`border-2 rounded-xl p-4 cursor-pointer transition-all duration-200 ${
                             formData.paymentMethod === 'paypal'
@@ -395,9 +396,9 @@ export default function SellRequestPage() {
                               </div>
                             </div>
                           </div>
-                        </div>
+                        </div> */}
 
-                        <div
+                        {/* <div
                           onClick={() => setFormData({ ...formData, paymentMethod: 'check' })}
                           className={`border-2 rounded-xl p-4 cursor-pointer transition-all duration-200 ${
                             formData.paymentMethod === 'check'
@@ -429,7 +430,7 @@ export default function SellRequestPage() {
                               </div>
                             </div>
                           </div>
-                        </div>
+                        </div> */}
 
                         <div
                           onClick={() => setFormData({ ...formData, paymentMethod: 'cash' })}
@@ -572,7 +573,27 @@ export default function SellRequestPage() {
                         </div>
                       </div>
                     )}
+                    {/* Company Address Section - Added before Additional Notes */}
+                    <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-6">
 
+                      <div className="space-y-3">
+                        <div className="text-emerald-800">
+                          <p className="font-medium mb-1">BRM Metals</p>
+                          <p className="text-sm">1st floor suite 8A, 34-35 Hatton Garden</p>
+                          <p className="text-sm">London EC1N 8DX</p>
+                          <p className="text-sm">United Kingdom</p>
+                        </div>
+                        <div className="text-sm text-emerald-700">
+                          <p className="font-medium mb-1">Important:</p>
+                          <ul className="space-y-1 list-disc pl-5">
+                            <li>Use this address for sending your items via insured postal service</li>
+                            <li>Include your order reference/contact details inside the package</li>
+                            <li>We recommend using Royal Mail Special Delivery or other tracked services</li>
+                            <li>Items are securely stored upon arrival until processing</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
                     {/* Notes Section */}
                     <div>
                       <label className="block text-sm font-medium text-emerald-900 mb-2">

@@ -136,7 +136,7 @@ export default function HomePage() {
                     <div className="absolute inset-0 bg-black/75"></div>
 
                     <div className="relative w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
-                        <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                             <div className="grid lg:grid-cols-2 gap-12 items-center">
                                 {/* Left Content */}
                                 <div className={`space-y-8 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
@@ -284,7 +284,7 @@ export default function HomePage() {
                     </div>
 
                     <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
-                        <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                             <div className="text-center mb-12">
                                 <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
                                     Why Trust BRM Metal
@@ -367,7 +367,7 @@ export default function HomePage() {
                 {/* Product Showcase - Full Width */}
                 <section className="py-16 bg-white">
                     <div className="w-full px-4 sm:px-6 lg:px-8">
-                        <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                             <div className="text-center mb-12">
                                 <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
                                     Explore Our Products
@@ -436,7 +436,7 @@ export default function HomePage() {
                 {/* Buy Jewellery - Full Width */}
                 <section className="py-16 bg-white">
                     <div className="w-full px-4 sm:px-6 lg:px-8">
-                        <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                             <div className="mb-12">
                                 <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
                                     Buy Jewellery
@@ -503,7 +503,7 @@ export default function HomePage() {
                 {/* Buy Gold Coins and Bars Section - Full Width */}
                 <section className="py-16 bg-white">
                     <div className="w-full px-4 sm:px-6 lg:px-8">
-                        <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                             <div className="mb-12">
                                 <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
                                     Buy Gold Coins and Bars
@@ -550,7 +550,7 @@ export default function HomePage() {
                 {/* Popular Gold Coins and Bars Section - Full Width */}
                 <section className="py-16 bg-gradient-to-b from-emerald-50 to-white">
                     <div className="w-full px-4 sm:px-6 lg:px-8">
-                        <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                             <div className="mb-12">
                                 <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
                                     Popular Gold Coins and Bars
@@ -750,7 +750,7 @@ export default function HomePage() {
                 {/* Testimonials Section - Full Width */}
                 <section id="reviews" className="py-16 bg-gradient-to-b from-emerald-50 to-white">
                     <div className="w-full px-4 sm:px-6 lg:px-8">
-                        <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                             <div className="text-center mb-12">
                                 <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
                                     What Our Clients Say

@@ -152,7 +152,7 @@ export function Footer() {
                   <MapPin className="w-5 h-5 text-amber-300" />
                 </div>
                 <span className="text-emerald-100 group-hover:text-white transition-colors">
-                  London, UK
+                  1st floor suite 8A, 34-35 Hatton Garden, London EC1N 8DX
                 </span>
               </div>
             </div>

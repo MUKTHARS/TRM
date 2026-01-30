@@ -182,7 +182,7 @@ export default function SellGoldCoins() {
             >
                 <div className="absolute inset-0 bg-black/45"></div>
                 <div className="relative w-full px-4 sm:px-6 lg:px-8 py-24">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <div className="max-w-4xl">
                             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-8 text-white leading-tight">
                                 Sell Gold Coins
@@ -210,7 +210,7 @@ export default function SellGoldCoins() {
                 </div>
 
                 <div className="relative w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-16 text-center">
                             Why Sell Gold Coins to BRM Metals?
                         </h2>
@@ -301,7 +301,7 @@ export default function SellGoldCoins() {
             {/* Calculator Section - Full Width */}
             <section id="calculator" className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-8">
                                 Gold Coin Calculator
@@ -389,9 +389,9 @@ export default function SellGoldCoins() {
                                 <div className="text-6xl font-bold text-white mb-4">
                                     {formatPrice(totalPrice)}
                                 </div>
-                                <p className="text-amber-100 text-xl mt-4">
+                                {/* <p className="text-amber-100 text-xl mt-4">
                                     Guaranteed price for 7 days. No obligation to sell.
-                                </p>
+                                </p> */}
                             </div>
                         </div>
 
@@ -442,7 +442,7 @@ export default function SellGoldCoins() {
                 </div>
 
                 <div className="relative w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-16 text-center">
                             Gold Coins We Buy
                         </h2>
@@ -523,7 +523,7 @@ export default function SellGoldCoins() {
             {/* Process Section - Full Width */}
             <section className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-16 text-center">
                             How to Sell Your Gold Coins
                         </h2>
@@ -566,7 +566,7 @@ export default function SellGoldCoins() {
             {/* FAQ Section - Full Width */}
             <section className="py-20 bg-emerald-50">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-16 text-center">
                             Frequently Asked Questions
                         </h2>
@@ -615,7 +615,7 @@ export default function SellGoldCoins() {
             {/* Benefits Section - Full Width */}
             <section className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-2xl p-12 shadow-2xl">
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
                                 <div className="text-center">

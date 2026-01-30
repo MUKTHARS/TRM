@@ -316,7 +316,7 @@ export default function SellEstimate() {
 
                 {/* Content */}
                 <div className="relative w-full px-4 sm:px-6 lg:px-8 py-24 md:py-32">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <div className="max-w-3xl">
                             {/* Main Heading */}
                             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-8 text-white drop-shadow-lg leading-tight">
@@ -335,7 +335,7 @@ export default function SellEstimate() {
             {/* Guaranteed Prices Section - Full Width */}
             <section className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <h2 className="text-4xl md:text-5xl font-bold text-center text-emerald-900 mb-12">
                             Guaranteed Prices You Can Trust
                         </h2>
@@ -352,7 +352,7 @@ export default function SellEstimate() {
             {/* Why Sell to BRM Metals - Full Width */}
             <section className="py-20 bg-emerald-50">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12">
                             Why Sell to BRM Metals?
                         </h2>
@@ -495,7 +495,7 @@ export default function SellEstimate() {
                 </div>
 
                 <div className="relative w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-16">
                             <h2 className="text-5xl md:text-6xl font-bold text-emerald-900 mb-6">
                                 Our Gold Buying Services
@@ -518,7 +518,9 @@ export default function SellEstimate() {
                                             // opacity: '0.4'
                                         }}
                                     ></div>
-                                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
+                                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
+                                
+                                   {/* <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div> */}
                                     {/* <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div> */}
                                 </div>
                                 
@@ -799,7 +801,7 @@ export default function SellEstimate() {
             {/* Today's Live Price Section - Full Width */}
             <section className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-16 text-center">
                             Today's Gold Prices
                         </h2>
@@ -956,7 +958,7 @@ export default function SellEstimate() {
             {/* Information Section - Full Width */}
             <section className="py-20 bg-emerald-50">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <div className="space-y-16">
                             {/* Sell Your Gold with Confidence */}
                             <div>
@@ -1102,7 +1104,7 @@ export default function SellEstimate() {
             {/* Info Section - Full Width */}
             <section className="py-16 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
                         <div className="mt-16 pt-12 border-t border-emerald-200">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                                 <div className="text-center">

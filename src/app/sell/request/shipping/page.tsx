@@ -559,7 +559,7 @@ export default function ShippingMethodPage() {
                               <div className={`text-lg font-bold mb-2 ${
                                 isSelected ? 'text-emerald-600' : 'text-gray-700'
                               }`}>
-                                {method.price}
+                                {/* {method.price} */}
                               </div>
                               <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
                                 isSelected
@@ -775,7 +775,7 @@ export default function ShippingMethodPage() {
                 )}
 
                 {/* BRM Metals Guarantee */}
-                <div className="bg-gradient-to-r from-emerald-900 to-emerald-800 rounded-xl p-6 text-white">
+                {/* <div className="bg-gradient-to-r from-emerald-900 to-emerald-800 rounded-xl p-6 text-white">
                   <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                     <Shield className="w-6 h-6 text-emerald-300" />
                     BRM Metals Guarantee
@@ -810,7 +810,7 @@ export default function ShippingMethodPage() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 {/* Navigation Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4">
@@ -844,7 +844,7 @@ export default function ShippingMethodPage() {
                     ) : (
                       <>
                         <CheckCircle className="w-4 h-4 mr-2" />
-                        Submit Sell Request
+                        Submit
                       </>
                     )}
                   </Button>

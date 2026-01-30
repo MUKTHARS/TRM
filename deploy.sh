@@ -178,7 +178,7 @@ healthcheck() {
     
     # Try to connect to the service (adjust port as needed)
     if command -v curl &> /dev/null; then
-        if timeout 5 curl -s http://13.49.211.106:3000 > /dev/null 2>&1; then
+        if timeout 5 curl -s http://localhost:3000 > /dev/null 2>&1; then
             log "✅ Health check passed"
             return 0
         else

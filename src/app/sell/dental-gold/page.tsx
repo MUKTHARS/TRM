@@ -150,12 +150,12 @@ export default function SellDentalGold() {
                     backgroundSize: 'cover'
                 }}
             >
-                <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+                <div className="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
                             Sell Dental Gold
                         </h1>
-                        <p className="text-xl text-white mb-8 leading-relaxed">
+                        <p className="text-2xl text-white mb-8 leading-relaxed">
                             Get paid for old dental crowns, bridges, dentures, and dental scrap. We buy all types of dental gold from dentists, dental labs, and individuals. Discreet and professional service.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4">
@@ -186,7 +186,7 @@ export default function SellDentalGold() {
 
             {/* Why Sell Dental Gold to Us */}
             <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Why Sell Dental Gold to BRM Metals?
                     </h2>
@@ -196,10 +196,10 @@ export default function SellDentalGold() {
                             <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Activity className="w-8 h-8 text-amber-600" />
                             </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Dental Specialists
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-lg text-emerald-700">
                                 We understand dental alloys and pay optimal prices for dental gold.
                             </p>
                         </div>
@@ -208,10 +208,10 @@ export default function SellDentalGold() {
                             <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Beaker className="w-8 h-8 text-amber-600" />
                             </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Accurate Assaying
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-lg text-emerald-700">
                                 Professional testing to determine exact gold content in dental alloys.
                             </p>
                         </div>
@@ -220,10 +220,10 @@ export default function SellDentalGold() {
                             <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Shield className="w-8 h-8 text-amber-600" />
                             </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Discreet Service
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-lg text-emerald-700">
                                 Confidential and professional handling of dental materials.
                             </p>
                         </div>
@@ -233,12 +233,12 @@ export default function SellDentalGold() {
 
             {/* Calculator Section */}
             <section id="calculator" className="py-16 bg-white">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-4">
                             Dental Gold Calculator
                         </h2>
-                        <p className="text-lg text-emerald-700 max-w-3xl mx-auto">
+                        <p className="text-xl text-emerald-700 max-w-3xl mx-auto">
                             Enter the weight of your dental gold items to get an instant price quote. Dental gold typically contains 40-80% gold mixed with other metals.
                         </p>
                     </div>
@@ -251,7 +251,7 @@ export default function SellDentalGold() {
                                     onClick={() => toggleSection(section.id)}
                                     className="w-full px-6 py-4 flex items-center justify-between hover:bg-emerald-50 transition-colors cursor-pointer"
                                 >
-                                    <h3 className="text-lg font-semibold text-emerald-900">
+                                    <h3 className="text-2xl font-semibold text-emerald-900">
                                         {section.title}
                                     </h3>
                                     <ChevronDown
@@ -264,7 +264,7 @@ export default function SellDentalGold() {
                                 {expandedSections.has(section.id) && (
                                     <div className="border-t border-emerald-100 p-6">
                                         <div className="overflow-x-auto">
-    <table className="w-full text-sm">
+    <table className="w-full text-lg">
         <thead>
             <tr className="bg-emerald-800 text-white">
                 <th className="text-left py-3 px-4 font-medium">Dental Gold Type</th>
@@ -312,8 +312,8 @@ export default function SellDentalGold() {
 
                     {/* Important Note */}
                     <div className="bg-amber-50 border border-amber-200 rounded-lg p-6 mb-8">
-                        <h3 className="text-lg font-semibold text-amber-800 mb-3">Important Information</h3>
-                        <ul className="space-y-2 text-amber-700 text-sm">
+                        <h3 className="text-xl font-semibold text-amber-800 mb-3">Important Information</h3>
+                        <ul className="space-y-2 text-amber-700 text-base">
                             <li>• Dental gold is typically 40-80% pure gold mixed with palladium, platinum, or silver</li>
                             <li>• Porcelain-fused crowns require additional processing - lower price per gram</li>
                             <li>• Clean dental gold (no porcelain) receives highest prices</li>
@@ -381,7 +381,7 @@ export default function SellDentalGold() {
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
     </div>
 
-    <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
             Dental Gold We Buy
         </h2>
@@ -436,9 +436,10 @@ export default function SellDentalGold() {
                             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                             style={{
                                 backgroundImage: `url(${item.image})`,
-                                opacity: '0.4'
+                                // opacity: '0.4'
                             }}
-                        ></div><div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
+                        ></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
                         {/* <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div> */}
                     </div>
                     
@@ -460,7 +461,7 @@ export default function SellDentalGold() {
 
             {/* Process Section */}
             <section className="py-16 bg-white">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         How to Sell Dental Gold
                     </h2>
@@ -470,8 +471,8 @@ export default function SellDentalGold() {
                             <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <span className="text-3xl font-bold text-amber-600">1</span>
                             </div>
-                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Collect & Weigh</h3>
-                            <p className="text-emerald-700">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-4">Collect & Weigh</h3>
+                            <p className="text-base text-emerald-700">
                                 Collect old dental work and weigh it. Even small amounts are valuable.
                             </p>
                         </div>
@@ -480,8 +481,8 @@ export default function SellDentalGold() {
                             <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <span className="text-3xl font-bold text-amber-600">2</span>
                             </div>
-                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Get Quote</h3>
-                            <p className="text-emerald-700">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-4">Get Quote</h3>
+                            <p className="text-base text-emerald-700">
                                 Use our calculator for an estimate based on dental gold type.
                             </p>
                         </div>
@@ -490,8 +491,8 @@ export default function SellDentalGold() {
                             <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <span className="text-3xl font-bold text-amber-600">3</span>
                             </div>
-                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Assay & Payment</h3>
-                            <p className="text-emerald-700">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-4">Assay & Payment</h3>
+                            <p className="text-base text-emerald-700">
                                 We assay to determine exact gold content and pay same day.
                             </p>
                         </div>
@@ -501,44 +502,44 @@ export default function SellDentalGold() {
 
             {/* FAQ Section */}
             <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Frequently Asked Questions
                     </h2>
 
                     <div className="space-y-6 max-w-4xl mx-auto">
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 How pure is dental gold?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 Dental gold is typically 40-80% pure gold. The rest is usually palladium, platinum, silver, or base metals to provide strength and durability. We assay each batch to determine exact gold content.
                             </p>
                         </div>
 
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Do you buy porcelain-fused-to-metal (PFM) crowns?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 Yes, but at a lower price per gram due to the extra processing required to separate the porcelain from the metal. Clean gold (no porcelain) receives the highest prices.
                             </p>
                         </div>
 
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Is it legal to sell dental gold?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 Yes, it's completely legal to sell dental gold from your own dental work. Dentists and dental labs also regularly sell dental scrap. We maintain complete discretion and professionalism.
                             </p>
                         </div>
 
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 How do you determine the price for dental gold?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 We use chemical assay testing to determine exact gold content. The price is based on current gold prices multiplied by the actual gold weight (after determining purity percentage).
                             </p>
                         </div>

@@ -346,125 +346,6 @@ export default function SellGoldPage() {
               A trustworthy service with unbeatable prices.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {/* Jewellery Prices */}
-            <div className="bg-emerald-50 rounded-xl p-6">
-              <h4 className="text-xl font-bold text-emerald-900 mb-6 text-center">Gold Jewellery</h4>
-              <div className="space-y-3">
-                {[
-                  { carat: '9ct', price: '£36.36/G' },
-                  { carat: '14ct', price: '£56.72/G' },
-                  { carat: '18ct', price: '£72.72/G' },
-                  { carat: '22ct', price: '£88.81/G' },
-                  { carat: '24ct', price: '£96.96/G' },
-                ].map((item) => (
-                  <div key={item.carat} className="flex justify-between items-center py-2 border-b border-emerald-200">
-                    <span className="font-medium text-emerald-900">Gold {item.carat}</span>
-                    <span className="font-bold text-amber-600">{item.price}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Coin Prices */}
-            <div className="bg-emerald-50 rounded-xl p-6">
-              <h4 className="text-xl font-bold text-emerald-900 mb-6 text-center">Gold Coins</h4>
-              <div className="space-y-3">
-                {[
-                  { name: 'Sovereign', price: '£818.43' },
-                  { name: 'Krugerrand', price: '£3443.98' },
-                  { name: 'Britannia', price: '£3482.11' },
-                ].map((item) => (
-                  <div key={item.name} className="flex justify-between items-center py-2 border-b border-emerald-200">
-                    <span className="font-medium text-emerald-900">{item.name}</span>
-                    <span className="font-bold text-amber-600">{item.price}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Notice Box */}
-            <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg">
-              <div className="flex items-start mb-4">
-                <Shield className="w-8 h-8 text-amber-600 mr-3 flex-shrink-0" />
-                <div>
-                  <h4 className="text-xl font-bold text-emerald-900 mb-2">
-                    WE ARE ONE OF THE ONLY COMPANIES WHO CAN GUARANTEE YOUR PRICES!
-                  </h4>
-                  <p className="text-emerald-700">
-                    Customer Notice: We proudly display our actual payout prices. Whether you're selling a single item or a large quantity, you'll always get our best price — guaranteed.
-                  </p>
-                </div>
-              </div>
-              <p className="text-emerald-700 italic">
-                When comparing gold buyers: the spot price is simply the global market rate for raw gold — What matters is the real, guaranteed price paid to you!
-              </p>
-            </div>
-          </div>
-
-          {/* CTA Section */}
-          <div className="text-center space-y-6 mb-16">
-            <p className="text-lg font-medium text-emerald-900">
-              To lock in your guaranteed prices - click below to sell your gold today
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white px-8 py-6 text-lg"
-                asChild
-              >
-                <Link href="/sell/sell-gold-calculator">
-                  Sell Your Gold Now
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-emerald-600 text-emerald-700 hover:bg-emerald-50 px-8 py-6 text-lg"
-              >
-                <Package className="mr-2 h-5 w-5" />
-                Order a gold pack to send your items
-              </Button>
-            </div>
-          </div>
-
-          {/* Value Props */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            {[
-              {
-                icon: Shield,
-                title: 'No Risk',
-                description: "Don't risk the gold price moving and guarantee your price today!"
-              },
-              {
-                icon: CheckCircle,
-                title: '100% Satisfaction',
-                description: 'Or your items back for free. No commitment to sell.'
-              },
-              {
-                icon: ArrowRight,
-                title: 'Best Prices 1st Time',
-                description: "You don't have to negotiate or haggle!"
-              }
-            ].map((item) => (
-              <div key={item.title} className="bg-white border border-emerald-200 rounded-xl p-8 text-center">
-                <div className="flex justify-center mb-4">
-                  <div className="bg-emerald-100 p-3 rounded-full">
-                    <item.icon className="h-8 w-8 text-emerald-600" />
-                  </div>
-                </div>
-                <h4 className="text-xl font-bold text-emerald-900 mb-3">{item.title}</h4>
-                <p className="text-emerald-700">{item.description}</p>
-              </div>
-            ))}
-          </div>
-          
-        </div>
-      </section>
-
-
             {/* Calculator Section */}
             <section className="py-16 bg-gradient-to-b from-white to-emerald-50">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -623,8 +504,132 @@ export default function SellGoldPage() {
                             <ArrowRight className="w-5 h-5 ml-2" />
                         </Button>
                     </div>
+
                 </div>
+
+                
             </section>
+ {/* Value Props */}
+ <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16"> */}
+            {[
+              {
+                icon: Shield,
+                title: 'No Risk',
+                description: "Don't risk the gold price moving and guarantee your price today!"
+              },
+              {
+                icon: CheckCircle,
+                title: '100% Satisfaction',
+                description: 'Or your items back for free. No commitment to sell.'
+              },
+              {
+                icon: ArrowRight,
+                title: 'Best Prices 1st Time',
+                description: "You don't have to negotiate or haggle!"
+              }
+            ].map((item) => (
+              <div key={item.title} className="bg-white border border-emerald-200 rounded-xl p-8 pt-2 text-center">
+                <div className="flex justify-center mb-4">
+                  <div className="bg-emerald-100 p-3 rounded-full">
+                    <item.icon className="h-8 w-8 text-emerald-600" />
+                  </div>
+                </div>
+                <h4 className="text-xl font-bold text-emerald-900 mb-3">{item.title}</h4>
+                <p className="text-base text-emerald-700">{item.description}</p>
+              </div>
+            ))}
+          </div>
+          {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {/* Jewellery Prices *
+            <div className="bg-emerald-50 rounded-xl p-6">
+              <h4 className="text-xl font-bold text-emerald-900 mb-6 text-center">Gold Jewellery</h4>
+              <div className="space-y-3">
+                {[
+                  { carat: '9ct', price: '£36.36/G' },
+                  { carat: '14ct', price: '£56.72/G' },
+                  { carat: '18ct', price: '£72.72/G' },
+                  { carat: '22ct', price: '£88.81/G' },
+                  { carat: '24ct', price: '£96.96/G' },
+                ].map((item) => (
+                  <div key={item.carat} className="flex justify-between items-center py-2 border-b border-emerald-200">
+                    <span className="font-medium text-emerald-900">Gold {item.carat}</span>
+                    <span className="font-bold text-amber-600">{item.price}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Coin Prices 
+            <div className="bg-emerald-50 rounded-xl p-6">
+              <h4 className="text-xl font-bold text-emerald-900 mb-6 text-center">Gold Coins</h4>
+              <div className="space-y-3">
+                {[
+                  { name: 'Sovereign', price: '£818.43' },
+                  { name: 'Krugerrand', price: '£3443.98' },
+                  { name: 'Britannia', price: '£3482.11' },
+                ].map((item) => (
+                  <div key={item.name} className="flex justify-between items-center py-2 border-b border-emerald-200">
+                    <span className="font-medium text-emerald-900">{item.name}</span>
+                    <span className="font-bold text-amber-600">{item.price}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Notice Box 
+            <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg">
+              <div className="flex items-start mb-4">
+                <Shield className="w-8 h-8 text-amber-600 mr-3 flex-shrink-0" />
+                <div>
+                  <h4 className="text-xl font-bold text-emerald-900 mb-2">
+                    WE ARE ONE OF THE ONLY COMPANIES WHO CAN GUARANTEE YOUR PRICES!
+                  </h4>
+                  <p className="text-emerald-700">
+                    Customer Notice: We proudly display our actual payout prices. Whether you're selling a single item or a large quantity, you'll always get our best price — guaranteed.
+                  </p>
+                </div>
+              </div>
+              <p className="text-emerald-700 italic">
+                When comparing gold buyers: the spot price is simply the global market rate for raw gold — What matters is the real, guaranteed price paid to you!
+              </p>
+            </div>
+          </div> */}
+
+          {/* CTA Section */}
+          {/* <div className="text-center space-y-6 mb-16">
+            <p className="text-lg font-medium text-emerald-900">
+              To lock in your guaranteed prices - click below to sell your gold today
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white px-8 py-6 text-lg"
+                asChild
+              >
+                <Link href="/sell/sell-gold-calculator">
+                  Sell Your Gold Now
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                className="border-emerald-600 text-emerald-700 hover:bg-emerald-50 px-8 py-6 text-lg"
+              >
+                <Package className="mr-2 h-5 w-5" />
+                Order a gold pack to send your items
+              </Button>
+            </div>
+          </div> */}
+
+         
+          
+        </div>
+      </section>
+
+
+
 
 
       {/* Detailed Price Tables */}
@@ -638,7 +643,7 @@ export default function SellGoldPage() {
               <div className="bg-emerald-600 text-white p-4 rounded-t-xl">
                 <h3 className="text-xl font-bold text-center">Gold Prices</h3>
               </div>
-              <div className="p-4">
+              <div className="text-sm p-4">
                 <table className="w-full">
                   <tbody>
                     {[
@@ -667,7 +672,7 @@ export default function SellGoldPage() {
               <div className="bg-emerald-600 text-white p-4 rounded-t-xl">
                 <h3 className="text-xl font-bold text-center">Gold Coin Prices</h3>
               </div>
-              <div className="p-4">
+              <div className="text-sm p-4">
                 <table className="w-full">
                   <tbody>
                     {[
@@ -694,7 +699,7 @@ export default function SellGoldPage() {
               <div className="bg-emerald-600 text-white p-4 rounded-t-xl">
                 <h3 className="text-xl font-bold text-center">Gold Bar Prices</h3>
               </div>
-              <div className="p-4">
+              <div className="text-sm p-4">
                 <table className="w-full">
                   <tbody>
                     {[
@@ -722,8 +727,8 @@ export default function SellGoldPage() {
 
           {/* Price Note */}
           <div className="bg-amber-50 border border-amber-200 rounded-lg p-6 mb-8">
-            <p className="text-center text-emerald-700">
-              <strong>Please note:</strong> although we make every effort to work off the fixed morning price, gold operates on a live and moving market, we therefore reserve the right to work off a live trading price when visiting our store.
+            <p className="text-base text-center text-emerald-700">
+              <strong>Please note:</strong> Although we make every effort to work off the fixed morning price, gold operates on a live and moving market, we therefore reserve the right to work off a live trading price when visiting our store.
             </p>
           </div>
 
@@ -733,7 +738,7 @@ export default function SellGoldPage() {
               className="border-emerald-600 text-emerald-700 hover:bg-emerald-50"
               asChild
             >
-              <Link href="/prices">
+              <Link href="/pricing">
                 All Gold Prices
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
@@ -751,7 +756,7 @@ export default function SellGoldPage() {
               <h2 className="text-2xl font-bold text-emerald-900 mb-6">
                 Sell Your Gold with Confidence – Fully Insured & Transparent Service
               </h2>
-              <div className="text-emerald-700 space-y-4">
+              <div className="text-sm text-emerald-700 space-y-4">
                 <p>
                   Yes! We provide fully insured gold postage bags covering up to £2,500, ensuring that your valuables are tracked, insured, and secure when you send them to us—giving you peace of mind. As a trusted gold buyer, we are proud to have thousands of 5-star reviews from satisfied customers.
                 </p>
@@ -774,7 +779,7 @@ export default function SellGoldPage() {
                 <h3 className="text-xl font-bold text-emerald-900 mb-6">
                   Best Way to Sell Gold Over £2,500
                 </h3>
-                <div className="space-y-4 text-emerald-700">
+                <div className="text-sm space-y-4 text-emerald-700">
                   <p>
                     If you are selling gold worth more than £2,500, we recommend splitting your items into two separate parcels to ensure full insurance coverage and safe delivery.
                   </p>
@@ -789,7 +794,7 @@ export default function SellGoldPage() {
                 <h3 className="text-xl font-bold text-emerald-900 mb-6">
                   Our Price Guarantee – Get the Best Price for Your Gold
                 </h3>
-                <div className="space-y-4 text-emerald-700">
+                <div className="text-sm space-y-4 text-emerald-700">
                   <p>
                     Our Price Guarantee ensures that you receive the best possible price for your gold, based on the latest live market rates. When you sell your gold to us, you are guaranteed to receive the price displayed on screen, provided that the items we receive match the details you listed when selling.
                   </p>
@@ -827,8 +832,8 @@ export default function SellGoldPage() {
                     <div className="w-12 h-12 bg-amber-500 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
                       {item.step}
                     </div>
-                    <h4 className="font-bold text-emerald-900 mb-2">{item.title}</h4>
-                    <p className="text-emerald-700">{item.description}</p>
+                    <h4 className="text-lg font-bold text-emerald-900 mb-2">{item.title}</h4>
+                    <p className="text-sm text-emerald-700">{item.description}</p>
                   </div>
                 ))}
               </div>
@@ -858,8 +863,8 @@ export default function SellGoldPage() {
                   }
                 ].map((item) => (
                   <div key={item.title} className="bg-emerald-800/50 rounded-lg p-4">
-                    <h4 className="font-bold mb-2">{item.title}</h4>
-                    <p className="text-emerald-100">{item.description}</p>
+                    <h4 className="text-lg font-bold mb-2">{item.title}</h4>
+                    <p className="text-sm text-emerald-100">{item.description}</p>
                   </div>
                 ))}
               </div>
@@ -903,8 +908,8 @@ export default function SellGoldPage() {
               }
             ].map((faq, index) => (
               <div key={index} className="bg-white rounded-lg p-6 shadow-sm">
-                <h3 className="text-lg font-bold text-emerald-900 mb-3">{faq.q}</h3>
-                <p className="text-emerald-700">{faq.a}</p>
+                <h3 className="text-2xl font-bold text-emerald-900 mb-3">{faq.q}</h3>
+                <p className="text-sm text-emerald-700">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -914,14 +919,14 @@ export default function SellGoldPage() {
             <div className="inline-flex items-center justify-center space-x-4 bg-white rounded-full px-8 py-4 shadow-lg">
               <MapPin className="h-6 w-6 text-emerald-600" />
               <div>
-                <p className="font-bold text-emerald-900">Visit Our Store</p>
-                <p className="text-sm text-emerald-700">Open Monday to Friday, 9am to 4pm</p>
+                <p className="text-base font-bold text-emerald-900">Visit Our Store</p>
+                <p className="text-lg text-emerald-700">Open Monday to Friday, 9am to 4pm</p>
               </div>
               <div className="h-8 w-px bg-emerald-200"></div>
               <Clock className="h-6 w-6 text-emerald-600" />
               <div>
-                <p className="font-bold text-emerald-900">Same-Day Payment</p>
-                <p className="text-sm text-emerald-700">Get paid the same day via bank transfer</p>
+                <p className="text-base font-bold text-emerald-900">Same-Day Payment</p>
+                <p className="text-lg text-emerald-700">Get paid the same day via bank transfer</p>
               </div>
             </div>
           </div>
