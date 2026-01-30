@@ -156,12 +156,12 @@ export default function SellGoldJewellery() {
     backgroundAttachment: 'fixed'
 }}
             ><div className="absolute inset-0 bg-black/45"></div>   
-                <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+                <div className="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
                             Sell Gold Jewellery
                         </h1>
-                        <p className="text-xl text-white mb-8 leading-relaxed">
+                        <p className="text-2xl text-white mb-8 leading-relaxed">
                             Turn your gold jewellery into cash today. We buy all types of gold jewellery including rings, necklaces, bracelets, earrings, and more. Get top prices based on weight and purity.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4">
@@ -192,7 +192,7 @@ export default function SellGoldJewellery() {
 
             {/* Why Sell Jewellery to Us */}
             <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Why Sell Gold Jewellery to BRM Metals?
                     </h2>
@@ -202,10 +202,10 @@ export default function SellGoldJewellery() {
                             <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Diamond className="w-8 h-8 text-amber-600" />
                             </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Best Prices for Jewellery
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-lg text-emerald-700">
                                 We pay top prices for all gold jewellery regardless of style, age, or condition.
                             </p>
                         </div>
@@ -214,10 +214,10 @@ export default function SellGoldJewellery() {
                             <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Gem className="w-8 h-8 text-amber-600" />
                             </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Gemstone Removal
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-lg text-emerald-700">
                                 We carefully remove gemstones and return them to you if requested.
                             </p>
                         </div>
@@ -226,10 +226,10 @@ export default function SellGoldJewellery() {
                             <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Crown className="w-8 h-8 text-amber-600" />
                             </div>
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 All Jewellery Accepted
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-lg text-emerald-700">
                                 Broken, damaged, or out-of-style jewellery accepted. We pay for the gold content.
                             </p>
                         </div>
@@ -239,12 +239,12 @@ export default function SellGoldJewellery() {
 
             {/* Calculator Section */}
             <section id="calculator" className="py-16 bg-white">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-4">
                             Gold Jewellery Calculator
                         </h2>
-                        <p className="text-lg text-emerald-700 max-w-3xl mx-auto">
+                        <p className="text-xl text-emerald-700 max-w-3xl mx-auto">
                             Enter the weight of your gold jewellery to get an instant guaranteed price quote. Prices are per gram based on carat purity.
                         </p>
                     </div>
@@ -257,7 +257,7 @@ export default function SellGoldJewellery() {
                                     onClick={() => toggleSection(section.id)}
                                     className="w-full px-6 py-4 flex items-center justify-between hover:bg-emerald-50 transition-colors cursor-pointer"
                                 >
-                                    <h3 className="text-lg font-semibold text-emerald-900">
+                                    <h3 className="text-2xl font-semibold text-emerald-900">
                                         {section.title}
                                     </h3>
                                     <ChevronDown
@@ -270,7 +270,7 @@ export default function SellGoldJewellery() {
                                 {expandedSections.has(section.id) && (
                                     <div className="border-t border-emerald-100 p-6">
                                        <div className="overflow-x-auto">
-    <table className="w-full text-sm">
+    <table className="w-full text-lg">
         <thead>
             <tr className="bg-emerald-800 text-white">
                 <th className="text-left py-3 px-4 font-medium">Jewellery Type</th>
@@ -325,9 +325,9 @@ export default function SellGoldJewellery() {
                             <div className="text-5xl font-bold text-white">
                                 {formatPrice(totalPrice)}
                             </div>
-                            <p className="text-amber-100 text-sm mt-2">
+                            {/* <p className="text-amber-100 text-sm mt-2">
                                 Guaranteed price for 7 days. No obligation to sell.
-                            </p>
+                            </p> */}
                         </div>
                     </div>
 
@@ -376,7 +376,7 @@ export default function SellGoldJewellery() {
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
     </div>
 
-    <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
             Gold Jewellery We Buy
         </h2>
@@ -431,9 +431,12 @@ export default function SellGoldJewellery() {
                             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                             style={{
                                 backgroundImage: `url(${item.image})`,
-                                opacity: '0.4'
+                                // opacity: '0.4'
                             }}
-                        ></div><div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
+                        ></div>
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div>
+                                
+                        {/* <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 group-hover:from-black/70 group-hover:via-black/40 group-hover:to-black/20 transition-all duration-300"></div> */}
                         {/* <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/80 via-emerald-900/50 to-emerald-900/30 group-hover:from-emerald-900/70 group-hover:via-emerald-900/40 group-hover:to-emerald-900/20 transition-all duration-300"></div> */}
                     </div>
                     
@@ -455,7 +458,7 @@ export default function SellGoldJewellery() {
 
             {/* Process Section */}
             <section className="py-16 bg-white">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         How to Sell Your Gold Jewellery
                     </h2>
@@ -465,8 +468,8 @@ export default function SellGoldJewellery() {
                             <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <span className="text-3xl font-bold text-amber-600">1</span>
                             </div>
-                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Weigh Your Jewellery</h3>
-                            <p className="text-emerald-700">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-4">Weigh Your Jewellery</h3>
+                            <p className="text-base text-emerald-700">
                                 Use kitchen scales to weigh your jewellery. Don't worry about exact weight - we'll verify it.
                             </p>
                         </div>
@@ -475,8 +478,8 @@ export default function SellGoldJewellery() {
                             <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <span className="text-3xl font-bold text-amber-600">2</span>
                             </div>
-                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Get Your Quote</h3>
-                            <p className="text-emerald-700">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-4">Get Your Quote</h3>
+                            <p className="text-base text-emerald-700">
                                 Enter the weight and carat into our calculator for an instant guaranteed price.
                             </p>
                         </div>
@@ -485,8 +488,8 @@ export default function SellGoldJewellery() {
                             <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <span className="text-3xl font-bold text-amber-600">3</span>
                             </div>
-                            <h3 className="text-xl font-bold text-emerald-900 mb-4">Send & Get Paid</h3>
-                            <p className="text-emerald-700">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-4">Send & Get Paid</h3>
+                            <p className="text-base text-emerald-700">
                                 Use our free insured postage pack and receive same-day payment.
                             </p>
                         </div>
@@ -503,37 +506,37 @@ export default function SellGoldJewellery() {
 
                     <div className="space-y-6 max-w-4xl mx-auto">
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Do you buy jewellery with gemstones?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 Yes! We buy jewellery with gemstones. We carefully remove the stones and return them to you if requested, or include them in the valuation if they have value. Diamonds and precious stones are assessed separately.
                             </p>
                         </div>
 
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 What if I don't know the carat of my jewellery?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 No problem! Use our calculator with your best estimate, or select multiple carats if you're unsure. We'll test and verify the purity when we receive your items and adjust the price accordingly.
                             </p>
                         </div>
 
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 Do you buy broken or damaged jewellery?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-lg text-emerald-700">
                                 Absolutely! We pay for the gold content regardless of condition. Broken chains, single earrings, damaged rings - all are welcome. The value is based on weight and purity, not condition.
                             </p>
                         </div>
 
                         <div className="bg-white rounded-xl shadow p-6 border border-emerald-100">
-                            <h3 className="text-lg font-bold text-emerald-900 mb-3">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">
                                 How do I know if my jewellery is gold?
                             </h3>
-                            <p className="text-emerald-700">
+                            <p className="text-base text-emerald-700">
                                 Look for hallmarks (tiny stamps) inside rings or on clasps. Common marks include 9K, 14K, 18K, 22K, 375, 585, 750, 916. If there are no marks, it may still be gold - we can test it for you.
                             </p>
                         </div>

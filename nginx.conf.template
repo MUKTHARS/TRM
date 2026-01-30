@@ -3,11 +3,11 @@
 # Then create symlink: sudo ln -s /etc/nginx/sites-available/brm-frontend /etc/nginx/sites-enabled/
 #
 # Environment variables (set via envsubst or manually):
-# - FRONTEND_HOST: 13.49.211.106 (default)
+# - FRONTEND_HOST: localhost (default)
 # - FRONTEND_PORT: 3000 (default)
-# - BACKEND_HOST: 13.49.211.106 (default)
+# - BACKEND_HOST: localhost (default)
 # - BACKEND_PORT: 3001 (default)
-# - SERVER_NAME: 13.49.211.106 (default)
+# - SERVER_NAME: localhost (default)
 #
 # Usage: envsubst < nginx.conf.template > nginx.conf
 

@@ -126,11 +126,16 @@ export function Footer() {
                 className="h-48 w-48 object-contain group-hover:scale-105 transition-transform duration-300"
               />
             </div>
-            
             <p className="text-emerald-100 mb-8 max-w-md leading-relaxed">
+  More than a trading platform — BRM Metals is your trusted partner in precious metals.
+  We combine transparency, security, and real expertise to help you invest with confidence,
+  clarity, and peace of mind.
+</p>
+
+            {/* <p className="text-emerald-100 mb-8 max-w-md leading-relaxed">
               Your trusted partner in metals trading. BRM Metal provides secure, 
               transparent, and professional services for investors worldwide.
-            </p>
+            </p> */}
             
             {/* Contact info */}
             <div className="space-y-4">
@@ -147,7 +152,7 @@ export function Footer() {
                   <MapPin className="w-5 h-5 text-amber-300" />
                 </div>
                 <span className="text-emerald-100 group-hover:text-white transition-colors">
-                  London, UK
+                  1st floor suite 8A, 34-35 Hatton Garden, London EC1N 8DX
                 </span>
               </div>
             </div>
