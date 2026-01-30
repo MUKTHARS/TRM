@@ -135,7 +135,7 @@ const navigation = [
     href: '/services',
     children: [
       { name: 'Refining', href: '/services/refining' },
-      { name: 'Scrap', href: '/services/scrap' },
+      // { name: 'Scrap', href: '/services/scrap' },
       // { name: 'Metal Authentication', href: '/services/authentication' },
       // { name: 'Investment Advisory', href: '/services/advisory' },
       // { name: 'Metal Storage', href: '/services/storage' },

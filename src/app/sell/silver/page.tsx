@@ -206,12 +206,12 @@ export default function SellSilver() {
     backgroundAttachment: 'fixed'
 }}
             ><div className="absolute inset-0 bg-black/45"></div>
-                <div className="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
+                        <h1 className="text-4xl md:text-5xl lg:text-5xl font-bold mb-6 text-white">
                             Sell Silver
                         </h1>
-                        <p className="text-2xl text-white mb-8 leading-relaxed">
+                        <p className="text-xl text-white mb-8 leading-relaxed">
                             Get top prices for all types of silver. We buy silver jewellery, coins, bars, silverware, and scrap silver. Quick valuations and same-day payments for your silver items.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4">
@@ -242,7 +242,7 @@ export default function SellSilver() {
 
             {/* Why Sell Silver to Us */}
             <section className="py-16 bg-emerald-50">
-                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Why Sell Silver to BRM Metals?
                     </h2>
@@ -289,7 +289,7 @@ export default function SellSilver() {
 
             {/* Calculator Section */}
             <section id="calculator" className="py-16 bg-white">
-                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-4">
                             Silver Valuation Calculator
@@ -448,8 +448,8 @@ export default function SellSilver() {
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
     </div>
 
-    <div className="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-4xl md:text-5xl font-bold text-grey-600 mb-12 text-center">
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-4xl md:text-4xl font-bold text-grey-600 mb-12 text-center">
             Silver Items We Buy
         </h2>
 
@@ -528,7 +528,7 @@ export default function SellSilver() {
 
             {/* Process Section */}
             <section className="py-16 bg-white">
-                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         How to Sell Your Silver
                     </h2>
@@ -572,7 +572,7 @@ export default function SellSilver() {
 
             {/* FAQ Section */}
             <section className="py-16 bg-emerald-50">
-                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Frequently Asked Questions
                     </h2>
@@ -628,7 +628,7 @@ export default function SellSilver() {
 
             {/* Silver Purity Guide */}
             <section className="py-16 bg-white">
-                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Silver Purity Guide
                     </h2>

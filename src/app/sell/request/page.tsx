@@ -573,27 +573,32 @@ export default function SellRequestPage() {
                         </div>
                       </div>
                     )}
-                    {/* Company Address Section - Added before Additional Notes */}
-                    <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-6">
-
-                      <div className="space-y-3">
-                        <div className="text-emerald-800">
-                          <p className="font-medium mb-1">BRM Metals</p>
-                          <p className="text-sm">1st floor suite 8A, 34-35 Hatton Garden</p>
-                          <p className="text-sm">London EC1N 8DX</p>
-                          <p className="text-sm">United Kingdom</p>
-                        </div>
-                        <div className="text-sm text-emerald-700">
-                          <p className="font-medium mb-1">Important:</p>
-                          <ul className="space-y-1 list-disc pl-5">
-                            <li>Use this address for sending your items via insured postal service</li>
-                            <li>Include your order reference/contact details inside the package</li>
-                            <li>We recommend using Royal Mail Special Delivery or other tracked services</li>
-                            <li>Items are securely stored upon arrival until processing</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
+                 {/* Company Address Section */}
+<div className="bg-gradient-to-br from-emerald-50 to-amber-50 border-2 border-emerald-300 rounded-xl p-8 shadow-md">
+  <div className="space-y-6">
+    <div className="text-emerald-900">
+      <h3 className="text-2xl font-bold mb-2 text-emerald-900 flex items-center gap-3">
+        <MapPin className="w-6 h-6 text-emerald-600" />
+        Send Items To Our London Office
+      </h3>
+      <p className="text-lg font-semibold mb-3 text-amber-700">BRM Metals</p>
+      <div className="space-y-2 text-lg">
+        <p className="font-bold text-emerald-900">1st floor suite 8A, 34-35 Hatton Garden</p>
+        <p className="font-bold text-emerald-900">London EC1N 8DX</p>
+        <p className="font-bold text-emerald-900">United Kingdom</p>
+      </div>
+    </div>
+    <div className="text-emerald-800 bg-white/50 p-4 rounded-lg">
+      <p className="font-bold text-lg mb-3 text-emerald-900">Important:</p>
+      <ul className="space-y-2 list-disc pl-6">
+        <li className="font-medium">Use this address for sending your items via insured postal service</li>
+        <li className="font-medium">Include your order reference/contact details inside the package</li>
+        <li className="font-medium">We recommend using Royal Mail Special Delivery or other tracked services</li>
+        <li className="font-medium">Items are securely stored upon arrival until processing</li>
+      </ul>
+    </div>
+  </div>
+</div>
                     {/* Notes Section */}
                     <div>
                       <label className="block text-sm font-medium text-emerald-900 mb-2">

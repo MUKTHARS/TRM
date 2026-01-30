@@ -74,60 +74,41 @@ export default function RefiningPage() {
   return (
     <MainLayout>
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-900 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <Badge className="mb-4 bg-gold-400 text-emerald-900 hover:bg-gold-300">
-                <Award className="w-4 h-4 mr-2" />
-                Established London 1967
-              </Badge>
-              
-              <h1 className="text-5xl font-bold mb-6 leading-tight">
-                UK&apos;s Premier
-                <span className="block text-gold-300">Gold & Silver Refinery</span>
-              </h1>
-              
-              <p className="text-xl text-emerald-100 mb-8 leading-relaxed">
-                BRM Metals operates one of the UK&apos;s largest and most technologically advanced precious metal refineries, 
-                with an international reputation for integrity and professionalism.
-              </p>
-              
-              <div className="flex flex-wrap gap-4">
-                <Button size="lg" className="bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold px-8">
-                  <Phone className="w-5 h-5 mr-2" />
-                  Request Quote
-                </Button>
-                <Button size="lg" variant="outline" className="text-white border-white hover:bg-white/10">
-                  Learn More
-                </Button>
-              </div>
-            </div>
-            
-            <div className="relative">
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-                <div className="grid grid-cols-2 gap-6">
-                  {[
-                    { icon: <Target />, label: "Over 95% Purity", value: "Gold" },
-                    { icon: <Shield />, label: "Secure Processing", value: "Guaranteed" },
-                    { icon: <Users />, label: "Satisfied Clients", value: "1000+" },
-                    { icon: <Clock />, label: "Fast Turnaround", value: "5-7 Days" },
-                  ].map((stat, idx) => (
-                    <div key={idx} className="text-center p-4 bg-white/5 rounded-xl">
-                      <div className="inline-block p-3 bg-gold-400/20 rounded-full mb-3">
-                        <div className="text-gold-300">{stat.icon}</div>
-                      </div>
-                      <div className="text-2xl font-bold text-gold-300">{stat.value}</div>
-                      <div className="text-sm text-emerald-200 mt-1">{stat.label}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+<section 
+  className="relative text-white py-20 min-h-[500px] flex items-center"
+  style={{
+    backgroundImage: 'linear-gradient(rgba(6, 78, 59, 0.85), rgba(4, 47, 46, 0.9)), url(/gold_brittania.jpg)',
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundAttachment: 'fixed'
+  }}
+>
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h1 className="text-5xl font-bold mb-6 leading-tight">
+          UK&apos;s Premier
+          <span className="block text-gold-300">Gold & Silver Refinery</span>
+        </h1>
+        
+        <p className="text-xl text-emerald-100 mb-8 leading-relaxed">
+          BRM Metals operates one of the UK&apos;s largest and most technologically advanced precious metal refineries, 
+          with an international reputation for integrity and professionalism.
+        </p>
+        
+        <div className="flex flex-wrap gap-4">
+          <Button size="lg" className="bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold px-8">
+            <Phone className="w-5 h-5 mr-2" />
+            Request Quote
+          </Button>
+          <Button size="lg" className="bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold px-8">
+            Learn More
+          </Button>
         </div>
-      </section>
-
+      </div>
+    </div>
+  </div>
+</section>
       {/* Process Section */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -532,7 +513,7 @@ export default function RefiningPage() {
 // //         <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/20 via-transparent to-emerald-900/25"></div>
 // //         <div className="absolute inset-0 bg-gradient-to-tr from-emerald-900/15 via-transparent to-emerald-900/10"></div>
 
-// //         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+// //         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
 // //           <div className="text-center">
 // //             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
 // //               <span className="text-white block mb-2 drop-shadow-lg">Professional</span>

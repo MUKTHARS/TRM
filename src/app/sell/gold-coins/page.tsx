@@ -182,12 +182,12 @@ export default function SellGoldCoins() {
             >
                 <div className="absolute inset-0 bg-black/45"></div>
                 <div className="relative w-full px-4 sm:px-6 lg:px-8 py-24">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="max-w-4xl">
-                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-8 text-white leading-tight">
+                            <h1 className="text-5xl md:text-6xl lg:text-6xl font-bold mb-8 text-white leading-tight">
                                 Sell Gold Coins
                             </h1>
-                            <p className="text-3xl text-white mb-12 leading-relaxed max-w-5xl">
+                            <p className="text-2xl text-white mb-12 leading-relaxed max-w-5xl">
                                 Get top prices for your gold coins. We buy all types of gold coins including Sovereigns, Britannias, Krugerrands, and more. Instant valuations and same-day payments.
                             </p>
                         </div>
@@ -210,8 +210,8 @@ export default function SellGoldCoins() {
                 </div>
 
                 <div className="relative w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-16 text-center">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-16 text-center">
                             Why Sell Gold Coins to BRM Metals?
                         </h2>
 
@@ -301,12 +301,12 @@ export default function SellGoldCoins() {
             {/* Calculator Section - Full Width */}
             <section id="calculator" className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-16">
-                            <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-8">
+                            <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-8">
                                 Gold Coin Calculator
                             </h2>
-                            <p className="text-2xl text-emerald-700 max-w-4xl mx-auto">
+                            <p className="text-xl text-emerald-700 max-w-4xl mx-auto">
                                 Enter the quantity of your gold coins and bars to get an instant guaranteed price quote. Prices are updated daily based on LBMA rates.
                             </p>
                         </div>
@@ -442,8 +442,8 @@ export default function SellGoldCoins() {
                 </div>
 
                 <div className="relative w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-16 text-center">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-16 text-center">
                             Gold Coins We Buy
                         </h2>
 
@@ -523,8 +523,8 @@ export default function SellGoldCoins() {
             {/* Process Section - Full Width */}
             <section className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-16 text-center">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-16 text-center">
                             How to Sell Your Gold Coins
                         </h2>
 
@@ -566,8 +566,8 @@ export default function SellGoldCoins() {
             {/* FAQ Section - Full Width */}
             <section className="py-20 bg-emerald-50">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-16 text-center">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-16 text-center">
                             Frequently Asked Questions
                         </h2>
 
@@ -615,7 +615,7 @@ export default function SellGoldCoins() {
             {/* Benefits Section - Full Width */}
             <section className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-2xl p-12 shadow-2xl">
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
                                 <div className="text-center">
@@ -829,7 +829,7 @@ export default function SellGoldCoins() {
 //     backgroundAttachment: 'fixed'
 // }}
 //             ><div className="absolute inset-0 bg-black/45"></div>
-//                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+//                 <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
 //                     <div className="max-w-3xl">
 //                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
 //                             Sell Gold Coins
@@ -877,7 +877,7 @@ export default function SellGoldCoins() {
 //         <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
 //     </div>
 
-//     <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+//     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
 //             Why Sell Gold Coins to BRM Metals?
 //         </h2>
@@ -964,7 +964,7 @@ export default function SellGoldCoins() {
 
 //             {/* Calculator Section */}
 //             <section id="calculator" className="py-16 bg-white">
-//                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+//                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //                     <div className="text-center mb-12">
 //                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-4">
 //                             Gold Coin Calculator
@@ -1103,7 +1103,7 @@ export default function SellGoldCoins() {
 //         <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
 //     </div>
 
-//     <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+//     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
 //             Gold Coins We Buy
 //         </h2>
@@ -1182,7 +1182,7 @@ export default function SellGoldCoins() {
 
 //             {/* Process Section */}
 //             <section className="py-16 bg-white">
-//                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+//                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
 //                         How to Sell Your Gold Coins
 //                     </h2>
@@ -1223,7 +1223,7 @@ export default function SellGoldCoins() {
 
 //             {/* FAQ Section */}
 //             <section className="py-16 bg-emerald-50">
-//                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+//                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
 //                         Frequently Asked Questions
 //                     </h2>
@@ -1270,7 +1270,7 @@ export default function SellGoldCoins() {
 
 //             {/* Benefits Section */}
 //             <section className="py-16 bg-white">
-//                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+//                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //                     <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-2xl p-8 shadow-2xl">
 //                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 //                             <div className="text-center">
