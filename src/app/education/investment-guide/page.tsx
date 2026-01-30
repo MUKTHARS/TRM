@@ -23,7 +23,7 @@ export default function InvestmentGuidePage() {
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/40 via-transparent to-emerald-900/30"></div>
         <div className="absolute inset-0 bg-gradient-to-tr from-emerald-800/20 via-transparent to-emerald-900/15"></div>
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
               <span className="text-white block mb-2 drop-shadow-lg">Precious Metals</span>

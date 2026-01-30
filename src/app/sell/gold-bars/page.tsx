@@ -158,12 +158,12 @@ export default function SellGoldBars() {
             >
                 <div className="absolute inset-0 bg-black/45"></div>
                 <div className="relative w-full px-4 sm:px-6 lg:px-8 py-16">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="max-w-3xl">
-                            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
+                            <h1 className="text-4xl md:text-5xl lg:text-5xl font-bold mb-6 text-white">
                                 Sell Gold Bars
                             </h1>
-                            <p className="text-2xl text-white mb-8 leading-relaxed">
+                            <p className="text-xl text-white mb-8 leading-relaxed">
                                 Get top prices for your investment gold bars. We buy all sizes from 1g to 1kg, including PAMP Suisse, Royal Mint, Perth Mint, and Credit Suisse bars.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4">
@@ -177,7 +177,7 @@ export default function SellGoldBars() {
             {/* Why Sell Gold Bars to Us - Full Width */}
             <section className="py-16 bg-emerald-50">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                             Why Sell Gold Bars to BRM Metals?
                         </h2>
@@ -226,7 +226,7 @@ export default function SellGoldBars() {
             {/* Calculator Section - Full Width */}
             <section id="calculator" className="py-16 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-12">
                             <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-4">
                                 Gold Bar Calculator
@@ -365,8 +365,8 @@ export default function SellGoldBars() {
                 </div>
 
                 <div className="relative w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                             Gold Bars We Buy
                         </h2>
 
@@ -457,7 +457,7 @@ export default function SellGoldBars() {
             {/* Process Section - Full Width */}
             <section className="py-16 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                             How to Sell Your Gold Bars
                         </h2>
@@ -500,7 +500,7 @@ export default function SellGoldBars() {
             {/* FAQ Section - Full Width */}
             <section className="py-16 bg-emerald-50">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                             Frequently Asked Questions
                         </h2>
@@ -707,7 +707,7 @@ export default function SellGoldBars() {
 //     backgroundAttachment: 'fixed'
 // }}
 //             ><div className="absolute inset-0 bg-black/45"></div>
-//                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+//                 <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
 //                     <div className="max-w-3xl">
 //                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
 //                             Sell Gold Bars
@@ -743,7 +743,7 @@ export default function SellGoldBars() {
 
 //             {/* Why Sell Gold Bars to Us */}
 //             <section className="py-16 bg-emerald-50">
-//                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+//                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
 //                         Why Sell Gold Bars to BRM Metals?
 //                     </h2>
@@ -790,7 +790,7 @@ export default function SellGoldBars() {
 
 //             {/* Calculator Section */}
 //             <section id="calculator" className="py-16 bg-white">
-//                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+//                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //                     <div className="text-center mb-12">
 //                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-4">
 //                             Gold Bar Calculator
@@ -927,7 +927,7 @@ export default function SellGoldBars() {
 //         <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
 //     </div>
 
-//     <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+//     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
 //             Gold Bars We Buy
 //         </h2>
@@ -1017,7 +1017,7 @@ export default function SellGoldBars() {
 
 //             {/* Process Section */}
 //             <section className="py-16 bg-white">
-//                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+//                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
 //                         How to Sell Your Gold Bars
 //                     </h2>
@@ -1058,7 +1058,7 @@ export default function SellGoldBars() {
 
 //             {/* FAQ Section */}
 //             <section className="py-16 bg-emerald-50">
-//                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+//                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
 //                         Frequently Asked Questions
 //                     </h2>

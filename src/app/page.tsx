@@ -136,19 +136,19 @@ export default function HomePage() {
                     <div className="absolute inset-0 bg-black/75"></div>
 
                     <div className="relative w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
-                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                             <div className="grid lg:grid-cols-2 gap-12 items-center">
                                 {/* Left Content */}
                                 <div className={`space-y-8 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
                                     <div className="space-y-6">
-                                        <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight">
+                                       <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight">
                                             <span className="text-white block drop-shadow-lg">
                                                 Your Trusted Platform to Buy and Sell Gold at the Best Rates
                                             </span>
                                         </h1>
 
                                         {/* Subheading */}
-                                        <p className="text-lg md:text-xl lg:text-2xl text-emerald-100 max-w-3xl leading-relaxed font-light">
+                                        <p className="text-sm md:text-lg lg:text-lg text-emerald-100 max-w-2xl leading-relaxed font-light">
                                             Your gold deserves the best price. Sell to a top-rated, trusted buyer, BRM Metals. Fast payouts, full transparency, and complete control. Get guaranteed value for your gold now.
                                         </p>
                                     </div>
@@ -207,7 +207,7 @@ export default function HomePage() {
                                         <div className="absolute inset-0 bg-gradient-to-br from-amber-300/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                         <div className="p-8 relative z-10 space-y-4">
                                             <div>
-                                                <h3 className="text-3xl font-bold text-white mb-4">Sell Gold</h3>
+                                                <h3 className="text-2xl font-bold text-white mb-4">Sell Gold</h3>
                                                 <div className="space-y-3">
                                                     <div className="flex items-start space-x-3">
                                                         <div className="w-5 h-5 rounded-full bg-amber-300 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -241,7 +241,7 @@ export default function HomePage() {
                                         <div className="absolute inset-0 bg-gradient-to-br from-emerald-300/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                         <div className="p-8 relative z-10 space-y-4">
                                             <div>
-                                                <h3 className="text-3xl font-bold text-white mb-4">Buy Gold Coins & Bars</h3>
+                                                <h3 className="text-2xl font-bold text-white mb-4">Buy Gold Coins & Bars</h3>
                                                 <div className="space-y-3">
                                                     <div className="flex items-start space-x-3">
                                                         <div className="w-5 h-5 rounded-full bg-emerald-300 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -284,9 +284,9 @@ export default function HomePage() {
                     </div>
 
                     <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
-                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                             <div className="text-center mb-12">
-                                <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
+                                <h2 className="text-3xl lg:text-4xl font-bold text-emerald-900 mb-4">
                                     Why Trust BRM Metal
                                 </h2>
                                 <p className="text-xl lg:text-2xl text-emerald-700 max-w-3xl mx-auto">
@@ -367,9 +367,9 @@ export default function HomePage() {
                 {/* Product Showcase - Full Width */}
                 <section className="py-16 bg-white">
                     <div className="w-full px-4 sm:px-6 lg:px-8">
-                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                             <div className="text-center mb-12">
-                                <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
+                                <h2 className="text-4xl lg:text-4xl font-bold text-emerald-900 mb-4">
                                     Explore Our Products
                                 </h2>
                                 <p className="text-xl lg:text-2xl text-emerald-800 max-w-3xl mx-auto">
@@ -436,9 +436,9 @@ export default function HomePage() {
                 {/* Buy Jewellery - Full Width */}
                 <section className="py-16 bg-white">
                     <div className="w-full px-4 sm:px-6 lg:px-8">
-                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                             <div className="mb-12">
-                                <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
+                                <h2 className="text-4xl lg:text-4xl font-bold text-emerald-900 mb-4">
                                     Buy Jewellery
                                 </h2>
                             </div>
@@ -503,9 +503,9 @@ export default function HomePage() {
                 {/* Buy Gold Coins and Bars Section - Full Width */}
                 <section className="py-16 bg-white">
                     <div className="w-full px-4 sm:px-6 lg:px-8">
-                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                             <div className="mb-12">
-                                <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
+                                <h2 className="text-4xl lg:text-4xl font-bold text-emerald-900 mb-4">
                                     Buy Gold Coins and Bars
                                 </h2>
                             </div>
@@ -550,9 +550,9 @@ export default function HomePage() {
                 {/* Popular Gold Coins and Bars Section - Full Width */}
                 <section className="py-16 bg-gradient-to-b from-emerald-50 to-white">
                     <div className="w-full px-4 sm:px-6 lg:px-8">
-                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                             <div className="mb-12">
-                                <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
+                                <h2 className="text-4xl lg:text-4xl font-bold text-emerald-900 mb-4">
                                     Popular Gold Coins and Bars
                                 </h2>
                                 <p className="text-xl lg:text-2xl text-emerald-800 max-w-4xl">
@@ -750,9 +750,9 @@ export default function HomePage() {
                 {/* Testimonials Section - Full Width */}
                 <section id="reviews" className="py-16 bg-gradient-to-b from-emerald-50 to-white">
                     <div className="w-full px-4 sm:px-6 lg:px-8">
-                        <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                        <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                             <div className="text-center mb-12">
-                                <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-4">
+                                <h2 className="text-4xl lg:text-4xl font-bold text-emerald-900 mb-4">
                                     What Our Clients Say
                                 </h2>
                                 <p className="text-xl lg:text-2xl text-emerald-800 max-w-3xl mx-auto">

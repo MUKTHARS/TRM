@@ -150,12 +150,12 @@ export default function SellDentalGold() {
                     backgroundSize: 'cover'
                 }}
             >
-                <div className="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
+                        <h1 className="text-4xl md:text-5xl lg:text-5xl font-bold mb-6 text-white">
                             Sell Dental Gold
                         </h1>
-                        <p className="text-2xl text-white mb-8 leading-relaxed">
+                        <p className="text-xl text-white mb-8 leading-relaxed">
                             Get paid for old dental crowns, bridges, dentures, and dental scrap. We buy all types of dental gold from dentists, dental labs, and individuals. Discreet and professional service.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4">
@@ -186,7 +186,7 @@ export default function SellDentalGold() {
 
             {/* Why Sell Dental Gold to Us */}
             <section className="py-16 bg-emerald-50">
-                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Why Sell Dental Gold to BRM Metals?
                     </h2>
@@ -233,7 +233,7 @@ export default function SellDentalGold() {
 
             {/* Calculator Section */}
             <section id="calculator" className="py-16 bg-white">
-                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-4">
                             Dental Gold Calculator
@@ -381,8 +381,8 @@ export default function SellDentalGold() {
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white/95 to-white"></div>
     </div>
 
-    <div className="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
             Dental Gold We Buy
         </h2>
 
@@ -461,7 +461,7 @@ export default function SellDentalGold() {
 
             {/* Process Section */}
             <section className="py-16 bg-white">
-                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         How to Sell Dental Gold
                     </h2>
@@ -502,7 +502,7 @@ export default function SellDentalGold() {
 
             {/* FAQ Section */}
             <section className="py-16 bg-emerald-50">
-                <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Frequently Asked Questions
                     </h2>

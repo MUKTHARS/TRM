@@ -316,15 +316,15 @@ export default function SellEstimate() {
 
                 {/* Content */}
                 <div className="relative w-full px-4 sm:px-6 lg:px-8 py-24 md:py-32">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="max-w-3xl">
                             {/* Main Heading */}
-                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-8 text-white drop-shadow-lg leading-tight">
+                            <h1 className="text-5xl md:text-6xl lg:text-5xl font-bold mb-8 text-white drop-shadow-lg leading-tight">
                                 Sell Gold with BRM Metals – Trusted UK Gold Buyers
                             </h1>
 
                             {/* Subheading */}
-                            <p className="text-xl md:text-2xl text-white drop-shadow-md leading-relaxed max-w-4xl">
+                            <p className="text-xl md:text-xl text-white drop-shadow-md leading-relaxed max-w-4xl">
                                 Sell your gold online or visit us in person at our London shop. Simply enter the weight and carat of your items into our sell gold form to receive a guaranteed price. We buy all gold-containing items, including unwanted jewellery such as necklaces and bracelets, as well as gold coins and bars. We also purchase silver, platinum, and palladium.
                             </p>
                         </div>
@@ -335,13 +335,13 @@ export default function SellEstimate() {
             {/* Guaranteed Prices Section - Full Width */}
             <section className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-4xl md:text-5xl font-bold text-center text-emerald-900 mb-12">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <h2 className="text-xl md:text-4xl font-bold text-center text-emerald-900 mb-12">
                             Guaranteed Prices You Can Trust
                         </h2>
 
                         <div className="max-w-4xl mx-auto">
-                            <p className="text-2xl text-emerald-700 leading-relaxed text-center mb-12">
+                            <p className="text-xl text-emerald-700 leading-relaxed text-center mb-12">
                                 We display the real price we pay for your gold - no hidden fees, no misleading spot prices, and no volume-based reductions. What matters is not the market headline price, but the actual, guaranteed payout you receive.
                             </p>
                         </div>
@@ -352,12 +352,12 @@ export default function SellEstimate() {
             {/* Why Sell to BRM Metals - Full Width */}
             <section className="py-20 bg-emerald-50">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-12">
                             Why Sell to BRM Metals?
                         </h2>
 
-                        <p className="text-2xl text-emerald-900 leading-relaxed mb-16 max-w-4xl">
+                        <p className="text-xl text-emerald-900 leading-relaxed mb-16 max-w-4xl">
                             A professional, transparent service with market-leading payouts. We are one of the few gold buyers who can genuinely guarantee your price, whether you're selling a single item or a larger quantity.
                         </p>
 
@@ -495,12 +495,12 @@ export default function SellEstimate() {
                 </div>
 
                 <div className="relative w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-16">
-                            <h2 className="text-5xl md:text-6xl font-bold text-emerald-900 mb-6">
+                            <h2 className="text-5xl md:text-5xl font-bold text-emerald-900 mb-6">
                                 Our Gold Buying Services
                             </h2>
-                            <p className="text-2xl text-emerald-700 max-w-4xl mx-auto">
+                            <p className="text-xl text-emerald-700 max-w-4xl mx-auto">
                                 We offer specialized services for every type of gold item. Click any service below to get started.
                             </p>
                         </div>
@@ -801,8 +801,8 @@ export default function SellEstimate() {
             {/* Today's Live Price Section - Full Width */}
             <section className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-16 text-center">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <h2 className="text-xl md:text-4xl font-bold text-emerald-900 mb-16 text-center">
                             Today's Gold Prices
                         </h2>
 
@@ -958,11 +958,11 @@ export default function SellEstimate() {
             {/* Information Section - Full Width */}
             <section className="py-20 bg-emerald-50">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="space-y-16">
                             {/* Sell Your Gold with Confidence */}
                             <div>
-                                <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12">
+                                <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-12">
                                     Sell Your Gold with Confidence
                                 </h2>
                                 <div className="bg-white rounded-xl shadow-lg p-10 border border-emerald-100">
@@ -1104,7 +1104,7 @@ export default function SellEstimate() {
             {/* Info Section - Full Width */}
             <section className="py-16 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="w-full mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+                    <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="mt-16 pt-12 border-t border-emerald-200">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                                 <div className="text-center">

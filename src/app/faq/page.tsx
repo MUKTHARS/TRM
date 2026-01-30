@@ -237,7 +237,7 @@ export default function HelpAdvicePage() {
       {/* Hero Section */}
       <section className="relative py-16 md:py-24 bg-gradient-to-r from-emerald-800 to-emerald-900 text-white overflow-hidden">
         <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-10"></div>
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="flex justify-center mb-6">
 
@@ -304,7 +304,7 @@ export default function HelpAdvicePage() {
 
       {/* Main Content */}
       <section className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Sidebar */}
             <div className="lg:col-span-1">
@@ -511,7 +511,7 @@ export default function HelpAdvicePage() {
 
       {/* Contact Section */}
       <section className="py-16 bg-emerald-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-emerald-900 mb-4">
               Get in Touch
