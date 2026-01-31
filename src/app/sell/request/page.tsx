@@ -245,11 +245,11 @@ export default function SellRequestPage() {
         </div>
       </section>
 
-      <section className="py-12 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <section className="py-12 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left Column - Items Summary */}
-            <div className="lg:col-span-1">
+            <div className="lg:col-span-4 xl:col-span-3">
               <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6 sticky top-4">
                 <h2 className="text-xl font-bold text-emerald-900 mb-4 flex items-center">
                   <Package className="w-5 h-5 mr-2 text-emerald-600" />
@@ -315,7 +315,7 @@ export default function SellRequestPage() {
             </div>
 
             {/* Right Column - Form */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-8 xl:col-span-9">
               <form onSubmit={handleNextStep} className="space-y-6">
                 {/* Payment Options */}
                 <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
@@ -329,7 +329,7 @@ export default function SellRequestPage() {
                       <label className="block text-sm font-medium text-emerald-900 mb-2">
                         Preferred Payment Method *
                       </label>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
                         <div
                           onClick={() => setFormData({ ...formData, paymentMethod: 'bank_transfer' })}
                           className={`border-2 rounded-xl p-4 cursor-pointer transition-all duration-200 ${
@@ -346,11 +346,11 @@ export default function SellRequestPage() {
                             }`}>
                               <Building className="w-5 h-5" />
                             </div>
-                            <div>
+                            <div className="flex-1">
                               <h3 className="font-bold text-emerald-900">Bank Transfer</h3>
                               <p className="text-sm text-gray-600">Secure direct bank payment</p>
                             </div>
-                            <div className="ml-auto">
+                            <div className="flex-shrink-0">
                               <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                                 formData.paymentMethod === 'bank_transfer'
                                   ? 'border-emerald-500 bg-emerald-500'
@@ -363,74 +363,6 @@ export default function SellRequestPage() {
                             </div>
                           </div>
                         </div>
-
-                        {/* <div
-                          onClick={() => setFormData({ ...formData, paymentMethod: 'paypal' })}
-                          className={`border-2 rounded-xl p-4 cursor-pointer transition-all duration-200 ${
-                            formData.paymentMethod === 'paypal'
-                              ? 'border-emerald-500 bg-emerald-50 shadow-md'
-                              : 'border-gray-200 hover:border-emerald-300 hover:shadow-sm'
-                          }`}
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className={`p-2 rounded-lg ${
-                              formData.paymentMethod === 'paypal'
-                                ? 'bg-emerald-100 text-emerald-600'
-                                : 'bg-gray-100 text-gray-600'
-                            }`}>
-                              <CreditCard className="w-5 h-5" />
-                            </div>
-                            <div>
-                              <h3 className="font-bold text-emerald-900">PayPal</h3>
-                              <p className="text-sm text-gray-600">Fast online payment</p>
-                            </div>
-                            <div className="ml-auto">
-                              <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                                formData.paymentMethod === 'paypal'
-                                  ? 'border-emerald-500 bg-emerald-500'
-                                  : 'border-gray-300'
-                              }`}>
-                                {formData.paymentMethod === 'paypal' && (
-                                  <div className="w-2 h-2 rounded-full bg-white"></div>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        </div> */}
-
-                        {/* <div
-                          onClick={() => setFormData({ ...formData, paymentMethod: 'check' })}
-                          className={`border-2 rounded-xl p-4 cursor-pointer transition-all duration-200 ${
-                            formData.paymentMethod === 'check'
-                              ? 'border-emerald-500 bg-emerald-50 shadow-md'
-                              : 'border-gray-200 hover:border-emerald-300 hover:shadow-sm'
-                          }`}
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className={`p-2 rounded-lg ${
-                              formData.paymentMethod === 'check'
-                                ? 'bg-emerald-100 text-emerald-600'
-                                : 'bg-gray-100 text-gray-600'
-                            }`}>
-                              <Banknote className="w-5 h-5" />
-                            </div>
-                            <div>
-                              <h3 className="font-bold text-emerald-900">Cheque by Post</h3>
-                              <p className="text-sm text-gray-600">Traditional cheque payment</p>
-                            </div>
-                            <div className="ml-auto">
-                              <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                                formData.paymentMethod === 'check'
-                                  ? 'border-emerald-500 bg-emerald-500'
-                                  : 'border-gray-300'
-                              }`}>
-                                {formData.paymentMethod === 'check' && (
-                                  <div className="w-2 h-2 rounded-full bg-white"></div>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        </div> */}
 
                         <div
                           onClick={() => setFormData({ ...formData, paymentMethod: 'cash' })}
@@ -448,11 +380,11 @@ export default function SellRequestPage() {
                             }`}>
                               <DollarSign className="w-5 h-5" />
                             </div>
-                            <div>
+                            <div className="flex-1">
                               <h3 className="font-bold text-emerald-900">Cash</h3>
                               <p className="text-sm text-gray-600">In-person collection only</p>
                             </div>
-                            <div className="ml-auto">
+                            <div className="flex-shrink-0">
                               <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                                 formData.paymentMethod === 'cash'
                                   ? 'border-emerald-500 bg-emerald-500'
@@ -479,91 +411,95 @@ export default function SellRequestPage() {
                           </span>
                         </h3>
                         
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          <div>
-                            <label className="block text-sm font-medium text-emerald-900 mb-2">
-                              Account Holder Name *
-                            </label>
-                            <input
-                              type="text"
-                              required
-                              value={formData.accountHolderName}
-                              onChange={(e) => setFormData({ ...formData, accountHolderName: e.target.value })}
-                              className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                              placeholder="John Smith"
-                            />
+                        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-emerald-900 mb-2">
+                                Account Holder Name *
+                              </label>
+                              <input
+                                type="text"
+                                required
+                                value={formData.accountHolderName}
+                                onChange={(e) => setFormData({ ...formData, accountHolderName: e.target.value })}
+                                className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+                                placeholder="John Smith"
+                              />
+                            </div>
+
+                            <div>
+                              <label className="block text-sm font-medium text-emerald-900 mb-2">
+                                Account Number (8 digits) *
+                              </label>
+                              <input
+                                type="text"
+                                required
+                                value={formData.accountNumber}
+                                onChange={(e) => setFormData({ ...formData, accountNumber: e.target.value.replace(/\D/g, '') })}
+                                maxLength={8}
+                                className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+                                placeholder="12345678"
+                              />
+                            </div>
+
+                            <div>
+                              <label className="block text-sm font-medium text-emerald-900 mb-2">
+                                Sort Code (XX-XX-XX) *
+                              </label>
+                              <input
+                                type="text"
+                                required
+                                value={formData.sortCode}
+                                onChange={(e) => {
+                                  const value = e.target.value.replace(/\D/g, '');
+                                  let formatted = value;
+                                  if (value.length > 2) formatted = value.slice(0, 2) + '-' + value.slice(2);
+                                  if (value.length > 4) formatted = value.slice(0, 2) + '-' + value.slice(2, 4) + '-' + value.slice(4, 6);
+                                  setFormData({ ...formData, sortCode: formatted });
+                                }}
+                                maxLength={8}
+                                className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+                                placeholder="12-34-56"
+                              />
+                            </div>
                           </div>
 
-                          <div>
-                            <label className="block text-sm font-medium text-emerald-900 mb-2">
-                              Account Number (8 digits) *
-                            </label>
-                            <input
-                              type="text"
-                              required
-                              value={formData.accountNumber}
-                              onChange={(e) => setFormData({ ...formData, accountNumber: e.target.value.replace(/\D/g, '') })}
-                              maxLength={8}
-                              className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                              placeholder="12345678"
-                            />
-                          </div>
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-emerald-900 mb-2">
+                                Bank Name *
+                              </label>
+                              <input
+                                type="text"
+                                required
+                                value={formData.bankName}
+                                onChange={(e) => setFormData({ ...formData, bankName: e.target.value })}
+                                className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+                                placeholder="e.g., Barclays, HSBC, Lloyds"
+                              />
+                            </div>
 
-                          <div>
-                            <label className="block text-sm font-medium text-emerald-900 mb-2">
-                              Sort Code (XX-XX-XX) *
-                            </label>
-                            <input
-                              type="text"
-                              required
-                              value={formData.sortCode}
-                              onChange={(e) => {
-                                const value = e.target.value.replace(/\D/g, '');
-                                let formatted = value;
-                                if (value.length > 2) formatted = value.slice(0, 2) + '-' + value.slice(2);
-                                if (value.length > 4) formatted = value.slice(0, 2) + '-' + value.slice(2, 4) + '-' + value.slice(4, 6);
-                                setFormData({ ...formData, sortCode: formatted });
-                              }}
-                              maxLength={8}
-                              className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                              placeholder="12-34-56"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-sm font-medium text-emerald-900 mb-2">
-                              Bank Name *
-                            </label>
-                            <input
-                              type="text"
-                              required
-                              value={formData.bankName}
-                              onChange={(e) => setFormData({ ...formData, bankName: e.target.value })}
-                              className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                              placeholder="e.g., Barclays, HSBC, Lloyds"
-                            />
-                          </div>
-
-                          <div className="md:col-span-2">
-                            <label className="block text-sm font-medium text-emerald-900 mb-2">
-                              Payment Reference (Optional)
-                            </label>
-                            <input
-                              type="text"
-                              value={formData.paymentReference}
-                              onChange={(e) => setFormData({ ...formData, paymentReference: e.target.value })}
-                              className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                              placeholder="e.g., Your name or order number"
-                              maxLength={50}
-                            />
-                            <p className="text-xs text-emerald-600 mt-1">
-                              This will appear on your bank statement to identify the payment
-                            </p>
+                            <div>
+                              <label className="block text-sm font-medium text-emerald-900 mb-2">
+                                Payment Reference (Optional)
+                              </label>
+                              <input
+                                type="text"
+                                value={formData.paymentReference}
+                                onChange={(e) => setFormData({ ...formData, paymentReference: e.target.value })}
+                                className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+                                placeholder="e.g., Your name or order number"
+                                maxLength={50}
+                              />
+                              <p className="text-xs text-emerald-600 mt-1">
+                                This will appear on your bank statement to identify the payment
+                              </p>
+                            </div>
                           </div>
                         </div>
 
                         {/* Security Notice */}
-                        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
+                        <div className="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
                           <div className="flex items-start gap-3">
                             <Shield className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
                             <div className="text-sm text-emerald-800">
@@ -573,46 +509,58 @@ export default function SellRequestPage() {
                         </div>
                       </div>
                     )}
-                 {/* Company Address Section */}
-<div className="bg-gradient-to-br from-emerald-50 to-amber-50 border-2 border-emerald-300 rounded-xl p-8 shadow-md">
-  <div className="space-y-6">
-    <div className="text-emerald-900">
-      <h3 className="text-2xl font-bold mb-2 text-emerald-900 flex items-center gap-3">
-        <MapPin className="w-6 h-6 text-emerald-600" />
-        Send Items To Our London Office
-      </h3>
-      <p className="text-lg font-semibold mb-3 text-amber-700">BRM Metals</p>
-      <div className="space-y-2 text-lg">
-        <p className="font-bold text-emerald-900">1st floor suite 8A, 34-35 Hatton Garden</p>
-        <p className="font-bold text-emerald-900">London EC1N 8DX</p>
-        <p className="font-bold text-emerald-900">United Kingdom</p>
-      </div>
-    </div>
-    <div className="text-emerald-800 bg-white/50 p-4 rounded-lg">
-      <p className="font-bold text-lg mb-3 text-emerald-900">Important:</p>
-      <ul className="space-y-2 list-disc pl-6">
-        <li className="font-medium">Use this address for sending your items via insured postal service</li>
-        <li className="font-medium">Include your order reference/contact details inside the package</li>
-        <li className="font-medium">We recommend using Royal Mail Special Delivery or other tracked services</li>
-        <li className="font-medium">Items are securely stored upon arrival until processing</li>
-      </ul>
-    </div>
-  </div>
-</div>
-                    {/* Notes Section */}
-                    <div>
-                      <label className="block text-sm font-medium text-emerald-900 mb-2">
-                        Additional Notes (Optional)
-                      </label>
-                      <textarea
-                        value={formData.notes}
-                        onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                        rows={3}
-                        className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                        placeholder="Any special instructions or additional information..."
-                      />
+                  </div>
+                </div>
+
+                {/* Company Address Section */}
+                <div className="bg-gradient-to-br from-emerald-50 to-amber-50 border-2 border-emerald-300 rounded-xl p-8 shadow-md">
+                  <div className="space-y-6">
+                    <div className="text-emerald-900">
+                      <h3 className="text-2xl font-bold mb-2 text-emerald-900 flex items-center gap-3">
+                        <MapPin className="w-6 h-6 text-emerald-600" />
+                        Send Items To Our London Office
+                      </h3>
+                      <p className="text-lg font-semibold mb-3 text-amber-700">BRM Metals</p>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="space-y-2 text-lg">
+                          <p className="font-bold text-emerald-900">1st floor suite 8A</p>
+                          <p className="font-bold text-emerald-900">34-35 Hatton Garden</p>
+                        </div>
+                        <div className="space-y-2 text-lg">
+                          <p className="font-bold text-emerald-900">London EC1N 8DX</p>
+                          <p className="font-bold text-emerald-900">United Kingdom</p>
+                        </div>
+                        <div className="bg-white/50 p-4 rounded-lg">
+                          <p className="font-bold text-emerald-900 mb-2">Office Hours:</p>
+                          <p className="text-emerald-800">Mon-Fri: 9AM-5PM</p>
+                          <p className="text-emerald-800">Sat: 10AM-2PM</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-emerald-800 bg-white/50 p-4 rounded-lg">
+                      <p className="font-bold text-lg mb-3 text-emerald-900">Important:</p>
+                      <ul className="space-y-2 list-disc pl-6">
+                        <li className="font-medium">Use this address for sending your items via insured postal service</li>
+                        <li className="font-medium">Include your order reference/contact details inside the package</li>
+                        <li className="font-medium">We recommend using Royal Mail Special Delivery or other tracked services</li>
+                        <li className="font-medium">Items are securely stored upon arrival until processing</li>
+                      </ul>
                     </div>
                   </div>
+                </div>
+
+                {/* Notes Section */}
+                <div>
+                  <label className="block text-sm font-medium text-emerald-900 mb-2">
+                    Additional Notes (Optional)
+                  </label>
+                  <textarea
+                    value={formData.notes}
+                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    rows={3}
+                    className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+                    placeholder="Any special instructions or additional information..."
+                  />
                 </div>
 
                 {/* Login Notice for non-logged in users */}
