@@ -521,7 +521,7 @@ const OrderCard = ({ data, type }: { data: any, type: 'buy' | 'sell' | 'refining
                 </div>
 
                 <div className="flex items-center justify-between w-full md:w-auto md:justify-end gap-6 pl-[72px] md:pl-0">
-                    <div className="text-right">
+                    {/* <div className="text-right">
                         <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-0.5">
                             {type === 'buy' ? 'Total Amount' : 
                              type === 'sell' ? 'Estimated Value' : 'Net Value'}
@@ -542,7 +542,7 @@ const OrderCard = ({ data, type }: { data: any, type: 'buy' | 'sell' | 'refining
                                 </>
                             )}
                         </p>
-                    </div>
+                    </div> */}
                     <Link
                         href={`/account/${type === 'buy' ? 'orders' : type === 'sell' ? 'sell-orders' : 'refining-orders'}/${data.id}`}
                         className="p-2.5 rounded-lg border border-gray-200 text-gray-500 hover:text-emerald-600 hover:border-emerald-200 hover:bg-emerald-50 transition-colors"
