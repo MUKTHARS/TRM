@@ -205,7 +205,7 @@ export default function CustomerDashboardPage() {
           </div>
           <h3 className="text-sm font-semibold text-purple-800 mb-1">Sell Orders</h3>
           <p className="text-3xl font-bold text-purple-900 mb-2">{stats?.summary.totalSellOrders || 0}</p>
-          <Link href="#" onClick={() => setActiveTab('sell')} className="text-sm text-purple-700 hover:text-purple-800 font-medium flex items-center gap-1">
+          <Link href="/account/sell-orders  " onClick={() => setActiveTab('sell')} className="text-sm text-purple-700 hover:text-purple-800 font-medium flex items-center gap-1">
             View all <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
