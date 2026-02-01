@@ -1,5 +1,5 @@
 -- Add bank details fields to SellOrder
-ALTER TABLE "SellOrder" 
+ALTER TABLE "sell_orders" 
 ADD COLUMN IF NOT EXISTS "accountHolderName" TEXT,
 ADD COLUMN IF NOT EXISTS "accountNumber" TEXT,
 ADD COLUMN IF NOT EXISTS "sortCode" TEXT,

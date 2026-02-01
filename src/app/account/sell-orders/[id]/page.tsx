@@ -1,460 +1,894 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { useAuthGuard } from '@/lib/useAuthGuard';
 import { UserRole } from '@/types';
 import { apiClient } from '@/lib/api';
 import { toast } from 'react-hot-toast';
+import Link from 'next/link';
 import AccountLayout from '@/components/layout/AccountLayout';
 import {
-  ArrowLeft,
-  Package,
-  Truck,
-  CheckCircle,
-  Clock,
-  AlertCircle,
-  Download,
-  MapPin,
-  Calendar,
-  DollarSign,
-  Scale,
-  Loader2,
-  Shield,
-  Phone,
-  Mail,
+    Package,
+    Calendar,
+    ArrowLeft,
+    CheckCircle,
+    Clock,
+    AlertCircle,
+    Activity,
+    Truck,
+    CreditCard,
+    Banknote,
+    Building,
+    Scale,
+    FileText,
+    Shield,
+    Mail,
+    Info,
+    Loader2,
+    PoundSterling
 } from 'lucide-react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 
-interface ShipmentTracking {
-  id: string;
-  trackingNumber: string;
-  carrier: string;
-  status: string;
-  shippedAt: string;
-  estimatedDelivery: string;
-  deliveredAt?: string;
-  lastEvent?: {
-    eventCode: string;
-    eventName: string;
-    eventDateTime: string;
-    locationName?: string;
-  };
+interface SellOrderItem {
+    id: string;
+    description: string;
+    weight: number;
+    estimatedPurity: string | null;
+    actualPurity: string | null;
+    notes: string | null;
+    estimatedValue?: number;
 }
 
 interface SellOrderDetail {
-  id: string;
-  orderNumber: string;
-  status: string;
-  metalType: string;
-  totalWeight: number;
-  weightUnit: string;
-  estimatedPurity: string;
-  quotedPrice: number;
-  finalPrice?: number;
-  createdAt: string;
-  shippedAt?: string;
-  receivedAt?: string;
-  assayedAt?: string;
-  shipments: ShipmentTracking[];
+    id: string;
+    orderNumber: string;
+    status: string;
+    metalType: string;
+    totalWeight: number;
+    weightUnit: string;
+    quotedPrice: number;
+    finalPrice: number | null;
+    priceDifference: number | null;
+    createdAt: string;
+    notes?: string;
+    
+    // Shipping details
+    shippingMethod?: string | null;
+    courierKitRequested?: boolean | null;
+    collectionTime?: string | null;
+    
+    // Payment details
+    paymentMethod?: string | null;
+    paymentStatus?: string | null;
+    paymentAmount?: number | null;
+    
+    // Bank transfer details
+    accountHolderName?: string | null;
+    bankName?: string | null;
+    sortCode?: string | null;
+    paymentReference?: string | null;
+    paymentDetailsEncrypted?: boolean | null;
+    
+    items?: SellOrderItem[];
 }
 
-const STATUS_CONFIG: Record<string, { bg: string; text: string; icon: any; label: string }> = {
-  PENDING: { bg: 'bg-amber-100', text: 'text-amber-800', icon: Clock, label: 'Awaiting Shipment' },
-  QUOTE_ACCEPTED: { bg: 'bg-blue-100', text: 'text-blue-800', icon: CheckCircle, label: 'Quote Accepted' },
-  SHIPPED: { bg: 'bg-purple-100', text: 'text-purple-800', icon: Truck, label: 'Shipped' },
-  RECEIVED: { bg: 'bg-indigo-100', text: 'text-indigo-800', icon: Package, label: 'Received' },
-  ASSAY_IN_PROGRESS: { bg: 'bg-cyan-100', text: 'text-cyan-800', icon: Scale, label: 'Being Evaluated' },
-  COMPLETED: { bg: 'bg-emerald-100', text: 'text-emerald-800', icon: CheckCircle, label: 'Completed' },
-  CANCELLED: { bg: 'bg-red-100', text: 'text-red-800', icon: AlertCircle, label: 'Cancelled' },
+const STATUS_COLORS: Record<string, { bg: string; text: string; icon: any }> = {
+    PENDING: { bg: 'bg-amber-100', text: 'text-amber-800', icon: Clock },
+    PROCESSING: { bg: 'bg-blue-100', text: 'text-blue-800', icon: Activity },
+    COMPLETED: { bg: 'bg-green-100', text: 'text-green-800', icon: CheckCircle },
+    REJECTED: { bg: 'bg-red-100', text: 'text-red-800', icon: AlertCircle },
+    SHIPPED: { bg: 'bg-purple-100', text: 'text-purple-800', icon: Truck },
+    ASSAY_IN_PROGRESS: { bg: 'bg-indigo-100', text: 'text-indigo-800', icon: Activity },
+    RECEIVED: { bg: 'bg-green-100', text: 'text-green-800', icon: CheckCircle },
 };
 
-const SHIPMENT_STATUS_CONFIG: Record<string, { bg: string; text: string; icon: any }> = {
-  PENDING: { bg: 'bg-gray-100', text: 'text-gray-800', icon: Clock },
-  LABEL_CREATED: { bg: 'bg-blue-100', text: 'text-blue-800', icon: Package },
-  IN_TRANSIT: { bg: 'bg-purple-100', text: 'text-purple-800', icon: Truck },
-  OUT_FOR_DELIVERY: { bg: 'bg-orange-100', text: 'text-orange-800', icon: Truck },
-  DELIVERED: { bg: 'bg-emerald-100', text: 'text-emerald-800', icon: CheckCircle },
-  FAILED: { bg: 'bg-red-100', text: 'text-red-800', icon: AlertCircle },
-  RETURNED: { bg: 'bg-yellow-100', text: 'text-yellow-800', icon: AlertCircle },
-};
+export default function SellOrderDetailsPage() {
+    const { isChecking } = useAuthGuard([UserRole.CUSTOMER]);
+    const params = useParams();
+    const router = useRouter();
+    const [order, setOrder] = useState<SellOrderDetail | null>(null);
+    const [loading, setLoading] = useState(true);
 
-export default function SellOrderDetailPage() {
-  const params = useParams();
-  const orderId = params.id as string;
-  const { user, isChecking } = useAuthGuard([UserRole.CUSTOMER]);
+    useEffect(() => {
+        if (params?.id && !isChecking) {
+            fetchOrderDetails(params.id as string);
+        }
+    }, [params?.id, isChecking]);
 
-  const [order, setOrder] = useState<SellOrderDetail | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [downloading, setDownloading] = useState(false);
+    const fetchOrderDetails = async (id: string) => {
+        try {
+            setLoading(true);
+            console.log('Fetching order details for ID:', id);
+            
+            const response = await apiClient.get(`/sell-orders/${id}`);
+            console.log('Full API response:', response);
+            console.log('Response data:', response.data);
+            console.log('Response data.data:', response.data?.data);
+            console.log('Response data.order:', response.data?.order);
+            
+            // Extract order data from different possible response structures
+            let orderData = null;
+            
+            if (response.data?.order) {
+                orderData = response.data.order;
+            } else if (response.data?.data?.order) {
+                orderData = response.data.data.order;
+            } else if (response.data?.data) {
+                orderData = response.data.data;
+            } else if (response.data) {
+                orderData = response.data;
+            }
+            
+            console.log('Extracted order data:', orderData);
+            
+            if (!orderData) {
+                toast.error('No order data found in response');
+                router.push('/account/dashboard');
+                return;
+            }
+            
+            // Parse items and extract estimated values from notes
+            const items = orderData.items?.map((item: any, index: number) => {
+                let estimatedValue = 0;
+                
+                // Try to extract estimated value from item notes
+                if (item.notes) {
+                    const match = item.notes.match(/Estimated Value: £?(\d+(?:\.\d+)?)/i) || 
+                                  item.notes.match(/Estimated Value: \$?(\d+(?:\.\d+)?)/i);
+                    if (match && match[1]) {
+                        estimatedValue = parseFloat(match[1]);
+                    }
+                }
+                
+                // If no estimated value found in notes, check item properties
+                if (!estimatedValue && item.estimatedValue) {
+                    estimatedValue = parseFloat(item.estimatedValue);
+                }
+                
+                return {
+                    id: item.id || `item-${index}`,
+                    description: item.description || `Item ${index + 1}`,
+                    weight: parseFloat(item.weight) || 0,
+                    estimatedPurity: item.estimatedPurity || item.purity || null,
+                    actualPurity: item.actualPurity || null,
+                    notes: item.notes || null,
+                    estimatedValue: estimatedValue
+                };
+            }) || [];
+            
+            // Calculate total estimated value from items
+            const totalEstimatedValue = items.reduce((sum: number, item: any) => {
+                return sum + (item.estimatedValue || 0);
+            }, 0);
+            
+            const transformedOrder: SellOrderDetail = {
+                id: orderData.id || id,
+                orderNumber: orderData.orderNumber || `SO-${id.slice(0, 8)}`,
+                status: orderData.status || 'PENDING',
+                metalType: orderData.metalType || 'GOLD',
+                totalWeight: parseFloat(orderData.totalWeight) || 0,
+                weightUnit: orderData.weightUnit || 'g',
+                quotedPrice: totalEstimatedValue || parseFloat(orderData.quotedPrice) || 0,
+                finalPrice: orderData.finalPrice ? parseFloat(orderData.finalPrice) : null,
+                priceDifference: orderData.priceDifference ? parseFloat(orderData.priceDifference) : null,
+                createdAt: orderData.createdAt || new Date().toISOString(),
+                notes: orderData.notes || '',
+                
+                // Shipping details
+                shippingMethod: orderData.shippingMethod || null,
+                courierKitRequested: orderData.courierKitRequested || false,
+                collectionTime: orderData.collectionTime || null,
+                
+                // Payment details
+                paymentMethod: orderData.paymentMethod || null,
+                paymentStatus: orderData.paymentStatus || 'PENDING',
+                paymentAmount: orderData.paymentAmount ? parseFloat(orderData.paymentAmount) : null,
+                
+                // Bank transfer details
+                accountHolderName: orderData.accountHolderName || null,
+                bankName: orderData.bankName || null,
+                sortCode: orderData.sortCode || null,
+                paymentReference: orderData.paymentReference || null,
+                paymentDetailsEncrypted: orderData.paymentDetailsEncrypted || false,
+                
+                // Items with estimated values
+                items: items
+            };
+            
+            console.log('Transformed order:', transformedOrder);
+            console.log('Total estimated value from items:', totalEstimatedValue);
+            setOrder(transformedOrder);
+            
+        } catch (error: any) {
+            console.error('Error fetching order details:', error);
+            const status = error.response?.status;
+            if (status === 403 || status === 401) {
+                toast.error("You don't have permission to view this order");
+                router.push('/account/dashboard');
+            } else if (status === 404) {
+                toast.error("Order not found");
+                router.push('/account/dashboard');
+            } else {
+                toast.error(error.response?.data?.message || 'Failed to load order details');
+            }
+        } finally {
+            setLoading(false);
+        }
+    };
 
-  useEffect(() => {
-    if (user && !isChecking) {
-      fetchOrderDetails();
-    }
-  }, [user, isChecking, orderId]);
-
-  const fetchOrderDetails = async () => {
-    try {
-      setLoading(true);
-      const response = await apiClient.get(`/sell-orders/${orderId}`);
-      setOrder(response.data.data);
-    } catch (error: any) {
-      toast.error('Failed to load sell order details');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const downloadLabel = async (trackingNumber: string) => {
-    try {
-      setDownloading(true);
-      const response = await apiClient.get(`/shipments/${trackingNumber}/label`, {
-        responseType: 'blob',
-      });
-
-      // Create download link
-      const url = window.URL.createObjectURL(response.data);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `label-${trackingNumber}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-
-      toast.success('Label downloaded successfully');
-    } catch (error: any) {
-      toast.error('Failed to download label');
-    } finally {
-      setDownloading(false);
-    }
-  };
-
-  if (isChecking || loading) {
-    return (
-      <AccountLayout>
-        <div className="flex items-center justify-center min-h-[400px]">
-          <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
-        </div>
-      </AccountLayout>
+    const getStatusBadge = (status: string = 'PENDING') => {
+        const config = STATUS_COLORS[status] || STATUS_COLORS.PENDING;
+        const Icon = config?.icon || Clock;
+         return (
+        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${config?.bg || 'bg-amber-100'} ${config?.text || 'text-amber-800'}`}>
+            <Icon className="w-3.5 h-3.5" />
+            {status.replace('_', ' ')}
+        </span>
     );
-  }
+    };
 
-  if (!order) {
-    return (
-      <AccountLayout>
-        <div className="text-center py-12">
-          <AlertCircle className="w-12 h-12 text-red-600 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Order Not Found</h2>
-          <p className="text-gray-600 mb-6">We couldn't find this sell order</p>
-          <Link href="/account/sell-orders" className="text-emerald-600 hover:text-emerald-700 font-semibold">
-            Back to Sell Orders
-          </Link>
-        </div>
-      </AccountLayout>
-    );
-  }
+    const formatDate = (date: string) => {
+        try {
+            const dateObj = new Date(date);
+            if (isNaN(dateObj.getTime())) {
+                return 'Date not available';
+            }
+            return dateObj.toLocaleDateString('en-GB', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+            });
+        } catch (error) {
+            return 'Invalid date format';
+        }
+    };
 
-  const config = STATUS_CONFIG[order.status] || STATUS_CONFIG.PENDING || { bg: 'bg-gray-100', text: 'text-gray-800', icon: Package, label: 'Unknown' };
-  const StatusIcon = config.icon || Package;
-  const mainShipment = order.shipments?.[0];
-  const shipmentConfig = mainShipment ? SHIPMENT_STATUS_CONFIG[mainShipment.status] || SHIPMENT_STATUS_CONFIG.PENDING : null;
-  const ShipmentIcon = shipmentConfig?.icon || Package;
+    const formatCurrency = (amount: number | null | undefined) => {
+        if (!amount && amount !== 0) return '£0.00';
+        return new Intl.NumberFormat('en-GB', {
+            style: 'currency',
+            currency: 'GBP',
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        }).format(amount);
+    };
 
-  return (
-    <AccountLayout>
-      <div className="space-y-8">
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <Link
-              href="/account/sell-orders"
-              className="text-emerald-600 hover:text-emerald-700 font-semibold flex items-center gap-2 mb-4"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to All Orders
-            </Link>
-            <h1 className="text-3xl font-bold text-gray-900">Order #{order.orderNumber}</h1>
-            <p className="text-gray-600 text-sm mt-1">
-              Created {new Date(order.createdAt).toLocaleDateString()}
-            </p>
-          </div>
-          <div className={`px-4 py-2 rounded-lg ${config.bg}`}>
-            <div className="flex items-center gap-2">
-              <StatusIcon className="w-5 h-5" />
-              <span className={`font-semibold ${config.text}`}>{config.label}</span>
-            </div>
-          </div>
-        </div>
+    // Format currency without symbol for display with custom symbol
+    const formatCurrencyValue = (amount: number | null | undefined) => {
+        if (!amount && amount !== 0) return '0.00';
+        return new Intl.NumberFormat('en-GB', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        }).format(amount || 0);
+    };
 
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left Column - Details */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Item Details Card */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                <Package className="w-5 h-5 text-emerald-600" />
-                Item Details
-              </h2>
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Metal Type</p>
-                    <p className="font-semibold text-gray-900">{order.metalType}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Purity</p>
-                    <p className="font-semibold text-gray-900">{order.estimatedPurity}</p>
-                  </div>
+    const formatWeight = (weight: number = 0, unit: string = 'g') => {
+        if (unit === 'g') {
+            return `${weight.toFixed(2)}g`;
+        } else if (unit === 'oz') {
+            return `${weight.toFixed(2)} oz`;
+        }
+        return `${weight.toFixed(2)} ${unit}`;
+    };
+
+    const getShippingMethodInfo = (method: string | null | undefined) => {
+        if (!method) return { name: 'Not specified', icon: Info, description: 'Shipping method not specified' };
+        
+        const methodUpper = method.toUpperCase();
+        const shippingMethods: Record<string, { name: string; icon: any; description: string }> = {
+            ROYAL_MAIL_SPECIAL: { 
+                name: 'Royal Mail Special Delivery', 
+                icon: Shield, 
+                description: 'Tracked & Insured - Guaranteed next day delivery with £2,500 insurance' 
+            },
+            SECURE_POSTAL: { 
+                name: 'Secure Postal Service', 
+                icon: Mail, 
+                description: 'Tracked delivery with basic insurance coverage' 
+            },
+            IN_PERSON: { 
+                name: 'In-Person Drop Off', 
+                icon: Building, 
+                description: 'Visit our London office for immediate valuation' 
+            },
+            SECURE_COLLECTION: { 
+                name: 'Secure Collection', 
+                icon: Truck, 
+                description: 'We collect from your location' 
+            },
+            ROYAL_MAIL_SPECIAL_DELIVERY: { 
+                name: 'Royal Mail Special Delivery', 
+                icon: Shield, 
+                description: 'Tracked & Insured delivery' 
+            },
+        };
+        
+        return shippingMethods[methodUpper] || { 
+            name: method, 
+            icon: Truck, 
+            description: method 
+        };
+    };
+
+    const getPaymentMethodInfo = (method: string | null | undefined) => {
+        if (!method) return { name: 'Not specified', icon: Info, description: 'Payment method not specified' };
+        
+        const methodUpper = method.toUpperCase();
+        const paymentMethods: Record<string, { name: string; icon: any; description: string }> = {
+            BANK_TRANSFER: { 
+                name: 'Bank Transfer', 
+                icon: Banknote, 
+                description: 'Direct bank transfer to your account' 
+            },
+            CASH: { 
+                name: 'Cash', 
+                icon: Banknote, 
+                description: 'Cash payment in person' 
+            },
+            CREDIT_CARD: { 
+                name: 'Credit Card', 
+                icon: CreditCard, 
+                description: 'Credit card payment' 
+            },
+            PAYPAL: { 
+                name: 'PayPal', 
+                icon: CreditCard, 
+                description: 'PayPal online payment' 
+            },
+            BANK: { 
+                name: 'Bank Transfer', 
+                icon: Banknote, 
+                description: 'Bank transfer payment' 
+            },
+        };
+        
+        return paymentMethods[methodUpper] || { 
+            name: method, 
+            icon: Banknote, 
+            description: method 
+        };
+    };
+
+    const getPaymentStatusBadge = (status: string | null | undefined) => {
+        if (!status) {
+            return <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                Unknown
+            </span>;
+        }
+        
+        const statusUpper = status.toUpperCase();
+        if (statusUpper === 'COMPLETED' || statusUpper === 'PAID') {
+            return <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                <CheckCircle className="w-3 h-3 mr-1" /> Paid
+            </span>;
+        } else if (statusUpper === 'PENDING') {
+            return <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                <Clock className="w-3 h-3 mr-1" /> Pending
+            </span>;
+        } else if (statusUpper === 'FAILED') {
+            return <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                <AlertCircle className="w-3 h-3 mr-1" /> Failed
+            </span>;
+        }
+        return <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+            {status}
+        </span>;
+    };
+
+    // Calculate total estimated value from all items
+    const calculateTotalEstimatedValue = () => {
+        if (!order?.items || order.items.length === 0) return 0;
+        
+        return order.items.reduce((total, item) => {
+            return total + (item.estimatedValue || 0);
+        }, 0);
+    };
+
+    if (loading) {
+        return (
+            <AccountLayout>
+                <div className="flex items-center justify-center h-64">
+                    <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+                    <span className="ml-2 text-emerald-700">Loading order details...</span>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Weight</p>
-                    <p className="font-semibold text-gray-900">
-                      {order.totalWeight} {order.weightUnit}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Quoted Price</p>
-                    <p className="font-semibold text-gray-900">
-                      {new Intl.NumberFormat('en-US', {
-                        style: 'currency',
-                        currency: 'USD',
-                      }).format(order.quotedPrice)}
-                    </p>
-                  </div>
+            </AccountLayout>
+        );
+    }
+
+    if (isChecking) {
+        return (
+            <AccountLayout>
+                <div className="animate-pulse space-y-6">
+                    <div className="h-8 bg-emerald-200 rounded w-1/4"></div>
+                    <div className="h-64 bg-white rounded-2xl shadow-lg"></div>
                 </div>
-              </div>
-            </div>
+            </AccountLayout>
+        );
+    }
 
-            {/* Shipping Information */}
-            {mainShipment && (
-              <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <Truck className="w-5 h-5 text-emerald-600" />
-                  Shipment Tracking
-                </h2>
-
-                <div className="space-y-4">
-                  {/* Tracking Number */}
-                  <div className="flex items-center justify-between p-3 bg-emerald-50 rounded-lg border border-emerald-200">
-                    <div>
-                      <p className="text-sm text-emerald-700 font-semibold">Tracking Number</p>
-                      <p className="font-mono font-bold text-emerald-900">{mainShipment.trackingNumber}</p>
-                    </div>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => downloadLabel(mainShipment.trackingNumber)}
-                      disabled={downloading}
+    if (!order) {
+        return (
+            <AccountLayout>
+                <div className="text-center py-16">
+                    <AlertCircle className="w-16 h-16 text-amber-500 mx-auto mb-4" />
+                    <h2 className="text-2xl font-bold text-emerald-900 mb-2">Order Not Found</h2>
+                    <p className="text-emerald-700 mb-6">The order you're looking for could not be found.</p>
+                    <Link
+                        href="/account/dashboard"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold"
                     >
-                      <Download className="w-4 h-4 mr-2" />
-                      {downloading ? 'Downloading...' : 'Label'}
-                    </Button>
-                  </div>
-
-                  {/* Status Timeline */}
-                  <div className="space-y-3">
-                    <p className="text-sm font-semibold text-gray-900">Shipment Status</p>
-                    <div className={`px-3 py-2 rounded-lg ${shipmentConfig?.bg} border`}>
-                      <div className="flex items-center gap-2">
-                        <ShipmentIcon className="w-5 h-5" />
-                        <span className={`font-semibold ${shipmentConfig?.text}`}>
-                          {mainShipment.status.replace(/_/g, ' ')}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Key Dates */}
-                  <div className="grid grid-cols-2 gap-4 pt-2">
-                    {mainShipment.shippedAt && (
-                      <div>
-                        <p className="text-xs text-gray-600 uppercase tracking-wide mb-1">Shipped</p>
-                        <p className="font-semibold text-gray-900">
-                          {new Date(mainShipment.shippedAt).toLocaleDateString()}
-                        </p>
-                      </div>
-                    )}
-                    {mainShipment.estimatedDelivery && (
-                      <div>
-                        <p className="text-xs text-gray-600 uppercase tracking-wide mb-1">Est. Delivery</p>
-                        <p className="font-semibold text-gray-900">
-                          {new Date(mainShipment.estimatedDelivery).toLocaleDateString()}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Last Event */}
-                  {mainShipment.lastEvent && (
-                    <div className="mt-4 pt-4 border-t border-gray-200">
-                      <p className="text-sm font-semibold text-gray-900 mb-2">Last Update</p>
-                      <div className="space-y-1 text-sm">
-                        <p className="text-gray-700">{mainShipment.lastEvent.eventName}</p>
-                        <p className="text-gray-600 text-xs">
-                          {new Date(mainShipment.lastEvent.eventDateTime).toLocaleString()}
-                        </p>
-                        {mainShipment.lastEvent.locationName && (
-                          <p className="text-gray-600 flex items-center gap-1 mt-2">
-                            <MapPin className="w-3 h-3" />
-                            {mainShipment.lastEvent.locationName}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  )}
+                        <ArrowLeft className="w-4 h-4" />
+                        Back to Dashboard
+                    </Link>
                 </div>
-              </div>
-            )}
+            </AccountLayout>
+        );
+    }
 
-            {/* Process Timeline */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">Process Timeline</h2>
-              <div className="space-y-4">
-                {[
-                  { status: 'QUOTE_ACCEPTED', label: 'Quote Accepted', date: order.createdAt },
-                  { status: 'SHIPPED', label: 'Items Shipped', date: order.shippedAt },
-                  { status: 'RECEIVED', label: 'Items Received', date: order.receivedAt },
-                  { status: 'ASSAY_IN_PROGRESS', label: 'Professional Evaluation', date: order.assayedAt },
-                  { status: 'COMPLETED', label: 'Payment Sent', date: order.assayedAt },
-                ].map((step, idx) => {
-                  const isComplete = [
-                    'PENDING',
-                    'QUOTE_ACCEPTED',
-                    'SHIPPED',
-                    'RECEIVED',
-                    'ASSAY_IN_PROGRESS',
-                    'COMPLETED',
-                  ].indexOf(order.status) >= idx;
+    const shippingMethod = getShippingMethodInfo(order.shippingMethod);
+    const ShippingIcon = shippingMethod.icon;
+    
+    const paymentMethod = getPaymentMethodInfo(order.paymentMethod);
+    const PaymentIcon = paymentMethod.icon;
+    
+    const totalEstimatedValue = calculateTotalEstimatedValue();
 
-                  return (
-                    <div key={idx} className="flex gap-4">
-                      <div className="flex flex-col items-center">
-                        <div
-                          className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${
-                            isComplete
-                              ? 'bg-emerald-600 text-white'
-                              : 'bg-gray-200 text-gray-600'
-                          }`}
-                        >
-                          {isComplete ? '✓' : idx + 1}
+    return (
+        <AccountLayout>
+            <div className="mb-6">
+                <Link
+                    href="/account/dashboard"
+                    className="inline-flex items-center text-emerald-600 hover:text-emerald-700 font-medium mb-4 transition-colors"
+                >
+                    <ArrowLeft className="w-4 h-4 mr-2" />
+                    Back to Dashboard
+                </Link>
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <h1 className="text-3xl font-bold text-emerald-900 flex items-center gap-3">
+                        <Package className="w-8 h-8 text-purple-600" />
+                        Sell Order #{order.orderNumber}
+                    </h1>
+                    <div>
+                        {getStatusBadge(order.status)}
+                    </div>
+                </div>
+                <p className="text-emerald-700 mt-2 flex items-center gap-2">
+                    <Calendar className="w-4 h-4" />
+                    Submitted on {formatDate(order.createdAt)}
+                </p>
+            </div>
+
+            <div className="space-y-6">
+                {/* Order Summary Card */}
+                <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
+                    <h3 className="text-lg font-bold text-emerald-900 mb-4">Order Summary</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {/* Weight & Metal Type */}
+                        <div className="space-y-4">
+                            <div>
+                                <p className="text-sm text-emerald-700 mb-1">Metal Type</p>
+                                <p className="text-xl font-bold text-emerald-900 capitalize">
+                                    {order.metalType?.toLowerCase() || 'Not specified'}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-sm text-emerald-700 mb-1">Total Weight</p>
+                                <p className="text-xl font-bold text-emerald-900 flex items-center gap-2">
+                                    <Scale className="w-5 h-5" />
+                                    {formatWeight(order.totalWeight, order.weightUnit)}
+                                </p>
+                            </div>
                         </div>
-                        {idx < 4 && (
-                          <div
-                            className={`w-1 h-8 ${
-                              isComplete ? 'bg-emerald-600' : 'bg-gray-200'
-                            }`}
-                          ></div>
-                        )}
-                      </div>
-                      <div className="pb-4">
-                        <p className="font-semibold text-gray-900">{step.label}</p>
-                        {step.date && (
-                          <p className="text-sm text-gray-600">
-                            {new Date(step.date).toLocaleDateString()}
-                          </p>
-                        )}
-                      </div>
+
+                        {/* Price Information */}
+                        <div className="space-y-4">
+                            {order.finalPrice ? (
+                                <div className="bg-green-50 p-4 rounded-xl border border-green-100">
+                                    <p className="text-sm text-green-700 mb-1">Final Agreed Price</p>
+                                    <div className="flex items-center">
+                                        <PoundSterling className="w-6 h-6 mr-1 text-green-800" />
+                                        <p className="text-3xl font-bold text-green-800">
+                                            {formatCurrencyValue(order.finalPrice)}
+                                        </p>
+                                    </div>
+                                    {order.priceDifference !== null && order.priceDifference !== undefined && (
+                                        <p className="text-sm mt-1">
+                                            {order.priceDifference > 0 ? (
+                                                <span className="text-green-600 flex items-center">
+                                                    <PoundSterling className="w-3 h-3 mr-0.5" />
+                                                    +{formatCurrencyValue(order.priceDifference)} from estimate
+                                                </span>
+                                            ) : order.priceDifference < 0 ? (
+                                                <span className="text-red-600 flex items-center">
+                                                    <PoundSterling className="w-3 h-3 mr-0.5" />
+                                                    {formatCurrencyValue(order.priceDifference)} from estimate
+                                                </span>
+                                            ) : (
+                                                <span className="text-gray-600">Same as estimate</span>
+                                            )}
+                                        </p>
+                                    )}
+                                </div>
+                            ) : (
+                                <div className="bg-amber-50 p-4 rounded-xl border border-amber-100">
+                                    <p className="text-sm text-amber-700 mb-1">Total Estimated Value</p>
+                                    <div className="flex items-center">
+                                        <PoundSterling className="w-6 h-6 mr-1 text-amber-800" />
+                                        <p className="text-3xl font-bold text-amber-800">
+                                            {formatCurrencyValue(totalEstimatedValue)}
+                                        </p>
+                                    </div>
+                                    <p className="text-xs text-amber-600 mt-1">
+                                        Based on {order.items?.length || 0} item{order.items?.length !== 1 ? 's' : ''}
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Payment Status */}
+                        <div className="space-y-4">
+                            <div>
+                                <p className="text-sm text-emerald-700 mb-1">Payment Status</p>
+                                {getPaymentStatusBadge(order.paymentStatus)}
+                            </div>
+                            {order.paymentAmount && (
+                                <div>
+                                    <p className="text-sm text-emerald-700 mb-1">Payment Amount</p>
+                                    <div className="flex items-center">
+                                        <PoundSterling className="w-5 h-5 mr-1 text-emerald-800" />
+                                        <p className="text-xl font-bold text-emerald-900">
+                                            {formatCurrencyValue(order.paymentAmount)}
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column - Summary */}
-          <div className="space-y-6">
-            {/* Value Summary */}
-            <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-xl p-6 border border-emerald-200">
-              <h3 className="text-sm font-semibold text-emerald-900 uppercase tracking-wide mb-4">
-                Payment Details
-              </h3>
-              <div className="space-y-3">
-                <div>
-                  <p className="text-xs text-emerald-700 mb-1">Quoted Price</p>
-                  <p className="text-2xl font-bold text-emerald-900">
-                    {new Intl.NumberFormat('en-US', {
-                      style: 'currency',
-                      currency: 'USD',
-                    }).format(order.quotedPrice)}
-                  </p>
                 </div>
-                {order.finalPrice && (
-                  <div className="pt-3 border-t border-emerald-200">
-                    <p className="text-xs text-emerald-700 mb-1">Final Valuation</p>
-                    <p className="text-2xl font-bold text-emerald-900">
-                      {new Intl.NumberFormat('en-US', {
-                        style: 'currency',
-                        currency: 'USD',
-                      }).format(order.finalPrice)}
-                    </p>
-                  </div>
+
+                {/* Shipping & Payment Details */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Shipping Details */}
+                    <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
+                        <h3 className="text-lg font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                            <ShippingIcon className="w-5 h-5 text-blue-600" />
+                            Shipping Details
+                        </h3>
+                        <div className="space-y-4">
+                            <div>
+                                <p className="text-sm text-emerald-700 mb-1">Shipping Method</p>
+                                <p className="font-medium text-emerald-900">{shippingMethod.name}</p>
+                                <p className="text-sm text-emerald-600 mt-1">{shippingMethod.description}</p>
+                            </div>
+                            
+                            {order.courierKitRequested && (
+                                <div className="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                                    <p className="text-sm font-medium text-blue-800 flex items-center gap-2">
+                                        <Package className="w-4 h-4" />
+                                        Courier Kit Requested
+                                    </p>
+                                    <p className="text-xs text-blue-600 mt-1">We will send you a prepaid shipping kit</p>
+                                </div>
+                            )}
+                            
+                            {order.collectionTime && (
+                                <div>
+                                    <p className="text-sm text-emerald-700 mb-1">Collection Time</p>
+                                    <p className="font-medium text-emerald-900">{order.collectionTime}</p>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Payment Details */}
+                    <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
+                        <h3 className="text-lg font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                            <PaymentIcon className="w-5 h-5 text-purple-600" />
+                            Payment Details
+                        </h3>
+                        <div className="space-y-4">
+                            <div>
+                                <p className="text-sm text-emerald-700 mb-1">Payment Method</p>
+                                <p className="font-medium text-emerald-900">{paymentMethod.name}</p>
+                                <p className="text-sm text-emerald-600 mt-1">{paymentMethod.description}</p>
+                            </div>
+                            
+                            {/* Bank Transfer Details */}
+                            {(order.paymentMethod?.toUpperCase() === 'BANK_TRANSFER' || 
+                              order.paymentMethod?.toUpperCase() === 'BANK') && 
+                              order.accountHolderName && (
+                                <div className="bg-emerald-50 p-4 rounded-lg border border-emerald-100 space-y-2">
+                                    <p className="text-sm font-medium text-emerald-800">Bank Transfer Information</p>
+                                    <div className="text-sm space-y-1">
+                                        <p><span className="text-emerald-700">Account Holder:</span> {order.accountHolderName}</p>
+                                        {order.bankName && <p><span className="text-emerald-700">Bank:</span> {order.bankName}</p>}
+                                        {order.sortCode && <p><span className="text-emerald-700">Sort Code:</span> {order.sortCode}</p>}
+                                        {order.paymentReference && <p><span className="text-emerald-700">Reference:</span> {order.paymentReference}</p>}
+                                    </div>
+                                    {order.paymentDetailsEncrypted && (
+                                        <p className="text-xs text-emerald-500 mt-2">
+                                            <Shield className="w-3 h-3 inline mr-1" />
+                                            Bank details are securely encrypted
+                                        </p>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+
+                {/* Items Details */}
+                <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
+                    <h3 className="text-lg font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                        <Package className="w-5 h-5 text-amber-600" />
+                        Items ({order.items?.length || 0})
+                    </h3>
+                    
+                    {order.items && order.items.length > 0 ? (
+                        <div className="space-y-4">
+                            {order.items.map((item, index) => (
+                                <div key={item.id || index} className="border border-emerald-100 rounded-lg p-4 hover:bg-emerald-50 transition-colors">
+                                    <div className="flex justify-between items-start">
+                                        <div className="flex-1">
+                                            <div className="flex items-center justify-between mb-2">
+                                                <p className="font-medium text-emerald-900">Item {index + 1}</p>
+                                                <div className="flex items-center gap-4">
+                                                    <p className="text-sm font-medium text-emerald-700">
+                                                        {formatWeight(item.weight, order.weightUnit)}
+                                                    </p>
+                                                    {item.estimatedValue !== undefined && item.estimatedValue > 0 && (
+                                                        <p className="text-sm font-bold text-amber-700 flex items-center">
+                                                            <PoundSterling className="w-3 h-3 mr-0.5" />
+                                                            {formatCurrencyValue(item.estimatedValue)}
+                                                        </p>
+                                                    )}
+                                                </div>
+                                            </div>
+                                            <p className="text-sm text-emerald-900 mb-2">{item.description}</p>
+                                            <div className="flex flex-wrap gap-4 text-sm">
+                                                {item.estimatedPurity && (
+                                                    <p className="text-emerald-700">
+                                                        <span className="font-medium">Purity:</span> {item.estimatedPurity}
+                                                    </p>
+                                                )}
+                                                {item.actualPurity && (
+                                                    <p className="text-green-700">
+                                                        <span className="font-medium">Actual Purity:</span> {item.actualPurity}
+                                                    </p>
+                                                )}
+                                            </div>
+                                            {item.notes && (
+                                                <p className="text-sm text-emerald-600 mt-2">{item.notes}</p>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="text-center py-8 border-2 border-dashed border-emerald-200 rounded-lg">
+                            <Package className="w-12 h-12 text-emerald-300 mx-auto mb-3" />
+                            <p className="text-emerald-700">No items listed</p>
+                        </div>
+                    )}
+                    
+                    {/* Total Estimated Value Summary */}
+                    {order.items && order.items.length > 0 && totalEstimatedValue > 0 && (
+                        <div className="mt-6 pt-6 border-t border-emerald-200">
+                            <div className="flex justify-between items-center">
+                                <div>
+                                    <p className="text-sm font-medium text-emerald-700">Total Estimated Value:</p>
+                                    <p className="text-xs text-emerald-600">
+                                        Sum of all item estimated values
+                                    </p>
+                                </div>
+                                <div className="flex items-center">
+                                    <PoundSterling className="w-5 h-5 mr-2 text-amber-700" />
+                                    <p className="text-xl font-bold text-amber-800">
+                                        {formatCurrencyValue(totalEstimatedValue)}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+
+                {/* Notes Section */}
+                {order.notes && (
+                    <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
+                        <h3 className="text-lg font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                            <FileText className="w-5 h-5 text-emerald-600" />
+                            Additional Notes
+                        </h3>
+                        <div className="bg-emerald-50 p-4 rounded-lg">
+                            <p className="text-emerald-700 whitespace-pre-line">{order.notes}</p>
+                        </div>
+                    </div>
                 )}
-              </div>
             </div>
-
-            {/* Insurance Info */}
-            <div className="bg-blue-50 rounded-xl p-6 border border-blue-200">
-              <div className="flex items-start gap-3">
-                <Shield className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-blue-900 mb-2">Fully Insured</h3>
-                  <p className="text-sm text-blue-800">
-                    Your shipment is fully insured up to £50,000 at no extra cost.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Next Steps */}
-            {order.status === 'SHIPPED' && (
-              <div className="bg-purple-50 rounded-xl p-6 border border-purple-200">
-                <h3 className="font-semibold text-purple-900 mb-3 flex items-center gap-2">
-                  <Clock className="w-5 h-5" />
-                  What Happens Next
-                </h3>
-                <ol className="text-sm text-purple-800 space-y-2">
-                  <li className="flex gap-2">
-                    <span className="font-bold text-purple-600">1.</span>
-                    <span>Items will arrive at our facility in 1-2 days</span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="font-bold text-purple-600">2.</span>
-                    <span>Professional evaluation begins</span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="font-bold text-purple-600">3.</span>
-                    <span>You'll receive final valuation</span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="font-bold text-purple-600">4.</span>
-                    <span>Payment sent within 24 hours</span>
-                  </li>
-                </ol>
-              </div>
-            )}
-
-            {/* Support */}
-            <div className="bg-white rounded-xl p-6 border border-gray-200 space-y-3">
-              <h3 className="font-semibold text-gray-900">Need Help?</h3>
-              <div className="space-y-2 text-sm">
-                <a href="mailto:support@brmmetals.co.uk" className="flex items-center gap-2 text-emerald-600 hover:text-emerald-700">
-                  <Mail className="w-4 h-4" />
-                  support@brmmetals.co.uk
-                </a>
-                <a href="tel:+441234567890" className="flex items-center gap-2 text-emerald-600 hover:text-emerald-700">
-                  <Phone className="w-4 h-4" />
-                  +44 123 456 7890
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </AccountLayout>
-  );
+        </AccountLayout>
+    );
 }
+// 'use client';
+
+// import { useEffect, useState } from 'react';
+// import { useParams, useRouter } from 'next/navigation';
+// import { useAuthGuard } from '@/lib/useAuthGuard';
+// import { UserRole } from '@/types';
+// import { apiClient } from '@/lib/api';
+// import { toast } from 'react-hot-toast';
+// import Link from 'next/link';
+// import AccountLayout from '@/components/layout/AccountLayout';
+// import {
+//     Package,
+//     Calendar,
+//     ArrowLeft,
+//     CheckCircle,
+//     Clock,
+//     AlertCircle,
+//     Activity,
+//     DollarSign
+// } from 'lucide-react';
+
+// interface SellOrderDetail {
+//     id: string;
+//     orderNumber: string;
+//     status: string;
+//     finalPrice: number | null;
+//     createdAt: string;
+//     notes?: string;
+//     items?: Array<{
+//         id: string;
+//         description: string;
+//         weight: number;
+//         estimatedValue: number;
+//     }>;
+// }
+
+// const STATUS_COLORS: Record<string, { bg: string; text: string; icon: any }> = {
+//     PENDING: { bg: 'bg-amber-100', text: 'text-amber-800', icon: Clock },
+//     PROCESSING: { bg: 'bg-blue-100', text: 'text-blue-800', icon: Activity },
+//     COMPLETED: { bg: 'bg-green-100', text: 'text-green-800', icon: CheckCircle },
+//     REJECTED: { bg: 'bg-red-100', text: 'text-red-800', icon: AlertCircle },
+// };
+
+// export default function SellOrderDetailsPage() {
+//     const { isChecking } = useAuthGuard([UserRole.CUSTOMER]);
+//     const params = useParams();
+//     const router = useRouter();
+//     const [order, setOrder] = useState<SellOrderDetail | null>(null);
+//     const [loading, setLoading] = useState(true);
+
+//     useEffect(() => {
+//         if (params?.id && !isChecking) {
+//             fetchOrderDetails(params.id as string);
+//         }
+//     }, [params?.id, isChecking]);
+
+//     const fetchOrderDetails = async (id: string) => {
+//         try {
+//             setLoading(true);
+//             const response = await apiClient.get(`/sell-orders/${id}`);
+//             const orderData = response.data?.data?.order || response.data;
+//             setOrder(orderData);
+//         } catch (error: any) {
+//             const status = error.response?.status;
+//             if (status === 403 || status === 401) {
+//                 toast.error("You don't have permission to view this order");
+//                 router.push('/account/dashboard');
+//             } else if (status === 404) {
+//                 toast.error("Order not found");
+//                 router.push('/account/dashboard');
+//             } else {
+//                 toast.error('Failed to load order details');
+//             }
+//         } finally {
+//             setLoading(false);
+//         }
+//     };
+
+//     const getStatusBadge = (status: string) => {
+//         const config = (STATUS_COLORS[status] || STATUS_COLORS.PENDING)!;
+//         const Icon = config.icon;
+//         return (
+//             <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${config.bg} ${config.text}`}>
+//                 <Icon className="w-3.5 h-3.5" />
+//                 {status.replace('_', ' ')}
+//             </span>
+//         );
+//     };
+
+//     const formatDate = (date: string) => {
+//         return new Date(date).toLocaleDateString('en-US', {
+//             year: 'numeric',
+//             month: 'long',
+//             day: 'numeric',
+//             hour: '2-digit',
+//             minute: '2-digit',
+//         });
+//     };
+
+//     const formatCurrency = (amount: number) => {
+//         return new Intl.NumberFormat('en-US', {
+//             style: 'currency',
+//             currency: 'USD',
+//         }).format(amount);
+//     };
+
+//     if (loading || isChecking) {
+//         return (
+//             <AccountLayout>
+//                 <div className="animate-pulse space-y-6">
+//                     <div className="h-8 bg-purple-200 rounded w-1/4"></div>
+//                     <div className="h-64 bg-white rounded-2xl shadow-lg"></div>
+//                 </div>
+//             </AccountLayout>
+//         );
+//     }
+
+//     if (!order) return null;
+
+//     return (
+//         <AccountLayout>
+//             <div className="mb-6">
+//                 <Link
+//                     href="/account/dashboard"
+//                     className="inline-flex items-center text-emerald-600 hover:text-emerald-700 font-medium mb-4 transition-colors"
+//                 >
+//                     <ArrowLeft className="w-4 h-4 mr-2" />
+//                     Back to Dashboard
+//                 </Link>
+//                 <div className="flex items-center justify-between">
+//                     <h1 className="text-3xl font-bold text-emerald-900 flex items-center gap-3">
+//                         <Package className="w-8 h-8 text-purple-600" />
+//                         Sell Order #{order.orderNumber}
+//                     </h1>
+//                    <div>
+//   {getStatusBadge(order?.status || 'PENDING')}
+// </div>
+//                 </div>
+//                 <p className="text-emerald-700 mt-2 flex items-center gap-2">
+//                     <Calendar className="w-4 h-4" />
+//                     Submitted on {formatDate(order.createdAt)}
+//                 </p>
+//             </div>
+
+//             <div className="bg-white rounded-2xl shadow-lg border border-purple-100 p-8">
+//                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+//                     <div>
+//                         <h3 className="text-lg font-bold text-emerald-900 mb-4">Order Summary</h3>
+//                         <div className="space-y-4">
+//                             {order.finalPrice ? (
+//                                 <div className="bg-green-50 p-4 rounded-xl border border-green-100">
+//                                     <p className="text-sm text-green-700 mb-1">Final Agreed Price</p>
+//                                     <p className="text-3xl font-bold text-green-800">{formatCurrency(order.finalPrice)}</p>
+//                                 </div>
+//                             ) : (
+//                                 <div className="bg-amber-50 p-4 rounded-xl border border-amber-100">
+//                                     <p className="text-sm text-amber-700 mb-1">Estimated Value</p>
+//                                     <p className="text-xl font-bold text-amber-800">Pending Evaluation</p>
+//                                 </div>
+//                             )}
+
+//                             {order.notes && (
+//                                 <div className="mt-4">
+//                                     <h4 className="font-semibold text-emerald-800 text-sm mb-1">Notes</h4>
+//                                     <p className="text-emerald-600 text-sm">{order.notes}</p>
+//                                 </div>
+//                             )}
+//                         </div>
+//                     </div>
+
+//                     <div>
+//                         {/*  Placeholder for items if we had array structure */}
+//                         <div className="flex items-center justify-center h-full bg-slate-50 rounded-xl border-dashed border-2 border-slate-200 p-8 text-center text-slate-500">
+//                             <p>Item details view</p>
+//                         </div>
+//                     </div>
+//                 </div>
+//             </div>
+//         </AccountLayout>
+//     );
+// }

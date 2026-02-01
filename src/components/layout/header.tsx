@@ -135,7 +135,7 @@ const navigation = [
     href: '/services',
     children: [
       { name: 'Refining', href: '/services/refining' },
-      { name: 'Scrap', href: '/services/scrap' },
+      // { name: 'Scrap', href: '/services/scrap' },
       // { name: 'Metal Authentication', href: '/services/authentication' },
       // { name: 'Investment Advisory', href: '/services/advisory' },
       // { name: 'Metal Storage', href: '/services/storage' },
@@ -143,19 +143,19 @@ const navigation = [
     ],
   },
 
-   {
-    name: 'Gold & Silver Prices',
-    href: '/prices',
-    children: [
-      { name: 'Gold Price Charts', href: '/prices/gold' },
-      { name: 'Silver Price Charts', href: '/prices/silver' },
-      { name: 'Other Precious Metals Price Charts', href: '/prices/other' },
-      // { name: 'Metal Authentication', href: '/services/authentication' },
-      // { name: 'Investment Advisory', href: '/services/advisory' },
-      // { name: 'Metal Storage', href: '/services/storage' },
-      // { name: 'Secure Transport', href: '/services/transport' },
-    ],
-  },
+  //  {
+  //   name: 'Gold & Silver Prices',
+  //   href: '/prices',
+  //   children: [
+  //     { name: 'Gold Price Charts', href: '/prices/gold' },
+  //     { name: 'Silver Price Charts', href: '/prices/silver' },
+  //     { name: 'Other Precious Metals Price Charts', href: '/prices/other' },
+  //     // { name: 'Metal Authentication', href: '/services/authentication' },
+  //     // { name: 'Investment Advisory', href: '/services/advisory' },
+  //     // { name: 'Metal Storage', href: '/services/storage' },
+  //     // { name: 'Secure Transport', href: '/services/transport' },
+  //   ],
+  // },
     {
     name: 'FAQ',
     href: '/faq',
@@ -168,38 +168,11 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState('');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
-  const [notificationCount, setNotificationCount] = useState(0);
 
   const router = useRouter();
   const { user, isAuthenticated, logout, isAdmin } = useAuthStore();
   const { itemCount } = useCartStore();
   const { currentCurrency, setCurrency } = useCurrencyStore();
-
-  // Fetch notifications count
-  useEffect(() => {
-    if (isAuthenticated && user?.id) {
-      const fetchNotifications = async () => {
-        try {
-          const apiHost = process.env.NEXT_PUBLIC_API_HOST || 'localhost';
-          const apiPort = process.env.NEXT_PUBLIC_API_PORT || '3001';
-          const apiProtocol = process.env.NEXT_PUBLIC_API_PROTOCOL || 'http';
-          const apiVersion = process.env.NEXT_PUBLIC_API_VERSION || 'v1';
-          const apiUrl = process.env.NEXT_PUBLIC_API_URL || `${apiProtocol}://${apiHost}:${apiPort}/api/${apiVersion}`;
-          const response = await fetch(`${apiUrl}/notifications/${user.id}`);
-          if (response.ok) {
-            const result = await response.json();
-            if (result.success && result.data?.notifications) {
-              setNotificationCount(result.data.notifications.length);
-            }
-          }
-        } catch (error) {
-          console.error('Failed to fetch notifications:', error);
-        }
-      };
-
-      fetchNotifications();
-    }
-  }, [isAuthenticated, user?.id]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -287,16 +260,12 @@ export function Header() {
           {/* Right side actions */}
           <div className="flex items-center space-x-4">
             {/* Notification Icon Placeholder */}
-             {isAuthenticated && (
-               <button className="relative p-2 text-emerald-800 hover:text-emerald-700 transition-colors" title="Notifications">
-                 <span className="material-icons">notifications</span>
-                 {notificationCount > 0 && (
-                   <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-medium rounded-full w-5 h-5 flex items-center justify-center">
-                     {notificationCount > 99 ? '99+' : notificationCount}
-                   </span>
-                 )}
-               </button>
-             )}
+            {/* {isAuthenticated && (
+              <button className="relative p-2 text-emerald-800 hover:text-emerald-700 transition-colors" title="Notifications">
+                <span className="material-icons">notifications</span>
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-medium rounded-full w-5 h-5 flex items-center justify-center">3</span>
+              </button>
+            )} */}
             {/* Cart */}
             <Link
               href="/cart"

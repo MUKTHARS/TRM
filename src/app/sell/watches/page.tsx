@@ -195,7 +195,7 @@ export default function SellWatches() {
     backgroundAttachment: 'fixed'
 }}
             >
-                <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
                             Sell Watches
@@ -231,7 +231,7 @@ export default function SellWatches() {
 
             {/* Why Sell Watches to Us */}
             <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Why Sell Watches to BRM Metals?
                     </h2>
@@ -278,7 +278,7 @@ export default function SellWatches() {
 
             {/* Calculator Section */}
             <section id="calculator" className="py-16 bg-white">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-4">
                             Watch Valuation Calculator
@@ -403,7 +403,7 @@ export default function SellWatches() {
 
          {/* Brands We Buy */}
 <section className="py-16 bg-emerald-50">
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-8 text-center">
             Watch Brands We Buy
         </h2>
@@ -428,7 +428,7 @@ export default function SellWatches() {
 
             {/* Process Section */}
             <section className="py-16 bg-white">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         How to Sell Your Watches
                     </h2>
@@ -469,7 +469,7 @@ export default function SellWatches() {
 
             {/* FAQ Section */}
             <section className="py-16 bg-emerald-50">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
                         Frequently Asked Questions
                     </h2>
