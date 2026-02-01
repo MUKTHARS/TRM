@@ -367,10 +367,10 @@ export default function ShippingMethodPage() {
       </section>
 
       <section className="py-12 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left Column - Order Summary */}
-            <div className="lg:col-span-1">
+            <div className="lg:col-span-4 xl:col-span-3">
               <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6 sticky top-4">
                 <h2 className="text-xl font-bold text-emerald-900 mb-4 flex items-center">
                   <Package className="w-5 h-5 mr-2 text-emerald-600" />
@@ -493,7 +493,7 @@ export default function ShippingMethodPage() {
             </div>
 
             {/* Right Column - Shipping Methods */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-8 xl:col-span-9">
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Shipping Method Selection */}
                 <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
@@ -502,7 +502,7 @@ export default function ShippingMethodPage() {
                     Select Your Shipping Method
                   </h2>
 
-                  <div className="space-y-4">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     {SHIPPING_METHODS.map((method) => {
                       const Icon = method.icon;
                       const isSelected = selectedMethod === method.id;
@@ -510,58 +510,40 @@ export default function ShippingMethodPage() {
                         <div
                           key={method.id}
                           onClick={() => setSelectedMethod(method.id)}
-                          className={`border-2 rounded-xl p-5 cursor-pointer transition-all duration-200 ${
+                          className={`border-2 rounded-xl p-5 cursor-pointer transition-all duration-200 h-full ${
                             isSelected
                               ? 'border-emerald-500 bg-emerald-50 shadow-md'
                               : 'border-gray-200 hover:border-emerald-300 hover:shadow-sm'
                           }`}
                         >
-                          <div className="flex items-start justify-between">
-                            <div className="flex items-start gap-4">
-                              <div className={`p-3 rounded-lg ${
-                                isSelected
-                                  ? 'bg-emerald-100 text-emerald-600'
-                                  : 'bg-gray-100 text-gray-600'
-                              }`}>
-                                <Icon className="w-6 h-6" />
-                              </div>
-                              <div>
-                                <div className="flex items-center gap-3">
-                                  <h3 className="font-bold text-lg text-emerald-900">
-                                    {method.name}
-                                  </h3>
-                                  {method.recommended && (
-                                    <span className="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full">
-                                      RECOMMENDED
-                                    </span>
-                                  )}
+                          <div className="flex flex-col h-full">
+                            {/* Header with icon and name */}
+                            <div className="flex items-start justify-between mb-3">
+                              <div className="flex items-center gap-3">
+                                <div className={`p-3 rounded-lg ${
+                                  isSelected
+                                    ? 'bg-emerald-100 text-emerald-600'
+                                    : 'bg-gray-100 text-gray-600'
+                                }`}>
+                                  <Icon className="w-6 h-6" />
                                 </div>
-                                <p className="text-emerald-700 font-medium mt-1">{method.description}</p>
-                                <p className="text-gray-600 text-sm mt-1">{method.details}</p>
-                                
-                                {/* Features */}
-                                <div className="mt-3 flex flex-wrap gap-2">
-                                  {method.features.map((feature, idx) => (
-                                    <span
-                                      key={idx}
-                                      className="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 text-xs rounded-full"
-                                    >
-                                      <CheckCircle className="w-3 h-3 text-emerald-500" />
-                                      {feature}
-                                    </span>
-                                  ))}
+                                <div>
+                                  <div className="flex items-center gap-2">
+                                    <h3 className="font-bold text-lg text-emerald-900">
+                                      {method.name}
+                                    </h3>
+                                    {method.recommended && (
+                                      <span className="px-2 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full whitespace-nowrap">
+                                        RECOMMENDED
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="text-emerald-700 font-medium text-sm mt-1">{method.description}</p>
                                 </div>
                               </div>
-                            </div>
-                            
-                            {/* Price and Radio */}
-                            <div className="flex flex-col items-end">
-                              <div className={`text-lg font-bold mb-2 ${
-                                isSelected ? 'text-emerald-600' : 'text-gray-700'
-                              }`}>
-                                {/* {method.price} */}
-                              </div>
-                              <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                              
+                              {/* Selection indicator */}
+                              <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
                                 isSelected
                                   ? 'border-emerald-500 bg-emerald-500'
                                   : 'border-gray-300'
@@ -569,6 +551,24 @@ export default function ShippingMethodPage() {
                                 {isSelected && (
                                   <div className="w-3 h-3 rounded-full bg-white"></div>
                                 )}
+                              </div>
+                            </div>
+                            
+                            {/* Details */}
+                            <p className="text-gray-600 text-sm mb-3">{method.details}</p>
+                            
+                            {/* Features */}
+                            <div className="mt-auto">
+                              <div className="flex flex-wrap gap-1.5">
+                                {method.features.map((feature, idx) => (
+                                  <span
+                                    key={idx}
+                                    className="inline-flex items-center gap-1 px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full"
+                                  >
+                                    <CheckCircle className="w-3 h-3 text-emerald-500" />
+                                    {feature}
+                                  </span>
+                                ))}
                               </div>
                             </div>
                           </div>
@@ -635,76 +635,80 @@ export default function ShippingMethodPage() {
                         <div className="space-y-4 pt-4 border-t border-emerald-200">
                           <h3 className="font-semibold text-emerald-900">Alternate Collection Address</h3>
                           
-                          <div>
-                            <label className="block text-sm font-medium text-emerald-900 mb-2">
-                              Collection Address *
-                            </label>
-                            <input
-                              type="text"
-                              required
-                              value={collectionDetails.address}
-                              onChange={(e) => setCollectionDetails({
-                                ...collectionDetails,
-                                address: e.target.value
-                              })}
-                              className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                              placeholder="Enter collection address"
-                            />
-                          </div>
+                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div className="space-y-4">
+                              <div>
+                                <label className="block text-sm font-medium text-emerald-900 mb-2">
+                                  Collection Address *
+                                </label>
+                                <input
+                                  type="text"
+                                  required
+                                  value={collectionDetails.address}
+                                  onChange={(e) => setCollectionDetails({
+                                    ...collectionDetails,
+                                    address: e.target.value
+                                  })}
+                                  className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+                                  placeholder="Enter collection address"
+                                />
+                              </div>
 
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                              <label className="block text-sm font-medium text-emerald-900 mb-2">
-                                Town/City *
-                              </label>
-                              <input
-                                type="text"
-                                required
-                                value={collectionDetails.city}
-                                onChange={(e) => setCollectionDetails({
-                                  ...collectionDetails,
-                                  city: e.target.value
-                                })}
-                                className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                                placeholder="Town or city"
-                              />
+                              <div>
+                                <label className="block text-sm font-medium text-emerald-900 mb-2">
+                                  Town/City *
+                                </label>
+                                <input
+                                  type="text"
+                                  required
+                                  value={collectionDetails.city}
+                                  onChange={(e) => setCollectionDetails({
+                                    ...collectionDetails,
+                                    city: e.target.value
+                                  })}
+                                  className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+                                  placeholder="Town or city"
+                                />
+                              </div>
                             </div>
 
-                            <div>
-                              <label className="block text-sm font-medium text-emerald-900 mb-2">
-                                Postcode *
-                              </label>
-                              <input
-                                type="text"
-                                required
-                                value={collectionDetails.zipCode}
-                                onChange={(e) => setCollectionDetails({
-                                  ...collectionDetails,
-                                  zipCode: e.target.value
-                                })}
-                                className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                                placeholder="Postcode"
-                              />
-                            </div>
-                          </div>
+                            <div className="space-y-4">
+                              <div>
+                                <label className="block text-sm font-medium text-emerald-900 mb-2">
+                                  Postcode *
+                                </label>
+                                <input
+                                  type="text"
+                                  required
+                                  value={collectionDetails.zipCode}
+                                  onChange={(e) => setCollectionDetails({
+                                    ...collectionDetails,
+                                    zipCode: e.target.value
+                                  })}
+                                  className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+                                  placeholder="Postcode"
+                                />
+                              </div>
 
-                          <div>
-                            <label className="block text-sm font-medium text-emerald-900 mb-2">
-                              Preferred Collection Time
-                            </label>
-                            <select
-                              value={collectionDetails.preferredTime}
-                              onChange={(e) => setCollectionDetails({
-                                ...collectionDetails,
-                                preferredTime: e.target.value
-                              })}
-                              className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
-                            >
-                              <option value="anytime">Any Time (9am-5pm)</option>
-                              <option value="morning">Morning (9am-12pm)</option>
-                              <option value="afternoon">Afternoon (12pm-5pm)</option>
-                              <option value="specific">Specific Time (We'll call to arrange)</option>
-                            </select>
+                              <div>
+                                <label className="block text-sm font-medium text-emerald-900 mb-2">
+                                  Preferred Collection Time
+                                </label>
+                                <select
+                                  value={collectionDetails.preferredTime}
+                                  onChange={(e) => setCollectionDetails({
+                                    ...collectionDetails,
+                                    preferredTime: e.target.value
+                                  })}
+                                  className="w-full px-4 py-2.5 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-emerald-900"
+                                >
+                                  <option value="anytime">Any Time (9am-5pm)</option>
+                                  <option value="morning">Morning (9am-12pm)</option>
+                                  <option value="afternoon">Afternoon (12pm-5pm)</option>
+                                  <option value="specific">Specific Time (We'll call to arrange)</option>
+                                </select>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       )}
@@ -773,44 +777,6 @@ export default function ShippingMethodPage() {
                     </div>
                   </div>
                 )}
-
-                {/* BRM Metals Guarantee */}
-                {/* <div className="bg-gradient-to-r from-emerald-900 to-emerald-800 rounded-xl p-6 text-white">
-                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                    <Shield className="w-6 h-6 text-emerald-300" />
-                    BRM Metals Guarantee
-                  </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-emerald-300 flex-shrink-0 mt-0.5" />
-                      <div>
-                        <h4 className="font-bold text-emerald-100">Fully Insured</h4>
-                        <p className="text-sm text-emerald-200">Your items are insured from collection to payment</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-emerald-300 flex-shrink-0 mt-0.5" />
-                      <div>
-                        <h4 className="font-bold text-emerald-100">Professional Assay</h4>
-                        <p className="text-sm text-emerald-200">Accurate valuation by certified professionals</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-emerald-300 flex-shrink-0 mt-0.5" />
-                      <div>
-                        <h4 className="font-bold text-emerald-100">No Obligation</h4>
-                        <p className="text-sm text-emerald-200">Free returns if you're not satisfied</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-emerald-300 flex-shrink-0 mt-0.5" />
-                      <div>
-                        <h4 className="font-bold text-emerald-100">Fast Payment</h4>
-                        <p className="text-sm text-emerald-200">Payment within 24 hours of acceptance</p>
-                      </div>
-                    </div>
-                  </div>
-                </div> */}
 
                 {/* Navigation Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4">
