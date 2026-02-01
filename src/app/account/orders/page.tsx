@@ -1385,7 +1385,7 @@ const OrderCard = ({ data, type }: { data: any, type: 'buy' | 'sell' | 'refining
 //                             <TrendingUp className="w-5 h-5 text-emerald-200" />
 //                         </div>
 //                         <div className="text-3xl font-bold">
-//                             {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(stats.total)}
+//                             {new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(stats.total)}
 //                         </div>
 //                         <div className="mt-2 text-xs text-emerald-200 font-medium px-2 py-1 bg-white/10 rounded-lg inline-block">
 //                             {stats.count} {activeTab === 'refining' ? 'Quotes' : 'Orders'} Total
@@ -1485,7 +1485,7 @@ const OrderCard = ({ data, type }: { data: any, type: 'buy' | 'sell' | 'refining
 //     };
 
 //     const amount = type === 'buy' ? data.totalAmount : (type === 'sell' ? data.finalPrice : data.finalNetValue);
-//     const date = new Date(data.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+//     const date = new Date(data.createdAt).toLocaleDateString('en-GB', { month: 'short', day: 'numeric', year: 'numeric' });
 
 //     return (
 //         <div className="group bg-white rounded-2xl shadow-sm border border-emerald-100/50 p-6 hover:shadow-xl hover:border-emerald-200 transition-all duration-300 relative overflow-hidden">
@@ -1526,7 +1526,7 @@ const OrderCard = ({ data, type }: { data: any, type: 'buy' | 'sell' | 'refining
 //                             {type === 'buy' ? 'Total Amount' : 'Value'}
 //                         </p>
 //                         <p className="text-xl font-bold text-gray-900">
-//                             {amount !== null ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount) :
+//                             {amount !== null ? new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(amount) :
 //                                 <span className="text-gray-400 italic text-base">Pending</span>}
 //                         </p>
 //                     </div>

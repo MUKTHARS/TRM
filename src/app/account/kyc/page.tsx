@@ -312,7 +312,7 @@ const handleUpload = async () => {
 
                 {kycStatus?.kycVerifiedAt && (
                   <p className="text-sm text-emerald-700 mt-3">
-                    Verified on: {new Date(kycStatus.kycVerifiedAt).toLocaleDateString('en-US', {
+                    Verified on: {new Date(kycStatus.kycVerifiedAt).toLocaleDateString('en-GB', {
                       year: 'numeric',
                       month: 'long',
                       day: 'numeric'

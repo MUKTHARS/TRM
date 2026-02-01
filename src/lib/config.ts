@@ -31,12 +31,8 @@ export const CURRENCY_CONFIG = {
   // Currency conversion rates - should be fetched from API in production
   rates: {
     GBP: 1.0,
-    USD: parseFloat(process.env.NEXT_PUBLIC_GBP_TO_USD || '1.27'),
-    EUR: parseFloat(process.env.NEXT_PUBLIC_GBP_TO_EUR || '1.17'),
-    AUD: parseFloat(process.env.NEXT_PUBLIC_GBP_TO_AUD || '1.95'),
-    CAD: parseFloat(process.env.NEXT_PUBLIC_GBP_TO_CAD || '1.71'),
   },
-  supported: (process.env.NEXT_PUBLIC_SUPPORTED_CURRENCIES || 'GBP,USD,EUR').split(','),
+  supported: (process.env.NEXT_PUBLIC_SUPPORTED_CURRENCIES || 'GBP').split(','),
 };
 
 // Business Logic Configuration

@@ -27,7 +27,7 @@ export const useCurrencyStore = create<CurrencyState>()(
         const { currentCurrency } = get();
         const convertedAmount = amount * currentCurrency.rate;
         
-        return new Intl.NumberFormat('en-US', {
+        return new Intl.NumberFormat('en-GB', {
           style: 'currency',
           currency: currentCurrency.code,
           minimumFractionDigits: 2,
