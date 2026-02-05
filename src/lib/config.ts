@@ -13,7 +13,7 @@ export const API_URL = API_BASE_URL;
 // Application URLs
 export const APP_URL = 
   process.env.NEXT_PUBLIC_APP_URL || 
-  'http://13.49.211.106:3000';
+  'https://dev.brmmetals.co.uk';
 
 // Contact Information
 export const CONTACT_INFO = {
