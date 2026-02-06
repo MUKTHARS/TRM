@@ -24,7 +24,6 @@ import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
 import { API_BASE_URL, CONTACT_INFO } from '@/lib/config';
 import logoImage from '@/assets/BRM Metals v5.png';
 
-// Live price display component
 function LivePriceDisplay() {
   const [time, setTime] = useState<string>('');
   const [goldPrice, setGoldPrice] = useState<number | null>(null);
@@ -76,15 +75,23 @@ function LivePriceDisplay() {
   }, []);
 
   return (
-    <Link href="/pricing" className="flex items-center space-x-3 text-white hover:text-gold-300 transition-colors">
-      <div className="flex items-center space-x-2">
-        <span>Gold £{goldPrice !== null ? goldPrice.toFixed(2) : '--'}/oz</span>
-        <span>|</span>
-        <span>Silver £{silverPrice !== null ? silverPrice.toFixed(2) : '--'}/oz</span>
-        <span>|</span>
-        <span className="text-xs">{time}</span>
-        <span>|</span>
-        <span className="text-gold-300 hover:text-gold-400">Charts &gt;</span>
+    <Link href="/pricing" className="flex items-center justify-center text-white hover:text-gold-300 transition-colors">
+      <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-8 px-4">
+        <div className="flex items-center space-x-3">
+          <span className="text-3xl font-bold">Gold</span>
+          <span className="text-3xl font-extrabold text-gold-300">£{goldPrice !== null ? goldPrice.toFixed(2) : '--'}/oz</span>
+        </div>
+        <div className="hidden sm:block h-6 w-px bg-emerald-600"></div>
+        <div className="flex items-center space-x-3">
+          <span className="text-3xl font-bold">Silver</span>
+          <span className="text-3xl font-extrabold text-gray-200">£{silverPrice !== null ? silverPrice.toFixed(2) : '--'}/oz</span>
+        </div>
+        <div className="hidden sm:block h-6 w-px bg-emerald-600"></div>
+        <div className="flex items-center space-x-2">
+          <span className="text-3xl font-bold text-gold-300 hover:text-gold-400 transition-colors">
+            Charts
+          </span>
+        </div>
       </div>
     </Link>
   );
@@ -104,7 +111,7 @@ const navigation = [
       { name: 'Sell Gold Bars', href: '/sell/gold-bars' },
       { name: 'Sell Gold Jewellery', href: '/sell/gold-jewellery' },
       // { name: 'Sell Watches', href: '/sell/watches' },
-      { name: 'Sell Dental Gold', href: '/sell/dental-gold' },
+      // { name: 'Sell Dental Gold', href: '/sell/dental-gold' },
       { name: 'Sell Silver', href: '/sell/silver' },
 
       // { name: 'Sell Platinum', href: '/sell?metalType=PLATINUM' },
@@ -115,7 +122,7 @@ const navigation = [
 
 
   {
-    name: 'Buy Gold & Silver',
+    name: 'Buy',
     href: '/products',
     children: [
       // { name: 'Buy Bullion', href: '/products?metalType=Bullion' },
@@ -126,6 +133,8 @@ const navigation = [
       // { name: 'Buy Gold - The Royal Mint Collection', href: '/products?metalType=GOLD_ROYAL_MINT' },
       { name: 'Buy Gold', href: '/products?metalType=Gold' },
       { name: 'Buy Silver', href: '/products?metalType=Silver' },
+      { name: 'Buy Platinum', href: '/products?metalType=Platinum' },
+      { name: 'Other Metals', href: '/products?metalType=Silver' },
       { name: 'Buy Jewellery', href: '/products?metalType=' },
       // { name: 'View All Products', href: '/products' },
     ],
@@ -135,7 +144,7 @@ const navigation = [
     href: '/services',
     children: [
       { name: 'Refining', href: '/services/refining' },
-      // { name: 'Scrap', href: '/services/scrap' },
+      { name: 'Scrap', href: '/services/scrap' },
       // { name: 'Metal Authentication', href: '/services/authentication' },
       // { name: 'Investment Advisory', href: '/services/advisory' },
       // { name: 'Metal Storage', href: '/services/storage' },
@@ -189,163 +198,40 @@ export function Header() {
   };
 
   return (
-    <header className="bg-white/95 backdrop-blur-xl shadow-lg border-b border-emerald-100 sticky top-0 z-50 transition-all duration-300">
-      {/* Top bar */}
-      <div className="bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-800 text-white">
+    <header className="bg-white/95 backdrop-blur-xl shadow-lg sticky top-0 z-50 transition-all duration-300">
+      {/* Combined top bar with logo and live prices - like braidmint.com */}
+      <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-10 text-sm">
-            <div className="flex items-center space-x-6">
-              {/* <span className="flex items-center space-x-2 text-white hover:text-gold-300 transition-colors">
-                <span className="text-gold-400">📞</span>
-                <span className="hover:text-gold-300 transition-colors">+1 (555) 123-4567</span>
-              </span> */}
-              <span className="flex items-center space-x-2 text-white hover:text-gold-300 transition-colors">
-                <span className="text-gold-400">📧</span>
-                <span className="hover:text-gold-300 transition-colors">{CONTACT_INFO.email}</span>
-              </span>
+          <div className="flex items-center justify-between py-4">
+            {/* Logo inside the green bar - MADE BIGGER */}
+            <div className="flex items-center">
+              <Link href="/" className="flex items-center group">
+                <Image
+                  src={logoImage}
+                  alt="BRM Metals London"
+                  width={120}
+                  height={120}
+                  className="h-24 w-64 object-contain group-hover:scale-105 transition-transform duration-300"
+                  priority
+                />
+              </Link>
             </div>
-            <div className="hidden sm:flex items-center space-x-4 text-xs font-medium">
+
+            {/* Live price display - centered in the green bar */}
+            <div className="hidden md:flex items-center justify-center flex-1">
               <LivePriceDisplay />
             </div>
-          </div>
-        </div>
-      </div>
-      {/* Main header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center group">
-              <Image
-                src={logoImage}
-                alt="BRM Metals London"
-                width={120}
-                height={120}
-                className="h-32 w-32 object-contain group-hover:scale-105 transition-transform duration-300"
-                priority
-              />
-            </Link>
-          </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1">
-            {navigation.map((item) => (
-              <div key={item.name} className="relative group px-3">
-                <Link
-                  href={item.href}
-                  className="flex items-center space-x-1.5 text-emerald-800 hover:text-emerald-700 transition-all duration-300 font-medium py-2"
-                >
-                  <span className="text-sm tracking-wide">{item.name}</span>
-                  {item.children && <ChevronDown className="w-4 h-4 text-emerald-600 group-hover:text-emerald-700 transition-colors" />}
-                </Link>
+         
+            <div className="hidden lg:flex items-center space-x-6">
 
-                {item.children && (
-                  <div className="absolute top-full left-0 mt-1 w-56 bg-white/95 rounded-xl shadow-xl border border-emerald-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 backdrop-blur-sm">
-                    <div className="py-2">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.name}
-                          href={child.href}
-                          className="flex items-center px-4 py-2 text-sm text-emerald-800 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-200"
-                        >
-                          {child.name}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </nav>
-          {/* Right side actions */}
-          <div className="flex items-center space-x-4">
-            {/* Notification Icon Placeholder */}
-            {/* {isAuthenticated && (
-              <button className="relative p-2 text-emerald-800 hover:text-emerald-700 transition-colors" title="Notifications">
-                <span className="material-icons">notifications</span>
-                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-medium rounded-full w-5 h-5 flex items-center justify-center">3</span>
-              </button>
-            )} */}
-            {/* Cart */}
-            <Link
-              href="/cart"
-              className="relative p-2 text-emerald-800 hover:text-emerald-700 transition-colors group"
-            >
-              <div className="relative">
-                <ShoppingCart className="w-6 h-6" />
-                {itemCount > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-emerald-500 text-white text-xs font-medium rounded-full w-5 h-5 flex items-center justify-center shadow-lg group-hover:shadow-emerald-500/25 transition-shadow">
-                    {itemCount > 99 ? '99+' : itemCount}
-                  </span>
-                )}
-              </div>
-              <span className="absolute -bottom-1 left-1/2 w-8 h-0.5 bg-emerald-500 transform -translate-x-1/2 scale-x-0 group-hover:scale-x-100 transition-transform"></span>
-            </Link>
-            {/* User Menu */}
-            {isAuthenticated ? (
-              <div className="relative">
-                <button
-                  onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center space-x-2 p-2 text-emerald-800 hover:text-emerald-700 transition-colors"
-                >
-                  <div className="w-8 h-8 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center">
-                    <span className="text-emerald-900 text-sm font-medium">
-                      {user?.firstName?.charAt(0)}{user?.lastName?.charAt(0)}
-                    </span>
-                  </div>
-                  <ChevronDown className="w-4 h-4" />
-                </button>
 
-                {userMenuOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-md shadow-lg border border-emerald-100 z-50">
-                    <div className="py-2">
-                      <div className="px-4 py-2 border-b border-emerald-100">
-                        <p className="text-sm font-medium text-emerald-800">
-                          {user?.firstName} {user?.lastName}
-                        </p>
-                        <p className="text-xs text-emerald-600">{user?.email}</p>
-                      </div>
-
-                      <Link
-                        href={isAdmin() ? "/dashboard" : "/account/dashboard"}
-                        className="flex items-center space-x-2 px-4 py-2 text-sm text-emerald-800 hover:bg-emerald-50 transition-colors"
-                        onClick={() => setUserMenuOpen(false)}
-                      >
-                        <User className="w-4 h-4" />
-                        <span>Dashboard</span>
-                      </Link>
-
-                      <div className="border-t border-emerald-100 mt-2 pt-2">
-                        <button
-                          onClick={handleLogout}
-                          className="flex items-center space-x-2 w-full px-4 py-2 text-sm text-emerald-800 hover:bg-emerald-50 transition-colors"
-                        >
-                          <LogOut className="w-4 h-4" />
-                          <span>Logout</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="hidden lg:flex items-center space-x-3">
-                <Button variant="ghost" className="text-emerald-800 hover:text-emerald-700 px-6" asChild>
-                  <Link href="/login">Login</Link>
-                </Button>
-                <Button variant="premium" className="bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 hover:from-yellow-500 hover:via-yellow-400 hover:to-yellow-500 text-emerald-900 shadow-lg hover:shadow-yellow-400/50 px-6 border border-gold-300" asChild>
-                  <Link href="/register" className="flex items-center space-x-2">
-                    <User className="w-4 h-4" />
-                    <span className="font-semibold">Register Now</span>
-                  </Link>
-                </Button>
-              </div>
-            )}
+            </div>
 
             {/* Mobile menu button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-emerald-800 hover:text-emerald-700 transition-colors"
+              className="lg:hidden p-2 text-white hover:text-amber-300 transition-colors"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -353,10 +239,173 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Main navigation bar - white background below green bar */}
+      <div className="bg-white border-b border-emerald-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            {/* Desktop Navigation - CENTERED */}
+            <div className="hidden lg:flex items-center justify-center flex-1">
+              <nav className="flex items-center space-x-1">
+                {navigation.map((item) => (
+                  <div key={item.name} className="relative group px-3">
+                    <Link
+                      href={item.href}
+                      className="flex items-center space-x-1.5 text-emerald-800 hover:text-emerald-700 transition-all duration-300 font-medium py-2"
+                    >
+                      <span className="text-sm tracking-wide">{item.name}</span>
+                      {item.children && <ChevronDown className="w-4 h-4 text-emerald-600 group-hover:text-emerald-700 transition-colors" />}
+                    </Link>
+
+                    {item.children && (
+                      <div className="absolute top-full left-0 mt-1 w-56 bg-white/95 rounded-xl shadow-xl border border-emerald-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 backdrop-blur-sm">
+                        <div className="py-2">
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.name}
+                              href={child.href}
+                              className="flex items-center px-4 py-2 text-sm text-emerald-800 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-200"
+                            >
+                              {child.name}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </nav>
+            </div>
+
+            {/* Right side actions - UNIFORM COLOR STYLING */}
+            <div className="flex items-center space-x-4">
+              {/* Search - only shown on desktop */}
+              <div className="hidden lg:block relative">
+                <form onSubmit={handleSearch} className="relative">
+                  <input
+                    type="text"
+                    placeholder="Search products..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-64 pl-10 pr-4 py-2 text-sm border border-emerald-200 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-emerald-800"
+                  />
+                  <Search className="absolute left-3 top-2.5 w-4 h-4 text-emerald-500" />
+                </form>
+              </div>
+
+              {/* Cart */}
+              <Link
+                href="/cart"
+                className="relative p-2 text-emerald-800 hover:text-emerald-700 transition-colors group"
+              >
+                <div className="relative">
+                  <ShoppingCart className="w-6 h-6" />
+                  {itemCount > 0 && (
+                    <span className="absolute -top-2 -right-2 bg-emerald-500 text-white text-xs font-medium rounded-full w-5 h-5 flex items-center justify-center shadow-lg group-hover:shadow-emerald-500/25 transition-shadow">
+                      {itemCount > 99 ? '99+' : itemCount}
+                    </span>
+                  )}
+                </div>
+                <span className="absolute -bottom-1 left-1/2 w-8 h-0.5 bg-emerald-500 transform -translate-x-1/2 scale-x-0 group-hover:scale-x-100 transition-transform"></span>
+              </Link>
+
+              {/* User Menu */}
+              {isAuthenticated ? (
+                <div className="relative">
+                  <button
+                    onClick={() => setUserMenuOpen(!userMenuOpen)}
+                    className="flex items-center space-x-2 p-2 text-emerald-800 hover:text-emerald-700 transition-colors"
+                  >
+                    <div className="w-8 h-8 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-full flex items-center justify-center">
+                      <span className="text-white text-sm font-medium">
+                        {user?.firstName?.charAt(0)}{user?.lastName?.charAt(0)}
+                      </span>
+                    </div>
+                    <ChevronDown className="w-4 h-4 text-emerald-600" />
+                  </button>
+
+                  {userMenuOpen && (
+                    <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-md shadow-lg border border-emerald-100 z-50">
+                      <div className="py-2">
+                        <div className="px-4 py-2 border-b border-emerald-100">
+                          <p className="text-sm font-medium text-emerald-800">
+                            {user?.firstName} {user?.lastName}
+                          </p>
+                          <p className="text-xs text-emerald-600">{user?.email}</p>
+                        </div>
+
+                        <Link
+                          href={isAdmin() ? "/dashboard" : "/account/dashboard"}
+                          className="flex items-center space-x-2 px-4 py-2 text-sm text-emerald-800 hover:bg-emerald-50 transition-colors"
+                          onClick={() => setUserMenuOpen(false)}
+                        >
+                          <User className="w-4 h-4 text-emerald-600" />
+                          <span>Dashboard</span>
+                        </Link>
+
+                        <div className="border-t border-emerald-100 mt-2 pt-2">
+                          <button
+                            onClick={handleLogout}
+                            className="flex items-center space-x-2 w-full px-4 py-2 text-sm text-emerald-800 hover:bg-emerald-50 transition-colors"
+                          >
+                            <LogOut className="w-4 h-4 text-emerald-600" />
+                            <span>Logout</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="hidden lg:flex items-center space-x-3">
+                  <Button variant="ghost" className="text-emerald-800 hover:text-emerald-700 hover:bg-emerald-50 px-6" asChild>
+                    <Link href="/login">Login</Link>
+                  </Button>
+                  <Button variant="premium" className="bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 px-6 border border-emerald-400" asChild>
+                    <Link href="/register" className="flex items-center space-x-2">
+                      <User className="w-4 h-4" />
+                      <span className="font-semibold">Register Now</span>
+                    </Link>
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile menu - UNIFORM COLOR STYLING */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-t border-emerald-100">
           <div className="px-4 py-4 space-y-4">
+            {/* Mobile live prices */}
+            <div className="md:hidden">
+              <LivePriceDisplay />
+            </div>
+
+            {/* Mobile contact info */}
+            <div className="lg:hidden space-y-2">
+              <div className="flex items-center space-x-2 text-emerald-800">
+                <span className="text-emerald-600">📞</span>
+                <span>{CONTACT_INFO.phone}</span>
+              </div>
+              <div className="flex items-center space-x-2 text-emerald-800">
+                <span className="text-emerald-600">📧</span>
+                <span>{CONTACT_INFO.email}</span>
+              </div>
+            </div>
+
+            {/* Mobile search */}
+            <form onSubmit={handleSearch} className="relative">
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 text-sm border border-emerald-200 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-emerald-800"
+              />
+              <Search className="absolute left-3 top-2.5 w-4 h-4 text-emerald-500" />
+            </form>
+
             {/* Mobile navigation */}
             <nav className="space-y-2">
               {navigation.map((item) => (
@@ -389,12 +438,12 @@ export function Header() {
             {/* Mobile auth buttons */}
             {!isAuthenticated && (
               <div className="flex space-x-3 pt-4 border-t border-emerald-100">
-                <Button variant="ghost" className="flex-1 text-emerald-800 hover:text-emerald-700" asChild>
+                <Button variant="ghost" className="flex-1 text-emerald-800 hover:text-emerald-700 hover:bg-emerald-50" asChild>
                   <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
                     Login
                   </Link>
                 </Button>
-                <Button variant="premium" className="flex-1 bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 hover:from-yellow-500 hover:via-yellow-400 hover:to-yellow-500 text-emerald-900 shadow-lg hover:shadow-yellow-400/50 border border-gold-300" asChild>
+                <Button variant="premium" className="flex-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 border border-emerald-400" asChild>
                   <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center space-x-2">
                     <User className="w-4 h-4" />
                     <span className="font-semibold">Register Now</span>

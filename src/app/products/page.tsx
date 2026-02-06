@@ -61,7 +61,7 @@ interface FilterState {
   sortBy: string;
 }
 
-const metals = ['Gold', 'Silver', 'Platinum', 'Palladium', 'Copper'];
+const metals = ['Gold', 'Silver', 'Platinum'];
 const categories = ['Coins', 'Bars', 'Jewellery'];
 const weights = ['1 oz', '5 oz', '10 oz', '100 oz', '1 kg', '5 kg', '10 kg'];
 const purities = ['99.9%', '99.99%', '22k', '24k', '18k'];
