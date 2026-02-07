@@ -24,8 +24,8 @@ import { useCartStore } from '@/store/cart';
 import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
 import { API_BASE_URL, CONTACT_INFO } from '@/lib/config';
 import logoImage from '@/assets/BRM Metals v5.png';
-import goldBarIcon from '@/assets/images/silverbar.webp';
-import silverBarIcon from '@/assets/images/goldbar.webp';
+import goldBarIcon from '@/assets/images/goldbar.webp';
+import silverBarIcon from '@/assets/images/silverbar.webp';
 import chartIcon from '@/assets/images/chartIcon.png';
 function LivePriceDisplay() {
   const [time, setTime] = useState<string>('');
@@ -93,7 +93,7 @@ return (
           </div>
           <div className="flex flex-col">
             <span className="text-sm font-bold text-gray-600">Gold</span>
-            <span className="text-lg font-extrabold text-gray-600">£{goldPrice !== null ? goldPrice.toFixed(2) : '--'}/oz</span>
+            <span className="text-sm font-extrabold text-gray-600">£{goldPrice !== null ? goldPrice.toFixed(2) : '--'}/oz</span>
           </div>
         </div>
         
@@ -112,7 +112,7 @@ return (
           </div>
           <div className="flex flex-col">
             <span className="text-sm font-bold text-gray-600">Silver</span>
-            <span className="text-lg font-extrabold text-gray-600">£{silverPrice !== null ? silverPrice.toFixed(2) : '--'}/oz</span>
+            <span className="text-sm font-extrabold text-gray-600">£{silverPrice !== null ? silverPrice.toFixed(2) : '--'}/oz</span>
           </div>
         </div>
         
@@ -120,7 +120,7 @@ return (
         
 <div className="flex items-center space-x-3">
   {/* Chart icon/image */}
-  <div className="w-10 h-10 relative">
+  {/* <div className="w-10 h-10 relative">
     <Image 
       src={chartIcon} 
       alt="Price charts" 
@@ -128,10 +128,10 @@ return (
       height={40}
       className="w-full h-full object-contain"
     />
-  </div>
+  </div> */}
   <div className="flex flex-col">
     <span className="text-sm font-bold text-gray-600">Charts</span>
-    <span className="text-sm font-semibold text-emerald-600">Live Data</span>
+    {/* <span className="text-sm font-semibold text-emerald-600">Live Data</span> */}
   </div>
 </div>
       </div>
