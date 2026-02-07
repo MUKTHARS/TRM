@@ -51,7 +51,7 @@ export default function LoginPage() {
       } else if (user?.roles.some(role => [UserRole.ADMIN, UserRole.MANAGER].includes(role))) {
         router.push('/dashboard');
       } else {
-        router.push('/account/profile');
+        router.push('/sell/thank-you');
       }
     } catch (error) {
       // Error is handled by the store and displayed via toast
