@@ -276,7 +276,7 @@
     };
 
 // Hero Carousel Component
-// Hero Carousel Component
+
 const HeroCarousel = () => {
     const [currentSlide, setCurrentSlide] = useState(0);
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -303,7 +303,7 @@ const HeroCarousel = () => {
             ctaLink: "/products",
             trustItems: ["Certified Authenticity", "Insured Delivery", "Live Market Prices"],
             bgImage: bannerImage2,
-            overlayColor: "bg-emerald-900/70"
+            overlayColor: "bg-black/70"
         }
     ];
 

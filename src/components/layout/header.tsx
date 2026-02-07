@@ -78,17 +78,17 @@ function LivePriceDisplay() {
     <Link href="/pricing" className="flex items-center text-white hover:text-gold-300 transition-colors">
       <div className="flex items-center space-x-6">
         <div className="flex flex-col">
-          <span className="text-lg font-bold text-gray-600">Gold</span>
-          <span className="text-lg font-extrabold text-gray-600">£{goldPrice !== null ? goldPrice.toFixed(2) : '--'}/oz</span>
+          <span className="text-sm font-bold text-gray-600">Gold</span>
+          <span className="text-sm font-extrabold text-gray-600">£{goldPrice !== null ? goldPrice.toFixed(2) : '--'}/oz</span>
         </div>
         <div className="h-4 w-px bg-emerald-600"></div>
         <div className="flex flex-col">
-          <span className="text-lg font-bold text-gray-600">Silver</span>
-          <span className="text-lg font-extrabold text-gray-600">£{silverPrice !== null ? silverPrice.toFixed(2) : '--'}/oz</span>
+          <span className="text-sm font-bold text-gray-600">Silver</span>
+          <span className="text-sm font-extrabold text-gray-600">£{silverPrice !== null ? silverPrice.toFixed(2) : '--'}/oz</span>
         </div>
         <div className="h-4 w-px bg-emerald-600"></div>
         <div className="flex items-center">
-          <span className="text-lg font-bold text-gray-600 hover:text-gray-600 transition-colors">
+          <span className="text-sm font-bold text-gray-600 hover:text-gray-600 transition-colors">
             Charts
           </span>
         </div>
@@ -204,7 +204,7 @@ export function Header() {
 
       {/* <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-900 text-white"> */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between py-4">
+        <div className="flex items-center justify-between ">
   {/* Logo and Prices together */}
   <div className="flex items-center space-x-8">
     {/* Logo */}
@@ -214,7 +214,7 @@ export function Header() {
         alt="BRM Metals London"
         width={120}
         height={120}
-        className="h-24 w-64 object-contain group-hover:scale-105 transition-transform duration-300"
+        className="h-20 w-64 object-contain group-hover:scale-105 transition-transform duration-300"
         priority
       />
     </Link>
@@ -239,7 +239,7 @@ export function Header() {
       {/* Main navigation bar - white background below green bar */}
       <div className="bg-white border-b border-emerald-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-12">
             {/* Desktop Navigation - CENTERED */}
             <div className="hidden lg:flex items-center justify-center flex-1">
               <nav className="flex items-center space-x-1">
