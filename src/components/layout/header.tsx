@@ -26,6 +26,7 @@ import { API_BASE_URL, CONTACT_INFO } from '@/lib/config';
 import logoImage from '@/assets/BRM Metals v5.png';
 import goldBarIcon from '@/assets/images/silverbar.webp';
 import silverBarIcon from '@/assets/images/goldbar.webp';
+import chartIcon from '@/assets/images/chartIcon.png';
 function LivePriceDisplay() {
   const [time, setTime] = useState<string>('');
   const [goldPrice, setGoldPrice] = useState<number | null>(null);
@@ -117,38 +118,22 @@ return (
         
         <div className="h-8 w-px bg-emerald-600"></div>
         
-        <div className="flex items-center space-x-3">
-          {/* Chart icon/image */}
-          <div className="w-10 h-10 relative">
-            {/* Chart SVG icon */}
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-              {/* Background */}
-              <rect x="2" y="2" width="20" height="20" rx="4" fill="#4B5563" fillOpacity="0.1" />
-              
-              {/* Chart lines */}
-              <path d="M6 16L9 10L12 14L15 8L18 12" 
-                    stroke="#10B981" 
-                    strokeWidth="2" 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round" />
-              
-              {/* Data points */}
-              <circle cx="6" cy="16" r="1.5" fill="#10B981" />
-              <circle cx="9" cy="10" r="1.5" fill="#10B981" />
-              <circle cx="12" cy="14" r="1.5" fill="#10B981" />
-              <circle cx="15" cy="8" r="1.5" fill="#10B981" />
-              <circle cx="18" cy="12" r="1.5" fill="#10B981" />
-              
-              {/* Chart axes */}
-              <path d="M5 4V20" stroke="#6B7280" strokeWidth="1" />
-              <path d="M5 20H20" stroke="#6B7280" strokeWidth="1" />
-            </svg>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-bold text-gray-600">Charts</span>
-            {/* <span className="text-sm font-semibold text-emerald-600">Live Data</span> */}
-          </div>
-        </div>
+<div className="flex items-center space-x-3">
+  {/* Chart icon/image */}
+  <div className="w-10 h-10 relative">
+    <Image 
+      src={chartIcon} 
+      alt="Price charts" 
+      width={40} 
+      height={40}
+      className="w-full h-full object-contain"
+    />
+  </div>
+  <div className="flex flex-col">
+    <span className="text-sm font-bold text-gray-600">Charts</span>
+    <span className="text-sm font-semibold text-emerald-600">Live Data</span>
+  </div>
+</div>
       </div>
     </Link>
   );
