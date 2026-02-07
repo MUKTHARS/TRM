@@ -318,7 +318,7 @@ export function Header() {
             {/* Right side actions - UNIFORM COLOR STYLING */}
             <div className="flex items-center space-x-4">
               {/* Search - only shown on desktop */}
-              <div className="hidden lg:block relative">
+              {/* <div className="hidden lg:block relative">
                 <form onSubmit={handleSearch} className="relative">
                   <input
                     type="text"
@@ -329,7 +329,7 @@ export function Header() {
                   />
                   <Search className="absolute left-3 top-2.5 w-4 h-4 text-emerald-500" />
                 </form>
-              </div>
+              </div> */}
 
               {/* Cart */}
               <Link
