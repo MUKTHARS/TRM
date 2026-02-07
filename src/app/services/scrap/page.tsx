@@ -25,8 +25,10 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { CONTACT_INFO } from '@/lib/config';
+import { useRouter } from 'next/navigation';
 
 export default function ScrapPage() {
+  const router = useRouter();
   const [weight, setWeight] = useState<string>('100');
   const [purity, setPurity] = useState<string>('18');
 
@@ -36,6 +38,10 @@ export default function ScrapPage() {
     const goldPrice = 1800; // Current gold price per ounce
     const purityDecimal = purityNum / 24;
     return ((weightNum / 31.1035) * goldPrice * purityDecimal).toFixed(2);
+  };
+
+  const handleGetQuoteClick = () => {
+    router.push('/sell/sell-gold-calculator');
   };
 
   const scrapTypes = [
@@ -114,94 +120,44 @@ export default function ScrapPage() {
 
   return (
     <MainLayout>
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-900 text-white py-20 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Hero Section with Background Image */}
+      <section className="relative bg-gradient-to-r from-gray-900 via-gray-800 to-black text-white py-20 overflow-hidden">
+      {/* <section className="relative bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-900 text-white py-20 overflow-hidden"> */}
+        {/* Background Image with Dark Overlay */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: 'url(/Scrap_Hero.png)',
+          }}
+        >
+          <div className="absolute inset-0 bg-grey/70"></div>
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <Badge className="mb-4 bg-gold-400 text-emerald-900 hover:bg-gold-300">
-                <Recycle className="w-4 h-4 mr-2" />
-                Instant Cash For Scrap
-              </Badge>
-              
               <h1 className="text-5xl font-bold mb-6 leading-tight">
                 Top Prices for Your
                 <span className="block text-gold-300">Precious Metal Scrap</span>
               </h1>
               
               <p className="text-xl text-emerald-100 mb-8 leading-relaxed">
-                Turn your unwanted gold, silver, and platinum items into instant cash. 
+                Turn your gold, silver, and platinum items into instant cash. 
                 We offer the highest prices in the UK with immediate payment and free collection service.
               </p>
               
               <div className="flex flex-wrap gap-4">
-                <Button size="lg" className="bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold px-8">
+                <Button 
+                  size="lg" 
+                  className="bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold px-8"
+                  onClick={handleGetQuoteClick}
+                >
                   <Calculator className="w-5 h-5 mr-2" />
                   Get Instant Quote
                 </Button>
-                <Button size="lg" variant="outline" className="text-white border-white hover:bg-white/10">
-                  <Phone className="w-5 h-5 mr-2" />
-                  {CONTACT_INFO.phone}
-                </Button>
               </div>
             </div>
-            
-            {/* Calculator Card */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-              <div className="flex items-center mb-6">
-                <Calculator className="w-8 h-8 text-gold-300 mr-3" />
-                <h3 className="text-2xl font-bold text-white">Scrap Value Calculator</h3>
-              </div>
-              
-              <div className="space-y-6">
-                <div>
-                  <Label htmlFor="weight" className="text-emerald-200 block mb-2">
-                    Weight (grams)
-                  </Label>
-                  <Input
-                    id="weight"
-                    type="number"
-                    value={weight}
-                    onChange={(e) => setWeight(e.target.value)}
-                    className="bg-white/20 border-white/30 text-white"
-                    placeholder="Enter weight in grams"
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="purity" className="text-emerald-200 block mb-2">
-                    Karat Purity
-                  </Label>
-                  <div className="flex space-x-2">
-                    {['9', '14', '18', '22', '24'].map((karat) => (
-                      <Button
-                        key={karat}
-                        type="button"
-                        variant={purity === karat ? "default" : "outline"}
-                        className={purity === karat ? "bg-gold-400 text-emerald-900" : "border-white/30 text-white"}
-                        onClick={() => setPurity(karat)}
-                      >
-                        {karat}K
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-                
-                <div className="pt-6 border-t border-white/20">
-                  <div className="text-emerald-200 mb-2">Estimated Value</div>
-                  <div className="text-4xl font-bold text-gold-300">
-                    £{calculateValue()}
-                  </div>
-                  <div className="text-sm text-emerald-300 mt-2">
-                    Based on current market rates
-                  </div>
-                </div>
-                
-                <Button className="w-full bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold py-6">
-                  Get Exact Quote
-                </Button>
-              </div>
-            </div>
+          
           </div>
         </div>
       </section>
@@ -220,7 +176,7 @@ export default function ScrapPage() {
 
           <div className="grid lg:grid-cols-3 gap-8">
             {scrapTypes.map((type, index) => (
-              <Card key={index} className="border-emerald-200 hover:border-emerald-300 transition-all duration-300">
+              <Card key={index} className="border-emerald-200 hover:border-emerald-300 transition-all duration-300 hover:shadow-lg">
                 <CardContent className="p-6">
                   <h3 className="text-2xl font-bold text-emerald-900 mb-6 pb-4 border-b border-emerald-100">
                     {type.category}
@@ -261,7 +217,7 @@ export default function ScrapPage() {
           <div className="grid md:grid-cols-4 gap-8">
             {processSteps.map((step, index) => (
               <div key={index} className="relative">
-                <div className="bg-white rounded-2xl p-8 text-center border border-emerald-200 h-full">
+                <div className="bg-white rounded-2xl p-8 text-center border border-emerald-200 h-full hover:shadow-md transition-shadow">
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 text-white text-2xl font-bold mb-6">
                     {step.step}
                   </div>
@@ -298,7 +254,7 @@ export default function ScrapPage() {
               
               <div className="grid grid-cols-2 gap-4">
                 {benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-center p-3 bg-emerald-50 rounded-lg">
+                  <div key={index} className="flex items-center p-3 bg-emerald-50 rounded-lg hover:bg-emerald-100 transition-colors">
                     <CheckCircle className="w-5 h-5 text-emerald-600 mr-3 flex-shrink-0" />
                     <span className="text-emerald-800">{benefit}</span>
                   </div>
@@ -345,9 +301,12 @@ export default function ScrapPage() {
                 </div>
                 
                 <div className="pt-6 border-t border-white/20">
-                  <Button className="w-full bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold py-6">
-                    <Mail className="w-5 h-5 mr-2" />
-                    Request Collection
+                  <Button 
+                    className="w-full bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold py-6"
+                    onClick={handleGetQuoteClick}
+                  >
+                    <Calculator className="w-5 h-5 mr-2" />
+                    Request Collection & Quote
                   </Button>
                 </div>
               </div>
@@ -367,13 +326,17 @@ export default function ScrapPage() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold px-10">
-              <Phone className="w-5 h-5 mr-2" />
-              Call Now: {CONTACT_INFO.phone}
+            <Button 
+              size="lg" 
+              className="bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold px-10"
+              onClick={handleGetQuoteClick}
+            >
+              <Calculator className="w-5 h-5 mr-2" />
+              Get Instant Quote
             </Button>
             <Button size="lg" variant="outline" className="text-white border-white hover:bg-white/10">
-              <Mail className="w-5 h-5 mr-2" />
-              Email Photos for Quote
+              <Phone className="w-5 h-5 mr-2" />
+              Call: {CONTACT_INFO.phone}
             </Button>
           </div>
         </div>
@@ -448,7 +411,10 @@ export default function ScrapPage() {
                   </div>
                 </div>
                 
-                <Button className="w-full bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold mt-6">
+                <Button 
+                  className="w-full bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold mt-6"
+                  onClick={handleGetQuoteClick}
+                >
                   <ArrowRight className="w-4 h-4 mr-2" />
                   Start Selling Now
                 </Button>
@@ -462,12 +428,9 @@ export default function ScrapPage() {
 }
 
 
-
 // 'use client';
 
 // import React, { useState } from 'react';
-// import Link from 'next/link';
-// import Image from 'next/image';
 // import { 
 //   Scale, 
 //   Calculator, 
@@ -482,8 +445,10 @@ export default function ScrapPage() {
 //   Zap,
 //   CheckCircle,
 //   Mail,
-//   Phone
+//   Phone,
+//   ArrowRight
 // } from 'lucide-react';
+// import MainLayout from '@/components/layout/main-layout';
 // import { Button } from '@/components/ui/button';
 // import { Card, CardContent } from '@/components/ui/card';
 // import { Badge } from '@/components/ui/badge';
@@ -507,34 +472,34 @@ export default function ScrapPage() {
 //     {
 //       category: "Gold Scrap",
 //       items: [
-//         { name: "Gold Jewellery", price: "£35-£45/g", icon: "💍" },
-//         { name: "Dental Gold", price: "£30-£40/g", icon: "🦷" },
-//         { name: "Gold Coins", price: "Spot + 2-5%", icon: "🪙" },
-//         { name: "Gold Bars", price: "Spot + 1-3%", icon: "⬛" },
-//         { name: "Gold Plated Items", price: "£5-£15/g", icon: "✨" },
-//         { name: "Industrial Gold", price: "£40-£50/g", icon: "🏭" },
+//         { name: "Gold Jewellery", price: "£35-£45/g", icon: "" },
+//         { name: "Dental Gold", price: "£30-£40/g", icon: "" },
+//         { name: "Gold Coins", price: "Spot + 2-5%", icon: "" },
+//         { name: "Gold Bars", price: "Spot + 1-3%", icon: "" },
+//         { name: "Gold Plated Items", price: "£5-£15/g", icon: "" },
+//         { name: "Industrial Gold", price: "£40-£50/g", icon: "" },
 //       ]
 //     },
 //     {
 //       category: "Silver Scrap",
 //       items: [
-//         { name: "Silverware", price: "£0.45-£0.65/g", icon: "🍴" },
-//         { name: "Silver Jewellery", price: "£0.50-£0.70/g", icon: "📿" },
-//         { name: "Silver Coins", price: "Spot + 5-10%", icon: "💰" },
-//         { name: "Dental Silver", price: "£0.40-£0.60/g", icon: "🦷" },
-//         { name: "Industrial Silver", price: "£0.60-£0.80/g", icon: "🔌" },
-//         { name: "Silver Plated", price: "£0.10-£0.30/g", icon: "🥄" },
+//         { name: "Silverware", price: "£0.45-£0.65/g", icon: "" },
+//         { name: "Silver Jewellery", price: "£0.50-£0.70/g", icon: "" },
+//         { name: "Silver Coins", price: "Spot + 5-10%", icon: "" },
+//         { name: "Dental Silver", price: "£0.40-£0.60/g", icon: "" },
+//         { name: "Industrial Silver", price: "£0.60-£0.80/g", icon: "" },
+//         { name: "Silver Plated", price: "£0.10-£0.30/g", icon: "" },
 //       ]
 //     },
 //     {
 //       category: "Other Metals",
 //       items: [
-//         { name: "Platinum", price: "£20-£30/g", icon: "⚪" },
-//         { name: "Palladium", price: "£25-£35/g", icon: "🔘" },
-//         { name: "Catalytic Converters", price: "£50-£200/unit", icon: "🚗" },
-//         { name: "Electronic Scrap", price: "Variable", icon: "💻" },
-//         { name: "Watch Movements", price: "£10-£50/unit", icon: "⌚" },
-//         { name: "Mixed Sweeps", price: "Assay Required", icon: "🧹" },
+//         { name: "Platinum", price: "£20-£30/g", icon: "" },
+//         { name: "Palladium", price: "£25-£35/g", icon: "" },
+//         { name: "Catalytic Converters", price: "£50-£200/unit", icon: "" },
+//         { name: "Electronic Scrap", price: "Variable", icon: "" },
+//         { name: "Watch Movements", price: "£10-£50/unit", icon: "" },
+//         { name: "Mixed Sweeps", price: "Assay Required", icon: "" },
 //       ]
 //     }
 //   ];
@@ -578,16 +543,13 @@ export default function ScrapPage() {
 //   ];
 
 //   return (
-//     <div className="min-h-screen bg-gradient-to-b from-emerald-50 via-white to-emerald-50">
+//     <MainLayout>
 //       {/* Hero Section */}
 //       <section className="relative bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-900 text-white py-20 overflow-hidden">
 //         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //           <div className="grid lg:grid-cols-2 gap-12 items-center">
 //             <div>
-//               <Badge className="mb-4 bg-gold-400 text-emerald-900 hover:bg-gold-300">
-//                 <Recycle className="w-4 h-4 mr-2" />
-//                 Instant Cash For Scrap
-//               </Badge>
+
               
 //               <h1 className="text-5xl font-bold mb-6 leading-tight">
 //                 Top Prices for Your
@@ -595,7 +557,7 @@ export default function ScrapPage() {
 //               </h1>
               
 //               <p className="text-xl text-emerald-100 mb-8 leading-relaxed">
-//                 Turn your unwanted gold, silver, and platinum items into instant cash. 
+//                 Turn your gold, silver, and platinum items into instant cash. 
 //                 We offer the highest prices in the UK with immediate payment and free collection service.
 //               </p>
               
@@ -604,67 +566,7 @@ export default function ScrapPage() {
 //                   <Calculator className="w-5 h-5 mr-2" />
 //                   Get Instant Quote
 //                 </Button>
-//                 <Button size="lg" variant="outline" className="text-white border-white hover:bg-white/10">
-//                   <Phone className="w-5 h-5 mr-2" />
-//                   {CONTACT_INFO.phone}
-//                 </Button>
-//               </div>
-//             </div>
-            
-//             {/* Calculator Card */}
-//             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-//               <div className="flex items-center mb-6">
-//                 <Calculator className="w-8 h-8 text-gold-300 mr-3" />
-//                 <h3 className="text-2xl font-bold text-white">Scrap Value Calculator</h3>
-//               </div>
-              
-//               <div className="space-y-6">
-//                 <div>
-//                   <Label htmlFor="weight" className="text-emerald-200 block mb-2">
-//                     Weight (grams)
-//                   </Label>
-//                   <Input
-//                     id="weight"
-//                     type="number"
-//                     value={weight}
-//                     onChange={(e) => setWeight(e.target.value)}
-//                     className="bg-white/20 border-white/30 text-white"
-//                     placeholder="Enter weight in grams"
-//                   />
-//                 </div>
-                
-//                 <div>
-//                   <Label htmlFor="purity" className="text-emerald-200 block mb-2">
-//                     Karat Purity
-//                   </Label>
-//                   <div className="flex space-x-2">
-//                     {['9', '14', '18', '22', '24'].map((karat) => (
-//                       <Button
-//                         key={karat}
-//                         type="button"
-//                         variant={purity === karat ? "default" : "outline"}
-//                         className={purity === karat ? "bg-gold-400 text-emerald-900" : "border-white/30 text-white"}
-//                         onClick={() => setPurity(karat)}
-//                       >
-//                         {karat}K
-//                       </Button>
-//                     ))}
-//                   </div>
-//                 </div>
-                
-//                 <div className="pt-6 border-t border-white/20">
-//                   <div className="text-emerald-200 mb-2">Estimated Value</div>
-//                   <div className="text-4xl font-bold text-gold-300">
-//                     £{calculateValue()}
-//                   </div>
-//                   <div className="text-sm text-emerald-300 mt-2">
-//                     Based on current market rates
-//                   </div>
-//                 </div>
-                
-//                 <Button className="w-full bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold py-6">
-//                   Get Exact Quote
-//                 </Button>
+             
 //               </div>
 //             </div>
 //           </div>
@@ -843,26 +745,85 @@ export default function ScrapPage() {
 //           </div>
 //         </div>
 //       </section>
-//     </div>
-//   );
-// }
 
-// function ArrowRight(props: React.SVGProps<SVGSVGElement>) {
-//   return (
-//     <svg
-//       xmlns="http://www.w3.org/2000/svg"
-//       width="24"
-//       height="24"
-//       viewBox="0 0 24 24"
-//       fill="none"
-//       stroke="currentColor"
-//       strokeWidth="2"
-//       strokeLinecap="round"
-//       strokeLinejoin="round"
-//       {...props}
-//     >
-//       <path d="M5 12h14" />
-//       <path d="m12 5 7 7-7 7" />
-//     </svg>
+//       {/* Information Section */}
+//       <section className="py-16 bg-white">
+//         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+//           <div className="grid md:grid-cols-2 gap-12">
+//             <div>
+//               <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-6">
+//                 Frequently Asked Questions
+//               </h2>
+              
+//               <div className="space-y-6">
+//                 <div>
+//                   <h3 className="text-xl font-bold text-emerald-900 mb-2">
+//                     How quickly will I get paid?
+//                   </h3>
+//                   <p className="text-emerald-700">
+//                     Payments are processed same-day upon acceptance of our offer. Bank transfers typically arrive within 2 hours.
+//                   </p>
+//                 </div>
+                
+//                 <div>
+//                   <h3 className="text-xl font-bold text-emerald-900 mb-2">
+//                     Do you offer free collection?
+//                   </h3>
+//                   <p className="text-emerald-700">
+//                     Yes! We offer free collection for scrap valued over £500. For smaller amounts, we provide prepaid Royal Mail labels.
+//                   </p>
+//                 </div>
+                
+//                 <div>
+//                   <h3 className="text-xl font-bold text-emerald-900 mb-2">
+//                     How do you determine the price?
+//                   </h3>
+//                   <p className="text-emerald-700">
+//                     Prices are based on current London Metal Exchange rates, adjusted for purity and weight. We provide transparent pricing with no hidden fees.
+//                   </p>
+//                 </div>
+//               </div>
+//             </div>
+            
+//             <div className="bg-emerald-50 rounded-xl p-8 border border-emerald-200">
+//               <h3 className="text-2xl font-bold text-emerald-900 mb-6">
+//                 Get Started Today
+//               </h3>
+              
+//               <div className="space-y-6">
+//                 <div className="flex items-center">
+//                   <Zap className="w-6 h-6 text-emerald-600 mr-3" />
+//                   <div>
+//                     <h4 className="font-bold text-emerald-900">Instant Online Quotes</h4>
+//                     <p className="text-emerald-700 text-sm">Get a price estimate in seconds</p>
+//                   </div>
+//                 </div>
+                
+//                 <div className="flex items-center">
+//                   <ShieldCheck className="w-6 h-6 text-emerald-600 mr-3" />
+//                   <div>
+//                     <h4 className="font-bold text-emerald-900">Fully Insured Service</h4>
+//                     <p className="text-emerald-700 text-sm">£10 million insurance coverage</p>
+//                   </div>
+//                 </div>
+                
+//                 <div className="flex items-center">
+//                   <BarChart3 className="w-6 h-6 text-emerald-600 mr-3" />
+//                   <div>
+//                     <h4 className="font-bold text-emerald-900">Live Market Prices</h4>
+//                     <p className="text-emerald-700 text-sm">Always competitive rates</p>
+//                   </div>
+//                 </div>
+                
+//                 <Button className="w-full bg-gold-400 text-emerald-900 hover:bg-gold-300 font-semibold mt-6">
+//                   <ArrowRight className="w-4 h-4 mr-2" />
+//                   Start Selling Now
+//                 </Button>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+//     </MainLayout>
 //   );
 // }
