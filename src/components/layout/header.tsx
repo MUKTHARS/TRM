@@ -75,20 +75,20 @@ function LivePriceDisplay() {
   }, []);
 
   return (
-    <Link href="/pricing" className="flex items-center justify-center text-white hover:text-gold-300 transition-colors">
-      <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-8 px-4">
-        <div className="flex items-center space-x-3">
-          <span className="text-3xl font-bold">Gold</span>
-          <span className="text-3xl font-extrabold text-gold-300">£{goldPrice !== null ? goldPrice.toFixed(2) : '--'}/oz</span>
+    <Link href="/pricing" className="flex items-center text-white hover:text-gold-300 transition-colors">
+      <div className="flex items-center space-x-6">
+        <div className="flex flex-col">
+          <span className="text-lg font-bold text-gray-600">Gold</span>
+          <span className="text-lg font-extrabold text-gray-600">£{goldPrice !== null ? goldPrice.toFixed(2) : '--'}/oz</span>
         </div>
-        <div className="hidden sm:block h-6 w-px bg-emerald-600"></div>
-        <div className="flex items-center space-x-3">
-          <span className="text-3xl font-bold">Silver</span>
-          <span className="text-3xl font-extrabold text-gray-200">£{silverPrice !== null ? silverPrice.toFixed(2) : '--'}/oz</span>
+        <div className="h-4 w-px bg-emerald-600"></div>
+        <div className="flex flex-col">
+          <span className="text-lg font-bold text-gray-600">Silver</span>
+          <span className="text-lg font-extrabold text-gray-600">£{silverPrice !== null ? silverPrice.toFixed(2) : '--'}/oz</span>
         </div>
-        <div className="hidden sm:block h-6 w-px bg-emerald-600"></div>
-        <div className="flex items-center space-x-2">
-          <span className="text-3xl font-bold text-gold-300 hover:text-gold-400 transition-colors">
+        <div className="h-4 w-px bg-emerald-600"></div>
+        <div className="flex items-center">
+          <span className="text-lg font-bold text-gray-600 hover:text-gray-600 transition-colors">
             Charts
           </span>
         </div>
@@ -200,42 +200,39 @@ export function Header() {
   return (
     <header className="bg-white/95 backdrop-blur-xl shadow-lg sticky top-0 z-50 transition-all duration-300">
       {/* Combined top bar with logo and live prices - like braidmint.com */}
-      <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-900 text-white">
+      <div className="bg-white text-emerald-900 border-b border-emerald-100">
+
+      {/* <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-900 text-white"> */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between py-4">
-            {/* Logo inside the green bar - MADE BIGGER */}
-            <div className="flex items-center">
-              <Link href="/" className="flex items-center group">
-                <Image
-                  src={logoImage}
-                  alt="BRM Metals London"
-                  width={120}
-                  height={120}
-                  className="h-24 w-64 object-contain group-hover:scale-105 transition-transform duration-300"
-                  priority
-                />
-              </Link>
-            </div>
+        <div className="flex items-center justify-between py-4">
+  {/* Logo and Prices together */}
+  <div className="flex items-center space-x-8">
+    {/* Logo */}
+    <Link href="/" className="flex items-center group">
+      <Image
+        src={logoImage}
+        alt="BRM Metals London"
+        width={120}
+        height={120}
+        className="h-24 w-64 object-contain group-hover:scale-105 transition-transform duration-300"
+        priority
+      />
+    </Link>
+    
+    {/* Live prices next to logo */}
+    <div className="hidden md:flex items-center">
+      <LivePriceDisplay />
+    </div>
+  </div>
 
-            {/* Live price display - centered in the green bar */}
-            <div className="hidden md:flex items-center justify-center flex-1">
-              <LivePriceDisplay />
-            </div>
-
-         
-            <div className="hidden lg:flex items-center space-x-6">
-
-
-            </div>
-
-            {/* Mobile menu button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-white hover:text-amber-300 transition-colors"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+  {/* Right side - menu button */}
+  <button
+    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+    className="lg:hidden p-2 text-white hover:text-amber-300 transition-colors"
+  >
+    {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+  </button>
+</div>
         </div>
       </div>
 
