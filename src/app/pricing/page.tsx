@@ -314,13 +314,6 @@ export default function PricingPage() {
                                     </div>
                                 </div>
                             </div>
-
-                            <div className="bg-emerald-50 rounded-lg p-4 border border-emerald-100">
-                                <div className="text-sm text-emerald-700 mb-1">24H Volume</div>
-                                <div className="text-xl font-semibold text-emerald-900">
-                                    {selectedMetalData.volume.toLocaleString()} oz
-                                </div>
-                            </div>
                         </div>
 
                         {/* Simple Price Chart */}

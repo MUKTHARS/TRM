@@ -11,7 +11,7 @@ export interface PriceHistoryPoint {
 
 export interface PriceHistoryData {
   metalType: string;
-  history: PriceHistoryPoint[];
+  data: PriceHistoryPoint[];
   startDate?: string;
   endDate?: string;
 }
@@ -50,9 +50,9 @@ export function useHistoricalPrices(): UseHistoricalPricesReturn {
           }
         );
 
-        if (response.success && response.data?.history) {
-          setHistory(response.data.history);
-          return response.data.history;
+        if (response.success && response.data?.data) {
+          setHistory(response.data.data);
+          return response.data.data;
         } else {
           throw new Error(response.message || 'Failed to fetch price history');
         }
