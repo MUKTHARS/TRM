@@ -56,7 +56,7 @@ const metals = [
     {
         key: 'gold',
         name: 'Gold',
-        symbol: 'XAU/EUR',
+        symbol: 'XAU/GBP',
         color: 'emerald',
         icon: '🥇',
         unit: 'oz'
@@ -64,7 +64,7 @@ const metals = [
     {
         key: 'silver',
         name: 'Silver',
-        symbol: 'XAG/EUR',
+        symbol: 'XAG/GBP',
         color: 'emerald',
         icon: '🥈',
         unit: 'oz'
@@ -72,7 +72,7 @@ const metals = [
     {
         key: 'platinum',
         name: 'Platinum',
-        symbol: 'XPT/EUR',
+        symbol: 'XPT/GBP',
         color: 'emerald',
         icon: '🏅',
         unit: 'oz'
@@ -80,7 +80,7 @@ const metals = [
     {
         key: 'palladium',
         name: 'Palladium',
-        symbol: 'XPD/EUR',
+        symbol: 'XPD/GBP',
         color: 'emerald',
         icon: '⚪',
         unit: 'oz'
@@ -96,73 +96,31 @@ export default function PricingPage() {
     const mapPricesToComponent = (allPrices: any[]): typeof defaultPriceData => {
         const data = { ...defaultPriceData };
 
-        // Group prices by metal type (by first character or by name)
-        const goldPrices = allPrices.filter(p => p.metalType?.startsWith('G') || p.metalType?.toUpperCase().includes('GOLD'));
-        const silverPrices = allPrices.filter(p => p.metalType?.toUpperCase().includes('SILVER'));
-        const platinumPrices = allPrices.filter(p => p.metalType?.toUpperCase().includes('PLATINUM'));
-        const palladiumPrices = allPrices.filter(p => p.metalType?.toUpperCase().includes('PALLADIUM'));
+        // Map each price response to the corresponding metal
+        allPrices.forEach(priceResponse => {
+            const metalType = priceResponse.metalType?.toUpperCase();
 
-        const getAveragePrice = (prices: any[]) => {
-            if (prices.length === 0) return 0;
-            const total = prices.reduce((sum, p) => sum + (p.pricePerOunce || 0), 0);
-            return total / prices.length;
-        };
+            let metalKey: keyof typeof defaultPriceData | null = null;
 
-        // Set gold data
-        if (goldPrices.length > 0) {
-            data.gold = {
-                current: getAveragePrice(goldPrices),
-                change: 0,
-                changePercent: 0,
-                high24h: getAveragePrice(goldPrices) * 1.02,
-                low24h: getAveragePrice(goldPrices) * 0.98,
-                volume: 0,
-                lastUpdate: goldPrices[0].lastUpdated ? new Date(goldPrices[0].lastUpdated) : new Date(),
-                history: []
-            };
-        }
+            // Map metalType to our component keys
+            if (metalType === 'GOLD') metalKey = 'gold';
+            else if (metalType === 'SILVER') metalKey = 'silver';
+            else if (metalType === 'PLATINUM') metalKey = 'platinum';
+            else if (metalType === 'PALLADIUM') metalKey = 'palladium';
 
-        // Set silver data
-        if (silverPrices.length > 0) {
-            data.silver = {
-                current: getAveragePrice(silverPrices),
-                change: 0,
-                changePercent: 0,
-                high24h: getAveragePrice(silverPrices) * 1.02,
-                low24h: getAveragePrice(silverPrices) * 0.98,
-                volume: 0,
-                lastUpdate: silverPrices[0].lastUpdated ? new Date(silverPrices[0].lastUpdated) : new Date(),
-                history: []
-            };
-        }
-
-        // Set platinum data
-        if (platinumPrices.length > 0) {
-            data.platinum = {
-                current: getAveragePrice(platinumPrices),
-                change: 0,
-                changePercent: 0,
-                high24h: getAveragePrice(platinumPrices) * 1.02,
-                low24h: getAveragePrice(platinumPrices) * 0.98,
-                volume: 0,
-                lastUpdate: platinumPrices[0].lastUpdated ? new Date(platinumPrices[0].lastUpdated) : new Date(),
-                history: []
-            };
-        }
-
-        // Set palladium data
-        if (palladiumPrices.length > 0) {
-            data.palladium = {
-                current: getAveragePrice(palladiumPrices),
-                change: 0,
-                changePercent: 0,
-                high24h: getAveragePrice(palladiumPrices) * 1.02,
-                low24h: getAveragePrice(palladiumPrices) * 0.98,
-                volume: 0,
-                lastUpdate: palladiumPrices[0].lastUpdated ? new Date(palladiumPrices[0].lastUpdated) : new Date(),
-                history: []
-            };
-        }
+            if (metalKey && priceResponse.currentPrice) {
+                data[metalKey] = {
+                    current: priceResponse.currentPrice,
+                    change: priceResponse.priceChange24h || 0,
+                    changePercent: priceResponse.priceChangePercent24h || 0,
+                    high24h: priceResponse.high24h || priceResponse.currentPrice,
+                    low24h: priceResponse.low24h || priceResponse.currentPrice,
+                    volume: 0, // Volume not provided by API
+                    lastUpdate: priceResponse.lastUpdated ? new Date(priceResponse.lastUpdated) : new Date(),
+                    history: []
+                };
+            }
+        });
 
         return data;
     };
