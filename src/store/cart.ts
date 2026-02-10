@@ -10,15 +10,17 @@ interface CartState {
   itemCount: number;
   isLoading: boolean;
   error: string | null;
-  
+  localCartItems: LocalCartItem[];
+  getAllItems: () => any[];
+
   // Actions
+  getLocalCartItems: () => LocalCartItem[];
   fetchCart: () => Promise<void>;
   addToCart: (productId: string, quantity: number) => Promise<void>;
   updateCartItem: (cartItemId: string, quantity: number) => Promise<void>;
   removeFromCart: (cartItemId: string) => Promise<void>;
   clearCart: () => Promise<void>;
   validateCart: () => Promise<{ isValid: boolean; errors: string[] }>;
-  
   // Local actions (for guest users)
   addToLocalCart: (productId: string, quantity: number) => void;
   updateLocalCartItem: (productId: string, quantity: number) => void;
@@ -40,69 +42,186 @@ interface LocalCartItem {
 export const useCartStore = create<CartState>()(
   persist(
     (set, get) => ({
+      getAllItems: () => {
+  const state = get();
+  if (apiClient.isAuthenticated()) {
+    return state.items;
+  } else {
+    // For guests, return local cart items formatted like regular items
+    return state.localCartItems.map(item => ({
+      id: item.productId, // Use productId as id for guests
+      productId: item.productId,
+      quantity: item.quantity,
+      // Note: product details will need to be fetched separately
+    }));
+  }
+},
       cart: null,
+      localCartItems: [],
       items: [],
       summary: null,
       itemCount: 0,
       isLoading: false,
       error: null,
+getLocalCartItems: () => {
+  const state = get();
+  return (state as any).localCartItems || [];
+},
+      // fetchCart: async () => {
+      //   // if (!apiClient.isAuthenticated()) {
+      //   //   return;
+      //   // }
 
-      fetchCart: async () => {
-        if (!apiClient.isAuthenticated()) {
-          return;
-        }
-
-        set({ isLoading: true, error: null });
+      //   set({ isLoading: true, error: null });
         
-        try {
-          const response = await apiClient.get('/cart');
-          const { cart, items, summary } = response.data;
+      //   try {
+      //     const response = await apiClient.get('/cart');
+      //     const { cart, items, summary } = response.data;
           
-          set({
-            cart,
-            items,
-            summary,
-            itemCount: summary.itemCount,
-            isLoading: false,
-            error: null,
-          });
-        } catch (error: any) {
-          set({
-            isLoading: false,
-            error: error.response?.data?.message || 'Failed to fetch cart',
-          });
-        }
-      },
+      //     set({
+      //       cart,
+      //       items,
+      //       summary,
+      //       itemCount: summary.itemCount,
+      //       isLoading: false,
+      //       error: null,
+      //     });
+      //   } catch (error: any) {
+      //     set({
+      //       isLoading: false,
+      //       error: error.response?.data?.message || 'Failed to fetch cart',
+      //     });
+      //   }
+      // },
+fetchCart: async () => {
+  // ✅ REMOVE the authentication check completely:
+  // if (!apiClient.isAuthenticated()) {
+  //   return;
+  // }
 
-      addToCart: async (productId: string, quantity: number) => {
-        if (!apiClient.isAuthenticated()) {
-          get().addToLocalCart(productId, quantity);
-          return;
-        }
+  set({ isLoading: true, error: null });
+  
+  try {
+    // For guest users, return empty cart data
+    if (!apiClient.isAuthenticated()) {
+      // ✅ Return empty cart structure for guests
+      set({
+        cart: null,
+        items: [],
+        summary: {
+          itemCount: 0,
+          subtotal: 0,
+          estimatedTax: 0,
+          estimatedShipping: 0,
+          estimatedTotal: 0
+        },
+        itemCount: 0,
+        isLoading: false,
+        error: null,
+      });
+      return;
+    }
+    
+    // ✅ Only make API call for authenticated users
+    const response = await apiClient.get('/cart');
+    const { cart, items, summary } = response.data;
+    
+    set({
+      cart,
+      items,
+      summary,
+      itemCount: summary.itemCount,
+      isLoading: false,
+      error: null,
+    });
+  } catch (error: any) {
+    console.log('Fetch cart error:', error);
+    
+    // ✅ Handle 401 errors gracefully for guests
+    if (error.response?.status === 401 && !apiClient.isAuthenticated()) {
+      // This is a guest user, set empty cart
+      set({
+        cart: null,
+        items: [],
+        summary: {
+          itemCount: 0,
+          subtotal: 0,
+          estimatedTax: 0,
+          estimatedShipping: 0,
+          estimatedTotal: 0
+        },
+        itemCount: 0,
+        isLoading: false,
+        error: null,
+      });
+      return;
+    }
+    
+    set({
+      isLoading: false,
+      error: error.response?.data?.message || 'Failed to fetch cart',
+    });
+  }
+},
 
-        set({ isLoading: true, error: null });
+
+      // addToCart: async (productId: string, quantity: number) => {
+      //   if (!apiClient.isAuthenticated()) {
+      //     get().addToLocalCart(productId, quantity);
+      //     return;
+      //   }
+
+      //   set({ isLoading: true, error: null });
         
-        try {
-          const response = await apiClient.post('/cart/items', {
-            productId,
-            quantity,
-          });
+      //   try {
+      //     const response = await apiClient.post('/cart/items', {
+      //       productId,
+      //       quantity,
+      //     });
           
-          const { cart } = response.data;
+      //     const { cart } = response.data;
           
-          // Refresh cart data
-          await get().fetchCart();
+      //     // Refresh cart data
+      //     await get().fetchCart();
           
-          set({ isLoading: false });
-        } catch (error: any) {
-          set({
-            isLoading: false,
-            error: error.response?.data?.message || 'Failed to add item to cart',
-          });
-          throw error;
-        }
-      },
+      //     set({ isLoading: false });
+      //   } catch (error: any) {
+      //     set({
+      //       isLoading: false,
+      //       error: error.response?.data?.message || 'Failed to add item to cart',
+      //     });
+      //     throw error;
+      //   }
+      // },
+addToCart: async (productId: string, quantity: number) => {
+  // ✅ Always use local cart for guests
+  if (!apiClient.isAuthenticated()) {
+    get().addToLocalCart(productId, quantity);
+    return;
+  }
 
+  set({ isLoading: true, error: null });
+  
+  try {
+    const response = await apiClient.post('/cart/items', {
+      productId,
+      quantity,
+    });
+    
+    const { cart } = response.data;
+    
+    // Refresh cart data
+    await get().fetchCart();
+    
+    set({ isLoading: false });
+  } catch (error: any) {
+    set({
+      isLoading: false,
+      error: error.response?.data?.message || 'Failed to add item to cart',
+    });
+    throw error;
+  }
+},
       updateCartItem: async (cartItemId: string, quantity: number) => {
         if (!apiClient.isAuthenticated()) {
           return;
@@ -193,79 +312,87 @@ export const useCartStore = create<CartState>()(
         }
       },
 
-      // Local cart methods (for guest users)
-      addToLocalCart: (productId: string, quantity: number) => {
-        const state = get();
-        const existingItems = (state as any).localCartItems || [];
-        const existingItemIndex = existingItems.findIndex(
-          (item: LocalCartItem) => item.productId === productId
-        );
+addToLocalCart: (productId: string, quantity: number) => {
+  const state = get();
+  const existingItems = state.localCartItems || [];
+  const existingItemIndex = existingItems.findIndex(
+    (item: LocalCartItem) => item.productId === productId
+  );
 
-        let updatedItems: LocalCartItem[];
-        
-        if (existingItemIndex >= 0) {
-          updatedItems = existingItems.map((item: LocalCartItem, index: number) =>
-            index === existingItemIndex
-              ? { ...item, quantity: item.quantity + quantity }
-              : item
-          );
-        } else {
-          updatedItems = [...existingItems, { productId, quantity }];
-        }
+  let updatedItems: LocalCartItem[];
+  
+  if (existingItemIndex >= 0) {
+    updatedItems = existingItems.map((item: LocalCartItem, index: number) =>
+      index === existingItemIndex
+        ? { ...item, quantity: item.quantity + quantity }
+        : item
+    );
+  } else {
+    updatedItems = [...existingItems, { productId, quantity }];
+  }
 
-        const totalItems = updatedItems.reduce((sum: number, item: LocalCartItem) => sum + item.quantity, 0);
+  const totalItems = updatedItems.reduce((sum: number, item: LocalCartItem) => sum + item.quantity, 0);
 
-        set({
-          localCartItems: updatedItems,
-          itemCount: totalItems,
-        } as any);
-      },
+  set({
+    localCartItems: updatedItems,
+    itemCount: totalItems,
+  });
+},
 
-      updateLocalCartItem: (productId: string, quantity: number) => {
-        const state = get();
-        const existingItems = (state as any).localCartItems || [];
-        
-        let updatedItems: LocalCartItem[];
-        
-        if (quantity <= 0) {
-          updatedItems = existingItems.filter(
-            (item: LocalCartItem) => item.productId !== productId
-          );
-        } else {
-          updatedItems = existingItems.map((item: LocalCartItem) =>
-            item.productId === productId ? { ...item, quantity } : item
-          );
-        }
+updateLocalCartItem: (productId: string, quantity: number) => {
+  const state = get();
+  const existingItems = state.localCartItems || [];
+  
+  let updatedItems: LocalCartItem[];
+  
+  if (quantity <= 0) {
+    updatedItems = existingItems.filter(
+      (item: LocalCartItem) => item.productId !== productId
+    );
+  } else {
+    updatedItems = existingItems.map((item: LocalCartItem) =>
+      item.productId === productId ? { ...item, quantity } : item
+    );
+  }
 
-        const totalItems = updatedItems.reduce((sum: number, item: LocalCartItem) => sum + item.quantity, 0);
+  const totalItems = updatedItems.reduce((sum: number, item: LocalCartItem) => sum + item.quantity, 0);
 
-        set({
-          localCartItems: updatedItems,
-          itemCount: totalItems,
-        } as any);
-      },
+  set({
+    localCartItems: updatedItems,
+    itemCount: totalItems,
+  });
+},
 
-      removeFromLocalCart: (productId: string) => {
-        const state = get();
-        const existingItems = (state as any).localCartItems || [];
-        const updatedItems = existingItems.filter(
-          (item: LocalCartItem) => item.productId !== productId
-        );
+removeFromLocalCart: (productId: string) => {
+  const state = get();
+  const existingItems = state.localCartItems || [];
+  const updatedItems = existingItems.filter(
+    (item: LocalCartItem) => item.productId !== productId
+  );
 
-        const totalItems = updatedItems.reduce((sum: number, item: LocalCartItem) => sum + item.quantity, 0);
+  const totalItems = updatedItems.reduce((sum: number, item: LocalCartItem) => sum + item.quantity, 0);
 
-        set({
-          localCartItems: updatedItems,
-          itemCount: totalItems,
-        } as any);
-      },
+  set({
+    localCartItems: updatedItems,
+    itemCount: totalItems,
+  });
+},
 
-      clearLocalCart: () => {
-        set({
-          localCartItems: [],
-          itemCount: 0,
-        } as any);
-      },
+clearLocalCart: () => {
+  set({
+    localCartItems: [],
+    itemCount: 0,
+  });
+},
+
+      // clearLocalCart: () => {
+      //   set({
+      //     localCartItems: [],
+      //     itemCount: 0,
+      //   } as any);
+      // },
+
+      
 
       mergeLocalCart: async () => {
         const state = get();
@@ -307,9 +434,13 @@ export const useCartStore = create<CartState>()(
     {
       name: 'cart-storage',
       partialize: (state) => ({
-        localCartItems: (state as any).localCartItems,
-        itemCount: state.itemCount,
-      }),
+  localCartItems: state.localCartItems, 
+  itemCount: state.itemCount,
+}),
+      // partialize: (state) => ({
+      //   localCartItems: (state as any).localCartItems,
+      //   itemCount: state.itemCount,
+      // }),
       skipHydration: true,
     }
   )

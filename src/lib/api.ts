@@ -125,6 +125,28 @@ class ApiClient {
             return Promise.reject(error);
           }
 
+            if (originalRequest.url?.includes('/cart') && !apiClient.isAuthenticated()) {
+    // For guest users trying to access cart endpoints, return empty cart instead of redirecting
+    console.log('Guest user accessing cart endpoint - returning empty response');
+    return Promise.resolve({
+      data: {
+        success: true,
+        message: 'Guest cart',
+        data: {
+          cart: null,
+          items: [],
+          summary: {
+            itemCount: 0,
+            subtotal: 0,
+            estimatedTax: 0,
+            estimatedShipping: 0,
+            estimatedTotal: 0
+          }
+        }
+      }
+    });
+  }
+  
           const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
           const isOnLoginPage = currentPath === '/login' || currentPath === '/auth/login' || currentPath === '/register';
           
