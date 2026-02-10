@@ -175,89 +175,169 @@ export default function CheckoutPage() {
   }
 
 // Step 1: Create Order with Delivery Details
+// Step 1: Create Order with Delivery Details
+// const handleContinueToPayment = async () => {
+//   setIsProcessing(true);
+//   try {
+//     let addressData = null;
+    
+//     if (deliveryMethod === 'delivery') {
+//       if (!userPostcode) {
+//         toast.error('Please update your profile with a postal code for delivery');
+//         setIsProcessing(false);
+//         return;
+//       }
+      
+//       // Get user's first and last name from auth store
+//       const userName = user?.firstName || 'Customer';
+//       const userLastName = user?.lastName || 'User';
+      
+//       // Create delivery address using user's stored postcode
+//       const addressResponse = await apiClient.post('/addresses', {
+//         type: AddressType.SHIPPING,
+//         firstName: userName,
+//         lastName: userLastName,
+//         addressLine1: `Delivery to ${userPostcode}`,
+//         city: 'London',
+//         state: 'Greater London',
+//         country: 'GB',
+//         postalCode: userPostcode,
+//         phoneNumber: user?.phoneNumber || '', // Add phone number if required
+//         isDefault: true,
+//         notes: `Delivery to saved postal code: ${userPostcode}`
+//       });
+      
+//       addressData = addressResponse.data;
+//     } else {
+//       // Store pickup - use store address
+//       const selectedStoreData = storeLocations.find(store => store.id === selectedStore);
+//       const userName = user?.firstName || 'Customer';
+//       const userLastName = user?.lastName || 'User';
+      
+//       const addressResponse = await apiClient.post('/addresses', {
+//         type: AddressType.SHIPPING,
+//         firstName: userName,
+//         lastName: userLastName,
+//         addressLine1: selectedStoreData?.address || '88 Hatton Garden',
+//         city: 'London',
+//         state: 'Greater London',
+//         country: 'GB',
+//         postalCode: selectedStoreData?.id === 'hatton-garden' ? 'EC1N 8PN' : '',
+//         phoneNumber: user?.phoneNumber || '',
+//         isDefault: true,
+//         notes: `Store Pickup - ${selectedStoreData?.name}`
+//       });
+//       addressData = addressResponse.data;
+//     }
+
+//     // Ensure we have address data
+//     if (!addressData || !addressData.id) {
+//       throw new Error('Failed to create address');
+//     }
+
+//     // Create Order (which reserves inventory)
+//     const orderData = {
+//       shippingAddressId: addressData.id,
+//       billingAddressId: addressData.id,
+//       deliveryMethod: deliveryMethod,
+//       deliveryNotes: deliveryMethod === 'store-pickup' 
+//         ? `Store pickup at ${storeLocations.find(s => s.id === selectedStore)?.name}`
+//         : `Delivery to postal code: ${userPostcode}`,
+//       orderItems: items.map(item => ({
+//         productId: item.productId,
+//         quantity: item.quantity,
+//         unitPrice: item.product.price
+//       })),
+//       notes: 'Checkout from Web'
+//     };
+
+//     const orderResponse = await apiClient.post('/orders', orderData);
+    
+//     const order = orderResponse.data;
+    
+//     if (!order?.id) {
+//       throw new Error('No order ID returned from server');
+//     }
+    
+//     setOrderId(order.id);
+    
+//     // Redirect to bank payment page
+//     router.push(`/checkout/bank-payment?orderId=${order.id}&amount=${finalTotal}`);
+    
+//   } catch (error: any) {
+//     console.error('Checkout error:', error);
+//     toast.error(error.response?.data?.message || error.message || 'Failed to proceed to payment.');
+//   } finally {
+//     setIsProcessing(false);
+//   }
+// };
+
+
+// Step 1: Create Order with Delivery Details
 const handleContinueToPayment = async () => {
   setIsProcessing(true);
   try {
-    let addressData = null;
-    
-    if (deliveryMethod === 'delivery') {
-      if (!userPostcode) {
-        toast.error('Please update your profile with a postal code for delivery');
-        setIsProcessing(false);
-        return;
-      }
-      
-      // Create delivery address using user's stored postcode
-     const addressResponse = await apiClient.post('/addresses', {
-  type: AddressType.SHIPPING,
-  firstName: user?.firstName || 'Customer',  // Add firstName
-  lastName: user?.lastName || 'User',        // Add lastName
-  addressLine1: `Delivery to ${userPostcode}`,
-  city: 'London',
-  state: 'Greater London',
-  country: 'GB',
-  postalCode: userPostcode,
-  isDefault: true,
-  notes: `Delivery to saved postal code: ${userPostcode}`
-});
-      
-      // apiClient.post returns ApiResponse, so we need to get the data property
-      addressData = addressResponse.data; // This is the data from { success, message, data: {...} }
-    } else {
-      // Store pickup - use store address
-      const selectedStoreData = storeLocations.find(store => store.id === selectedStore);
-     const addressResponse = await apiClient.post('/addresses', {
-  type: AddressType.SHIPPING,
-  firstName: user?.firstName || 'Customer',  // Add firstName
-  lastName: user?.lastName || 'User',        // Add lastName
-  addressLine1: selectedStoreData?.address || '88 Hatton Garden',
-  city: 'London',
-  state: 'Greater London',
-  country: 'GB',
-  postalCode: selectedStoreData?.id === 'hatton-garden' ? 'EC1N 8PN' : '',
-  isDefault: true,
-  notes: `Store Pickup - ${selectedStoreData?.name}`
-});
-      addressData = addressResponse.data;
-    }
-
-    // Create Order (which reserves inventory)
-    const orderData = {
-      shippingAddressId: addressData?.id, // Direct access to id from data
-      billingAddressId: addressData?.id,
-      deliveryMethod: deliveryMethod,
-      deliveryNotes: deliveryMethod === 'store-pickup' 
-        ? `Store pickup at ${storeLocations.find(s => s.id === selectedStore)?.name}`
-        : `Delivery to postal code: ${userPostcode}`,
-      orderItems: items.map(item => ({
+    // Store delivery details in localStorage
+    const deliveryDetails = {
+      deliveryMethod,
+      selectedStore: deliveryMethod === 'store-pickup' ? selectedStore : null,
+      userPostcode: deliveryMethod === 'delivery' ? userPostcode : null,
+      timestamp: new Date().toISOString(),
+      items: items.map(item => ({
+        id: item.id,
         productId: item.productId,
+        name: item.product.name,
         quantity: item.quantity,
-        unitPrice: item.product.price
+        price: item.product.price,
+        total: item.product.price * item.quantity
       })),
-      notes: 'Checkout from Web'
+      summary: {
+        totalPrice,
+        tax,
+        finalTotal,
+        totalItems
+      }
     };
-
-    const orderResponse = await apiClient.post('/orders', orderData);
     
-    // apiClient.post returns { success, message, data: { ...order... } }
-    const order = orderResponse.data; // This is the data from the ApiResponse
+    localStorage.setItem('checkoutDeliveryDetails', JSON.stringify(deliveryDetails));
     
-    if (!order?.id) {
-      throw new Error('No order ID returned from server');
-    }
+    // Generate a temporary order ID (don't call API)
+    const tempOrderId = `temp-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
     
-    setOrderId(order.id);
+    // Store order ID in localStorage
+    localStorage.setItem('currentOrderId', tempOrderId);
+    localStorage.setItem('orderTotalAmount', finalTotal.toString());
     
-    // Redirect to bank payment page
-    router.push(`/checkout/bank-payment?orderId=${order.id}&amount=${finalTotal}`);
+    // Also store cart items summary for thank you page
+    localStorage.setItem('orderItems', JSON.stringify(items.map(item => ({
+      name: item.product.name,
+      quantity: item.quantity,
+      price: item.product.price,
+      total: item.product.price * item.quantity
+    }))));
+    
+    console.log('Stored in localStorage:', {
+      orderId: tempOrderId,
+      deliveryDetails,
+      totalAmount: finalTotal
+    });
+    
+    // Clear cart from store (optional - you might want to keep it until payment is confirmed)
+    // clearCart();
+    
+    // Redirect to bank payment page with fallback data
+    router.push(`/checkout/bank-payment?orderId=${tempOrderId}&amount=${finalTotal}&fallback=true`);
+    
+    toast.success('Redirecting to payment page...');
     
   } catch (error: any) {
     console.error('Checkout error:', error);
-    toast.error(error.response?.data?.message || error.message || 'Failed to proceed to payment.');
+    toast.error('Failed to proceed to payment. Please try again.');
   } finally {
     setIsProcessing(false);
   }
 };
+
 
   // Step 2: Process Payment and Confirm Order
   const handlePlaceOrder = async () => {
