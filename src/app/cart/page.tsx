@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React ,{useState, useEffect}from 'react';
 import Link from 'next/link';
 import { Minus, Plus, Trash2, ShoppingBag, ArrowRight, Shield, Truck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,58 +9,151 @@ import ErrorBoundary from '@/components/shared/ErrorBoundary';
 import { formatCurrency } from '@/lib/utils';
 import { useCartStore } from '@/store/cart';
 import { toast } from 'react-hot-toast';
+import { useAuthStore } from '@/store/auth';
+import apiClient from '@/lib/api';
 
 export default function CartPage() {
-  require('@/lib/useAuthGuard').useAuthGuard();
-  const { items, updateCartItem, removeFromCart, summary, clearCart } = useCartStore();
+  // require('@/lib/useAuthGuard').useAuthGuard();
+  const { items, localCartItems ,updateCartItem, removeFromCart, summary, clearCart } = useCartStore();
 
   const totalPrice = summary?.estimatedTotal || 0;
   const totalItems = summary?.itemCount || 0;
   const shippingCost = totalPrice > 1000 ? 0 : 19.68; // Free shipping over £1000 (£19.68 shipping fee)
   const finalTotal = totalPrice + shippingCost;
 
-  const handleQuantityChange = (id: string, newQuantity: number) => {
-    if (newQuantity < 1) {
+const handleQuantityChange = (id: string, newQuantity: number) => {
+  if (newQuantity < 1) {
+    if (isAuthenticated) {
       removeFromCart(id);
-      toast.success('Item removed from cart');
-      return;
+    } else {
+      // Find the local cart item by productId
+      const localItem = localCartItems.find(item => item.productId === id);
+      if (localItem) {
+        // Use updateLocalCartItem for guests
+        useCartStore.getState().updateLocalCartItem(id, 0);
+      }
     }
-    updateCartItem(id, newQuantity);
-  };
-
-  const handleRemoveItem = (id: string, name: string) => {
-    removeFromCart(id);
-    toast.success(`${name} removed from cart`);
-  };
-
-  const handleClearCart = () => {
-    clearCart();
-    toast.success('Cart cleared');
-  };
-
-  if (items.length === 0) {
-    return (
-      <ErrorBoundary>
-        <MainLayout>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div className="text-center">
-              <ShoppingBag className="w-16 h-16 text-amber-500 mx-auto mb-4" />
-              <h1 className="text-2xl font-bold text-emerald-900 mb-2">Your cart is empty</h1>
-              <p className="text-emerald-700 mb-8">
-                Looks like you haven't added any precious metals to your cart yet.
-              </p>
-              <Button variant="gold" className="bg-amber-500 hover:bg-amber-600 text-white" size="lg" asChild>
-                <Link href="/products">
-                  Start Shopping
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </MainLayout>
-      </ErrorBoundary>
-    );
+    toast.success('Item removed from cart');
+    return;
   }
+  
+  if (isAuthenticated) {
+    updateCartItem(id, newQuantity);
+  } else {
+    // Update local cart for guests
+    useCartStore.getState().updateLocalCartItem(id, newQuantity);
+  }
+};
+
+const handleRemoveItem = (id: string, name: string) => {
+  if (isAuthenticated) {
+    removeFromCart(id);
+  } else {
+    // Remove from local cart for guests
+    useCartStore.getState().removeFromLocalCart(id);
+  }
+  toast.success(`${name} removed from cart`);
+};
+
+const handleClearCart = () => {
+  if (isAuthenticated) {
+    clearCart();
+  } else {
+    // Clear local cart for guests
+    useCartStore.getState().clearLocalCart();
+  }
+  toast.success('Cart cleared');
+};
+
+const [guestProducts, setGuestProducts] = useState<any[]>([]);
+
+  const { isAuthenticated } = useAuthStore();
+const hasItems = isAuthenticated ? items.length > 0 : (localCartItems?.length || 0) > 0;
+const cartItems = isAuthenticated ? items : localCartItems || [];
+
+useEffect(() => {
+  if (!isAuthenticated && localCartItems.length > 0) {
+    fetchGuestProducts();
+  }
+}, [isAuthenticated, localCartItems]);
+
+const displayItems = isAuthenticated ? items : guestProducts.map(p => ({
+  id: p.product.id,
+  productId: p.product.id,
+  product: p.product,
+  quantity: p.quantity
+}));
+
+const fetchGuestProducts = async () => {
+  try {
+    const productPromises = localCartItems.map(async (item) => {
+      try {
+        const response = await apiClient.get(`/products/${item.productId}`);
+        return {
+          id: item.productId,
+          product: response.data?.data?.product || response.data?.product || response.data,
+          quantity: item.quantity
+        };
+      } catch (error) {
+        console.error(`Failed to fetch product ${item.productId}:`, error);
+        return null;
+      }
+    });
+
+    const products = await Promise.all(productPromises);
+    setGuestProducts(products.filter(Boolean));
+  } catch (error) {
+    console.error('Failed to fetch guest cart products:', error);
+  }
+};
+
+if (!hasItems) {
+  return (
+    <ErrorBoundary>
+      <MainLayout>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="text-center">
+            <ShoppingBag className="w-16 h-16 text-amber-500 mx-auto mb-4" />
+            <h1 className="text-2xl font-bold text-emerald-900 mb-2">Your cart is empty</h1>
+            <p className="text-emerald-700 mb-8">
+              Looks like you haven't added any precious metals to your cart yet.
+            </p>
+            <Button variant="gold" className="bg-amber-500 hover:bg-amber-600 text-white" size="lg" asChild>
+              <Link href="/products">
+                Start Shopping
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </MainLayout>
+    </ErrorBoundary>
+  );
+}
+
+  // if (items.length === 0) {
+  //   return (
+  //     <ErrorBoundary>
+  //       <MainLayout>
+  //         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  //           <div className="text-center">
+  //             <ShoppingBag className="w-16 h-16 text-amber-500 mx-auto mb-4" />
+  //             <h1 className="text-2xl font-bold text-emerald-900 mb-2">Your cart is empty</h1>
+  //             <p className="text-emerald-700 mb-8">
+  //               Looks like you haven't added any precious metals to your cart yet.
+  //             </p>
+  //             <Button variant="gold" className="bg-amber-500 hover:bg-amber-600 text-white" size="lg" asChild>
+  //               <Link href="/products">
+  //                 Start Shopping
+  //                 <ArrowRight className="ml-2 w-5 h-5" />
+  //               </Link>
+  //             </Button>
+  //           </div>
+  //         </div>
+  //       </MainLayout>
+  //     </ErrorBoundary>
+  //   );
+  // }
 
   return (
     <ErrorBoundary>
@@ -91,7 +184,7 @@ export default function CartPage() {
                 <div className="p-6">
                   <h2 className="text-lg font-semibold text-emerald-900 mb-4">Cart Items</h2>
                   <div className="space-y-6">
-                    {items.map((item) => (
+                    {displayItems.map((item) => (
                       <div key={item.id} className="flex items-center space-x-4 pb-6 border-b border-emerald-100 last:border-b-0 last:pb-0">
                         {/* Product Image */}
                         <div className="w-20 h-20 bg-amber-50 rounded-lg flex items-center justify-center flex-shrink-0">
