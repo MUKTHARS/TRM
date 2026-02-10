@@ -349,7 +349,7 @@ export default function SellGoldCoins() {
                                                                 key={row.id} 
                                                                 className={`${index % 2 === 0 ? 'bg-white' : 'bg-emerald-50'} border-b border-emerald-100`}
                                                             >
-                                                                <td className="py-4 px-6 text-emerald-900 font-semibold text-lg">
+                                                                <td className="py-4 px-6 text-emerald-900 font-semibold text-base">
                                                                     {row.name}
                                                                 </td>
                                                                 <td className="text-right py-4 px-6 text-amber-600 font-bold text-lg">
@@ -366,7 +366,7 @@ export default function SellGoldCoins() {
                                                                         placeholder="0"
                                                                     />
                                                                 </td>
-                                                                <td className="text-right py-4 px-6 font-bold text-emerald-900 text-lg">
+                                                                <td className="text-right py-4 px-6 font-bold text-emerald-900 text-base">
                                                                     {formatPrice(calculateTotal(row.id, rowValues[row.id] || ''))}
                                                                 </td>
                                                             </tr>

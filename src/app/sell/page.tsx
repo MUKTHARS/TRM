@@ -365,46 +365,46 @@ export default function SellEstimate() {
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
                             {/* No Risk */}
                             <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 text-center hover:shadow-xl transition-shadow">
-                                <h3 className="text-2xl font-bold text-emerald-900 mb-4">
+                                <h3 className="text-xl font-bold text-emerald-900 mb-4">
                                     No Risk
                                 </h3>
-                                <p className="text-xl text-emerald-700">
+                                <p className="text-lg text-emerald-700">
                                     Don't risk the gold price moving and guarantee your price today!
                                 </p>
                             </div>
 
                             {/* 100% Satisfaction */}
                             <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 text-center hover:shadow-xl transition-shadow">
-                                <h3 className="text-2xl font-bold text-emerald-900 mb-4">
+                                <h3 className="text-xl font-bold text-emerald-900 mb-4">
                                     100% Satisfaction
                                 </h3>
-                                <p className="text-xl text-emerald-700">
+                                <p className="text-lg text-emerald-700">
                                     Or your items back for free. No commitment to sell.
                                 </p>
                             </div>
 
                             {/* Best Prices */}
                             <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 text-center hover:shadow-xl transition-shadow">
-                                <h3 className="text-2xl font-bold text-emerald-900 mb-4">
+                                <h3 className="text-xl font-bold text-emerald-900 mb-4">
                                     Best Prices
                                 </h3>
-                                <p className="text-xl text-emerald-700">
+                                <p className="text-lg text-emerald-700">
                                     1st Time You don't have to negotiate or haggle!
                                 </p>
                             </div>
                         </div>
 
                         {/* How Would You Like to Sell Section */}
-                        <h3 className="text-3xl font-bold text-emerald-900 mb-12">How Would You Like to Sell?</h3>
+                        <h3 className="text-2xl font-bold text-emerald-900 mb-12">How Would You Like to Sell?</h3>
 
                         {/* Three Tile Section */}
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {/* Book a Doorstep Pick-Up */}
                             <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow h-full flex flex-col">
-                                <h3 className="text-2xl font-bold text-emerald-900 mb-6">
+                                <h3 className="text-xl font-bold text-emerald-900 mb-6">
                                     Book a Doorstep Pick-Up
                                 </h3>
-                                <p className="text-xl text-emerald-700 mb-8 leading-relaxed flex-grow">
+                                <p className="text-lg text-emerald-700 mb-8 leading-relaxed flex-grow">
                                     Prefer a hands-free experience? Let our expert team come to you. 
                                     Our experienced professionals will visit your location at a time that fits your 
                                     schedule. From collection to handling, everything is managed securely, discreetly, 
@@ -427,10 +427,10 @@ export default function SellEstimate() {
 
                             {/* Arrange a Collection */}
                             <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow h-full flex flex-col">
-                                <h3 className="text-2xl font-bold text-emerald-900 mb-6">
+                                <h3 className="text-xl font-bold text-emerald-900 mb-6">
                                     Arrange a Collection
                                 </h3>
-                                <p className="text-xl text-emerald-700 mb-8 leading-relaxed flex-grow">
+                                <p className="text-lg text-emerald-700 mb-8 leading-relaxed flex-grow">
                                     Easy, convenient, and without leaving your home. Book a collection directly 
                                     from your doorstep. Choose a day that suits you, print your label, and Royal 
                                     Mail will collect your parcel at your convenience. Simple, reliable, and fully tracked.
@@ -452,10 +452,10 @@ export default function SellEstimate() {
 
                             {/* Send Your Items to Us */}
                             <div className="bg-white rounded-xl shadow-lg p-8 border border-emerald-100 hover:shadow-xl transition-shadow h-full flex flex-col">
-                                <h3 className="text-2xl font-bold text-emerald-900 mb-6">
+                                <h3 className="text-xl font-bold text-emerald-900 mb-6">
                                     Send Your Items to Us
                                 </h3>
-                                <p className="text-xl text-emerald-700 mb-8 leading-relaxed flex-grow">
+                                <p className="text-lg text-emerald-700 mb-8 leading-relaxed flex-grow">
                                     Post your items securely from your local Royal Mail Post Office. Use Royal 
                                     Mail's Special Delivery service to send your items safely. While postage costs 
                                     are not covered (typically £7–£10 depending on weight), this service includes 
@@ -802,19 +802,19 @@ export default function SellEstimate() {
             <section className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
                     <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-xl md:text-4xl font-bold text-emerald-900 mb-16 text-center">
+                        <h2 className="text-xl md:text-3xl font-bold text-emerald-900 mb-16 text-center">
                             Today's Gold Prices
                         </h2>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                             {/* Gold Jewelry Prices */}
                             <div>
-                                <h3 className="text-2xl font-bold text-emerald-900 mb-8">Gold Prices</h3>
+                                <h3 className="text-xl font-bold text-emerald-900 mb-8">Gold Prices</h3>
                                 <div className="rounded-xl border border-emerald-200 overflow-hidden shadow-lg">
-                                    <table className="w-full text-lg">
+                                    <table className="w-full text-base">
                                         <tbody>
                                             <tr className="border-b border-emerald-100 hover:bg-emerald-50">
-                                                <td className="px-6 py-4 text-emerald-900">Gold 9ct</td>
+                                                <td className="px-6 py-2 text-emerald-900">Gold 9ct</td>
                                                 <td className="px-6 py-4 text-right text-amber-600 font-bold">£32.75/g</td>
                                             </tr>
                                             <tr className="border-b border-emerald-100 hover:bg-emerald-50">
@@ -856,9 +856,9 @@ export default function SellEstimate() {
 
                             {/* Gold Coin Prices */}
                             <div>
-                                <h3 className="text-2xl font-bold text-emerald-900 mb-8">Gold Coin Prices</h3>
+                                <h3 className="text-xl font-bold text-emerald-900 mb-8">Gold Coin Prices</h3>
                                 <div className="rounded-xl border border-emerald-200 overflow-hidden shadow-lg">
-                                    <table className="w-full text-lg">
+                                    <table className="w-full text-base">
                                         <tbody>
                                             <tr className="border-b border-emerald-100 hover:bg-emerald-50">
                                                 <td className="px-6 py-4 text-emerald-900">Gold Sovereign</td>
@@ -895,9 +895,9 @@ export default function SellEstimate() {
 
                             {/* Gold Bar Prices */}
                             <div>
-                                <h3 className="text-2xl font-bold text-emerald-900 mb-8">Gold Bar Prices</h3>
+                                <h3 className="text-xl font-bold text-emerald-900 mb-8">Gold Bar Prices</h3>
                                 <div className="rounded-xl border border-emerald-200 overflow-hidden shadow-lg">
-                                    <table className="w-full text-lg">
+                                    <table className="w-full text-base">
                                         <tbody>
                                             <tr className="border-b border-emerald-100 hover:bg-emerald-50">
                                                 <td className="px-6 py-4 text-emerald-900">1g Gold Bar</td>
@@ -962,15 +962,15 @@ export default function SellEstimate() {
                         <div className="space-y-16">
                             {/* Sell Your Gold with Confidence */}
                             <div>
-                                <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-12">
+                                <h2 className="text-4xl md:text-3xl font-bold text-emerald-900 mb-12">
                                     Sell Your Gold with Confidence
                                 </h2>
                                 <div className="bg-white rounded-xl shadow-lg p-10 border border-emerald-100">
-                                    <h3 className="text-3xl font-bold text-emerald-900 mb-8">
+                                    <h3 className="text-2xl font-bold text-emerald-900 mb-8">
                                         Fully Insured, Secure & Transparent Service
                                     </h3>
 
-                                    <div className="space-y-8 text-emerald-700 text-xl">
+                                    <div className="space-y-8 text-emerald-700 text-lg">
                                         <p className="leading-relaxed">
                                             We offer fully insured gold postage packs covering items valued up to £2,500, so your valuables are tracked, insured, and secure from the moment you send them to us. This gives you complete peace of mind when selling your gold by post.
                                         </p>
@@ -992,11 +992,11 @@ export default function SellEstimate() {
 
                             {/* Selling Gold Worth Over £2,500 */}
                             <div className="bg-white rounded-xl shadow-lg p-10 border border-emerald-100">
-                                <h3 className="text-3xl font-bold text-emerald-900 mb-8">
+                                <h3 className="text-2xl font-bold text-emerald-900 mb-8">
                                     Selling Gold Worth Over £2,500
                                 </h3>
 
-                                <div className="space-y-6 text-emerald-700 text-xl">
+                                <div className="space-y-6 text-emerald-700 text-lg">
                                     <p className="leading-relaxed">
                                         If your gold is valued at more than £2,500, we recommend splitting your items into two separate parcels to maintain full insurance coverage and ensure safe delivery.
                                     </p>
@@ -1009,11 +1009,11 @@ export default function SellEstimate() {
 
                             {/* Our Price Guarantee */}
                             <div className="bg-white rounded-xl shadow-lg p-10 border border-emerald-100">
-                                <h3 className="text-3xl font-bold text-emerald-900 mb-8">
+                                <h3 className="text-2xl font-bold text-emerald-900 mb-8">
                                     Our Price Guarantee – Fair Prices You Can Trust
                                 </h3>
 
-                                <div className="space-y-6 text-emerald-700 text-xl">
+                                <div className="space-y-6 text-emerald-700 text-lg">
                                     <p className="leading-relaxed">
                                         Our Price Guarantee ensures you receive a competitive price based on live market rates. The price displayed on screen is the price you'll be paid, provided the items received match the details you supplied during the selling process.
                                     </p>
@@ -1026,7 +1026,7 @@ export default function SellEstimate() {
 
                             {/* When Will I Receive My Payment */}
                             <div className="bg-white rounded-xl shadow-lg p-10 border border-emerald-100">
-                                <h3 className="text-3xl font-bold text-emerald-900 mb-8">
+                                <h3 className="text-2xl font-bold text-emerald-900 mb-8">
                                     When Will I Receive My Payment?
                                 </h3>
 
@@ -1038,8 +1038,8 @@ export default function SellEstimate() {
                                             </div>
                                         </div>
                                         <div>
-                                            <p className="font-bold text-2xl text-emerald-900 mb-2">Gold Received & Verified</p>
-                                            <p className="text-xl">Your items are tested and authenticated as soon as they arrive.</p>
+                                            <p className="font-bold text-xl text-emerald-900 mb-2">Gold Received & Verified</p>
+                                            <p className="text-lg">Your items are tested and authenticated as soon as they arrive.</p>
                                         </div>
                                     </div>
 
@@ -1050,8 +1050,8 @@ export default function SellEstimate() {
                                             </div>
                                         </div>
                                         <div>
-                                            <p className="font-bold text-2xl text-emerald-900 mb-2">Same-Day Payment</p>
-                                            <p className="text-xl">Payments are sent via the Faster Payments Service, reaching your bank account the same day.</p>
+                                            <p className="font-bold text-xl text-emerald-900 mb-2">Same-Day Payment</p>
+                                            <p className="text-lg">Payments are sent via the Faster Payments Service, reaching your bank account the same day.</p>
                                         </div>
                                     </div>
 
@@ -1062,8 +1062,8 @@ export default function SellEstimate() {
                                             </div>
                                         </div>
                                         <div>
-                                            <p className="font-bold text-2xl text-emerald-900 mb-2">Secure Processing</p>
-                                            <p className="text-xl">All items are handled under CCTV surveillance for complete peace of mind.</p>
+                                            <p className="font-bold text-xl text-emerald-900 mb-2">Secure Processing</p>
+                                            <p className="text-lg">All items are handled under CCTV surveillance for complete peace of mind.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1071,28 +1071,28 @@ export default function SellEstimate() {
 
                             {/* Do You Pay More for Gold Coins and Bars */}
                             <div className="bg-white rounded-xl shadow-lg p-10 border border-emerald-100">
-                                <h3 className="text-3xl font-bold text-emerald-900 mb-8">
+                                <h3 className="text-2xl font-bold text-emerald-900 mb-8">
                                     Do You Pay More for Gold Coins and Bars?
                                 </h3>
 
-                                <p className="text-emerald-700 mb-8 font-bold text-2xl">
+                                <p className="text-emerald-700 mb-8 font-bold text-xl">
                                     Yes — we do. Gold coins and bars typically attract higher-than-scrap prices due to their purity and investment value.
                                 </p>
 
                                 <div className="space-y-8 text-emerald-700">
                                     <div>
-                                        <p className="font-bold text-2xl text-emerald-900 mb-3">Higher Purity</p>
-                                        <p className="text-xl">Coins and bars are usually 22ct or 24ct, containing more gold than standard jewellery.</p>
+                                        <p className="font-bold text-xl text-emerald-900 mb-3">Higher Purity</p>
+                                        <p className="text-lg">Coins and bars are usually 22ct or 24ct, containing more gold than standard jewellery.</p>
                                     </div>
 
                                     <div>
-                                        <p className="font-bold text-2xl text-emerald-900 mb-3">Live Market Pricing</p>
-                                        <p className="text-xl">Prices are updated daily using LBMA rates, ensuring accuracy and competitiveness.</p>
+                                        <p className="font-bold text-xl text-emerald-900 mb-3">Live Market Pricing</p>
+                                        <p className="text-lg">Prices are updated daily using LBMA rates, ensuring accuracy and competitiveness.</p>
                                     </div>
 
                                     <div>
-                                        <p className="font-bold text-2xl text-emerald-900 mb-3">Trusted & Transparent</p>
-                                        <p className="text-xl">As a reputable gold buyer with thousands of 5-star reviews, we provide a secure and straightforward selling experience.</p>
+                                        <p className="font-bold text-xl text-emerald-900 mb-3">Trusted & Transparent</p>
+                                        <p className="text-lg">As a reputable gold buyer with thousands of 5-star reviews, we provide a secure and straightforward selling experience.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1109,18 +1109,18 @@ export default function SellEstimate() {
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                                 <div className="text-center">
                                     <div className="text-5xl font-bold text-amber-600 mb-4">7-Day</div>
-                                    <div className="text-3xl text-emerald-900 font-bold mb-3">Price Guarantee</div>
-                                    <p className="text-xl text-emerald-700">Guaranteed prices for 7 days once you have submitted a quote</p>
+                                    <div className="text-2xl text-emerald-900 font-bold mb-3">Price Guarantee</div>
+                                    <p className="text-lg text-emerald-700">Guaranteed prices for 7 days once you have submitted a quote</p>
                                 </div>
                                 <div className="text-center">
                                     <div className="text-5xl font-bold text-amber-600 mb-4">100%</div>
-                                    <div className="text-3xl text-emerald-900 font-bold mb-3">No Obligation</div>
-                                    <p className="text-xl text-emerald-700">100% customer satisfaction guaranteed or your items back FREE of charge</p>
+                                    <div className="text-2xl text-emerald-900 font-bold mb-3">No Obligation</div>
+                                    <p className="text-lg text-emerald-700">100% customer satisfaction guaranteed or your items back FREE of charge</p>
                                 </div>
                                 <div className="text-center">
                                     <div className="text-5xl font-bold text-amber-600 mb-4">Same-Day</div>
-                                    <div className="text-3xl text-emerald-900 font-bold mb-3">Payment</div>
-                                    <p className="text-xl text-emerald-700">We pay same-day with No Hidden charges</p>
+                                    <div className="text-2xl text-emerald-900 font-bold mb-3">Payment</div>
+                                    <p className="text-lg text-emerald-700">We pay same-day with No Hidden charges</p>
                                 </div>
                             </div>
                         </div>
