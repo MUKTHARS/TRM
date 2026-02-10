@@ -24,11 +24,11 @@ const registerSchema = z.object({
       'Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character'
     ),
   confirmPassword: z.string().min(1, 'Please confirm your password'),
-  phoneNumber: z.string().optional(),
-  dateOfBirth: z.string().optional(),
-  addressLine1: z.string().optional(),
-  addressLine2: z.string().optional(),
-  zipCode: z.string().optional(),
+  phoneNumber: z.string().min(1, 'Phone number is required'), // Changed from optional to required
+  dateOfBirth: z.string().min(1, 'Date of birth is required'), // Changed from optional to required
+  addressLine1: z.string().min(1, 'Address is required'), // Changed from optional to required
+  addressLine2: z.string().min(1, 'Address line 2 is required'), // Changed from optional to required
+  zipCode: z.string().min(1, 'ZIP code is required'), // Changed from optional to required
   agreeToTerms: z.boolean().refine(val => val === true, {
     message: 'You must agree to the terms and conditions',
   }),
@@ -294,9 +294,9 @@ export default function RegisterPage() {
                   {/* Phone Number and Date of Birth */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 ml-1">
-                        Phone Number <span className="text-gray-400 font-normal">(Optional)</span>
-                      </label>
+                <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 ml-1">
+  Phone Number
+</label>
                       <div className="relative group/input">
                         <input
                           {...register('phoneNumber')}
@@ -313,9 +313,9 @@ export default function RegisterPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <label htmlFor="dateOfBirth" className="block text-sm font-medium text-gray-700 ml-1">
-                        Date of Birth <span className="text-gray-400 font-normal">(Optional)</span>
-                      </label>
+                    <label htmlFor="dateOfBirth" className="block text-sm font-medium text-gray-700 ml-1">
+  Date of Birth
+</label>
                       <div className="relative group/input">
                         <input
                           {...register('dateOfBirth')}
@@ -332,9 +332,9 @@ export default function RegisterPage() {
 
                   {/* Address Line 1 */}
                   <div className="space-y-2">
-                    <label htmlFor="addressLine1" className="block text-sm font-medium text-gray-700 ml-1">
-                      Address Line 1 <span className="text-gray-400 font-normal">(Optional)</span>
-                    </label>
+<label htmlFor="addressLine1" className="block text-sm font-medium text-gray-700 ml-1">
+  Address Line 1
+</label>
                     <div className="relative group/input">
                       <input
                         {...register('addressLine1')}
@@ -353,9 +353,9 @@ export default function RegisterPage() {
                   {/* Address Line 2 and Zip Code */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <label htmlFor="addressLine2" className="block text-sm font-medium text-gray-700 ml-1">
-                        Address Line 2 <span className="text-gray-400 font-normal">(Optional)</span>
-                      </label>
+<label htmlFor="addressLine2" className="block text-sm font-medium text-gray-700 ml-1">
+  Address Line 2
+</label>
                       <div className="relative group/input">
                         <input
                           {...register('addressLine2')}
@@ -372,9 +372,9 @@ export default function RegisterPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <label htmlFor="zipCode" className="block text-sm font-medium text-gray-700 ml-1">
-                        Zip Code <span className="text-gray-400 font-normal">(Optional)</span>
-                      </label>
+<label htmlFor="zipCode" className="block text-sm font-medium text-gray-700 ml-1">
+  Zip Code
+</label>
                       <div className="relative group/input">
                         <input
                           {...register('zipCode')}
