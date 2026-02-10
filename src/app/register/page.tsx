@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -48,7 +48,21 @@ export default function RegisterPage() {
   const [otp, setOtp] = useState('');
 
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { register: registerUser, verifyOTP, resendOTP, isLoading, error, clearError } = useAuthStore();
+
+  // Get returnUrl from query parameters
+  const returnUrl = searchParams.get('returnUrl');
+
+  // Validate returnUrl to prevent open redirect vulnerabilities
+  const isValidReturnUrl = (url: string | null): boolean => {
+    if (!url) return false;
+    // Only allow relative URLs (starting with /)
+    if (!url.startsWith('/')) return false;
+    // Prevent protocol-relative URLs (//example.com)
+    if (url.startsWith('//')) return false;
+    return true;
+  };
 
   const {
     register,
@@ -80,7 +94,13 @@ export default function RegisterPage() {
         zipCode: data.zipCode || undefined,
       });
       console.log('User registered (no verification required), redirecting...');
-      router.push('/account/profile');
+
+      // Check if there's a valid return URL first
+      if (isValidReturnUrl(returnUrl)) {
+        router.push(decodeURIComponent(returnUrl!));
+      } else {
+        router.push('/account/profile');
+      }
     } catch (error: any) {
       if (error.requiresEmailVerification) {
         setEmailForOTP(data.email);
@@ -102,7 +122,13 @@ export default function RegisterPage() {
     try {
       await verifyOTP(emailForOTP, otp);
       toast.success('Email verified successfully!');
-      router.push('/account/dashboard');
+
+      // Check if there's a valid return URL first
+      if (isValidReturnUrl(returnUrl)) {
+        router.push(decodeURIComponent(returnUrl!));
+      } else {
+        router.push('/account/dashboard');
+      }
     } catch (error) {
       // Handled by store
     }
@@ -500,7 +526,7 @@ export default function RegisterPage() {
           </div>
         </div>
       </div>
-    {/* asdas */}
+      {/* asdas */}
     </MainLayout>
   );
 }

@@ -59,10 +59,6 @@ export function convertToBase(amount: number, fromCurrency: string, baseCurrency
 export function getCurrencySymbol(currency: string): string {
   const symbols: Record<string, string> = {
     GBP: '£',
-    USD: '$',
-    EUR: '€',
-    AUD: 'A$',
-    CAD: 'C$',
   };
   return symbols[currency] || currency;
 }

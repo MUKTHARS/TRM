@@ -122,7 +122,7 @@ export default function CheckoutPage() {
         orderId: orderId,
         paymentMethod: paymentMethod,
         amount: finalTotal,
-        currency: 'USD'
+        currency: 'GBP'
       };
 
       if (paymentMethod === PaymentMethod.BANK_TRANSFER) {

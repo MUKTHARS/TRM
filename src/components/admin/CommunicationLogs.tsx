@@ -97,7 +97,7 @@ export default function CommunicationLogs() {
     }
 
     const formatDate = (dateString: string) => {
-        return new Date(dateString).toLocaleString('en-US', {
+        return new Date(dateString).toLocaleString('en-GB', {
             month: 'short',
             day: 'numeric',
             year: 'numeric',

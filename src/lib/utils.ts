@@ -18,7 +18,7 @@ export function formatCurrency(
 
 export function formatNumber(
   number: number,
-  locale: string = 'en-US',
+  locale: string = 'en-GB',
   options?: Intl.NumberFormatOptions
 ): string {
   return new Intl.NumberFormat(locale, options).format(number)
@@ -26,7 +26,7 @@ export function formatNumber(
 
 export function formatDate(
   date: string | Date,
-  locale: string = 'en-US',
+  locale: string = 'en-GB',
   options?: Intl.DateTimeFormatOptions
 ): string {
   const dateObj = typeof date === 'string' ? new Date(date) : date
@@ -40,7 +40,7 @@ export function formatDate(
 
 export function formatRelativeTime(
   date: string | Date,
-  locale: string = 'en-US'
+  locale: string = 'en-GB'
 ): string {
   const dateObj = typeof date === 'string' ? new Date(date) : date
   const now = new Date()

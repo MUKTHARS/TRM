@@ -149,9 +149,9 @@ export default function QuoteDetailsPage() {
 
     const formatCurrency = (amount: number | undefined) => {
         if (amount === undefined) return '-';
-        return new Intl.NumberFormat('en-US', {
+        return new Intl.NumberFormat('en-GB', {
             style: 'currency',
-            currency: 'USD',
+            currency: 'GBP',
         }).format(amount);
     };
 

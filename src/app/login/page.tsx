@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -24,7 +24,21 @@ type LoginFormData = z.infer<typeof loginSchema>;
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { login, isLoading, error, clearError } = useAuthStore();
+
+  // Get returnUrl from query parameters
+  const returnUrl = searchParams.get('returnUrl');
+
+  // Validate returnUrl to prevent open redirect vulnerabilities
+  const isValidReturnUrl = (url: string | null): boolean => {
+    if (!url) return false;
+    // Only allow relative URLs (starting with /)
+    if (!url.startsWith('/')) return false;
+    // Prevent protocol-relative URLs (//example.com)
+    if (url.startsWith('//')) return false;
+    return true;
+  };
 
   const {
     register,
@@ -43,7 +57,13 @@ export default function LoginPage() {
       await login(data.email, data.password, data.rememberMe);
       toast.success('Welcome back to BRM Metals!');
 
-      // Determine redirect path based on role
+      // Check if there's a valid return URL first
+      if (isValidReturnUrl(returnUrl)) {
+        router.push(decodeURIComponent(returnUrl!));
+        return;
+      }
+
+      // Fall back to role-based redirect
       const user = useAuthStore.getState().user;
 
       if (user?.roles.includes(UserRole.STAFF)) {
