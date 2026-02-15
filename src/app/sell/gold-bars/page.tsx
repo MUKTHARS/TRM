@@ -257,7 +257,7 @@ export default function SellGoldBars() {
                                     {expandedSections.has(section.id) && (
                                         <div className="border-t border-emerald-100 p-6">
                                             <div className="overflow-x-auto">
-                                                <table className="w-full text-lg">
+                                                <table className="w-full text-base">
                                                     <thead>
                                                         <tr className="bg-emerald-800 text-white">
                                                             <th className="text-left py-3 px-4 font-medium">Gold Bar</th>

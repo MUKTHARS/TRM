@@ -7,6 +7,7 @@ export interface BaseEntity {
 
 // User types
 export interface User extends BaseEntity {
+  metadata: any;
   email: string;
   firstName: string;
   lastName: string;

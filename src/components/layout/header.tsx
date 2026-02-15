@@ -23,7 +23,7 @@ import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
 import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
 import { API_BASE_URL, CONTACT_INFO } from '@/lib/config';
-import logoImage from '@/assets/BRM Metals v5.png';
+import logoImage from '@/assets/logov6.jpeg';
 import goldBarIcon from '@/assets/images/goldbar.webp';
 import silverBarIcon from '@/assets/images/silverbar.webp';
 import chartIcon from '@/assets/images/chartIcon.png';
@@ -250,16 +250,16 @@ export function Header() {
   {/* Logo and Prices together */}
   <div className="flex items-center space-x-8">
     {/* Logo */}
-    <Link href="/" className="flex items-center group">
-      <Image
-        src={logoImage}
-        alt="BRM Metals London"
-        width={120}
-        height={120}
-        className="h-20 w-64 object-contain group-hover:scale-105 transition-transform duration-300"
-        priority
-      />
-    </Link>
+<Link href="/" className="flex items-center group">
+  <Image
+    src={logoImage}
+    alt="BRM Metals London"
+    width={180}  // Increased from 120
+    height={180} // Increased from 120
+    className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-300" // h-28 instead of h-20, w-auto instead of w-64
+    priority
+  />
+</Link>
     
     {/* Live prices next to logo */}
     <div className="hidden md:flex items-center">
