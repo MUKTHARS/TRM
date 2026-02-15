@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuthStore } from '@/store/auth';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { UserRole } from '@/types';
 
@@ -13,6 +13,8 @@ import { UserRole } from '@/types';
 export function useAuthGuard(roles?: UserRole[]) {
   const { isAuthenticated, user, isLoading } = useAuthStore();
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [isChecking, setIsChecking] = useState(true);
 
   useEffect(() => {
@@ -23,7 +25,12 @@ export function useAuthGuard(roles?: UserRole[]) {
 
     // Check if user is authenticated
     if (!isAuthenticated) {
-      router.replace('/login');
+      // Capture current path and search params for return redirect
+      const currentPath = pathname;
+      const search = searchParams.toString();
+      const returnUrl = search ? `${currentPath}?${search}` : currentPath;
+      
+      router.replace(`/login?returnUrl=${encodeURIComponent(returnUrl)}`);
       return;
     }
 
@@ -37,7 +44,7 @@ export function useAuthGuard(roles?: UserRole[]) {
     }
 
     setIsChecking(false);
-  }, [isAuthenticated, isLoading, user, roles, router]);
+  }, [isAuthenticated, isLoading, user, roles, router, pathname, searchParams]);
 
   return {
     user,
@@ -46,3 +53,4 @@ export function useAuthGuard(roles?: UserRole[]) {
     isChecking: isLoading || isChecking,
   };
 }
+

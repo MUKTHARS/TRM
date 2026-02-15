@@ -11,6 +11,7 @@ import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 import { useAuthStore } from '@/store/auth';
+import { useCartStore } from '@/store/cart';
 import { toast } from 'react-hot-toast';
 
 const loginSchema = z.object({
@@ -26,6 +27,7 @@ export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { login, isLoading, error, clearError } = useAuthStore();
+  const { mergeLocalCart } = useCartStore();
 
   // Get returnUrl from query parameters
   const returnUrl = searchParams.get('returnUrl');
@@ -55,6 +57,10 @@ export default function LoginPage() {
     try {
       clearError();
       await login(data.email, data.password, data.rememberMe);
+      
+      // Merge guest cart with user cart after login
+      await mergeLocalCart();
+      
       toast.success('Welcome back to BRM Metals!');
 
       // Check if there's a valid return URL first
@@ -189,7 +195,10 @@ export default function LoginPage() {
               <div className="text-center pt-6 mt-6">
                 <p className="text-sm text-gray-500">
                   Don't have an account?{' '}
-                  <Link href="/register" className="text-emerald-600 hover:text-emerald-700 font-semibold transition-colors">
+                  <Link 
+                    href={returnUrl ? `/register?returnUrl=${encodeURIComponent(returnUrl)}` : "/register"} 
+                    className="text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
+                  >
                     Create an account
                   </Link>
                 </p>

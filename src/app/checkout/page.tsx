@@ -9,19 +9,40 @@ import MainLayout from '@/components/layout/main-layout';
 import ErrorBoundary from '@/components/shared/ErrorBoundary';
 import { formatCurrency } from '@/lib/utils';
 import { useCartStore } from '@/store/cart';
+import { useAuthStore } from '@/store/auth';
+import { useAuthGuard } from '@/lib/useAuthGuard';
 import { toast } from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 import { apiClient } from '@/lib/api';
-import { AddressType, PaymentMethod, PaymentGateway } from '@/types';
+import { AddressType, PaymentMethod, PaymentGateway, KYCStatus } from '@/types';
 
 export default function CheckoutPage() {
+  const router = useRouter();
   // Only authenticated users can access
-  require('@/lib/useAuthGuard').useAuthGuard();
+  const { isChecking } = useAuthGuard();
   const { items, summary, clearCart } = useCartStore();
+  const { user } = useAuthStore();
+
   const [isProcessing, setIsProcessing] = useState(false);
   const [step, setStep] = useState(1); // 1: Details, 2: Payment, 3: Confirmation
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [finalOrder, setFinalOrder] = useState<any>(null);
+
+  // Pre-fill form from user data
+  useEffect(() => {
+    if (user && step === 1) {
+      setFormData(prev => ({
+        ...prev,
+        firstName: prev.firstName || user.firstName || '',
+        lastName: prev.lastName || user.lastName || '',
+        email: prev.email || user.email || '',
+        addressLine1: prev.addressLine1 || user.addressLine1 || '',
+        postalCode: prev.postalCode || user.zipCode || '',
+      }));
+    }
+  }, [user, step]);
+
 
   // Form State
   const [formData, setFormData] = useState({
@@ -98,12 +119,23 @@ export default function CheckoutPage() {
 
       const orderResponse = await apiClient.post('/orders', orderData);
       setOrderId(orderResponse.data.id);
+      setOrderNumber(orderResponse.data.orderNumber);
 
       setStep(2);
       toast.success('Shipping details saved & inventory reserved.');
     } catch (error: any) {
       console.error('Checkout error:', error);
-      toast.error(error.response?.data?.message || 'Failed to proceed to payment. Inventory might be insufficient.');
+      const message = error.response?.data?.message || '';
+
+      if (message.toLowerCase().includes('kyc')) {
+        toast.error('KYC verification required. Please complete your KYC to place orders.', {
+          duration: 5000,
+        });
+        router.push('/account/kyc');
+        return;
+      }
+
+      toast.error(message || 'Failed to proceed to payment. Inventory might be insufficient.');
     } finally {
       setIsProcessing(false);
     }
@@ -167,13 +199,23 @@ export default function CheckoutPage() {
 
       const paymentResponse = await apiClient.post('/payment/process', paymentPayload);
 
-      if (paymentResponse.success) {
+      if (paymentResponse.data.success || paymentResponse.success) {
         setFinalOrder(paymentResponse.data);
-        setStep(3);
+        const latestOrderNumber = paymentResponse.data?.orderNumber || orderNumber;
+
+        if (latestOrderNumber) {
+          setOrderNumber(latestOrderNumber);
+        }
+
         clearCart();
         toast.success(paymentMethod === PaymentMethod.BANK_TRANSFER ? 'Order placed! Waiting for verification.' : 'Order placed successfully!');
+
+        // Redirect to order status page after short delay
+        setTimeout(() => {
+          router.push(`/account/orders/${orderId}`);
+        }, 1500);
       } else {
-        toast.error('Payment failed: ' + paymentResponse.message);
+        toast.error('Payment failed: ' + (paymentResponse.data.message || paymentResponse.message));
       }
     } catch (error: any) {
       console.error('Payment error:', error);
@@ -263,8 +305,9 @@ export default function CheckoutPage() {
               <div className="text-left space-y-2">
                 <div className="flex justify-between">
                   <span className="text-emerald-700">Order Number:</span>
-                  <span className="font-medium text-emerald-900">#{orderId ? orderId.slice(0, 8).toUpperCase() : 'PENDING'}</span>
+                  <span className="font-medium text-emerald-900">#{orderNumber || (orderId ? orderId.slice(0, 8).toUpperCase() : 'PENDING')}</span>
                 </div>
+
                 <div className="flex justify-between">
                   <span className="text-emerald-700">Total Amount:</span>
                   <span className="font-medium text-emerald-900">{formatCurrency(finalTotal)}</span>
@@ -278,12 +321,13 @@ export default function CheckoutPage() {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="gold" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
-                <Link href="/account/orders">View Orders</Link>
+                <Link href={`/account/orders/${orderId}`}>View Order Status</Link>
               </Button>
               <Button variant="outline" className="border-emerald-300 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900" asChild>
                 <Link href="/products">Continue Shopping</Link>
               </Button>
             </div>
+
           </div>
         </div>
       </MainLayout>

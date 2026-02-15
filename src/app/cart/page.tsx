@@ -8,15 +8,29 @@ import MainLayout from '@/components/layout/main-layout';
 import ErrorBoundary from '@/components/shared/ErrorBoundary';
 import { formatCurrency } from '@/lib/utils';
 import { useCartStore } from '@/store/cart';
+import { useAuthStore } from '@/store/auth';
 import { toast } from 'react-hot-toast';
 
+
 export default function CartPage() {
-  require('@/lib/useAuthGuard').useAuthGuard();
+  const { isAuthenticated, isLoading: isChecking } = useAuthStore();
   const { items, updateCartItem, removeFromCart, summary, clearCart } = useCartStore();
+
+
+  if (isChecking) {
+    return (
+      <MainLayout>
+        <div className="flex items-center justify-center min-h-screen">
+          <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+        </div>
+      </MainLayout>
+    );
+  }
 
   const totalPrice = summary?.estimatedTotal || 0;
   const totalItems = summary?.itemCount || 0;
   const shippingCost = totalPrice > 1000 ? 0 : 19.68; // Free shipping over £1000 (£19.68 shipping fee)
+
   const finalTotal = totalPrice + shippingCost;
 
   const handleQuantityChange = (id: string, newQuantity: number) => {
@@ -96,9 +110,9 @@ export default function CartPage() {
                         {/* Product Image */}
                         <div className="w-20 h-20 bg-amber-50 rounded-lg flex items-center justify-center flex-shrink-0">
                           <span className="text-2xl">
-                            {item.product.metalType === 'GOLD' ? '🥇' : 
-                              item.product.metalType === 'SILVER' ? '🥈' : 
-                              item.product.metalType === 'PLATINUM' ? '🏅' : '⚪'}
+                            {item.product.metalType === 'GOLD' ? '🥇' :
+                              item.product.metalType === 'SILVER' ? '🥈' :
+                                item.product.metalType === 'PLATINUM' ? '🏅' : '⚪'}
                           </span>
                         </div>
                         {/* Product Details */}
@@ -107,12 +121,11 @@ export default function CartPage() {
                             {item.product.name}
                           </h3>
                           <div className="flex items-center space-x-4 mt-1">
-                            <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                              item.product.metalType === 'GOLD' ? 'bg-amber-100 text-amber-800' :
+                            <span className={`px-2 py-1 text-xs font-medium rounded-full ${item.product.metalType === 'GOLD' ? 'bg-amber-100 text-amber-800' :
                               item.product.metalType === 'SILVER' ? 'bg-emerald-100 text-emerald-800' :
-                              item.product.metalType === 'PLATINUM' ? 'bg-emerald-100 text-emerald-800' :
-                              'bg-emerald-100 text-emerald-800'
-                            }`}>
+                                item.product.metalType === 'PLATINUM' ? 'bg-emerald-100 text-emerald-800' :
+                                  'bg-emerald-100 text-emerald-800'
+                              }`}>
                               {item.product.metalType}
                             </span>
                             <span className="text-sm text-emerald-600">{item.product.weight} oz</span>

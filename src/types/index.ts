@@ -31,6 +31,13 @@ export enum UserRole {
   MANAGER = 'MANAGER',
 }
 
+export enum KYCStatus {
+  NOT_STARTED = 'NOT_STARTED',
+  PENDING = 'PENDING',
+  VERIFIED = 'VERIFIED',
+  REJECTED = 'REJECTED',
+}
+
 // Authentication types
 export interface LoginRequest {
   email: string;
