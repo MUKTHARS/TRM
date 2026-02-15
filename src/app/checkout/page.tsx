@@ -29,7 +29,6 @@ export default function CheckoutPage() {
   const [finalOrder, setFinalOrder] = useState<any>(null);
   const [userPostcode, setUserPostcode] = useState<string>('');
   const [loadingUserData, setLoadingUserData] = useState(true);
-  const router = useRouter();
 
   // Pre-fill form from user data
   useEffect(() => {
@@ -75,67 +74,18 @@ export default function CheckoutPage() {
 
   const totalPrice = summary?.estimatedTotal || 0;
   const totalItems = summary?.itemCount || 0;
+  const [deliveryMethod, setDeliveryMethod] = useState('delivery');
+  const [selectedStore, setSelectedStore] = useState('hatton-garden');
   const shippingCost = deliveryMethod === 'store-pickup' ? 0 : 0; // No delivery charges
   const tax = totalPrice * 0.08;
   const finalTotal = totalPrice + shippingCost + tax;
 
-  // Step 1: Create Addresses and Order (Reserves Inventory)
-  const handleContinueToPayment = async () => {
-    setIsProcessing(true);
-    try {
-      // 1. Create Shipping Address
-      const addressResponse = await apiClient.post('/addresses', {
-        type: AddressType.SHIPPING,
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        addressLine1: formData.addressLine1,
-        city: formData.city,
-        state: formData.state,
-        postalCode: formData.postalCode,
-        country: 'US', // Defaulting for now
-        phoneNumber: formData.phoneNumber,
-        isDefault: true
-      });
-
-      const addressId = addressResponse.data.id;
-
-      // 2. Create Order (which reserves inventory)
-      const orderData = {
-        shippingAddressId: addressId,
-        billingAddressId: addressId, // Using same for now
-        orderItems: items.map(item => ({
-          productId: item.productId,
-          quantity: item.quantity,
-          unitPrice: item.product.price
-        })),
-        notes: 'Checkout from Web'
-      };
-
-      const orderResponse = await apiClient.post('/orders', orderData);
-      setOrderId(orderResponse.data.id);
-      setOrderNumber(orderResponse.data.orderNumber);
-
-      setStep(2);
-      toast.success('Shipping details saved & inventory reserved.');
-    } catch (error: any) {
-      console.error('Checkout error:', error);
-      const message = error.response?.data?.message || '';
-
-      if (message.toLowerCase().includes('kyc')) {
-        toast.error('KYC verification required. Please complete your KYC to place orders.', {
-          duration: 5000,
-        });
-        router.push('/account/kyc');
-        return;
-      }
-
-      toast.error(message || 'Failed to proceed to payment. Inventory might be insufficient.');
-    } finally {
-      setIsProcessing(false);
-    }
+  const storeLocations = [
+    { id: 'hatton-garden', name: '88 Hatton Garden', address: '88 Hatton Garden, London', hours: '9:00 AM - 5:00 PM', phone: '+44 20 7405 4545' }
   ];
 
   // Auth guard effect - Redirect if not authenticated
+  const { isAuthenticated } = useAuthStore();
   useEffect(() => {
     if (!isAuthenticated) {
       toast.error('Please login to proceed to checkout');

@@ -10,13 +10,13 @@ import { formatCurrency } from '@/lib/utils';
 import { useCartStore } from '@/store/cart';
 import { useAuthStore } from '@/store/auth';
 import { toast } from 'react-hot-toast';
-import { useAuthStore } from '@/store/auth';
 import apiClient from '@/lib/api';
 
 
 export default function CartPage() {
   const { isAuthenticated, isLoading: isChecking } = useAuthStore();
   const { items, updateCartItem, removeFromCart, summary, clearCart } = useCartStore();
+  const localCartItems = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('localCartItems') || '[]') : [];
 
 
   if (isChecking) {
@@ -41,7 +41,7 @@ const handleQuantityChange = (id: string, newQuantity: number) => {
       removeFromCart(id);
     } else {
       // Find the local cart item by productId
-      const localItem = localCartItems.find(item => item.productId === id);
+      const localItem = localCartItems.find((item: any) => item.productId === id);
       if (localItem) {
         // Use updateLocalCartItem for guests
         useCartStore.getState().updateLocalCartItem(id, 0);
@@ -81,7 +81,6 @@ const handleClearCart = () => {
 
 const [guestProducts, setGuestProducts] = useState<any[]>([]);
 
-  const { isAuthenticated } = useAuthStore();
 const hasItems = isAuthenticated ? items.length > 0 : (localCartItems?.length || 0) > 0;
 const cartItems = isAuthenticated ? items : localCartItems || [];
 
@@ -100,7 +99,7 @@ const displayItems = isAuthenticated ? items : guestProducts.map(p => ({
 
 const fetchGuestProducts = async () => {
   try {
-    const productPromises = localCartItems.map(async (item) => {
+    const productPromises = localCartItems.map(async (item: any) => {
       try {
         const response = await apiClient.get(`/products/${item.productId}`);
         return {
