@@ -81,7 +81,9 @@ class ApiClient {
         return config;
       },
       (error) => {
-        console.error('❌ Request Error:', error);
+        if (process.env.NODE_ENV === 'development') {
+          console.error('❌ Request Error:', error);
+        }
         return Promise.reject(error);
       }
     );
@@ -136,7 +138,9 @@ class ApiClient {
 
           if (originalRequest.url?.includes('/cart') && !apiClient.isAuthenticated()) {
             // For guest users trying to access cart endpoints, return empty cart instead of redirecting
-            console.log('Guest user accessing cart endpoint - returning empty response');
+            if (process.env.NODE_ENV === 'development') {
+              console.log('Guest user accessing cart endpoint - returning empty response');
+            }
             return Promise.resolve({
               data: {
                 success: true,

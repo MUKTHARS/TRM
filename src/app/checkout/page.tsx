@@ -135,9 +135,8 @@ export default function CheckoutPage() {
               const postcode = defaultAddress.postalCode;
               setUserPostcode(postcode);
               localStorage.setItem('userPostcode', postcode);
-              console.log('Found postal code from addresses API:', postcode);
-            } else {
-              console.log('No postal code found in addresses');
+            }
+            if (!defaultAddress?.postalCode) {
 
               // Try to get user profile directly
               const profileResponse = await apiClient.get('/auth/me');
@@ -153,7 +152,9 @@ export default function CheckoutPage() {
             }
           }
         } catch (error) {
-          console.log('Could not fetch addresses:', error);
+          if (process.env.NODE_ENV === 'development') {
+            console.warn('Could not fetch addresses:', error);
+          }
 
           // Last resort: try to get from user profile
           try {
@@ -167,11 +168,15 @@ export default function CheckoutPage() {
               }
             }
           } catch (profileError) {
-            console.log('Could not fetch user profile:', profileError);
+            if (process.env.NODE_ENV === 'development') {
+              console.warn('Could not fetch user profile:', profileError);
+            }
           }
         }
       } catch (error) {
-        console.error('Error loading user data:', error);
+        if (process.env.NODE_ENV === 'development') {
+          console.error('Error loading user data:', error);
+        }
       } finally {
         setLoadingUserData(false);
       }

@@ -110,7 +110,9 @@ export const useCartStore = create<CartState>()(
             error: null,
           });
         } catch (error: any) {
-          console.log('Fetch cart error:', error);
+          if (process.env.NODE_ENV === 'development') {
+            console.warn('Fetch cart error:', error);
+          }
 
           // ✅ Handle 401 errors gracefully for guests
           if (error.response?.status === 401 && !apiClient.isAuthenticated()) {
