@@ -29,30 +29,37 @@ export default function ThankYouPage() {
 
     const fetchOrderDetails = async () => {
       try {
-        // In a real app, you would fetch order details from your API
-        // For now, we'll use mock data
-        const mockOrder = {
-          id: orderId,
-          orderNumber: `ORD-${orderId.slice(0, 8).toUpperCase()}`,
-          date: new Date().toISOString(),
-          totalAmount: 1525.75,
-          status: 'PAYMENT_VERIFICATION',
-          items: [
-            { name: '1 oz Gold American Eagle', quantity: 1, price: 1525.75 },
-          ],
-          deliveryMethod: 'STORE_PICKUP',
-          deliveryAddress: 'BRM Metals - Hatton Garden, 88 Hatton Garden, London EC1N 8PN',
-          paymentMethod: 'BANK_TRANSFER',
-          transactionReference: transactionRef || 'Pending'
-        };
-
-        setOrderDetails(mockOrder);
-        
-        // Generate a mock PDF download URL (in real app, this would come from API)
-        setDownloadUrl(`/api/orders/${orderId}/receipt`);
-      } catch (error) {
-        console.error('Error fetching order details:', error);
-        toast.error('Failed to load order details');
+        const res = await apiClient.get(`/orders/${orderId}`);
+        const order = res.data;
+        if (!order) {
+          toast.error('Order not found');
+          setLoading(false);
+          return;
+        }
+        setOrderDetails({
+          id: order.id,
+          orderNumber: order.orderNumber || `BRM-${orderId.slice(0, 8).toUpperCase()}`,
+          date: order.createdAt,
+          totalAmount: Number(order.totalAmount ?? 0),
+          status: order.status,
+          items: (order.orderItems || []).map((item: any) => ({
+            name: item.product?.name || 'Product',
+            quantity: item.quantity,
+            price: Number(item.unitPrice ?? 0),
+          })),
+          deliveryMethod: order.deliveryMethod || 'STORE_PICKUP',
+          deliveryAddress: order.shippingAddress
+            ? [order.shippingAddress.addressLine1, order.shippingAddress.city, order.shippingAddress.postalCode].filter(Boolean).join(', ')
+            : '—',
+          paymentMethod: order.paymentMethod || 'BANK_TRANSFER',
+          transactionReference: transactionRef || 'Pending',
+        });
+        setDownloadUrl(`${typeof window !== 'undefined' ? window.location.origin : ''}/api/orders/${orderId}/receipt`);
+      } catch (error: any) {
+        if (process.env.NODE_ENV === 'development') {
+          console.warn('Error fetching order details:', error);
+        }
+        toast.error(error.response?.status === 404 ? 'Order not found' : 'Failed to load order details');
       } finally {
         setLoading(false);
       }

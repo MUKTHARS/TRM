@@ -91,6 +91,7 @@ export interface Product extends BaseEntity {
   metaTitle?: string;
   metaDescription?: string;
   inventory?: Inventory;
+  specifications?: Record<string, any>;
 }
 
 export interface Category extends BaseEntity {

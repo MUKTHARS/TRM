@@ -3,7 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import { useAuthStore } from '@/store/auth';
 import { apiClient } from '@/lib/api';
+import { API_BASE_URL } from '@/lib/config';
 import { toast } from 'react-hot-toast';
+
+function getDocumentViewUrl(documentUrl: string): string {
+  if (!documentUrl) return '#';
+  if (documentUrl.startsWith('http')) return documentUrl;
+  const serverOrigin = API_BASE_URL.replace(/\/api\/v\d+\/?$/, '');
+  return `${serverOrigin}${documentUrl.startsWith('/') ? '' : '/'}${documentUrl}`;
+}
 import {
   Search, Filter, CheckCircle, XCircle, Clock, Eye,
   FileText, User, AlertCircle, X, ChevronLeft, ChevronRight,
@@ -497,14 +505,23 @@ export default function AdminKYCPage() {
                                   </div>
                                 )}
 
-                                <div className="mt-4">
+                                <div className="mt-4 flex items-center gap-3">
                                   <a
-                                    href={doc.documentUrl}
+                                    href={`${API_BASE_URL}/kyc/admin/documents/${doc.id}/view`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center text-sm font-medium text-emerald-600 hover:text-emerald-700 hover:underline"
                                   >
                                     View Document <Eye className="w-3.5 h-3.5 ml-1.5" />
+                                  </a>
+                                  <a
+                                    href={`${API_BASE_URL}/kyc/admin/documents/${doc.id}/view`}
+                                    download={doc.fileName || true}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-700 hover:underline"
+                                  >
+                                    Download
                                   </a>
                                 </div>
                               </div>
