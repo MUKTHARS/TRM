@@ -247,8 +247,10 @@ export default function InventoryManagement() {
   // Specifications Helper
   function handleSpecChange(index: number, field: 'key' | 'value', value: string) {
     const specs = [...newProductForm.specifications];
-    specs[index][field] = value;
-    setNewProductForm({ ...newProductForm, specifications: specs });
+    if (specs[index]) {
+      specs[index][field] = value;
+      setNewProductForm({ ...newProductForm, specifications: specs });
+    }
   }
 
   function addSpec() {
