@@ -77,7 +77,8 @@ export default function CheckoutPage() {
   const [deliveryMethod, setDeliveryMethod] = useState('delivery');
   const [selectedStore, setSelectedStore] = useState('hatton-garden');
   const shippingCost = deliveryMethod === 'store-pickup' ? 0 : 0; // No delivery charges
-  const tax = totalPrice * 0.08;
+  // FIX-12: UK investment-grade precious metals (gold, silver) are VAT-exempt
+  const tax = 0;
   const finalTotal = totalPrice + shippingCost + tax;
 
   const storeLocations = [
@@ -97,7 +98,7 @@ export default function CheckoutPage() {
   useEffect(() => {
     const loadUserData = async () => {
       if (!user || !isAuthenticated) return;
-      
+
       setLoadingUserData(true);
       try {
         // First try to get from user object (might have address in metadata)
@@ -120,16 +121,16 @@ export default function CheckoutPage() {
         // Fetch user addresses from API to get the saved postal code
         try {
           const response = await apiClient.get('/addresses');
-          
+
           if (response.success && response.data) {
             // Find default shipping address or first address
-            const addresses = Array.isArray(response.data) ? response.data : 
-                             response.data.addresses || response.data.data || [];
-            
-            const defaultAddress = addresses.find((addr: any) => 
+            const addresses = Array.isArray(response.data) ? response.data :
+              response.data.addresses || response.data.data || [];
+
+            const defaultAddress = addresses.find((addr: any) =>
               addr.type === AddressType.SHIPPING || addr.isDefault
             ) || addresses[0];
-            
+
             if (defaultAddress?.postalCode) {
               const postcode = defaultAddress.postalCode;
               setUserPostcode(postcode);
@@ -137,7 +138,7 @@ export default function CheckoutPage() {
               console.log('Found postal code from addresses API:', postcode);
             } else {
               console.log('No postal code found in addresses');
-              
+
               // Try to get user profile directly
               const profileResponse = await apiClient.get('/auth/me');
               if (profileResponse.success && profileResponse.data?.user) {
@@ -153,7 +154,7 @@ export default function CheckoutPage() {
           }
         } catch (error) {
           console.log('Could not fetch addresses:', error);
-          
+
           // Last resort: try to get from user profile
           try {
             const profileResponse = await apiClient.get('/users/profile');
@@ -195,169 +196,98 @@ export default function CheckoutPage() {
     );
   }
 
-// Step 1: Create Order with Delivery Details
-// Step 1: Create Order with Delivery Details
-// const handleContinueToPayment = async () => {
-//   setIsProcessing(true);
-//   try {
-//     let addressData = null;
-    
-//     if (deliveryMethod === 'delivery') {
-//       if (!userPostcode) {
-//         toast.error('Please update your profile with a postal code for delivery');
-//         setIsProcessing(false);
-//         return;
-//       }
-      
-//       // Get user's first and last name from auth store
-//       const userName = user?.firstName || 'Customer';
-//       const userLastName = user?.lastName || 'User';
-      
-//       // Create delivery address using user's stored postcode
-//       const addressResponse = await apiClient.post('/addresses', {
-//         type: AddressType.SHIPPING,
-//         firstName: userName,
-//         lastName: userLastName,
-//         addressLine1: `Delivery to ${userPostcode}`,
-//         city: 'London',
-//         state: 'Greater London',
-//         country: 'GB',
-//         postalCode: userPostcode,
-//         phoneNumber: user?.phoneNumber || '', // Add phone number if required
-//         isDefault: true,
-//         notes: `Delivery to saved postal code: ${userPostcode}`
-//       });
-      
-//       addressData = addressResponse.data;
-//     } else {
-//       // Store pickup - use store address
-//       const selectedStoreData = storeLocations.find(store => store.id === selectedStore);
-//       const userName = user?.firstName || 'Customer';
-//       const userLastName = user?.lastName || 'User';
-      
-//       const addressResponse = await apiClient.post('/addresses', {
-//         type: AddressType.SHIPPING,
-//         firstName: userName,
-//         lastName: userLastName,
-//         addressLine1: selectedStoreData?.address || '88 Hatton Garden',
-//         city: 'London',
-//         state: 'Greater London',
-//         country: 'GB',
-//         postalCode: selectedStoreData?.id === 'hatton-garden' ? 'EC1N 8PN' : '',
-//         phoneNumber: user?.phoneNumber || '',
-//         isDefault: true,
-//         notes: `Store Pickup - ${selectedStoreData?.name}`
-//       });
-//       addressData = addressResponse.data;
-//     }
+  // FIX-01: Create Order with Delivery Details via backend API
+  const handleContinueToPayment = async () => {
+    setIsProcessing(true);
+    try {
+      let addressData = null;
 
-//     // Ensure we have address data
-//     if (!addressData || !addressData.id) {
-//       throw new Error('Failed to create address');
-//     }
+      if (deliveryMethod === 'delivery') {
+        if (!formData.addressLine1 || !formData.postalCode) {
+          toast.error('Please fill in your delivery address');
+          setIsProcessing(false);
+          return;
+        }
 
-//     // Create Order (which reserves inventory)
-//     const orderData = {
-//       shippingAddressId: addressData.id,
-//       billingAddressId: addressData.id,
-//       deliveryMethod: deliveryMethod,
-//       deliveryNotes: deliveryMethod === 'store-pickup' 
-//         ? `Store pickup at ${storeLocations.find(s => s.id === selectedStore)?.name}`
-//         : `Delivery to postal code: ${userPostcode}`,
-//       orderItems: items.map(item => ({
-//         productId: item.productId,
-//         quantity: item.quantity,
-//         unitPrice: item.product.price
-//       })),
-//       notes: 'Checkout from Web'
-//     };
+        // Create delivery address via API
+        const addressResponse = await apiClient.post('/addresses', {
+          type: AddressType.SHIPPING,
+          firstName: formData.firstName || user?.firstName || 'Customer',
+          lastName: formData.lastName || user?.lastName || 'User',
+          addressLine1: formData.addressLine1,
+          city: formData.city || 'London',
+          state: formData.state || 'Greater London',
+          country: 'GB',
+          postalCode: formData.postalCode,
+          phoneNumber: formData.phoneNumber || user?.phoneNumber || '',
+          isDefault: true,
+        });
 
-//     const orderResponse = await apiClient.post('/orders', orderData);
-    
-//     const order = orderResponse.data;
-    
-//     if (!order?.id) {
-//       throw new Error('No order ID returned from server');
-//     }
-    
-//     setOrderId(order.id);
-    
-//     // Redirect to bank payment page
-//     router.push(`/checkout/bank-payment?orderId=${order.id}&amount=${finalTotal}`);
-    
-//   } catch (error: any) {
-//     console.error('Checkout error:', error);
-//     toast.error(error.response?.data?.message || error.message || 'Failed to proceed to payment.');
-//   } finally {
-//     setIsProcessing(false);
-//   }
-// };
+        addressData = addressResponse.data;
+      } else {
+        // Store pickup - use store address
+        const selectedStoreData = storeLocations.find(store => store.id === selectedStore);
 
-
-// Step 1: Create Order with Delivery Details
-const handleContinueToPayment = async () => {
-  setIsProcessing(true);
-  try {
-    // Store delivery details in localStorage
-    const deliveryDetails = {
-      deliveryMethod,
-      selectedStore: deliveryMethod === 'store-pickup' ? selectedStore : null,
-      userPostcode: deliveryMethod === 'delivery' ? userPostcode : null,
-      timestamp: new Date().toISOString(),
-      items: items.map(item => ({
-        id: item.id,
-        productId: item.productId,
-        name: item.product.name,
-        quantity: item.quantity,
-        price: item.product.price,
-        total: item.product.price * item.quantity
-      })),
-      summary: {
-        totalPrice,
-        tax,
-        finalTotal,
-        totalItems
+        const addressResponse = await apiClient.post('/addresses', {
+          type: AddressType.SHIPPING,
+          firstName: formData.firstName || user?.firstName || 'Customer',
+          lastName: formData.lastName || user?.lastName || 'User',
+          addressLine1: selectedStoreData?.address || '88 Hatton Garden',
+          city: 'London',
+          state: 'Greater London',
+          country: 'GB',
+          postalCode: 'EC1N 8PN',
+          phoneNumber: formData.phoneNumber || user?.phoneNumber || '',
+          isDefault: true,
+          notes: `Store Pickup - ${selectedStoreData?.name}`,
+        });
+        addressData = addressResponse.data;
       }
-    };
-    
-    localStorage.setItem('checkoutDeliveryDetails', JSON.stringify(deliveryDetails));
-    
-    // Generate a temporary order ID (don't call API)
-    const tempOrderId = `temp-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-    
-    // Store order ID in localStorage
-    localStorage.setItem('currentOrderId', tempOrderId);
-    localStorage.setItem('orderTotalAmount', finalTotal.toString());
-    
-    // Also store cart items summary for thank you page
-    localStorage.setItem('orderItems', JSON.stringify(items.map(item => ({
-      name: item.product.name,
-      quantity: item.quantity,
-      price: item.product.price,
-      total: item.product.price * item.quantity
-    }))));
-    
-    console.log('Stored in localStorage:', {
-      orderId: tempOrderId,
-      deliveryDetails,
-      totalAmount: finalTotal
-    });
-    
-    // Clear cart from store (optional - you might want to keep it until payment is confirmed)
-    // clearCart();
-    
-    // Redirect to bank payment page with fallback data
-    router.push(`/checkout/bank-payment?orderId=${tempOrderId}&amount=${finalTotal}&fallback=true`);
-    
-    toast.success('Redirecting to payment page...');
-    
-  } catch (error: any) {
-    console.error('Checkout error:', error);
-    toast.error('Failed to proceed to payment. Please try again.');
-  } finally {
-    setIsProcessing(false);
-  }
-};
+
+      // Ensure we have address data
+      if (!addressData || !addressData.id) {
+        throw new Error('Failed to create address');
+      }
+
+      // Create Order via API (reserves inventory on the backend)
+      const orderData = {
+        shippingAddressId: addressData.id,
+        billingAddressId: addressData.id,
+        deliveryMethod: deliveryMethod,
+        deliveryNotes: deliveryMethod === 'store-pickup'
+          ? `Store pickup at ${storeLocations.find(s => s.id === selectedStore)?.name}`
+          : `Delivery to ${formData.postalCode}`,
+        orderItems: items.map(item => ({
+          productId: item.productId,
+          quantity: item.quantity,
+          unitPrice: item.product.price,
+        })),
+        notes: 'Checkout from Web',
+      };
+
+      const orderResponse = await apiClient.post('/orders', orderData);
+
+      const order = orderResponse.data;
+
+      if (!order?.id) {
+        throw new Error('No order ID returned from server');
+      }
+
+      setOrderId(order.id);
+      setOrderNumber(order.orderNumber);
+
+      // Redirect to bank payment page with the real order ID
+      router.push(`/checkout/bank-payment?orderId=${order.id}&amount=${finalTotal}`);
+
+      toast.success('Order created! Redirecting to payment...');
+
+    } catch (error: any) {
+      console.error('Checkout error:', error);
+      toast.error(error.response?.data?.message || error.message || 'Failed to proceed to payment.');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
 
 
   // Step 2: Process Payment and Confirm Order
@@ -536,7 +466,7 @@ const handleContinueToPayment = async () => {
                 <div className="flex justify-between py-2 border-b border-emerald-100">
                   <span className="text-emerald-700">Delivery Method:</span>
                   <span className="font-medium text-emerald-900">
-                    {deliveryMethod === 'store-pickup' 
+                    {deliveryMethod === 'store-pickup'
                       ? `Store Pickup (${storeLocations.find(s => s.id === selectedStore)?.name})`
                       : `Delivery to ${userPostcode}`
                     }
@@ -637,7 +567,7 @@ const handleContinueToPayment = async () => {
                           {/* <span className="text-amber-600 font-semibold">FREE</span> */}
                         </div>
                         <p className="text-sm text-emerald-700 mb-3">Collect from one of our BRM Metals stores</p>
-                        
+
                         {deliveryMethod === 'store-pickup' && (
                           <div className="mt-3">
                             <label className="form-label text-emerald-800">Select Store</label>
@@ -652,7 +582,7 @@ const handleContinueToPayment = async () => {
                                 </option>
                               ))}
                             </select>
-                            
+
                             {selectedStore && (
                               <div className="mt-3 bg-emerald-50 p-3 rounded-lg">
                                 <p className="text-sm font-medium text-emerald-900">{storeLocations.find(s => s.id === selectedStore)?.name}</p>
@@ -680,7 +610,7 @@ const handleContinueToPayment = async () => {
                           {/* <span className="text-amber-600 font-semibold">FREE</span> */}
                         </div>
                         <p className="text-sm text-emerald-700 mb-3">Secure delivery to your address</p>
-                        
+
                         {deliveryMethod === 'delivery' && (
                           <div className="mt-3">
                             <label className="form-label text-emerald-800">Delivery Address</label>
@@ -745,6 +675,7 @@ const handleContinueToPayment = async () => {
                     onClick={handleContinueToPayment}
                     loading={isProcessing}
                     disabled={deliveryMethod === 'delivery' && !userPostcode}
+                    aria-label="Continue to bank payment"
                   >
                     Pay By Bank
                   </Button>
@@ -821,7 +752,7 @@ const handleContinueToPayment = async () => {
                       </div>
                       <div className="mt-4 p-3 bg-white rounded border border-blue-200">
                         <p className="text-sm text-blue-700">
-                          <strong>Important:</strong> Please use the reference above when making your payment. 
+                          <strong>Important:</strong> Please use the reference above when making your payment.
                           Orders will be processed once payment is received and verified.
                         </p>
                       </div>

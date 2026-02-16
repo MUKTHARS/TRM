@@ -87,12 +87,7 @@ export default function LoginPage() {
       // Redirect to appropriate dashboard
       router.push(redirectPath);
     } catch (error: any) {
-      alert(error)
       // Check if email verification is required
-      console.log('Login Error Caught:', error);
-      console.log('Error Code:', error.response?.data?.code);
-      console.log('Error Message:', error.message);
-
       // Check code or message content (just in case code isn't propagated correctly)
       if (
         error.response?.data?.code === 'EMAIL_NOT_VERIFIED' ||
@@ -110,11 +105,6 @@ export default function LoginPage() {
       // Other errors are handled by the store and displayed via toast
     }
   };
-
-  if (error) {
-    console.log('Render Error:', error);
-    console.log('Render UnverifiedEmail:', unverifiedEmail);
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-white flex flex-col justify-center py-12 sm:px-6 lg:px-8">

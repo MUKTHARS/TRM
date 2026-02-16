@@ -148,14 +148,12 @@ export const useAuthStore = create<AuthState>()(
             throw new Error('Invalid response from server');
           }
 
-          // Auto-login disabled to enforce manual login flow
-          // if (accessToken) {
-          //   apiClient.setTokens(accessToken, '');
-          // }
+          // FIX-10: Auto-login after OTP verification
+          apiClient.setTokens(accessToken, '');
 
           set({
-            // user, // Don't set user until actual login
-            isAuthenticated: false,
+            user,
+            isAuthenticated: true,
             isLoading: false,
             error: null,
           });
