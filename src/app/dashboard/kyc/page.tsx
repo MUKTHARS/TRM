@@ -626,30 +626,11 @@ export default function AdminKYCPage() {
                     />
                   )
                 ) : viewingDoc.mimeType === 'application/pdf' ? (
-                  <div className="text-center p-8 bg-white rounded-xl shadow-sm max-w-md">
-                    <FileText className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                    <p className="text-gray-900 font-medium mb-2">PDF cannot be shown here</p>
-                    <p className="text-gray-500 text-sm mb-6">For security, this PDF must be opened in a new tab. Use the buttons below or the links in the header.</p>
-                    <div className="flex flex-wrap justify-center gap-3">
-                      <a
-                        href={viewingDoc.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium transition-colors"
-                      >
-                        <ExternalLink className="w-4 h-4 mr-2" />
-                        Open in new tab
-                      </a>
-                      <a
-                        href={viewingDoc.url}
-                        download={viewingDoc.name}
-                        className="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors"
-                      >
-                        <Download className="w-4 h-4 mr-2" />
-                        Download
-                      </a>
-                    </div>
-                  </div>
+                  <iframe
+                    src={viewingDoc.url}
+                    title={viewingDoc.name}
+                    className="w-full h-full min-h-[60vh] border-0 bg-white"
+                  />
                 ) : (
                   <div className="text-center p-8 bg-white rounded-xl shadow-sm">
                     <FileText className="w-16 h-16 text-gray-400 mx-auto mb-4" />
