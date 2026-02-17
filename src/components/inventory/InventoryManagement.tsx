@@ -36,6 +36,7 @@ interface Product {
   metalType: string;
   categoryId: string;
   images: string[];
+  specifications?: Record<string, any>;
 }
 
 interface InventoryItem {
@@ -121,7 +122,8 @@ export default function InventoryManagement() {
     initialQuantity: 0,
     lowStockThreshold: 10,
     imageUrlInput: "",
-    file: null as File | null
+    file: null as File | null,
+    specifications: [] as { key: string; value: string }[]
   });
 
   // Fetch Data
@@ -206,7 +208,7 @@ export default function InventoryManagement() {
     setNewProductForm({
       name: "", sku: "", categoryId: categories[0]?.id || "", price: 0, weight: 0,
       purity: "24K", metalType: "GOLD", description: "",
-      initialQuantity: 0, lowStockThreshold: 10, imageUrlInput: "", file: null
+      initialQuantity: 0, lowStockThreshold: 10, imageUrlInput: "", file: null, specifications: [{ key: "Manufacturer", value: "" }]
     });
     setModalOpen(true);
   }
@@ -214,15 +216,51 @@ export default function InventoryManagement() {
   function openEditModal(item: InventoryItem) {
     setEditMode(true);
     setIsCreatingNewProduct(false);
+
+    const prod = item.product;
+    setNewProductForm({
+      name: prod.name,
+      sku: prod.sku,
+      categoryId: prod.categoryId,
+      price: prod.price,
+      weight: prod.weight,
+      purity: prod.purity,
+      metalType: prod.metalType,
+      description: prod.description || "",
+      initialQuantity: item.quantity,
+      lowStockThreshold: item.lowStockThreshold,
+      imageUrlInput: prod.images?.[0] || "",
+      file: null,
+      specifications: prod.specifications ? Object.entries(prod.specifications).map(([key, value]) => ({ key, value: String(value) })) : []
+    });
     setForm({
       productId: item.productId,
-      productName: item.product?.name || "Unknown Product",
+      productName: prod.name,
       quantity: item.quantity,
       reservedQuantity: item.reservedQuantity,
       lowStockThreshold: item.lowStockThreshold,
       file: null
     });
     setModalOpen(true);
+  }
+
+  // Specifications Helper
+  function handleSpecChange(index: number, field: 'key' | 'value', value: string) {
+    const specs = [...newProductForm.specifications];
+    if (specs[index]) {
+      specs[index][field] = value;
+      setNewProductForm({ ...newProductForm, specifications: specs });
+    }
+  }
+
+  function addSpec() {
+    setNewProductForm({ ...newProductForm, specifications: [...newProductForm.specifications, { key: "", value: "" }] });
+  }
+
+  function removeSpec(index: number) {
+    const specs = [...newProductForm.specifications];
+    specs.splice(index, 1);
+    setNewProductForm({ ...newProductForm, specifications: specs });
   }
 
   // Save Logic
@@ -239,6 +277,7 @@ export default function InventoryManagement() {
         });
 
         // Update Product Image if changed
+        // Update Product Image if changed
         if (form.file) {
           const imageUrl = await uploadFile(form.file);
           // Assuming product update endpoint exists and accepts partial updates
@@ -246,7 +285,25 @@ export default function InventoryManagement() {
             images: [imageUrl]
           });
         }
-        toast.success("Inventory updated successfully");
+
+        // Update other product details
+        const specsRecord: Record<string, string> = {};
+        newProductForm.specifications.forEach(s => {
+          if (s.key) specsRecord[s.key] = s.value;
+        });
+
+        await apiClient.put(`/products/${form.productId}`, {
+          name: newProductForm.name,
+          description: newProductForm.description,
+          price: newProductForm.price,
+          weight: newProductForm.weight,
+          purity: newProductForm.purity,
+          metalType: newProductForm.metalType,
+          categoryId: newProductForm.categoryId,
+          specifications: specsRecord
+        });
+
+        toast.success("Inventory and Product updated successfully");
       } else if (isCreatingNewProduct) {
         // Create New Product flow
         let images: string[] = [];
@@ -262,6 +319,10 @@ export default function InventoryManagement() {
           images,
           file: undefined,
           imageUrlInput: undefined,
+          specifications: newProductForm.specifications.reduce((acc, curr) => {
+            if (curr.key) acc[curr.key] = curr.value;
+            return acc;
+          }, {} as Record<string, string>),
           initialQuantity: undefined,
           lowStockThreshold: undefined
         };
@@ -687,17 +748,69 @@ export default function InventoryManagement() {
                         value={newProductForm.lowStockThreshold} onChange={e => setNewProductForm(f => ({ ...f, lowStockThreshold: parseInt(e.target.value) }))} />
                     </div>
                   </div>
+
+                  <div className="pt-4 border-t border-gray-100 space-y-3">
+                    <label className="text-xs font-semibold text-gray-700">Specifications</label>
+                    {newProductForm.specifications.map((spec, index) => (
+                      <div key={index} className="flex gap-2">
+                        <input type="text" placeholder="Detail (e.g. Diameter)" className="flex-1 px-3 py-2 rounded-lg border border-gray-200 text-sm"
+                          value={spec.key} onChange={e => handleSpecChange(index, 'key', e.target.value)} />
+                        <input type="text" placeholder="Value (e.g. 32mm)" className="flex-1 px-3 py-2 rounded-lg border border-gray-200 text-sm"
+                          value={spec.value} onChange={e => handleSpecChange(index, 'value', e.target.value)} />
+                        <button type="button" onClick={() => removeSpec(index)} className="text-gray-400 hover:text-red-500"><Trash2 className="w-4 h-4" /></button>
+                      </div>
+                    ))}
+                    <button type="button" onClick={addSpec} className="text-xs text-emerald-600 font-medium hover:text-emerald-700 flex items-center gap-1">
+                      <Plus className="w-3 h-3" /> Add Specification
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div className="space-y-5 animate-in slide-in-from-right-2 duration-300">
                   {editMode ? (
-                    <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-4 rounded-xl flex items-center gap-4">
-                      <div className="p-3 bg-white rounded-lg shadow-sm">
-                        <Package className="w-6 h-6 text-emerald-600" />
+                    <div className="space-y-4">
+                      <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-4 rounded-xl flex items-center gap-4">
+                        <div className="p-3 bg-white rounded-lg shadow-sm">
+                          <Package className="w-6 h-6 text-emerald-600" />
+                        </div>
+                        <div>
+                          <h3 className="font-bold text-gray-900">{form.productName}</h3>
+                          <p className="text-xs text-gray-500 font-mono mt-0.5">{form.productId}</p>
+                        </div>
                       </div>
-                      <div>
-                        <h3 className="font-bold text-gray-900">{form.productName}</h3>
-                        <p className="text-xs text-gray-500 font-mono mt-0.5">{form.productId}</p>
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-semibold text-gray-700">Name</label>
+                          <input type="text" className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+                            value={newProductForm.name} onChange={e => setNewProductForm({ ...newProductForm, name: e.target.value })} />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-semibold text-gray-700">Price</label>
+                          <input type="number" className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm"
+                            value={newProductForm.price} onChange={e => setNewProductForm({ ...newProductForm, price: parseFloat(e.target.value) })} />
+                        </div>
+                        <div className="space-y-1.5 col-span-2">
+                          <label className="text-xs font-semibold text-gray-700">Description</label>
+                          <textarea className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm min-h-[60px]"
+                            value={newProductForm.description} onChange={e => setNewProductForm({ ...newProductForm, description: e.target.value })} />
+                        </div>
+                      </div>
+
+                      <div className="pt-2 border-t border-gray-100">
+                        <label className="text-xs font-semibold text-gray-700 mb-2 block">Specifications</label>
+                        {newProductForm.specifications.map((spec, index) => (
+                          <div key={index} className="flex gap-2 mb-2">
+                            <input type="text" className="flex-1 px-3 py-2 rounded-lg border border-gray-200 text-sm"
+                              value={spec.key} onChange={e => handleSpecChange(index, 'key', e.target.value)} />
+                            <input type="text" className="flex-1 px-3 py-2 rounded-lg border border-gray-200 text-sm"
+                              value={spec.value} onChange={e => handleSpecChange(index, 'value', e.target.value)} />
+                            <button type="button" onClick={() => removeSpec(index)} className="text-gray-400 hover:text-red-500"><Trash2 className="w-4 h-4" /></button>
+                          </div>
+                        ))}
+                        <button type="button" onClick={addSpec} className="text-xs text-emerald-600 font-medium hover:text-emerald-700 flex items-center gap-1">
+                          <Plus className="w-3 h-3" /> Add Specification
+                        </button>
                       </div>
                     </div>
                   ) : (
@@ -753,28 +866,31 @@ export default function InventoryManagement() {
               </div>
             </form>
           </div>
-        </div>
-      )}
+        </div >
+      )
+      }
 
       {/* Delete Confirmation */}
-      {productIdToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" onClick={() => setProductIdToDelete(null)}></div>
-          <div className="relative bg-white rounded-2xl shadow-xl p-6 max-w-sm w-full animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex flex-col items-center text-center">
-              <div className="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mb-4">
-                <AlertTriangle className="w-6 h-6 text-red-600" />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Delete Item</h3>
-              <p className="text-gray-500 mb-6 text-sm">Are you sure you want to remove this item from inventory? This will soft-delete the inventory record.</p>
-              <div className="flex gap-3 w-full">
-                <button type="button" onClick={() => setProductIdToDelete(null)} className="flex-1 px-4 py-2.5 border border-gray-200 rounded-xl text-gray-700 hover:bg-gray-50 font-medium transition-colors">Cancel</button>
-                <button type="button" onClick={handleDelete} className="flex-1 px-4 py-2.5 bg-red-600 text-white rounded-xl hover:bg-red-700 font-medium transition-colors shadow-sm">Delete</button>
+      {
+        productIdToDelete && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div className="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" onClick={() => setProductIdToDelete(null)}></div>
+            <div className="relative bg-white rounded-2xl shadow-xl p-6 max-w-sm w-full animate-in fade-in zoom-in-95 duration-200">
+              <div className="flex flex-col items-center text-center">
+                <div className="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mb-4">
+                  <AlertTriangle className="w-6 h-6 text-red-600" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">Delete Item</h3>
+                <p className="text-gray-500 mb-6 text-sm">Are you sure you want to remove this item from inventory? This will soft-delete the inventory record.</p>
+                <div className="flex gap-3 w-full">
+                  <button type="button" onClick={() => setProductIdToDelete(null)} className="flex-1 px-4 py-2.5 border border-gray-200 rounded-xl text-gray-700 hover:bg-gray-50 font-medium transition-colors">Cancel</button>
+                  <button type="button" onClick={handleDelete} className="flex-1 px-4 py-2.5 bg-red-600 text-white rounded-xl hover:bg-red-700 font-medium transition-colors shadow-sm">Delete</button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
-    </div>
+        )
+      }
+    </div >
   );
 }

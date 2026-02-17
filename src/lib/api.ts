@@ -40,6 +40,8 @@ const REFRESH_TOKEN_KEY = process.env.NEXT_PUBLIC_REFRESH_TOKEN_KEY || 'pm_refre
 class ApiClient {
   private client: AxiosInstance;
   private isRefreshing = false;
+  // FIX-03: Store access token in memory only (not localStorage)
+  private accessToken: string | null = null;
   private failedQueue: Array<{
     resolve: (value: any) => void;
     reject: (error: any) => void;
@@ -67,21 +69,21 @@ class ApiClient {
           config.headers.Authorization = `Bearer ${token}`;
         }
 
-        // Detailed Request Logging
-        const isDev = process.env.NODE_ENV !== 'production';
-        if (true) { // Always log as per user request, or condition on isDev
+        // Request logging in development only (avoid leaking data in production)
+        if (process.env.NODE_ENV === 'development') {
           console.groupCollapsed(`🚀 Request: [${config.method?.toUpperCase()}] ${config.url}`);
           console.log('URL:', config.baseURL ? `${config.baseURL}${config.url}` : config.url);
-          console.log('Headers:', config.headers);
           if (config.params) console.log('Params:', config.params);
-          if (config.data) console.log('Body:', config.data);
+          if (config.data && !(config.url || '').includes('/auth/login')) console.log('Body:', config.data);
           console.groupEnd();
         }
 
         return config;
       },
       (error) => {
-        console.error('❌ Request Error:', error);
+        if (process.env.NODE_ENV === 'development') {
+          console.error('❌ Request Error:', error);
+        }
         return Promise.reject(error);
       }
     );
@@ -89,12 +91,10 @@ class ApiClient {
     // Response interceptor
     this.client.interceptors.response.use(
       (response: AxiosResponse<ApiResponse>) => {
-        // Detailed Response Logging
-        if (true) {
+        if (process.env.NODE_ENV === 'development') {
           const { config } = response;
           console.groupCollapsed(`✅ Response: [${response.status}] ${config.url}`);
           console.log('Data:', response.data);
-          console.log('Headers:', response.headers);
           console.groupEnd();
         }
         return response;
@@ -102,61 +102,74 @@ class ApiClient {
       async (error) => {
         const originalRequest = error.config;
 
-        // Detailed Error Logging
-        console.groupCollapsed(`🚨 API Error: ${error.message} (${originalRequest?.url})`);
-        if (error.response) {
-          console.log('Status:', error.response.status);
-          console.log('Data:', error.response.data);
-          console.log('Headers:', error.response.headers);
-        } else if (error.request) {
-          console.log('No response received:', error.request);
-        } else {
-          console.log('Error setup:', error.message);
+        // FIX-20: Retry on network errors (no response) with exponential backoff
+        if (!error.response && originalRequest && !originalRequest._retryCount) {
+          originalRequest._retryCount = 0;
         }
-        console.log('Config:', originalRequest);
-        console.groupEnd();
+        if (!error.response && originalRequest && originalRequest._retryCount < 2) {
+          originalRequest._retryCount++;
+          const delay = Math.pow(2, originalRequest._retryCount) * 500; // 1s, 2s
+          if (process.env.NODE_ENV === 'development') {
+            console.log(`🔄 Retry ${originalRequest._retryCount}/2 after ${delay}ms: ${originalRequest.url}`);
+          }
+          await new Promise(resolve => setTimeout(resolve, delay));
+          return this.client(originalRequest);
+        }
+
+        if (process.env.NODE_ENV === 'development') {
+          console.groupCollapsed(`🚨 API Error: ${error.message} (${originalRequest?.url})`);
+          if (error.response) {
+            console.log('Status:', error.response.status);
+            console.log('Data:', error.response.data);
+          } else {
+            console.log('Error:', error.message);
+          }
+          console.groupEnd();
+        }
 
         // Handle 401 Unauthorized errors
         if (error.response?.status === 401 && !originalRequest._retry) {
           // Don't attempt to refresh token if the error came from the login endpoint itself
-          if (originalRequest.url?.includes('/auth/login') || 
-              originalRequest.url?.includes('/auth/refresh') ||
-              originalRequest.url?.includes('/auth/logout')) {
+          if (originalRequest.url?.includes('/auth/login') ||
+            originalRequest.url?.includes('/auth/refresh') ||
+            originalRequest.url?.includes('/auth/logout')) {
             return Promise.reject(error);
           }
 
-            if (originalRequest.url?.includes('/cart') && !apiClient.isAuthenticated()) {
-    // For guest users trying to access cart endpoints, return empty cart instead of redirecting
-    console.log('Guest user accessing cart endpoint - returning empty response');
-    return Promise.resolve({
-      data: {
-        success: true,
-        message: 'Guest cart',
-        data: {
-          cart: null,
-          items: [],
-          summary: {
-            itemCount: 0,
-            subtotal: 0,
-            estimatedTax: 0,
-            estimatedShipping: 0,
-            estimatedTotal: 0
+          if (originalRequest.url?.includes('/cart') && !apiClient.isAuthenticated()) {
+            // For guest users trying to access cart endpoints, return empty cart instead of redirecting
+            if (process.env.NODE_ENV === 'development') {
+              console.log('Guest user accessing cart endpoint - returning empty response');
+            }
+            return Promise.resolve({
+              data: {
+                success: true,
+                message: 'Guest cart',
+                data: {
+                  cart: null,
+                  items: [],
+                  summary: {
+                    itemCount: 0,
+                    subtotal: 0,
+                    estimatedTax: 0,
+                    estimatedShipping: 0,
+                    estimatedTotal: 0
+                  }
+                }
+              }
+            });
           }
-        }
-      }
-    });
-  }
-  
+
           const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
           const isOnLoginPage = currentPath === '/login' || currentPath === '/auth/login' || currentPath === '/register';
-          
+
           if (isOnLoginPage) {
             return Promise.reject(error);
           }
 
           // Don't redirect for sell pages - let the frontend handle it
           const isOnSellPage = currentPath.includes('/sell/request');
-          
+
           if (this.isRefreshing) {
             return new Promise((resolve, reject) => {
               this.failedQueue.push({ resolve, reject });
@@ -179,7 +192,7 @@ class ApiClient {
           } catch (refreshError) {
             this.processQueue(refreshError, null);
             this.clearTokens();
-            
+
             // Don't automatically redirect for sell pages
             if (!isOnSellPage && typeof window !== 'undefined' && !isOnLoginPage) {
               const returnUrl = encodeURIComponent(window.location.pathname + window.location.search);
@@ -189,7 +202,7 @@ class ApiClient {
                 window.location.href = `/login?returnUrl=${returnUrl}`;
               }, 1500);
             }
-            
+
             return Promise.reject(refreshError);
           } finally {
             this.isRefreshing = false;
@@ -230,26 +243,24 @@ class ApiClient {
   }
 
   // Token management methods
+  // FIX-03: Read token from memory instead of localStorage
   getAccessToken(): string | null {
-    if (typeof window === 'undefined') return null;
-    return localStorage.getItem(TOKEN_KEY);
+    return this.accessToken;
   }
 
   getRefreshToken(): string | null {
-    if (typeof window === 'undefined') return null;
-    return localStorage.getItem(REFRESH_TOKEN_KEY);
+    // Refresh token is managed via httpOnly cookie, not stored client-side
+    return null;
   }
 
-  setTokens(accessToken: string, refreshToken: string) {
-    if (typeof window === 'undefined') return;
-    localStorage.setItem(TOKEN_KEY, accessToken);
-    localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+  // FIX-03: Store access token in memory only
+  setTokens(accessToken: string, _refreshToken: string) {
+    this.accessToken = accessToken;
   }
 
+  // FIX-03: Clear in-memory token
   clearTokens() {
-    if (typeof window === 'undefined') return;
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(REFRESH_TOKEN_KEY);
+    this.accessToken = null;
   }
 
   async refreshToken(): Promise<string> {
@@ -269,10 +280,8 @@ class ApiClient {
         throw new Error('Failed to refresh token');
       }
 
-      // Update access token (refresh token stays in HTTP-only cookie)
-      if (typeof window !== 'undefined') {
-        localStorage.setItem(TOKEN_KEY, accessToken);
-      }
+      // FIX-03: Update access token in memory only
+      this.accessToken = accessToken;
 
       return accessToken;
     } catch (error) {

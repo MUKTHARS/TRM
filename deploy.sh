@@ -110,7 +110,8 @@ create_backup() {
     # Cleanup old backups (keep only last 5)
     cd "$BACKUP_DIR"
     ls -t backup_* 2>/dev/null | tail -n +$((MAX_BACKUP_COUNT + 1)) | xargs -r rm -f || true
-    
+    cd "$SCRIPT_DIR" || true
+
     log "✅ Backup created: $BACKUP_NAME"
 }
 
@@ -251,6 +252,7 @@ main() {
     log "Script Directory: $SCRIPT_DIR"
     log "========================================\n"
     
+    cd "$SCRIPT_DIR" || error "Failed to cd to $SCRIPT_DIR"
     check_lock
     pre_deployment_checks
     create_backup

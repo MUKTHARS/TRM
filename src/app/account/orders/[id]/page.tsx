@@ -122,25 +122,36 @@ export default function OrderDetailsPage() {
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Back to Orders
                 </Link>
-                <div className="flex items-center justify-between">
-                    <h1 className="text-3xl font-bold text-emerald-900 flex items-center gap-3">
-                        <ShoppingCart className="w-8 h-8 text-green-600" />
-                        Order #{order.orderNumber}
-                    </h1>
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                        <h1 className="text-3xl font-bold text-emerald-900 flex items-center gap-3">
+                            <ShoppingCart className="w-8 h-8 text-green-600" />
+                            Order #{order.orderNumber}
+                        </h1>
+                        <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${order.status === 'DELIVERED' ? 'bg-emerald-100 text-emerald-700' :
+                                order.status === 'CANCELLED' ? 'bg-red-100 text-red-700' :
+                                    order.status === 'SHIPPED' ? 'bg-blue-100 text-blue-700' :
+                                        'bg-amber-100 text-amber-700'
+                            }`}>
+                            {order.status}
+                        </span>
+                    </div>
                     <div className="flex gap-2">
                         <button
                             onClick={() => toast.success('Downloading invoice...')}
-                            className="px-4 py-2 border border-emerald-200 rounded-lg text-emerald-700 hover:bg-emerald-50 flex items-center gap-2"
+                            className="px-4 py-2 border border-emerald-200 rounded-lg text-emerald-700 hover:bg-emerald-50 flex items-center gap-2 transition-colors"
                         >
                             <Download className="w-4 h-4" />
                             Invoice
                         </button>
                     </div>
                 </div>
-                <p className="text-emerald-700 mt-2 flex items-center gap-2">
-                    <Calendar className="w-4 h-4" />
-                    Placed on {formatDate(order.createdAt)}
-                </p>
+                <div className="flex flex-wrap items-center gap-4 mt-4 text-emerald-700">
+                    <p className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4" />
+                        Placed on {formatDate(order.createdAt)}
+                    </p>
+                </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

@@ -10,6 +10,7 @@ import { Mail, ArrowRight, ArrowLeft, Shield, CheckCircle, Clock } from 'lucide-
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 import { toast } from 'react-hot-toast';
+import { apiClient } from '@/lib/api';
 
 const forgotPasswordSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
@@ -36,16 +37,12 @@ export default function ForgotPasswordPage() {
   const onSubmit = async (data: ForgotPasswordFormData) => {
     setIsLoading(true);
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      // Here you would typically call your password reset API
-      // await resetPassword(data.email);
-      
+      await apiClient.post('/auth/password-reset/request', { email: data.email });
       setIsSubmitted(true);
-      toast.success('Password reset instructions sent to your email!');
-    } catch (error) {
-      toast.error('Failed to send reset instructions. Please try again.');
+      toast.success('If that email is registered, you will receive password reset instructions shortly.');
+    } catch (error: any) {
+      const message = error.response?.data?.message || error.message || 'Failed to send reset instructions.';
+      toast.error(message);
     } finally {
       setIsLoading(false);
     }
@@ -53,13 +50,12 @@ export default function ForgotPasswordPage() {
 
   const handleResendEmail = async () => {
     if (!email) return;
-    
     setIsLoading(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      toast.success('Reset instructions sent again!');
-    } catch (error) {
-      toast.error('Failed to resend email. Please try again.');
+      await apiClient.post('/auth/password-reset/request', { email });
+      toast.success('If that email is registered, you will receive reset instructions again.');
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || 'Failed to resend.');
     } finally {
       setIsLoading(false);
     }
