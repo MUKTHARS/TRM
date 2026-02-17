@@ -78,6 +78,7 @@ export default function AdminKYCPage() {
   const [statusRejectionReason, setStatusRejectionReason] = useState<string>('');
   const [updatingStatus, setUpdatingStatus] = useState<boolean>(false);
   const [viewingDoc, setViewingDoc] = useState<{ url: string; type: string; name: string; mimeType: string } | null>(null);
+  const [imageLoadError, setImageLoadError] = useState(false);
 
   const getAuthDocUrl = (docId: string) => {
     const token = apiClient.getAccessToken();
@@ -516,12 +517,15 @@ export default function AdminKYCPage() {
 
                                 <div className="mt-4 flex items-center gap-3">
                                   <button
-                                    onClick={() => setViewingDoc({
-                                      url: getAuthDocUrl(doc.id),
-                                      type: doc.documentType,
-                                      name: doc.fileName,
-                                      mimeType: doc.mimeType || 'application/octet-stream' // Fallback
-                                    })}
+                                    onClick={() => {
+                                      setImageLoadError(false);
+                                      setViewingDoc({
+                                        url: getAuthDocUrl(doc.id),
+                                        type: doc.documentType,
+                                        name: doc.fileName,
+                                        mimeType: doc.mimeType || 'application/octet-stream' // Fallback
+                                      });
+                                    }}
                                     className="inline-flex items-center text-sm font-medium text-emerald-600 hover:text-emerald-700 hover:underline"
                                   >
                                     View Document <Eye className="w-3.5 h-3.5 ml-1.5" />
@@ -554,7 +558,7 @@ export default function AdminKYCPage() {
         {/* Document Viewer Modal */}
         {viewingDoc && (
           <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setViewingDoc(null)}></div>
+            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => { setViewingDoc(null); setImageLoadError(false); }}></div>
             <div className="relative bg-white rounded-lg shadow-2xl w-full max-w-5xl h-[85vh] flex flex-col animate-in fade-in zoom-in-95 duration-200">
               <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
                 <h3 className="font-semibold text-gray-900 truncate max-w-md">{viewingDoc.name}</h3>
@@ -579,7 +583,7 @@ export default function AdminKYCPage() {
                     <ExternalLink className="w-5 h-5" />
                   </a>
                   <button
-                    onClick={() => setViewingDoc(null)}
+                    onClick={() => { setViewingDoc(null); setImageLoadError(false); }}
                     className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
                   >
                     <X className="w-5 h-5" />
@@ -588,17 +592,64 @@ export default function AdminKYCPage() {
               </div>
               <div className="flex-1 bg-gray-100 flex items-center justify-center overflow-hidden p-4 relative">
                 {viewingDoc.mimeType.startsWith('image/') ? (
-                  <img
-                    src={viewingDoc.url}
-                    alt={viewingDoc.name}
-                    className="max-w-full max-h-full object-contain shadow-lg"
-                  />
+                  imageLoadError ? (
+                    <div className="text-center p-8 bg-white rounded-xl shadow-sm max-w-md">
+                      <FileText className="w-16 h-16 text-amber-500 mx-auto mb-4" />
+                      <p className="text-gray-900 font-medium mb-2">Image could not be displayed</p>
+                      <p className="text-gray-500 text-sm mb-6">Open in a new tab or download the file to view it.</p>
+                      <div className="flex flex-wrap justify-center gap-3">
+                        <a
+                          href={viewingDoc.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium transition-colors"
+                        >
+                          <ExternalLink className="w-4 h-4 mr-2" />
+                          Open in new tab
+                        </a>
+                        <a
+                          href={viewingDoc.url}
+                          download={viewingDoc.name}
+                          className="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors"
+                        >
+                          <Download className="w-4 h-4 mr-2" />
+                          Download
+                        </a>
+                      </div>
+                    </div>
+                  ) : (
+                    <img
+                      src={viewingDoc.url}
+                      alt={viewingDoc.name}
+                      className="max-w-full max-h-full object-contain shadow-lg"
+                      onError={() => setImageLoadError(true)}
+                    />
+                  )
                 ) : viewingDoc.mimeType === 'application/pdf' ? (
-                  <iframe
-                    src={viewingDoc.url}
-                    className="w-full h-full rounded-lg shadow-lg bg-white"
-                    title={viewingDoc.name}
-                  />
+                  <div className="text-center p-8 bg-white rounded-xl shadow-sm max-w-md">
+                    <FileText className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                    <p className="text-gray-900 font-medium mb-2">PDF cannot be shown here</p>
+                    <p className="text-gray-500 text-sm mb-6">For security, this PDF must be opened in a new tab. Use the buttons below or the links in the header.</p>
+                    <div className="flex flex-wrap justify-center gap-3">
+                      <a
+                        href={viewingDoc.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium transition-colors"
+                      >
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        Open in new tab
+                      </a>
+                      <a
+                        href={viewingDoc.url}
+                        download={viewingDoc.name}
+                        className="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors"
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Download
+                      </a>
+                    </div>
+                  </div>
                 ) : (
                   <div className="text-center p-8 bg-white rounded-xl shadow-sm">
                     <FileText className="w-16 h-16 text-gray-400 mx-auto mb-4" />
