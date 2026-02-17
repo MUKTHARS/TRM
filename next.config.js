@@ -7,13 +7,26 @@ const nextConfig = {
   generateEtags: true,
   compress: true,
 
-  // Image optimization
+  // Image optimization (product uploads may come from API host, e.g. localhost:3001)
   images: {
     domains: [
       'localhost',
       'example.com',
       'images.unsplash.com',
       'via.placeholder.com',
+    ],
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: process.env.NEXT_PUBLIC_API_HOST || 'localhost',
+        port: process.env.NEXT_PUBLIC_API_PORT || '3001',
+        pathname: '/uploads/**',
+      },
+      {
+        protocol: 'https',
+        hostname: process.env.NEXT_PUBLIC_API_HOST || 'localhost',
+        pathname: '/uploads/**',
+      },
     ],
     formats: ['image/webp', 'image/avif'],
   },

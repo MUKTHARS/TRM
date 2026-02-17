@@ -197,7 +197,8 @@ export default function InventoryManagement() {
     const response: any = await apiClient.post('/upload', formData, {
       headers: { 'Content-Type': 'multipart/form-data' }
     });
-    return response.data?.url || response.url;
+    const data = response.data?.data ?? response.data;
+    return data?.url ?? response.data?.url ?? response.url;
   };
 
   // Modal Handlers
@@ -323,23 +324,17 @@ export default function InventoryManagement() {
             if (curr.key) acc[curr.key] = curr.value;
             return acc;
           }, {} as Record<string, string>),
-          initialQuantity: undefined,
-          lowStockThreshold: undefined
+          initialQuantity: newProductForm.initialQuantity ?? 0,
+          lowStockThreshold: newProductForm.lowStockThreshold ?? 10
         };
 
-        // 1. Create Product
+        // 1. Create Product (backend creates product + inventory in one transaction)
         const productRes: any = await apiClient.post('/products', productPayload);
-        const newProduct = productRes.data?.product || productRes.product || productRes.data;
+        const newProduct = productRes.data?.product ?? productRes.data?.data?.product ?? productRes.product ?? productRes.data;
 
         if (!newProduct?.id) throw new Error("Failed to create product - no ID returned");
 
-        // 2. Create Inventory Record
-        await apiClient.post('/inventory', {
-          productId: newProduct.id,
-          quantity: newProductForm.initialQuantity,
-          lowStockThreshold: newProductForm.lowStockThreshold
-        });
-
+        // Backend createProduct already creates inventory; do NOT call POST /inventory again
         toast.success("Product and inventory created successfully");
       } else {
         // Fallback: Add existing product logic (using manually entered UUID)
