@@ -31,7 +31,7 @@ import goldCoin4 from '@/assets/goldcoinsandbars/106.png';
 import goldCoin5 from '@/assets/goldcoinsandbars/108.png';
 import goldCoin6 from '@/assets/goldcoinsandbars/170.png';
 import goldCoin7 from '@/assets/goldcoinsandbars/40.png';
-import bannerImage from '@/assets/images/BRM_H1.png';
+import bannerImage from '@/assets/images/BRM H1.png';
 import bannerImage2 from '@/assets/images/cover2.webp';
 import popularImg1Front from '@/assets/PopularGoldCoinsandBarsSection/best-value-1-oz-gold-krugerrand-1.jpg';
 import popularImg1Back from '@/assets/PopularGoldCoinsandBarsSection/best-value-1-oz-gold-krugerrand-2.jpg';
