@@ -27,10 +27,12 @@ import logoImage from '@/assets/logov6.jpeg';
 import goldBarIcon from '@/assets/images/goldbar.webp';
 import silverBarIcon from '@/assets/images/silverbar.webp';
 import chartIcon from '@/assets/images/chartIcon.png';
+import platinumBarIcon from '@/assets/images/platinum.png';
 function LivePriceDisplay() {
   const [time, setTime] = useState<string>('');
   const [goldPrice, setGoldPrice] = useState<number | null>(null);
   const [silverPrice, setSilverPrice] = useState<number | null>(null);
+  const [platinumPrice, setPlatinumPrice] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -48,8 +50,10 @@ function LivePriceDisplay() {
           if (result.success && result.data?.prices) {
             const goldData = result.data.prices.find((p: any) => p.metalType.toUpperCase() === 'GOLD');
             const silverData = result.data.prices.find((p: any) => p.metalType.toUpperCase() === 'SILVER');
+            const platinumData = result.data.prices.find((p: any) => p.metalType.toUpperCase() === 'PLATINUM');
             if (goldData) setGoldPrice(goldData.currentPrice);
             if (silverData) setSilverPrice(silverData.currentPrice);
+            if (platinumData) setPlatinumPrice(platinumData.currentPrice);
           }
         }
       } catch (error) {
@@ -113,6 +117,25 @@ return (
           <div className="flex flex-col">
             <span className="text-sm font-bold text-gray-600">Silver</span>
             <span className="text-sm font-extrabold text-gray-600">£{silverPrice !== null ? silverPrice.toFixed(2) : '--'}/oz</span>
+          </div>
+        </div>
+        
+        <div className="h-8 w-px bg-emerald-600"></div>
+        
+        <div className="flex items-center space-x-3">
+          {/* Platinum bar icon/image */}
+          <div className="w-10 h-10 relative">
+            <Image 
+              src={platinumBarIcon} 
+              alt="Platinum bar" 
+              width={40} 
+              height={40}
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <div className="flex flex-col">
+            <span className="text-sm font-bold text-gray-600">Platinum</span>
+            <span className="text-sm font-extrabold text-gray-600">£{platinumPrice !== null ? platinumPrice.toFixed(2) : '--'}/oz</span>
           </div>
         </div>
         
@@ -185,12 +208,9 @@ const navigation = [
     name: 'Services',
     href: '/services',
     children: [
-      { name: 'Refining', href: '/services/refining' },
-      { name: 'Scrap', href: '/services/scrap' },
-      // { name: 'Metal Authentication', href: '/services/authentication' },
-      // { name: 'Investment Advisory', href: '/services/advisory' },
-      // { name: 'Metal Storage', href: '/services/storage' },
-      // { name: 'Secure Transport', href: '/services/transport' },
+      { name: 'Buying Scrap Gold/Silver', href: '/services/buying-scrap' },
+      { name: 'Selling Bars', href: '/services/selling-bars' },
+      { name: 'Exchange Services', href: '/services/exchange' },
     ],
   },
 
