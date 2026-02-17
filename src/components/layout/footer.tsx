@@ -17,7 +17,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { CONTACT_INFO } from '@/lib/config';
-import logoImage from '@/assets/logov6.jpeg';
+import logoImage from '@/assets/BRM Metals v5.png';
 
 const footerLinks = {
   products: [
