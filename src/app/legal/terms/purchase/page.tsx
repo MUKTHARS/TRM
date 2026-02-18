@@ -58,7 +58,6 @@ const toggleSection = (section: keyof typeof openSections) => {
       <section className="bg-emerald-50 border-b border-emerald-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center gap-4 py-4">
-           
           </div>
         </div>
       </section>
@@ -376,6 +375,24 @@ const toggleSection = (section: keyof typeof openSections) => {
                 </p>
               </div>
 
+              <div className="text-center pt-8 border-t border-emerald-200">
+                <p className="text-emerald-700 mb-6">
+                  <strong>Last Updated:</strong> January 2024
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Button variant="premium" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
+                    <Link href="/contact">
+                      Contact Us
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </Link>
+                  </Button>
+                  <Button variant="outline" className="border-emerald-300 text-emerald-900 hover:bg-emerald-50 font-medium" asChild>
+                    <Link href="/legal/privacy">
+                      Privacy Policy
+                    </Link>
+                  </Button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
