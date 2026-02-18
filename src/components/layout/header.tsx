@@ -23,20 +23,34 @@ import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
 import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
 import { API_BASE_URL, CONTACT_INFO } from '@/lib/config';
-import logoImage from '@/assets/logov6.jpeg';
+import logoImage from '@/assets/logov6_nobg.png';
 import goldBarIcon from '@/assets/images/goldbar.webp';
 import silverBarIcon from '@/assets/images/silverbar.webp';
 import chartIcon from '@/assets/images/chartIcon.png';
 import platinumBarIcon from '@/assets/images/platinum.png';
+
+
 function LivePriceDisplay() {
   const [time, setTime] = useState<string>('');
   const [goldPrice, setGoldPrice] = useState<number | null>(null);
   const [silverPrice, setSilverPrice] = useState<number | null>(null);
   const [platinumPrice, setPlatinumPrice] = useState<number | null>(null);
+  const [exchangeRates, setExchangeRates] = useState<Record<string, number>>({ GBP: 1 });
   const [loading, setLoading] = useState(true);
+  const [displayUnit, setDisplayUnit] = useState<'oz' | 'g' | 'kg'>('oz');
+  const [displayCurrency, setDisplayCurrency] = useState<'GBP' | 'USD' | 'EUR'>('GBP');
+  const [showUnitMenu, setShowUnitMenu] = useState(false);
+  const [showCurrencyMenu, setShowCurrencyMenu] = useState(false);
+  const [availableCurrencies, setAvailableCurrencies] = useState<string[]>(['GBP']);
+
+  // Unit conversions (these are fixed mathematical conversions, not API-dependent)
+  const unitConversions = {
+    oz: 1,
+    g: 1 / 31.1035, // 1 gram = 1/31.1035 oz
+    kg: 1000 / 31.1035 // 1 kg = 1000/31.1035 oz
+  };
 
   useEffect(() => {
-    // Fetch prices from API
     const fetchPrices = async () => {
       try {
         const apiHost = process.env.NEXT_PUBLIC_API_HOST || 'localhost';
@@ -44,6 +58,8 @@ function LivePriceDisplay() {
         const apiProtocol = process.env.NEXT_PUBLIC_API_PROTOCOL || 'http';
         const apiVersion = process.env.NEXT_PUBLIC_API_VERSION || 'v1';
         const apiUrl = process.env.NEXT_PUBLIC_API_URL || `${apiProtocol}://${apiHost}:${apiPort}/api/${apiVersion}`;
+        
+        // Fetch both prices and exchange rates from your backend
         const response = await fetch(`${apiUrl}/pricing/current`);
         if (response.ok) {
           const result = await response.json();
@@ -51,15 +67,53 @@ function LivePriceDisplay() {
             const goldData = result.data.prices.find((p: any) => p.metalType.toUpperCase() === 'GOLD');
             const silverData = result.data.prices.find((p: any) => p.metalType.toUpperCase() === 'SILVER');
             const platinumData = result.data.prices.find((p: any) => p.metalType.toUpperCase() === 'PLATINUM');
+            
             if (goldData) setGoldPrice(goldData.currentPrice);
             if (silverData) setSilverPrice(silverData.currentPrice);
             if (platinumData) setPlatinumPrice(platinumData.currentPrice);
+            
+            // If exchange rates are included in the response, use them
+            if (result.data?.exchangeRates) {
+              setExchangeRates(result.data.exchangeRates);
+              setAvailableCurrencies(Object.keys(result.data.exchangeRates));
+            }
+          }
+        }
+        
+        // If exchange rates weren't in the pricing response, fetch them separately
+        if (Object.keys(exchangeRates).length <= 1) {
+          await fetchExchangeRates();
+        }
+        
+      } catch (error) {
+        console.error('Failed to fetch prices:', error);
+        // Fallback to fetching just exchange rates
+        await fetchExchangeRates();
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    const fetchExchangeRates = async () => {
+      try {
+        const apiHost = process.env.NEXT_PUBLIC_API_HOST || 'localhost';
+        const apiPort = process.env.NEXT_PUBLIC_API_PORT || '3001';
+        const apiProtocol = process.env.NEXT_PUBLIC_API_PROTOCOL || 'http';
+        const apiVersion = process.env.NEXT_PUBLIC_API_VERSION || 'v1';
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || `${apiProtocol}://${apiHost}:${apiPort}/api/${apiVersion}`;
+        
+        const response = await fetch(`${apiUrl}/exchange-rates/current?base=GBP`);
+        if (response.ok) {
+          const result = await response.json();
+          if (result.success && result.data?.rates) {
+            setExchangeRates(result.data.rates);
+            setAvailableCurrencies(['GBP', ...Object.keys(result.data.rates).filter(c => c !== 'GBP')]);
           }
         }
       } catch (error) {
-        console.error('Failed to fetch prices:', error);
-      } finally {
-        setLoading(false);
+        console.error('Failed to fetch exchange rates:', error);
+        // If API fails, try a public fallback or use stored rates
+        // You might want to implement a retry mechanism or use cached rates
       }
     };
 
@@ -68,97 +122,191 @@ function LivePriceDisplay() {
     // Update time every second
     const updateTime = () => {
       const now = new Date();
-      const date = now.toLocaleDateString('en-GB'); // DD/MM/YYYY format
-      const timeStr = now.toLocaleTimeString('en-GB', { hour12: false }); // HH:MM:SS format
+      const date = now.toLocaleDateString('en-GB');
+      const timeStr = now.toLocaleTimeString('en-GB', { hour12: false });
       setTime(`${date}, ${timeStr}`);
     };
 
     updateTime();
     const timeInterval = setInterval(updateTime, 1000);
 
+    // Refresh prices every 60 seconds
+    const priceInterval = setInterval(fetchPrices, 60000);
+
     return () => {
       clearInterval(timeInterval);
+      clearInterval(priceInterval);
     };
   }, []);
 
-return (
-    <Link href="/pricing" className="flex items-center text-white hover:text-gold-300 transition-colors">
-      <div className="flex items-center space-x-6">
-        <div className="flex items-center space-x-3">
-          {/* Gold bar icon/image */}
-          <div className="w-10 h-10 relative">
-            <Image 
-              src={goldBarIcon} 
-              alt="Gold bar" 
-              width={40} 
-              height={40}
-              className="w-full h-full object-contain"
-            />
+  const getConvertedPrice = (price: number | null) => {
+    if (price === null || !exchangeRates[displayCurrency]) return '--';
+    const priceInOz = price; // API returns price per oz
+    const convertedPrice = priceInOz * unitConversions[displayUnit] * exchangeRates[displayCurrency];
+    return convertedPrice.toFixed(2);
+  };
+
+  const getUnitSymbol = () => {
+    switch (displayUnit) {
+      case 'oz': return 'oz';
+      case 'g': return 'g';
+      case 'kg': return 'kg';
+    }
+  };
+
+  return (
+    <div className="relative">
+      <Link href="/pricing" className="flex items-center text-white hover:text-gold-300 transition-colors">
+        <div className="flex items-center space-x-6">
+          {/* Unit and Currency Selector */}
+          <div className="flex items-center space-x-2 mr-2">
+            <div className="relative">
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  setShowCurrencyMenu(!showCurrencyMenu);
+                  setShowUnitMenu(false);
+                }}
+                className="px-2 py-1 text-xs font-bold text-gray-600 bg-gray-100 rounded hover:bg-gray-200 flex items-center space-x-1"
+              >
+                <Globe className="w-3 h-3" />
+                <span>{displayCurrency}</span>
+                <ChevronDown className="w-3 h-3" />
+              </button>
+              {showCurrencyMenu && (
+                <div className="absolute top-full left-0 mt-1 w-16 bg-white rounded-md shadow-lg border border-gray-200 z-50">
+                  {availableCurrencies.map((currency) => (
+                    <button
+                      key={currency}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setDisplayCurrency(currency as 'GBP' | 'USD' | 'EUR');
+                        setShowCurrencyMenu(false);
+                      }}
+                      className={`w-full px-2 py-1 text-xs text-left hover:bg-gray-50 ${
+                        displayCurrency === currency ? 'font-bold text-emerald-600' : 'text-gray-700'
+                      }`}
+                    >
+                      {currency}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            
+            <div className="relative">
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  setShowUnitMenu(!showUnitMenu);
+                  setShowCurrencyMenu(false);
+                }}
+                className="px-2 py-1 text-xs font-bold text-gray-600 bg-gray-100 rounded hover:bg-gray-200 flex items-center space-x-1"
+              >
+                <span>{displayUnit}</span>
+                <ChevronDown className="w-3 h-3" />
+              </button>
+              {showUnitMenu && (
+                <div className="absolute top-full left-0 mt-1 w-16 bg-white rounded-md shadow-lg border border-gray-200 z-50">
+                  {(['oz', 'g', 'kg'] as const).map((unit) => (
+                    <button
+                      key={unit}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setDisplayUnit(unit);
+                        setShowUnitMenu(false);
+                      }}
+                      className={`w-full px-2 py-1 text-xs text-left hover:bg-gray-50 ${
+                        displayUnit === unit ? 'font-bold text-emerald-600' : 'text-gray-700'
+                      }`}
+                    >
+                      {unit}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-bold text-gray-600">Gold</span>
-            <span className="text-sm font-extrabold text-gray-600">£{goldPrice !== null ? goldPrice.toFixed(2) : '--'}/oz</span>
+
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 relative">
+              <Image 
+                src={goldBarIcon} 
+                alt="Gold bar" 
+                width={40} 
+                height={40}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-sm font-bold text-gray-600">Gold</span>
+              <span className="text-sm font-extrabold text-gray-600">
+                {displayCurrency} {getConvertedPrice(goldPrice)}/{getUnitSymbol()}
+              </span>
+            </div>
+          </div>
+          
+          <div className="h-8 w-px bg-emerald-600"></div>
+          
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 relative">
+              <Image 
+                src={silverBarIcon} 
+                alt="Silver bar" 
+                width={40} 
+                height={40}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-sm font-bold text-gray-600">Silver</span>
+              <span className="text-sm font-extrabold text-gray-600">
+                {displayCurrency} {getConvertedPrice(silverPrice)}/{getUnitSymbol()}
+              </span>
+            </div>
+          </div>
+          
+          <div className="h-8 w-px bg-emerald-600"></div>
+          
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 relative">
+              <Image 
+                src={platinumBarIcon} 
+                alt="Platinum bar" 
+                width={40} 
+                height={40}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-sm font-bold text-gray-600">Platinum</span>
+              <span className="text-sm font-extrabold text-gray-600">
+                {displayCurrency} {getConvertedPrice(platinumPrice)}/{getUnitSymbol()}
+              </span>
+            </div>
+          </div>
+          
+          <div className="h-8 w-px bg-emerald-600"></div>
+          
+          <div className="flex items-center space-x-3">
+            <div className="flex flex-col">
+              <span className="text-sm font-bold text-gray-600">Charts</span>
+            </div>
           </div>
         </div>
-        
-        <div className="h-8 w-px bg-emerald-600"></div>
-        
-        <div className="flex items-center space-x-3">
-          {/* Silver bar icon/image */}
-          <div className="w-10 h-10 relative">
-            <Image 
-              src={silverBarIcon} 
-              alt="Silver bar" 
-              width={40} 
-              height={40}
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-bold text-gray-600">Silver</span>
-            <span className="text-sm font-extrabold text-gray-600">£{silverPrice !== null ? silverPrice.toFixed(2) : '--'}/oz</span>
-          </div>
-        </div>
-        
-        <div className="h-8 w-px bg-emerald-600"></div>
-        
-        <div className="flex items-center space-x-3">
-          {/* Platinum bar icon/image */}
-          <div className="w-10 h-10 relative">
-            <Image 
-              src={platinumBarIcon} 
-              alt="Platinum bar" 
-              width={40} 
-              height={40}
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-bold text-gray-600">Platinum</span>
-            <span className="text-sm font-extrabold text-gray-600">£{platinumPrice !== null ? platinumPrice.toFixed(2) : '--'}/oz</span>
-          </div>
-        </div>
-        
-        <div className="h-8 w-px bg-emerald-600"></div>
-        
-<div className="flex items-center space-x-3">
-  {/* Chart icon/image */}
-  {/* <div className="w-10 h-10 relative">
-    <Image 
-      src={chartIcon} 
-      alt="Price charts" 
-      width={40} 
-      height={40}
-      className="w-full h-full object-contain"
-    />
-  </div> */}
-  <div className="flex flex-col">
-    <span className="text-sm font-bold text-gray-600">Charts</span>
-    {/* <span className="text-sm font-semibold text-emerald-600">Live Data</span> */}
-  </div>
-</div>
-      </div>
-    </Link>
+      </Link>
+
+      {/* Click outside to close menus */}
+      {(showUnitMenu || showCurrencyMenu) && (
+        <div
+          className="fixed inset-0 z-40"
+          onClick={() => {
+            setShowUnitMenu(false);
+            setShowCurrencyMenu(false);
+          }}
+        />
+      )}
+    </div>
   );
 }
 
