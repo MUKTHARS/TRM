@@ -161,18 +161,7 @@ function LivePriceDisplay() {
           {/* Unit and Currency Selector */}
           <div className="flex items-center space-x-2 mr-2">
             <div className="relative">
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  setShowCurrencyMenu(!showCurrencyMenu);
-                  setShowUnitMenu(false);
-                }}
-                className="px-2 py-1 text-xs font-bold text-gray-600 bg-gray-100 rounded hover:bg-gray-200 flex items-center space-x-1"
-              >
-                <Globe className="w-3 h-3" />
-                <span>{displayCurrency}</span>
-                <ChevronDown className="w-3 h-3" />
-              </button>
+            
               {showCurrencyMenu && (
                 <div className="absolute top-full left-0 mt-1 w-16 bg-white rounded-md shadow-lg border border-gray-200 z-50">
                   {availableCurrencies.map((currency) => (
@@ -233,14 +222,14 @@ function LivePriceDisplay() {
               <Image 
                 src={goldBarIcon} 
                 alt="Gold bar" 
-                width={40} 
+                width={140} 
                 height={40}
                 className="w-full h-full object-contain"
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-sm font-bold text-gray-600">Gold</span>
-              <span className="text-sm font-extrabold text-gray-600">
+              <span className="text-sm  text-gray-600">Gold</span>
+              <span className="text-sm  text-gray-600">
                 {displayCurrency} {getConvertedPrice(goldPrice)}/{getUnitSymbol()}
               </span>
             </div>
@@ -259,8 +248,8 @@ function LivePriceDisplay() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-sm font-bold text-gray-600">Silver</span>
-              <span className="text-sm font-extrabold text-gray-600">
+              <span className="text-sm  text-gray-600">Silver</span>
+              <span className="text-sm  text-gray-600">
                 {displayCurrency} {getConvertedPrice(silverPrice)}/{getUnitSymbol()}
               </span>
             </div>
@@ -279,8 +268,8 @@ function LivePriceDisplay() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-sm font-bold text-gray-600">Platinum</span>
-              <span className="text-sm font-extrabold text-gray-600">
+              <span className="text-sm text-gray-600">Platinum</span>
+              <span className="text-sm  text-gray-600">
                 {displayCurrency} {getConvertedPrice(platinumPrice)}/{getUnitSymbol()}
               </span>
             </div>
@@ -387,6 +376,7 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState('');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const router = useRouter();
   const { user, isAuthenticated, logout, isAdmin } = useAuthStore();
@@ -407,52 +397,71 @@ export function Header() {
     router.push('/');
   };
 
+  // Detect scroll to toggle classes
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      setIsScrolled(scrollPosition > 10);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <header className="bg-white/95 backdrop-blur-xl shadow-lg sticky top-0 z-50 transition-all duration-300">
-      {/* Combined top bar with logo and live prices - like braidmint.com */}
-      <div className="bg-white text-emerald-900 border-b border-emerald-100">
-
-      {/* <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-900 text-white"> */}
+      {/* Combined top bar with live prices - disappears on scroll */}
+      <div 
+        className={`bg-white text-emerald-900 border-b border-emerald-100 transition-all duration-300 ${
+          isScrolled ? 'h-0 opacity-0 overflow-hidden' : 'h-14 opacity-100'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between ">
-  {/* Logo and Prices together */}
-  <div className="flex items-center space-x-8">
-    {/* Logo */}
-<Link href="/" className="flex items-center group">
-  <Image
-    src={logoImage}
-    alt="BRM Metals London"
-    width={180}  // Increased from 120
-    height={180} // Increased from 120
-    className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-300" // h-28 instead of h-20, w-auto instead of w-64
-    priority
-  />
-</Link>
-    
-    {/* Live prices next to logo */}
-    <div className="hidden md:flex items-center">
-      <LivePriceDisplay />
-    </div>
-  </div>
+          <div className="flex items-center justify-between h-14">
+            {/* Empty div to maintain spacing */}
+            <div></div>
+            
+            {/* Live prices */}
+            <div className="hidden md:flex items-center">
+              <LivePriceDisplay />
+            </div>
 
-  {/* Right side - menu button */}
-  <button
-    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-    className="lg:hidden p-2 text-white hover:text-amber-300 transition-colors"
-  >
-    {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-  </button>
-</div>
+            {/* Right side - menu button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 text-emerald-800 hover:text-emerald-600 transition-colors"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Main navigation bar - white background below green bar */}
-      <div className="bg-white border-b border-emerald-100">
+      {/* Main navigation bar - moves up when top bar disappears */}
+      <div 
+        className={`bg-white border-b border-emerald-100 transition-all duration-300 ${
+          isScrolled ? '' : ''
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-12">
-            {/* Desktop Navigation - CENTERED */}
-            <div className="hidden lg:flex items-center justify-center flex-1">
+          <div className={`flex items-center justify-between transition-all duration-300 ${
+            isScrolled ? 'h-28' : 'h-28'
+          }`}>
+            {/* Desktop Navigation with Logo - LEFT ALIGNED */}
+            <div className="hidden lg:flex items-center flex-1">
               <nav className="flex items-center space-x-1">
+                {/* Logo inside nav items */}
+                <Link href="/" className="flex items-center group mr-6">
+                  <Image
+                    src={logoImage}
+                    alt="BRM Metals London"
+                    width={180}
+                    height={180}
+                    className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+                    priority
+                  />
+                </Link>
+                
                 {navigation.map((item) => (
                   <div key={item.name} className="relative group px-3">
                     <Link
@@ -483,22 +492,8 @@ export function Header() {
               </nav>
             </div>
 
-            {/* Right side actions - UNIFORM COLOR STYLING */}
+            {/* Right side actions */}
             <div className="flex items-center space-x-4">
-              {/* Search - only shown on desktop */}
-              {/* <div className="hidden lg:block relative">
-                <form onSubmit={handleSearch} className="relative">
-                  <input
-                    type="text"
-                    placeholder="Search products..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-64 pl-10 pr-4 py-2 text-sm border border-emerald-200 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-emerald-800"
-                  />
-                  <Search className="absolute left-3 top-2.5 w-4 h-4 text-emerald-500" />
-                </form>
-              </div> */}
-
               {/* Cart */}
               <Link
                 href="/cart"
@@ -580,10 +575,22 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile menu - UNIFORM COLOR STYLING */}
+      {/* Mobile menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-t border-emerald-100">
           <div className="px-4 py-4 space-y-4">
+            {/* Mobile logo */}
+            <Link href="/" className="flex items-center justify-center mb-4" onClick={() => setMobileMenuOpen(false)}>
+              <Image
+                src={logoImage}
+                alt="BRM Metals London"
+                width={200}
+                height={200}
+                className="h-24 w-auto object-contain"
+                priority
+              />
+            </Link>
+
             {/* Mobile live prices */}
             <div className="md:hidden">
               <LivePriceDisplay />
