@@ -2,23 +2,40 @@
 
 set -euo pipefail
 
+# =============================================================================
+# BRM Frontend - Blue-Green Deployment Script (Production)
+# =============================================================================
+# - Builds in inactive slot (zero impact on running service)
+# - Uses nice/ionice for low CPU/IO priority during build
+# - Atomic switch with health-check validation
+# - Instant rollback on failure
+# =============================================================================
+
 # Configuration
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEPLOYMENT_LOG="${SCRIPT_DIR}/logs/deployment.log"
 LOCK_FILE="/tmp/brm_frontend_deploy.lock"
-BACKUP_DIR="${SCRIPT_DIR}/.backups"
-CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+RELEASES_DIR="${SCRIPT_DIR}/.releases"
+CURRENT_LINK="${SCRIPT_DIR}/current"
+CURRENT_SLOT_FILE="${SCRIPT_DIR}/.deploy_current_slot"
 DEPLOYMENT_TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-BACKUP_NAME="backup_${DEPLOYMENT_TIMESTAMP}"
-MAX_BACKUP_COUNT=5
+
+# Ports for blue-green (nginx upstream must match active slot)
+BLUE_PORT=3000
+GREEN_PORT=3010
+
+# Low-load: Run build with reduced priority (omit on macOS if ionice unavailable)
+NICE_CMD="nice -n 19"
+if command -v ionice &>/dev/null; then
+    NICE_CMD="$NICE_CMD ionice -c 3"
+fi
 
 # Colors
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
-NC='\033[0m' # No Color
+NC='\033[0m'
 
-# Ensure logs directory exists
 mkdir -p "${SCRIPT_DIR}/logs"
 
 # Functions
@@ -50,225 +67,230 @@ check_lock() {
     trap cleanup EXIT
 }
 
+# Get current active slot (blue or green)
+get_active_slot() {
+    if [ -f "$CURRENT_SLOT_FILE" ]; then
+        cat "$CURRENT_SLOT_FILE"
+    else
+        echo "blue"
+    fi
+}
+
+# Get inactive (staging) slot
+get_staging_slot() {
+    if [ "$(get_active_slot)" = "blue" ]; then
+        echo "green"
+    else
+        echo "blue"
+    fi
+}
+
+# Get port for a slot
+get_slot_port() {
+    if [ "$1" = "blue" ]; then
+        echo "$BLUE_PORT"
+    else
+        echo "$GREEN_PORT"
+    fi
+}
+
 pre_deployment_checks() {
     log "Running pre-deployment checks..."
-    
-    # Check git status and stash any local changes
-    if [ -n "$(git status --porcelain)" ]; then
+
+    if [ -n "$(git status --porcelain 2>/dev/null)" ]; then
         log "Stashing local changes..."
-        git stash || error "Failed to stash changes"
+        git stash || true
     fi
-    
-    # Check if dev branch exists
+
     if ! git rev-parse --verify dev >/dev/null 2>&1; then
         error "Dev branch does not exist"
     fi
-    
-    # Check Node.js availability
-    if ! command -v node &> /dev/null; then
-        error "Node.js is not installed"
+
+    command -v node &>/dev/null || error "Node.js is not installed"
+    command -v npm &>/dev/null || error "npm is not installed"
+    command -v pm2 &>/dev/null || error "PM2 is not installed"
+
+    available_space=$(df "$SCRIPT_DIR" 2>/dev/null | awk 'NR==2 {print $4}')
+    if [ -n "${available_space:-}" ] && [ "$available_space" -lt 1024000 ]; then
+        error "Insufficient disk space. Required: 1GB, Available: $((available_space/1024))MB"
     fi
-    
-    # Check npm availability
-    if ! command -v npm &> /dev/null; then
-        error "npm is not installed"
-    fi
-    
-    # Check PM2 availability
-    if ! command -v pm2 &> /dev/null; then
-        error "PM2 is not installed"
-    fi
-    
-    # Check disk space (requires at least 500MB)
-    available_space=$(df "$SCRIPT_DIR" | awk 'NR==2 {print $4}')
-    if [ "$available_space" -lt 512000 ]; then
-        error "Insufficient disk space. Required: 500MB, Available: $((available_space/1024))MB"
-    fi
-    
-    log "✅ Pre-deployment checks passed"
+
+    log "Pre-deployment checks passed"
 }
 
-create_backup() {
-    log "Creating backup..."
-    
-    mkdir -p "$BACKUP_DIR"
-    
-    # Backup node_modules and .next
-    if [ -d "$SCRIPT_DIR/node_modules" ]; then
-        tar -czf "$BACKUP_DIR/${BACKUP_NAME}_node_modules.tar.gz" -C "$SCRIPT_DIR" node_modules 2>/dev/null || warning "Failed to backup node_modules"
-    fi
-    
-    if [ -d "$SCRIPT_DIR/.next" ]; then
-        tar -czf "$BACKUP_DIR/${BACKUP_NAME}_next.tar.gz" -C "$SCRIPT_DIR" .next 2>/dev/null || warning "Failed to backup .next"
-    fi
-    
-    # Backup .env
-    if [ -f "$SCRIPT_DIR/.env" ]; then
-        cp "$SCRIPT_DIR/.env" "$BACKUP_DIR/${BACKUP_NAME}.env"
-    fi
-    
-    # Cleanup old backups (keep only last 5)
-    cd "$BACKUP_DIR"
-    ls -t backup_* 2>/dev/null | tail -n +$((MAX_BACKUP_COUNT + 1)) | xargs -r rm -f || true
-    cd "$SCRIPT_DIR" || true
+# Initialize release slot if it doesn't exist
+init_release_slot() {
+    local slot=$1
+    local slot_dir="${RELEASES_DIR}/${slot}"
 
-    log "✅ Backup created: $BACKUP_NAME"
+    if [ -d "$slot_dir" ] && [ -f "$slot_dir/package.json" ]; then
+        return 0
+    fi
+
+    log "Initializing $slot slot (first-time setup)..."
+    mkdir -p "$(dirname "$slot_dir")"
+    rsync -a --exclude 'node_modules' --exclude '.next' --exclude '.releases' \
+        --exclude 'logs' --exclude '.env' --exclude 'current' \
+        --exclude '.env.local' --exclude '.env.*.local' \
+        "${SCRIPT_DIR}/" "$slot_dir/" || error "Failed to init $slot slot"
+    log "Slot $slot initialized"
 }
 
-pull_code() {
-    log "Pulling latest code from dev branch..."
-    
-    git fetch origin || error "Failed to fetch from origin"
-    
-    if [ "$CURRENT_BRANCH" != "dev" ]; then
-        log "Switching to dev branch..."
-        git checkout dev || error "Failed to checkout dev branch"
-    fi
-    
-    git pull origin dev || error "Failed to pull from origin/dev"
-    
-    LATEST_COMMIT=$(git log -1 --format="%H" | cut -c1-7)
-    log "✅ Pulled latest code (commit: $LATEST_COMMIT)"
-}
+# Prepare staging slot: pull, deps, build (low-load, isolated)
+prepare_staging_slot() {
+    local slot=$1
+    local slot_dir="${RELEASES_DIR}/${slot}"
 
-setup_env() {
+    log "Preparing $slot slot (build runs with low priority - no impact on production)..."
+
+    cd "$slot_dir" || error "Failed to cd to $slot_dir"
+
+    log "Pulling latest code..."
+    git fetch origin || error "Failed to fetch"
+    git checkout dev || error "Failed to checkout dev"
+    git pull origin dev || error "Failed to pull"
+
     log "Setting up environment..."
-    
-    if [ ! -f "$SCRIPT_DIR/.env.dev" ]; then
-        error ".env.dev file not found"
+    if [ -f "${SCRIPT_DIR}/.env.dev" ]; then
+        cp "${SCRIPT_DIR}/.env.dev" "$slot_dir/.env"
+    elif [ ! -f "$slot_dir/.env" ]; then
+        error ".env not found - copy .env.dev or create .env"
     fi
-    
-    cp "$SCRIPT_DIR/.env.dev" "$SCRIPT_DIR/.env" || error "Failed to copy .env.dev to .env"
-    
-    # Validate .env has required variables
-    if ! grep -q "NEXT_PUBLIC" "$SCRIPT_DIR/.env"; then
-        warning ".env may be missing NEXT_PUBLIC variables"
-    fi
-    
-    log "✅ Environment configured"
-}
 
-install_dependencies() {
-    log "Installing dependencies..."
-    
-    npm ci --prefer-offline --no-audit --ignore-scripts || error "Failed to install dependencies"
-    
-    log "✅ Dependencies installed"
-}
+    log "Installing dependencies (low priority)..."
+    $NICE_CMD npm ci --prefer-offline --no-audit --ignore-scripts || error "Failed to install deps"
 
-build_project() {
-    log "Building project..."
-    
-    npm run build || error "Build failed"
-    
-    if [ ! -d "$SCRIPT_DIR/.next" ]; then
+    log "Building (low priority)..."
+    $NICE_CMD npm run build || error "Build failed"
+
+    if [ ! -d "$slot_dir/.next" ]; then
         error "Build completed but .next directory not found"
     fi
-    
-    log "✅ Build completed successfully"
+
+    log "Slot $slot built successfully"
 }
 
-get_pm2_pid() {
-    pm2 list 2>/dev/null | grep "brm-frontend" | grep -v "grep" | awk '{print $2}' | head -1 || true
-}
+# Health check against a port
+healthcheck_port() {
+    local port=$1
+    local url="http://127.0.0.1:${port}"
+    local max_attempts=12
+    local attempt=1
 
-healthcheck() {
-    log "Checking application health..."
-    
-    sleep 2
-    
-    # Try to connect to the service (adjust port as needed)
-    if command -v curl &> /dev/null; then
-        if timeout 5 curl -s https://dev.brmmetals.co.uk > /dev/null 2>&1; then
-            log "✅ Health check passed"
+    while [ $attempt -le $max_attempts ]; do
+        if curl -sf --connect-timeout 2 --max-time 5 -o /dev/null "$url" 2>/dev/null; then
             return 0
-        else
-            warning "Health check failed, but continuing..."
-            return 1
         fi
-    fi
+        sleep 2
+        attempt=$((attempt + 1))
+    done
+    return 1
 }
 
-restart_pm2() {
-    log "Restarting PM2 process..."
-    
-    # Ensure logs directory exists
-    mkdir -p "$SCRIPT_DIR/logs"
-    
-    # Get current PM2 ID
-    PM2_ID=$(get_pm2_pid)
-    
-    if [ -z "$PM2_ID" ]; then
-        log "Starting new PM2 process..."
-        log "Using ecosystem config: $SCRIPT_DIR/ecosystem.config.js"
-        
-        # Check if ecosystem.config.js exists
-        if [ ! -f "$SCRIPT_DIR/ecosystem.config.js" ]; then
-            error "ecosystem.config.js not found at $SCRIPT_DIR"
-        fi
-        
-        # Start PM2 with explicit environment
-        cd "$SCRIPT_DIR"
-        if pm2 start ecosystem.config.js --env development --update-env 2>&1 | tee /tmp/pm2_start_frontend.log; then
-            log "✅ PM2 process started successfully"
-        else
-            cat /tmp/pm2_start_frontend.log
-            error "Failed to start PM2 process"
-        fi
-        rm -f /tmp/pm2_start_frontend.log
+# Perform atomic switch: point current to staging, reload PM2
+do_switch() {
+    local new_slot=$1
+    local new_dir="${RELEASES_DIR}/${new_slot}"
+
+    log "Switching traffic to $new_slot (atomic)..."
+    ln -sfn "$new_dir" "$CURRENT_LINK"
+    echo "$new_slot" > "$CURRENT_SLOT_FILE"
+
+    # Reload PM2 - uses current symlink, graceful zero-downtime (always production port)
+    log "Reloading PM2 (graceful)..."
+    cd "$CURRENT_LINK" || error "Failed to cd to current"
+    if pm2 describe "brm-frontend" &>/dev/null; then
+        PORT=$BLUE_PORT pm2 reload ecosystem.config.js --update-env || error "PM2 reload failed"
     else
-        log "Restarting existing PM2 process (ID: $PM2_ID)..."
-        if pm2 restart "brm-frontend" --update-env 2>&1; then
-            log "✅ PM2 process restarted successfully"
-        else
-            error "Failed to restart PM2 process"
-        fi
+        PORT=$BLUE_PORT pm2 start ecosystem.config.js --update-env || error "PM2 start failed"
     fi
-    
-    # Save PM2 process list
-    pm2 save || warning "Failed to save PM2 process list"
-    
-    log "✅ PM2 process management completed"
+    pm2 save || true
+    log "Switch to $new_slot complete"
 }
 
 post_deployment_checks() {
-    log "Running post-deployment checks..."
-    
-    if ! pm2 list | grep -q "brm-frontend"; then
-        error "Application is not running after deployment"
+    local port=$BLUE_PORT
+    log "Post-deployment health check..."
+    sleep 2
+    if healthcheck_port "$port"; then
+        log "Health check passed"
+    else
+        warning "Health check failed - consider rollback"
     fi
-    
-    healthcheck || warning "Health check failed, but process is running"
-    
-    log "✅ Post-deployment checks completed"
 }
 
 main() {
     log "========================================"
-    log "Frontend Deployment Started"
+    log "Frontend Blue-Green Deployment Started"
     log "========================================"
     log "Timestamp: $(date)"
-    log "Branch: $CURRENT_BRANCH"
     log "Script Directory: $SCRIPT_DIR"
     log "========================================\n"
-    
+
     cd "$SCRIPT_DIR" || error "Failed to cd to $SCRIPT_DIR"
     check_lock
     pre_deployment_checks
-    create_backup
-    pull_code
-    setup_env
-    install_dependencies
-    build_project
-    restart_pm2
+
+    ACTIVE=$(get_active_slot)
+    STAGING=$(get_staging_slot)
+    log "Active slot: $ACTIVE | Staging slot: $STAGING"
+
+    init_release_slot "blue"
+    init_release_slot "green"
+
+    prepare_staging_slot "$STAGING"
+
+    # Health check staging before switch
+    STAGING_PORT=$(get_slot_port "$STAGING")
+    log "Starting staging on port $STAGING_PORT for pre-switch health check..."
+    (
+        cd "${RELEASES_DIR}/${STAGING}" || exit 1
+        PORT=$STAGING_PORT node node_modules/next/dist/bin/next start &
+        TEMP_PID=$!
+        sleep 6
+        if healthcheck_port "$STAGING_PORT"; then
+            kill $TEMP_PID 2>/dev/null || true
+            wait $TEMP_PID 2>/dev/null || true
+            exit 0
+        else
+            kill $TEMP_PID 2>/dev/null || true
+            exit 1
+        fi
+    ) || error "Staging health check failed - aborting switch. No changes to production."
+
+    do_switch "$STAGING"
     post_deployment_checks
-    
+
     log "\n========================================"
-    log "✅ Deployment Completed Successfully!"
+    log "Deployment Completed Successfully"
     log "========================================"
-    log "Backup Name: $BACKUP_NAME"
-    log "Deployment Time: $(date)"
+    log "Active slot: $(get_active_slot)"
+    log "Time: $(date)"
     log "========================================"
 }
+
+# Status subcommand: ./deploy.sh status
+if [ "${1:-}" = "status" ]; then
+    cd "$SCRIPT_DIR" 2>/dev/null || exit 1
+    ACTIVE=$(get_active_slot)
+    STAGING=$(get_staging_slot)
+    echo "Active slot: $ACTIVE"
+    echo "Staging slot: $STAGING"
+    echo "Current link: $(readlink "$CURRENT_LINK" 2>/dev/null || echo 'not set')"
+    pm2 describe brm-frontend 2>/dev/null | head -15 || echo "PM2: brm-frontend not running"
+    exit 0
+fi
+
+# Rollback subcommand: ./deploy.sh rollback
+if [ "${1:-}" = "rollback" ]; then
+    cd "$SCRIPT_DIR" || exit 1
+    ACTIVE=$(get_active_slot)
+    STAGING=$(get_staging_slot)
+    log "Rolling back from $ACTIVE to $STAGING..."
+    do_switch "$STAGING"
+    post_deployment_checks
+    log "Rollback complete"
+    exit 0
+fi
 
 main "$@"
