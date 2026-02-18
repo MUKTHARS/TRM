@@ -154,7 +154,7 @@ export default function SellingBarsPage() {
                       </div>
                     </div>
                     
-                    <div>
+                    {/* <div>
                       <h4 className="font-semibold text-emerald-800 mb-2">Popular Brands:</h4>
                       <div className="flex flex-wrap gap-2">
                         {bar.brands.slice(0, 4).map((brand, idx) => (
@@ -168,7 +168,7 @@ export default function SellingBarsPage() {
                           </span>
                         )}
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </CardContent>
               </Card>
@@ -212,15 +212,7 @@ export default function SellingBarsPage() {
             ))}
           </div>
 
-          <div className="mt-12 p-6 bg-emerald-800 rounded-lg text-white">
-            <div className="flex items-center">
-              <FileCheck className="w-10 h-10 text-gold-300 mr-4" />
-              <div>
-                <h3 className="font-bold text-lg mb-1">Minimum Transaction: £1,000</h3>
-                <p className="text-emerald-200">Larger quantities attract higher percentages of spot price</p>
-              </div>
-            </div>
-          </div>
+         
         </div>
       </section>
 

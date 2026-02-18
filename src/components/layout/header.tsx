@@ -23,11 +23,13 @@ import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
 import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
 import { API_BASE_URL, CONTACT_INFO } from '@/lib/config';
-import logoImage from '@/assets/logov6.jpeg';
+import logoImage from '@/assets/logov6_nobg.png';
 import goldBarIcon from '@/assets/images/goldbar.webp';
 import silverBarIcon from '@/assets/images/silverbar.webp';
 import chartIcon from '@/assets/images/chartIcon.png';
 import platinumBarIcon from '@/assets/images/platinum.png';
+
+
 function LivePriceDisplay() {
   const [time, setTime] = useState<string>('');
   const [goldPrice, setGoldPrice] = useState<number | null>(null);
