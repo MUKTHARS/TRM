@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, FileText, Scale, AlertTriangle, CheckCircle } from 'lucide-react';
+import { ArrowRight, FileText, Scale, AlertTriangle, CheckCircle, ShoppingCart, DollarSign } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 
@@ -49,6 +49,43 @@ export default function TermsOfServicePage() {
                 By accessing and using BRM Metal's services, you agree to be bound by these Terms of Service. 
                 These terms govern your use of our platform and all related services.
               </p>
+            </div>
+
+            {/* Service Selection Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+              <Link href="/legal/terms/purchase" className="group">
+                <div className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-8 border border-emerald-200 hover:border-amber-400 transition-all duration-300 hover:shadow-xl">
+                  <div className="flex items-center mb-4">
+                    <ShoppingCart className="w-10 h-10 text-amber-500 mr-3" />
+                    <h3 className="text-2xl font-bold text-emerald-900">Purchase Terms</h3>
+                  </div>
+                  <p className="text-emerald-700 mb-6">
+                    Terms and conditions for purchasing precious metals from BRM Metals. Including ordering, delivery, 
+                    payment, and returns policies.
+                  </p>
+                  <div className="flex items-center text-amber-600 group-hover:text-amber-700 font-semibold">
+                    View Purchase Terms
+                    <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </div>
+              </Link>
+
+              <Link href="/legal/terms/sell" className="group">
+                <div className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-8 border border-emerald-200 hover:border-amber-400 transition-all duration-300 hover:shadow-xl">
+                  <div className="flex items-center mb-4">
+                    <DollarSign className="w-10 h-10 text-amber-500 mr-3" />
+                    <h3 className="text-2xl font-bold text-emerald-900">Selling Terms</h3>
+                  </div>
+                  <p className="text-emerald-700 mb-6">
+                    Terms and conditions for selling precious metals to BRM Metals. Including valuation, shipping,
+                    payment, and processing policies.
+                  </p>
+                  <div className="flex items-center text-amber-600 group-hover:text-amber-700 font-semibold">
+                    View Selling Terms
+                    <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </div>
+              </Link>
             </div>
 
             <div className="space-y-12">
@@ -227,15 +264,15 @@ export default function TermsOfServicePage() {
                 <h2 className="text-3xl font-bold text-emerald-900 mb-6">Governing Law</h2>
                 <div className="bg-gradient-to-r from-emerald-50 to-white rounded-xl p-6 border border-emerald-100">
                   <p className="text-emerald-800 leading-relaxed">
-                    These terms are governed by the laws of New York State. Any disputes will be resolved through 
-                    binding arbitration in New York, NY. By using our services, you consent to this jurisdiction.
+                    These terms are governed by the laws of England and Wales. Any disputes will be resolved through 
+                    binding arbitration in London, UK. By using our services, you consent to this jurisdiction.
                   </p>
                 </div>
               </div>
 
               <div className="text-center pt-8 border-t border-emerald-200">
                 <p className="text-emerald-700 mb-6">
-                  <strong>Last Updated:</strong> January 1, 2024
+                  <strong>Last Updated:</strong> January 2024
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button variant="premium" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
