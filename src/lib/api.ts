@@ -69,6 +69,16 @@ class ApiClient {
           config.headers.Authorization = `Bearer ${token}`;
         }
 
+         const isDev = process.env.NODE_ENV !== 'production';
+        if (true) { // Always log as per user request, or condition on isDev
+          console.groupCollapsed(`🚀 Request: [${config.method?.toUpperCase()}] ${config.url}`);
+          console.log('URL:', config.baseURL ? `${config.baseURL}${config.url}` : config.url);
+          console.log('Headers:', config.headers);
+          if (config.params) console.log('Params:', config.params);
+          if (config.data) console.log('Body:', config.data);
+          console.groupEnd();
+        }
+
         // Request logging in development only (avoid leaking data in production)
         if (process.env.NODE_ENV === 'development') {
           console.groupCollapsed(`🚀 Request: [${config.method?.toUpperCase()}] ${config.url}`);
