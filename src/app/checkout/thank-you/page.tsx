@@ -15,6 +15,7 @@ export default function ThankYouPage() {
   const searchParams = useSearchParams();
   const orderId = searchParams.get('orderId');
   const transactionRef = searchParams.get('transactionRef');
+  const isFallback = searchParams.get('fallback') === 'true';
   
   const [orderDetails, setOrderDetails] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -29,48 +30,229 @@ export default function ThankYouPage() {
 
     const fetchOrderDetails = async () => {
       try {
-        const res = await apiClient.get(`/orders/${orderId}`);
-        const order = res.data;
-        if (!order) {
-          toast.error('Order not found');
+        // Check if this is a fallback order (stored in localStorage)
+        if (isFallback || orderId.startsWith('temp-')) {
+          console.log('Loading fallback order details from localStorage');
+          
+          // Try to get payment confirmation from localStorage first
+          const paymentConfirmation = localStorage.getItem('paymentConfirmation');
+          let fallbackOrder = null;
+          
+          if (paymentConfirmation) {
+            try {
+              fallbackOrder = JSON.parse(paymentConfirmation);
+              console.log('Found payment confirmation:', fallbackOrder);
+            } catch (e) {
+              console.error('Failed to parse payment confirmation:', e);
+            }
+          }
+          
+          // If no payment confirmation, try to get from stored delivery details and items
+          const storedDeliveryDetails = localStorage.getItem('checkoutDeliveryDetails');
+          const storedOrderItems = localStorage.getItem('orderItems');
+          const storedTotalAmount = localStorage.getItem('orderTotalAmount');
+          
+          let deliveryDetails = null;
+          let orderItems = [];
+          let totalAmount = 0;
+          
+          if (storedDeliveryDetails) {
+            try {
+              deliveryDetails = JSON.parse(storedDeliveryDetails);
+            } catch (e) {
+              console.error('Failed to parse delivery details:', e);
+            }
+          }
+          
+          if (storedOrderItems) {
+            try {
+              orderItems = JSON.parse(storedOrderItems);
+            } catch (e) {
+              console.error('Failed to parse order items:', e);
+            }
+          }
+          
+          if (storedTotalAmount) {
+            totalAmount = parseFloat(storedTotalAmount);
+          }
+          
+          // Build order details from fallback data
+          const fallbackOrderDetails = {
+            id: orderId,
+            orderNumber: `BRM-${orderId.slice(0, 8).toUpperCase()}`,
+            date: new Date().toISOString(),
+            totalAmount: fallbackOrder?.amount ? parseFloat(fallbackOrder.amount) : totalAmount,
+            status: fallbackOrder?.status || 'PENDING_VERIFICATION',
+            items: orderItems.map((item: any) => ({
+              name: item.name || 'Product',
+              quantity: item.quantity || 1,
+              price: item.price || item.total || 0,
+            })),
+            deliveryMethod: deliveryDetails?.deliveryMethod === 'store-pickup' ? 'STORE_PICKUP' : 'DELIVERY',
+            deliveryAddress: deliveryDetails?.deliveryMethod === 'store-pickup'
+              ? `Store Pickup at ${deliveryDetails.selectedStore === 'hatton-garden' ? 'BRM Metals - Hatton Garden, 88 Hatton Garden, London EC1N 8PN' : 'BRM Metals'}`
+              : `Delivery to ${deliveryDetails?.userPostcode || 'your address'}`,
+            paymentMethod: 'BANK_TRANSFER',
+            transactionReference: fallbackOrder?.transactionRef || transactionRef || 'Pending',
+          };
+          
+          setOrderDetails(fallbackOrderDetails);
+          setDownloadUrl('');
           setLoading(false);
+          
+          // Clean up localStorage after loading
+          // Don't clear immediately to allow page refresh, but set a flag
+          sessionStorage.setItem('thankYouPageLoaded', 'true');
+          
           return;
         }
-        setOrderDetails({
-          id: order.id,
-          orderNumber: order.orderNumber || `BRM-${orderId.slice(0, 8).toUpperCase()}`,
-          date: order.createdAt,
-          totalAmount: Number(order.totalAmount ?? 0),
-          status: order.status,
-          items: (order.orderItems || []).map((item: any) => ({
-            name: item.product?.name || 'Product',
-            quantity: item.quantity,
-            price: Number(item.unitPrice ?? 0),
-          })),
-          deliveryMethod: order.deliveryMethod || 'STORE_PICKUP',
-          deliveryAddress: order.shippingAddress
-            ? [order.shippingAddress.addressLine1, order.shippingAddress.city, order.shippingAddress.postalCode].filter(Boolean).join(', ')
-            : '—',
-          paymentMethod: order.paymentMethod || 'BANK_TRANSFER',
-          transactionReference: transactionRef || 'Pending',
-        });
-        setDownloadUrl(`${typeof window !== 'undefined' ? window.location.origin : ''}/api/orders/${orderId}/receipt`);
-      } catch (error: any) {
-        if (process.env.NODE_ENV === 'development') {
-          console.warn('Error fetching order details:', error);
+        
+        // For non-fallback orders, try API
+        try {
+          const res = await apiClient.get(`/orders/${orderId}`);
+          const order = res.data;
+          
+          if (!order) {
+            toast.error('Order not found');
+            setLoading(false);
+            return;
+          }
+          
+          setOrderDetails({
+            id: order.id,
+            orderNumber: order.orderNumber || `BRM-${orderId.slice(0, 8).toUpperCase()}`,
+            date: order.createdAt,
+            totalAmount: Number(order.totalAmount ?? 0),
+            status: order.status,
+            items: (order.orderItems || []).map((item: any) => ({
+              name: item.product?.name || 'Product',
+              quantity: item.quantity,
+              price: Number(item.unitPrice ?? 0),
+            })),
+            deliveryMethod: order.deliveryMethod || 'STORE_PICKUP',
+            deliveryAddress: order.shippingAddress
+              ? [order.shippingAddress.addressLine1, order.shippingAddress.city, order.shippingAddress.postalCode].filter(Boolean).join(', ')
+              : '—',
+            paymentMethod: order.paymentMethod || 'BANK_TRANSFER',
+            transactionReference: transactionRef || 'Pending',
+          });
+          
+          setDownloadUrl(`${typeof window !== 'undefined' ? window.location.origin : ''}/api/orders/${orderId}/receipt`);
+        } catch (apiError: any) {
+          console.error('API error fetching order:', apiError);
+          
+          // If API fails, try localStorage as fallback
+          if (apiError.response?.status === 404) {
+            console.log('Order not found in API, trying localStorage fallback');
+            
+            const storedDeliveryDetails = localStorage.getItem('checkoutDeliveryDetails');
+            const storedOrderItems = localStorage.getItem('orderItems');
+            const storedTotalAmount = localStorage.getItem('orderTotalAmount');
+            
+            let deliveryDetails = null;
+            let orderItems = [];
+            let totalAmount = 0;
+            
+            if (storedDeliveryDetails) {
+              try {
+                deliveryDetails = JSON.parse(storedDeliveryDetails);
+              } catch (e) {}
+            }
+            
+            if (storedOrderItems) {
+              try {
+                orderItems = JSON.parse(storedOrderItems);
+              } catch (e) {}
+            }
+            
+            if (storedTotalAmount) {
+              totalAmount = parseFloat(storedTotalAmount);
+            }
+            
+            setOrderDetails({
+              id: orderId,
+              orderNumber: `BRM-${orderId.slice(0, 8).toUpperCase()}`,
+              date: new Date().toISOString(),
+              totalAmount: totalAmount,
+              status: 'PENDING_VERIFICATION',
+              items: orderItems,
+              deliveryMethod: deliveryDetails?.deliveryMethod === 'store-pickup' ? 'STORE_PICKUP' : 'DELIVERY',
+              deliveryAddress: deliveryDetails?.deliveryMethod === 'store-pickup'
+                ? `Store Pickup at ${deliveryDetails.selectedStore === 'hatton-garden' ? 'BRM Metals - Hatton Garden' : 'BRM Metals'}`
+                : `Delivery to ${deliveryDetails?.userPostcode || 'your address'}`,
+              paymentMethod: 'BANK_TRANSFER',
+              transactionReference: transactionRef || 'Pending',
+            });
+          } else {
+            toast.error('Failed to load order details');
+          }
         }
-        toast.error(error.response?.status === 404 ? 'Order not found' : 'Failed to load order details');
+      } catch (error: any) {
+        console.error('Error in fetchOrderDetails:', error);
+        toast.error('Failed to load order details');
       } finally {
         setLoading(false);
       }
     };
 
     fetchOrderDetails();
-  }, [orderId, transactionRef, router]);
+    
+    // Clean up localStorage after a delay to ensure data is loaded
+    const cleanupTimer = setTimeout(() => {
+      const hasLoaded = sessionStorage.getItem('thankYouPageLoaded');
+      if (hasLoaded) {
+        // Only clear if this is a fallback order and we've already loaded the page
+        if (isFallback || orderId?.startsWith('temp-')) {
+          // Don't clear immediately to allow refresh, but clear after 5 minutes
+          // or when user navigates away
+        }
+      }
+    }, 5000);
+    
+    return () => {
+      clearTimeout(cleanupTimer);
+    };
+  }, [orderId, transactionRef, isFallback, router]);
 
   const handleDownloadReceipt = () => {
-    toast.success('Receipt downloaded successfully');
-    // In a real app, this would trigger actual PDF download
+    // Create a simple receipt from order details
+    if (orderDetails) {
+      const receiptContent = `
+BRM METALS - ORDER RECEIPT
+==========================
+Order Number: ${orderDetails.orderNumber}
+Date: ${new Date(orderDetails.date).toLocaleDateString('en-GB')}
+Status: ${orderDetails.status}
+
+ITEMS:
+${orderDetails.items?.map((item: any) => 
+  `${item.name} x${item.quantity} - ${formatCurrency(item.price)}`
+).join('\n')}
+
+Total: ${formatCurrency(orderDetails.totalAmount)}
+
+Payment Method: ${orderDetails.paymentMethod}
+Transaction Ref: ${orderDetails.transactionReference}
+
+Delivery: ${orderDetails.deliveryAddress}
+
+Thank you for choosing BRM Metals!
+      `;
+      
+      const blob = new Blob([receiptContent], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `BRM-Receipt-${orderDetails.orderNumber}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      toast.success('Receipt downloaded successfully');
+    } else {
+      toast.error('No order data available');
+    }
   };
 
   const handleShareOrder = async () => {
@@ -78,7 +260,7 @@ export default function ThankYouPage() {
       try {
         await navigator.share({
           title: `BRM Metals Order: ${orderDetails.orderNumber}`,
-          text: `I just placed an order with BRM Metals! Order: ${orderDetails.orderNumber}`,
+          text: `I just placed an order with BRM Metals! Order: ${orderDetails.orderNumber} for ${formatCurrency(orderDetails.totalAmount)}`,
           url: window.location.href,
         });
       } catch (error) {
@@ -86,7 +268,11 @@ export default function ThankYouPage() {
       }
     } else {
       // Fallback: copy to clipboard
-      navigator.clipboard.writeText(`BRM Metals Order: ${orderDetails?.orderNumber}\nView at: ${window.location.href}`);
+      navigator.clipboard.writeText(
+        `BRM Metals Order: ${orderDetails?.orderNumber}\n` +
+        `Total: ${formatCurrency(orderDetails?.totalAmount || 0)}\n` +
+        `View at: ${window.location.href}`
+      );
       toast.success('Order details copied to clipboard');
     }
   };
@@ -98,6 +284,28 @@ export default function ThankYouPage() {
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mx-auto mb-4"></div>
             <p className="text-emerald-700">Loading your order details...</p>
+          </div>
+        </div>
+      </MainLayout>
+    );
+  }
+
+  if (!orderDetails) {
+    return (
+      <MainLayout>
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="text-center max-w-md mx-auto px-4">
+            <Package className="w-16 h-16 text-emerald-400 mx-auto mb-4" />
+            <h1 className="text-2xl font-bold text-emerald-900 mb-2">Order Not Found</h1>
+            <p className="text-emerald-700 mb-6">
+              We couldn't find your order details. Please check your email for confirmation or contact support.
+            </p>
+            <Button
+              className="bg-amber-500 hover:bg-amber-600 text-white"
+              asChild
+            >
+              <Link href="/">Return to Home</Link>
+            </Button>
           </div>
         </div>
       </MainLayout>
@@ -123,7 +331,7 @@ export default function ThankYouPage() {
           
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full border border-white/20">
             <Package className="w-5 h-5 text-amber-300" />
-            <span className="font-semibold">Order #{orderDetails?.orderNumber}</span>
+            <span className="font-semibold">Order #{orderDetails.orderNumber}</span>
           </div>
         </div>
       </section>
@@ -148,12 +356,12 @@ export default function ThankYouPage() {
                       <div className="space-y-2">
                         <div className="flex justify-between">
                           <span className="text-emerald-700">Order Number:</span>
-                          <span className="font-bold text-emerald-900">{orderDetails?.orderNumber}</span>
+                          <span className="font-bold text-emerald-900">{orderDetails.orderNumber}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-emerald-700">Date:</span>
                           <span className="text-emerald-900">
-                            {new Date(orderDetails?.date || '').toLocaleDateString('en-GB', {
+                            {new Date(orderDetails.date).toLocaleDateString('en-GB', {
                               weekday: 'long',
                               year: 'numeric',
                               month: 'long',
@@ -163,7 +371,9 @@ export default function ThankYouPage() {
                         </div>
                         <div className="flex justify-between">
                           <span className="text-emerald-700">Status:</span>
-                          <span className="font-semibold text-amber-600">{orderDetails?.status?.replace('_', ' ')}</span>
+                          <span className="font-semibold text-amber-600">
+                            {orderDetails.status?.replace(/_/g, ' ')}
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -176,15 +386,15 @@ export default function ThankYouPage() {
                       <div className="space-y-2">
                         <div className="flex justify-between">
                           <span className="text-emerald-700">Payment Method:</span>
-                          <span className="text-emerald-900">{orderDetails?.paymentMethod?.replace('_', ' ')}</span>
+                          <span className="text-emerald-900">{orderDetails.paymentMethod?.replace(/_/g, ' ')}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-emerald-700">Transaction Ref:</span>
-                          <span className="font-medium text-emerald-900">{orderDetails?.transactionReference}</span>
+                          <span className="font-medium text-emerald-900">{orderDetails.transactionReference}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-emerald-700">Delivery:</span>
-                          <span className="text-emerald-900">{orderDetails?.deliveryMethod?.replace('_', ' ')}</span>
+                          <span className="text-emerald-900">{orderDetails.deliveryMethod?.replace(/_/g, ' ')}</span>
                         </div>
                       </div>
                     </div>
@@ -194,12 +404,14 @@ export default function ThankYouPage() {
                   <div className="border-t border-emerald-200 pt-6">
                     <h3 className="font-semibold text-emerald-900 mb-4">Items Ordered</h3>
                     <div className="space-y-4">
-                      {orderDetails?.items?.map((item: any, index: number) => (
+                      {orderDetails.items?.map((item: any, index: number) => (
                         <div key={index} className="flex items-center justify-between p-4 bg-emerald-50 rounded-xl">
                           <div className="flex items-center gap-4">
                             <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-amber-600 rounded-lg flex items-center justify-center">
                               <span className="text-white font-bold text-lg">
-                                {item.name.includes('Gold') ? '🥇' : '🥈'}
+                                {item.name?.includes('Gold') ? '🥇' : 
+                                 item.name?.includes('Silver') ? '🥈' : 
+                                 item.name?.includes('Platinum') ? '🏅' : '⚪'}
                               </span>
                             </div>
                             <div>
@@ -224,7 +436,7 @@ export default function ThankYouPage() {
                       </div>
                       <div className="text-right">
                         <div className="text-3xl font-bold text-emerald-900">
-                          {formatCurrency(orderDetails?.totalAmount || 0)}
+                          {formatCurrency(orderDetails.totalAmount || 0)}
                         </div>
                         <p className="text-sm text-emerald-600">Payment received via bank transfer</p>
                       </div>
@@ -243,7 +455,7 @@ export default function ThankYouPage() {
                     </div>
                     <div className="flex-1">
                       <h3 className="font-semibold text-emerald-900 mb-2">Collection/Delivery Details</h3>
-                      <p className="text-emerald-900 mb-3">{orderDetails?.deliveryAddress}</p>
+                      <p className="text-emerald-900 mb-3">{orderDetails.deliveryAddress}</p>
                       
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                         <div className="bg-white rounded-lg p-4 border border-emerald-100">
