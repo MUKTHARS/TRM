@@ -20,9 +20,11 @@ CURRENT_LINK="${SCRIPT_DIR}/current"
 CURRENT_SLOT_FILE="${SCRIPT_DIR}/.deploy_current_slot"
 DEPLOYMENT_TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 
-# Ports for blue-green (nginx upstream must match active slot)
+# Production uses port 3000 only (ecosystem.config.js / nginx). No other app port in config.
 BLUE_PORT=3000
 GREEN_PORT=3010
+# Ephemeral port only for pre-switch health check (temporary process, then killed). Not used in any app config.
+STAGING_CHECK_PORT=13000
 
 # Low-load: Run build with reduced priority (omit on macOS if ionice unavailable)
 NICE_CMD="nice -n 19"
@@ -240,15 +242,14 @@ main() {
 
     prepare_staging_slot "$STAGING"
 
-    # Health check staging before switch
-    STAGING_PORT=$(get_slot_port "$STAGING")
-    log "Starting staging on port $STAGING_PORT for pre-switch health check..."
+    # Health check staging before switch (use STAGING_CHECK_PORT so we don't conflict with production on 3000)
+    log "Starting staging on port $STAGING_CHECK_PORT for pre-switch health check..."
     (
         cd "${RELEASES_DIR}/${STAGING}" || exit 1
-        PORT=$STAGING_PORT node node_modules/next/dist/bin/next start &
+        PORT=$STAGING_CHECK_PORT node node_modules/next/dist/bin/next start &
         TEMP_PID=$!
         sleep 6
-        if healthcheck_port "$STAGING_PORT"; then
+        if healthcheck_port "$STAGING_CHECK_PORT"; then
             kill $TEMP_PID 2>/dev/null || true
             wait $TEMP_PID 2>/dev/null || true
             exit 0
