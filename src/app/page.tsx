@@ -324,7 +324,7 @@ const slides = [
         title: "LBMA-Approved Bullion Bars",
         subtitle: "Acquire investment-grade gold and silver bars from LBMA-approved refiners. Competitive premiums and secure storage options.",
         ctaText: "View Bullion",
-        ctaLink: "/products",
+        ctaLink: "/services/selling-bars",
         trustItems: ["LBMA Approved", "Secure Storage Available", "Competitive Pricing"],
         bgImage: barsImage,
         overlayColor: "bg-black/70"
@@ -334,7 +334,7 @@ const slides = [
         title: "Precious Metals Exchange Services",
         subtitle: "Optimize your holdings with our professional exchange services. Convert between grain weights and bars at competitive rates.",
         ctaText: "Exchange Services",
-        ctaLink: "/services",
+        ctaLink: "/services/exchange",
         trustItems: ["Flexible Conversion Options", "Competitive Rates", "Professional Execution"],
         bgImage: exchangeImage,
         overlayColor: "bg-black/70"
