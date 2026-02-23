@@ -124,10 +124,11 @@ fetchCart: async () => {
     
     // ✅ Only make API call for authenticated users
     const response = await apiClient.get('/cart');
-    const payload = response.data?.data ?? response.data;
-    const { cart, items, summary } = payload ?? {};
+    const payload = response?.data ?? response;
+    const inner = payload?.data ?? payload;
+    const { cart, items, summary } = typeof inner === 'object' && inner !== null ? inner : {};
     const itemsList = Array.isArray(items) ? items : [];
-    // Build summary from API or derive from items so we don't fail on shape mismatch
+    // Build summary from API or derive from items; never treat empty cart as error
     let resolvedSummary = summary && typeof summary.itemCount === 'number' ? summary : null;
     if (!resolvedSummary && itemsList.length > 0) {
       const subtotal = itemsList.reduce((s: number, i: any) => s + (Number(i?.product?.price) ?? 0) * (i?.quantity ?? 0), 0);
@@ -136,13 +137,19 @@ fetchCart: async () => {
         subtotal,
         estimatedTax: subtotal * 0.08,
         estimatedShipping: subtotal >= 1000 ? 0 : 19.68,
-        estimatedTotal: 0, // frontend will use subtotal + tax + shipping if needed
+        estimatedTotal: subtotal * 0.08 + (subtotal >= 1000 ? 0 : 19.68),
       };
       (resolvedSummary as any).estimatedTotal = resolvedSummary.subtotal + resolvedSummary.estimatedTax + resolvedSummary.estimatedShipping;
     }
     if (!resolvedSummary) {
-      set({ isLoading: false, error: 'Invalid cart response' });
-      return;
+      // Empty cart or unknown shape: set safe empty state so add-to-cart and UI keep working
+      resolvedSummary = {
+        itemCount: 0,
+        subtotal: 0,
+        estimatedTax: 0,
+        estimatedShipping: 0,
+        estimatedTotal: 0,
+      };
     }
     set({
       cart: cart ?? null,
