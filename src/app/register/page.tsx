@@ -10,6 +10,7 @@ import { Eye, EyeOff, Mail, Lock, User, Phone, Calendar, ArrowRight, Loader2, Ma
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 import { useAuthStore } from '@/store/auth';
+import { useCartStore } from '@/store/cart';
 import { toast } from 'react-hot-toast';
 
 const registerSchema = z.object({
@@ -50,6 +51,7 @@ export default function RegisterPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { register: registerUser, verifyOTP, resendOTP, isLoading, error, clearError } = useAuthStore();
+  const { mergeLocalCart } = useCartStore();
 
   // Get returnUrl from query parameters
   const returnUrl = searchParams.get('returnUrl');
@@ -121,6 +123,8 @@ export default function RegisterPage() {
 
     try {
       await verifyOTP(emailForOTP, otp);
+      // Merge guest cart into user cart after verification (user is now logged in)
+      await mergeLocalCart();
       toast.success('Email verified successfully!');
 
       // Check if there's a valid return URL first

@@ -4,18 +4,25 @@ import React, { useEffect } from 'react';
 import { useAuthStore } from '@/store/auth';
 import { useRouter, usePathname } from 'next/navigation';
 import { UserRole } from '@/types';
+import { apiClient } from '@/lib/api';
 
 interface AuthProviderProps {
     children: React.ReactNode;
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {
-    const { user, isAuthenticated, isLoading } = useAuthStore();
+    const { user, isAuthenticated, isLoading, accessToken } = useAuthStore();
     const router = useRouter();
     const pathname = usePathname();
 
+    // Restore API client token after refresh so logged-in users' add-to-cart and API calls work
     useEffect(() => {
-        // If not authenticated, do nothing (let the page handle/redirect or show public content)
+        if (isAuthenticated && accessToken && !apiClient.getAccessToken()) {
+            apiClient.setTokens(accessToken, '');
+        }
+    }, [isAuthenticated, accessToken]);
+
+    useEffect(() => {
         if (!isAuthenticated || !user) {
             return;
         }

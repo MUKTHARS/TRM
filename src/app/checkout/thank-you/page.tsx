@@ -312,21 +312,34 @@ Thank you for choosing BRM Metals!
     );
   }
 
+  const isFallbackOrder = isFallback || (orderId?.startsWith('temp-') ?? false);
+
   return (
     <MainLayout>
-      {/* Celebration Section */}
-      <section className="bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 text-white py-16">
+      {/* Show notice when payment was recorded but order was not saved to account */}
+      {isFallbackOrder && (
+        <div className="bg-amber-50 border-b border-amber-200 px-4 py-3 text-center">
+          <p className="text-amber-800 text-sm font-medium">
+            Your payment has been recorded. If this order does not appear in your account within a few minutes, please contact support with your transaction reference: <span className="font-semibold">{orderDetails?.transactionReference ?? transactionRef ?? '—'}</span>
+          </p>
+        </div>
+      )}
+
+      {/* Celebration / Payment-received Section */}
+      <section className={`text-white py-16 ${isFallbackOrder ? 'bg-gradient-to-br from-amber-800 via-amber-700 to-amber-900' : 'bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-block p-4 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 mb-8">
             <CheckCircle className="w-16 h-16 text-amber-300 mx-auto" />
           </div>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-            Thank You for Your Order!
+            {isFallbackOrder ? 'Payment received' : 'Thank You for Your Order!'}
           </h1>
           
-          <p className="text-xl lg:text-2xl text-emerald-100 max-w-3xl mx-auto mb-8 leading-relaxed">
-            Your precious metals purchase is confirmed. We're preparing your order with care.
+          <p className="text-xl lg:text-2xl text-white/90 max-w-3xl mx-auto mb-8 leading-relaxed">
+            {isFallbackOrder
+              ? 'Your payment has been recorded. If this order does not appear in your account shortly, please contact support with your transaction reference below.'
+              : "Your precious metals purchase is confirmed. We're preparing your order with care."}
           </p>
           
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full border border-white/20">

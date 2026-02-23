@@ -63,7 +63,9 @@ interface FilterState {
 
 const metals = ['Gold', 'Silver', 'Platinum'];
 const categories = ['Coins', 'Bars', 'Jewellery'];
+
 const weights = ['1 g', '5 g', '10 g', '100 g', '1 kg', '5 kg', '10 kg'];
+
 const purities = ['99.9%', '99.99%', '22k', '24k', '18k'];
 const sortOptions = [
   { value: 'featured', label: 'Featured First' },
@@ -567,8 +569,18 @@ export default function ProductsPage() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [weights, setWeights] = useState<string[]>([]); // from inventory (API)
 
   const { addToCart } = useCartStore();
+
+  // Build weight display from inventory when present, else product
+  const productWeightLabel = (p: any) => {
+    if (p.inventory?.weight != null && p.inventory?.unit) {
+      return `${Number(p.inventory.weight)} ${p.inventory.unit}`;
+    }
+    if (p.weight != null) return `${p.weight} ${p.unit || 'oz'}`;
+    return 'N/A';
+  };
 
   // Fetch products
   useEffect(() => {
@@ -576,9 +588,11 @@ export default function ProductsPage() {
       setLoading(true);
       try {
         const response = await apiClient.get('/products');
-        // Backend returns: { success: true, data: { products: [...], pagination: ... } }
-        // apiClient.get returns the body, so response is { success: true, data: { ... } }
-        const productsData = response.data?.products || response.data?.data?.products || [];
+        const data = response.data ?? response;
+        const productsData = data.products || data.data?.products || [];
+        if (data.filters?.weights && Array.isArray(data.filters.weights)) {
+          setWeights(data.filters.weights);
+        }
 
         if (Array.isArray(productsData)) {
           const mappedProducts = productsData.map((p: any) => ({
@@ -588,7 +602,7 @@ export default function ProductsPage() {
             originalPrice: undefined, // Backend doesn't have original price yet
             metal: p.metalType ? p.metalType.charAt(0) + p.metalType.slice(1).toLowerCase() : 'Unknown',
             metalType: p.metalType,
-            weight: `${p.weight} ${p.unit || 'oz'}`,
+            weight: productWeightLabel(p),
             purity: p.purity || 'N/A',
             year: undefined,
             rating: 5, // Mock rating
@@ -885,17 +899,19 @@ export default function ProductsPage() {
                 </div>
               </FilterSection>
 
-              {/* Weight */}
-              <FilterSection title="Weight">
-                {weights.map(weight => (
-                  <CheckboxFilter
-                    key={weight}
-                    label={weight}
-                    checked={filters.weight.includes(weight)}
-                    onChange={() => toggleArrayFilter('weight', weight)}
-                  />
-                ))}
-              </FilterSection>
+              {/* Weight (from inventory) */}
+              {weights.length > 0 && (
+                <FilterSection title="Weight">
+                  {weights.map(weight => (
+                    <CheckboxFilter
+                      key={weight}
+                      label={weight}
+                      checked={filters.weight.includes(weight)}
+                      onChange={() => toggleArrayFilter('weight', weight)}
+                    />
+                  ))}
+                </FilterSection>
+              )}
 
               {/* Purity */}
               <FilterSection title="Purity">

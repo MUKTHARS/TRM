@@ -7,13 +7,26 @@ const nextConfig = {
   generateEtags: true,
   compress: true,
 
-  // Image optimization
+  // Image optimization (product uploads may come from API host, e.g. localhost:3001)
   images: {
     domains: [
       'localhost',
       'example.com',
       'images.unsplash.com',
       'via.placeholder.com',
+    ],
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: process.env.NEXT_PUBLIC_API_HOST || 'localhost',
+        port: process.env.NEXT_PUBLIC_API_PORT || '3001',
+        pathname: '/uploads/**',
+      },
+      {
+        protocol: 'https',
+        hostname: process.env.NEXT_PUBLIC_API_HOST || 'localhost',
+        pathname: '/uploads/**',
+      },
     ],
     formats: ['image/webp', 'image/avif'],
   },
@@ -38,10 +51,15 @@ const nextConfig = {
         destination: '/account/profile',
         permanent: true,
       },
+      {
+        source: '/services',
+        destination: '/services/refining',
+        permanent: false,
+      },
     ];
   },
 
-  // API rewrites to proxy requests to backend
+  // Serve favicon for legacy requests (browser often requests /favicon.ico and PNG sizes)
   async rewrites() {
     const apiHost = process.env.NEXT_PUBLIC_API_HOST || 'localhost';
     const apiPort = process.env.NEXT_PUBLIC_API_PORT || '3001';
@@ -50,6 +68,9 @@ const nextConfig = {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || `${apiProtocol}://${apiHost}:${apiPort}/api/${apiVersion}`;
     return {
       beforeFiles: [
+        { source: '/favicon.ico', destination: '/favicon.svg' },
+        { source: '/favicon-32x32.png', destination: '/favicon.svg' },
+        { source: '/favicon-16x16.png', destination: '/favicon.svg' },
         {
           source: '/api/v1/:path*',
           destination: `${apiUrl}/:path*`,

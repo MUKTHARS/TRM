@@ -25,6 +25,25 @@ export interface PaginatedResponse<T> {
   };
 }
 
+/**
+ * Extract orders array and pagination from API list responses.
+ * Handles: { data: { orders, pagination } }, { orders, pagination }, or raw array.
+ */
+export function parseOrdersListResponse(response: any): { orders: any[]; pagination?: { page: number; limit: number; total: number; totalPages: number } } {
+  if (!response) return { orders: [] };
+  const body = response;
+  const inner = body?.data ?? body;
+  const orders = Array.isArray(inner?.orders)
+    ? inner.orders
+    : Array.isArray(inner)
+      ? inner
+      : Array.isArray(body?.orders)
+        ? body.orders
+        : [];
+  const pagination = inner?.pagination ?? body?.pagination;
+  return { orders, pagination };
+}
+
 // API Configuration
 const API_HOST = process.env.NEXT_PUBLIC_API_HOST || 'localhost';
 const API_PORT = process.env.NEXT_PUBLIC_API_PORT || '3001';

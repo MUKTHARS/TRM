@@ -124,13 +124,38 @@ fetchCart: async () => {
     
     // ✅ Only make API call for authenticated users
     const response = await apiClient.get('/cart');
-    const { cart, items, summary } = response.data;
-    
+    const payload = response?.data ?? response;
+    const inner = payload?.data ?? payload;
+    const { cart, items, summary } = typeof inner === 'object' && inner !== null ? inner : {};
+    const itemsList = Array.isArray(items) ? items : [];
+    // Build summary from API or derive from items; never treat empty cart as error
+    let resolvedSummary = summary && typeof summary.itemCount === 'number' ? summary : null;
+    if (!resolvedSummary && itemsList.length > 0) {
+      const subtotal = itemsList.reduce((s: number, i: any) => s + (Number(i?.product?.price) ?? 0) * (i?.quantity ?? 0), 0);
+      resolvedSummary = {
+        itemCount: itemsList.reduce((s: number, i: any) => s + (i?.quantity ?? 0), 0),
+        subtotal,
+        estimatedTax: subtotal * 0.08,
+        estimatedShipping: subtotal >= 1000 ? 0 : 19.68,
+        estimatedTotal: subtotal * 0.08 + (subtotal >= 1000 ? 0 : 19.68),
+      };
+      (resolvedSummary as any).estimatedTotal = resolvedSummary.subtotal + resolvedSummary.estimatedTax + resolvedSummary.estimatedShipping;
+    }
+    if (!resolvedSummary) {
+      // Empty cart or unknown shape: set safe empty state so add-to-cart and UI keep working
+      resolvedSummary = {
+        itemCount: 0,
+        subtotal: 0,
+        estimatedTax: 0,
+        estimatedShipping: 0,
+        estimatedTotal: 0,
+      };
+    }
     set({
-      cart,
-      items,
-      summary,
-      itemCount: summary.itemCount,
+      cart: cart ?? null,
+      items: itemsList,
+      summary: resolvedSummary,
+      itemCount: resolvedSummary.itemCount,
       isLoading: false,
       error: null,
     });
@@ -207,9 +232,9 @@ addToCart: async (productId: string, quantity: number) => {
       productId,
       quantity,
     });
-    
-    const { cart } = response.data;
-    
+    const payload = response.data?.data ?? response.data;
+    const { cart } = payload ?? {};
+
     // Refresh cart data
     await get().fetchCart();
     
@@ -224,6 +249,7 @@ addToCart: async (productId: string, quantity: number) => {
 },
       updateCartItem: async (cartItemId: string, quantity: number) => {
         if (!apiClient.isAuthenticated()) {
+          get().updateLocalCartItem(cartItemId, quantity);
           return;
         }
 
@@ -247,6 +273,7 @@ addToCart: async (productId: string, quantity: number) => {
 
       removeFromCart: async (cartItemId: string) => {
         if (!apiClient.isAuthenticated()) {
+          get().removeFromLocalCart(cartItemId);
           return;
         }
 
@@ -407,24 +434,32 @@ clearLocalCart: () => {
           for (const item of localItems) {
             await get().addToCart(item.productId, item.quantity);
           }
-          
           // Clear local cart after successful merge
           get().clearLocalCart();
+          // Refresh cart from server so UI shows merged items immediately
+          await get().fetchCart();
         } catch (error) {
           console.error('Failed to merge local cart:', error);
         }
       },
 
-      // Utility methods
+      // Utility methods (consider both server items and local cart for guests)
       getItemQuantity: (productId: string) => {
-        const { items } = get();
-        const item = items.find(item => item.productId === productId);
-        return item?.quantity || 0;
+        const state = get();
+        if (apiClient.isAuthenticated()) {
+          const item = state.items.find(item => item.productId === productId);
+          return item?.quantity || 0;
+        }
+        const local = (state as any).localCartItems?.find((i: LocalCartItem) => i.productId === productId);
+        return local?.quantity || 0;
       },
 
       isInCart: (productId: string) => {
-        const { items } = get();
-        return items.some(item => item.productId === productId);
+        const state = get();
+        if (apiClient.isAuthenticated()) {
+          return state.items.some(item => item.productId === productId);
+        }
+        return (state as any).localCartItems?.some((i: LocalCartItem) => i.productId === productId) ?? false;
       },
 
       clearError: () => {

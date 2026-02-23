@@ -75,14 +75,21 @@ export function Breadcrumbs() {
     { label: 'Home', href: '/' },
   ];
 
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   let currentPath = '';
   segments.forEach((segment, index) => {
     currentPath += `/${segment}`;
-    const label = routeLabels[segment] || segment
-      .split('-')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
-    
+    let label: string;
+    if (routeLabels[segment]) {
+      label = routeLabels[segment];
+    } else if (segment && uuidRegex.test(segment) && segments[index - 1] === 'products') {
+      label = 'Product details';
+    } else {
+      label = segment
+        .split('-')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+    }
     breadcrumbs.push({
       label,
       href: currentPath,
