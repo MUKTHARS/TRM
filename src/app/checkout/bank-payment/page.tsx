@@ -10,6 +10,7 @@ import { apiClient } from '@/lib/api';
 import { formatCurrency } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
+import { AddressType } from '@/types';
 
 export default function BankPaymentPage() {
   const router = useRouter();
@@ -116,37 +117,86 @@ const handleConfirmPayment = async () => {
     const storedDeliveryDetails = localStorage.getItem('checkoutDeliveryDetails');
     const deliveryDetails = storedDeliveryDetails ? JSON.parse(storedDeliveryDetails) : null;
     
-    // For fallback/localStorage orders, we don't call the API
+    // For temp/fallback orders: create the order in the backend now (after payment) so it's saved in DB
     if (orderId.startsWith('temp-')) {
-      console.log('Processing fallback order without API');
-      
+      let finalOrderId = orderId;
+      let useFallback = true;
+
+      if (user?.id && deliveryDetails?.items?.length) {
+        try {
+          const storeData = storeLocations.find((s: any) => s.id === (deliveryDetails.selectedStore || 'hatton-garden'));
+          const isStorePickup = deliveryDetails.deliveryMethod === 'store-pickup';
+          const firstName = user?.firstName ?? 'Customer';
+          const lastName = user?.lastName ?? 'User';
+          const addressLine1 = isStorePickup
+            ? (storeData?.address ?? '88 Hatton Garden, London EC1N 8PN')
+            : `Delivery to ${deliveryDetails.userPostcode || 'saved address'}`;
+          const postalCode = isStorePickup ? (storeData?.id === 'hatton-garden' ? 'EC1N 8PN' : '') : (deliveryDetails.userPostcode || '');
+          const deliveryNotes = isStorePickup
+            ? `Store Pickup - ${storeData?.name ?? 'BRM Metals'}`
+            : `Delivery to postal code: ${deliveryDetails.userPostcode}`;
+
+          const addressRes = await apiClient.post('/addresses', {
+            type: AddressType.SHIPPING,
+            firstName,
+            lastName,
+            addressLine1,
+            city: 'London',
+            state: 'Greater London',
+            country: 'GB',
+            postalCode: postalCode || 'EC1N 8PN',
+            phoneNumber: (user as any)?.phoneNumber ?? undefined,
+            isDefault: false,
+          });
+          const createdAddress = addressRes.data?.data ?? addressRes.data;
+          const addressId = createdAddress?.id;
+          if (addressId) {
+            const orderPayload = {
+              shippingAddressId: addressId,
+              billingAddressId: addressId,
+              orderItems: (deliveryDetails.items ?? []).map((item: any) => ({
+                productId: item.productId,
+                quantity: item.quantity,
+                unitPrice: Number(item?.price) || 0,
+              })),
+              notes: `Checkout from Web (payment confirmed). ${deliveryNotes}. Bank ref: ${transactionRef}`,
+              deliveryMethod: isStorePickup ? 'store-pickup' : 'delivery',
+              deliveryNotes,
+            };
+            const orderRes = await apiClient.post('/orders', orderPayload);
+            const order = orderRes.data?.data ?? orderRes.data;
+            if (order?.id) {
+              finalOrderId = order.id;
+              useFallback = false;
+            }
+          }
+        } catch (err: any) {
+          console.warn('Create order after payment failed:', err?.response?.data ?? err?.message);
+        }
+      }
+
       setHasConfirmed(true);
       clearCart();
       
-      // Store confirmation in localStorage for thank you page
       const paymentConfirmation = {
-        orderId,
+        orderId: finalOrderId,
         transactionRef,
         amount: totalAmount,
         timestamp: new Date().toISOString(),
         deliveryDetails,
         status: 'PENDING_VERIFICATION'
       };
-      
       localStorage.setItem('paymentConfirmation', JSON.stringify(paymentConfirmation));
-      
-      // Clear checkout data from localStorage
       localStorage.removeItem('checkoutDeliveryDetails');
       localStorage.removeItem('currentOrderId');
       localStorage.removeItem('orderTotalAmount');
       localStorage.removeItem('orderItems');
       
-      // Redirect to thank you page
       setTimeout(() => {
-        router.push(`/checkout/thank-you?orderId=${orderId}&transactionRef=${transactionRef}&fallback=true`);
+        router.push(`/checkout/thank-you?orderId=${finalOrderId}&transactionRef=${transactionRef}${useFallback ? '&fallback=true' : ''}`);
       }, 2000);
       
-      toast.success('Payment confirmed! Redirecting to confirmation page...');
+      toast.success(useFallback ? 'Payment confirmed! Redirecting...' : 'Order saved. Redirecting to confirmation...');
       return;
     }
     
