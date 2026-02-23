@@ -35,16 +35,18 @@ command -v npm  >/dev/null 2>&1 || err "npm not found"
 NODE_VERSION=$(node -v)
 log "Node: $NODE_VERSION"
 
-if [ -z "${NODE_ENV:-}" ]; then
-  export NODE_ENV=production
-  log "NODE_ENV set to production"
+# -----------------------------------------------------------------------------
+# 2. Dependencies (must install devDependencies: autoprefixer, postcss, tailwind, etc.)
+# -----------------------------------------------------------------------------
+log "Installing dependencies (devDependencies required for build)..."
+# NODE_ENV=production would skip devDependencies; use development for this step only
+(NODE_ENV=development npm ci --prefer-offline --no-audit) || err "npm ci failed"
+export NODE_ENV=production
+log "NODE_ENV set to production for rest of deploy"
+# Verify build deps present (fail fast with clear message)
+if [ ! -d "node_modules/autoprefixer" ]; then
+  err "autoprefixer not found after install. Ensure deploy.sh runs 'npm ci' with NODE_ENV=development (no NODE_ENV=production before npm ci)."
 fi
-
-# -----------------------------------------------------------------------------
-# 2. Dependencies
-# -----------------------------------------------------------------------------
-log "Installing dependencies..."
-npm ci --prefer-offline --no-audit || err "npm ci failed"
 
 # -----------------------------------------------------------------------------
 # 3. Build
