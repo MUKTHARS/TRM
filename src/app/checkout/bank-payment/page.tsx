@@ -171,7 +171,9 @@ const handleConfirmPayment = async () => {
             }
           }
         } catch (err: any) {
+          const msg = err?.response?.data?.message || err?.message || 'Order could not be saved';
           console.warn('Create order after payment failed:', err?.response?.data ?? err?.message);
+          toast.error(useFallback ? `Payment recorded, but order not saved: ${msg}` : msg);
         }
       }
 
