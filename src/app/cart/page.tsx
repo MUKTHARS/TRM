@@ -1,6 +1,6 @@
 'use client';
 
-import React ,{useState, useEffect}from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { Minus, Plus, Trash2, ShoppingBag, ArrowRight, Shield, Truck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -10,18 +10,77 @@ import { formatCurrency } from '@/lib/utils';
 import { useCartStore } from '@/store/cart';
 import { toast } from 'react-hot-toast';
 import { useAuthStore } from '@/store/auth';
-import apiClient from '@/lib/api';
+import { apiClient } from '@/lib/api';
 
 export default function CartPage() {
-  // require('@/lib/useAuthGuard').useAuthGuard();
-  const { items, localCartItems ,updateCartItem, removeFromCart, summary, clearCart } = useCartStore();
+  const { isAuthenticated } = useAuthStore();
+  const { items, localCartItems, itemCount, updateCartItem, removeFromCart, summary, clearCart, fetchCart } = useCartStore();
+  const [guestProducts, setGuestProducts] = useState<any[]>([]);
+  const [guestProductsLoading, setGuestProductsLoading] = useState(false);
 
-  const totalPrice = summary?.estimatedTotal || 0;
-  const totalItems = summary?.itemCount || 0;
-  const shippingCost = totalPrice > 1000 ? 0 : 19.68; // Free shipping over £1000 (£19.68 shipping fee)
-  const finalTotal = totalPrice + shippingCost;
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchCart();
+    }
+  }, [isAuthenticated, fetchCart]);
 
-const handleQuantityChange = (id: string, newQuantity: number) => {
+  const fetchGuestProducts = useCallback(async () => {
+    try {
+      const productPromises = localCartItems.map(async (item) => {
+        try {
+          const response = await apiClient.get(`/products/${item.productId}`);
+          const raw = response.data?.data?.product ?? response.data?.product ?? response.data;
+          const product = raw && typeof raw === 'object' ? raw : null;
+          if (!product || !product.id) return null;
+          return {
+            id: item.productId,
+            productId: item.productId,
+            product,
+            quantity: item.quantity
+          };
+        } catch (error) {
+          console.error(`Failed to fetch product ${item.productId}:`, error);
+          return null;
+        }
+      });
+
+      const products = await Promise.all(productPromises);
+      setGuestProducts(products.filter(Boolean));
+    } catch (error) {
+      console.error('Failed to fetch guest cart products:', error);
+    }
+  }, [localCartItems]);
+
+  useEffect(() => {
+    if (!isAuthenticated && localCartItems.length > 0) {
+      setGuestProductsLoading(true);
+      fetchGuestProducts().finally(() => setGuestProductsLoading(false));
+    } else {
+      setGuestProducts([]);
+      setGuestProductsLoading(false);
+    }
+  }, [isAuthenticated, localCartItems, fetchGuestProducts]);
+
+  const displayItems = isAuthenticated ? items : guestProducts.map(p => ({
+    id: p.id,
+    productId: p.productId ?? p.product?.id ?? p.id,
+    product: p.product,
+    quantity: p.quantity
+  }));
+
+  const totalItems = isAuthenticated ? (summary?.itemCount ?? 0) : itemCount;
+  // Logged-in: use API summary (already includes tax + shipping). Guest: compute from display items.
+  const subtotal = isAuthenticated
+    ? (summary?.subtotal ?? 0)
+    : displayItems.reduce((sum, i) => sum + (Number(i.product?.price) || 0) * i.quantity, 0);
+  const shippingCost = isAuthenticated
+    ? (summary?.estimatedShipping ?? 0)
+    : subtotal > 1000 ? 0 : 19.68; // Free shipping over £1000 for guests
+  const finalTotal = isAuthenticated
+    ? (summary?.estimatedTotal ?? 0)
+    : subtotal + shippingCost;
+
+  const handleQuantityChange = (id: string, newQuantity: number) => {
   if (newQuantity < 1) {
     if (isAuthenticated) {
       removeFromCart(id);
@@ -65,47 +124,7 @@ const handleClearCart = () => {
   toast.success('Cart cleared');
 };
 
-const [guestProducts, setGuestProducts] = useState<any[]>([]);
-
-  const { isAuthenticated } = useAuthStore();
 const hasItems = isAuthenticated ? items.length > 0 : (localCartItems?.length || 0) > 0;
-const cartItems = isAuthenticated ? items : localCartItems || [];
-
-useEffect(() => {
-  if (!isAuthenticated && localCartItems.length > 0) {
-    fetchGuestProducts();
-  }
-}, [isAuthenticated, localCartItems]);
-
-const displayItems = isAuthenticated ? items : guestProducts.map(p => ({
-  id: p.product.id,
-  productId: p.product.id,
-  product: p.product,
-  quantity: p.quantity
-}));
-
-const fetchGuestProducts = async () => {
-  try {
-    const productPromises = localCartItems.map(async (item) => {
-      try {
-        const response = await apiClient.get(`/products/${item.productId}`);
-        return {
-          id: item.productId,
-          product: response.data?.data?.product || response.data?.product || response.data,
-          quantity: item.quantity
-        };
-      } catch (error) {
-        console.error(`Failed to fetch product ${item.productId}:`, error);
-        return null;
-      }
-    });
-
-    const products = await Promise.all(productPromises);
-    setGuestProducts(products.filter(Boolean));
-  } catch (error) {
-    console.error('Failed to fetch guest cart products:', error);
-  }
-};
 
 if (!hasItems) {
   return (
@@ -184,7 +203,13 @@ if (!hasItems) {
                 <div className="p-6">
                   <h2 className="text-lg font-semibold text-emerald-900 mb-4">Cart Items</h2>
                   <div className="space-y-6">
-                    {displayItems.map((item) => (
+                    {!isAuthenticated && guestProductsLoading ? (
+                      <div className="flex items-center justify-center py-12">
+                        <div className="animate-spin rounded-full h-10 w-10 border-2 border-emerald-500 border-t-transparent" />
+                        <span className="ml-3 text-emerald-700">Loading cart...</span>
+                      </div>
+                    ) : (
+                    displayItems.map((item) => (
                       <div key={item.id} className="flex items-center space-x-4 pb-6 border-b border-emerald-100 last:border-b-0 last:pb-0">
                         {/* Product Image */}
                         <div className="w-20 h-20 bg-amber-50 rounded-lg flex items-center justify-center flex-shrink-0">
@@ -249,7 +274,8 @@ if (!hasItems) {
                           </div>
                         </div>
                       </div>
-                    ))}
+                    ))
+                    )}
                   </div>
                 </div>
               </div>
@@ -261,7 +287,7 @@ if (!hasItems) {
                 <div className="space-y-3 mb-6">
                   <div className="flex justify-between">
                     <span className="text-emerald-700">Subtotal ({totalItems} items)</span>
-                    <span className="font-medium text-emerald-900">{formatCurrency(totalPrice)}</span>
+                    <span className="font-medium text-emerald-900">{formatCurrency(subtotal)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-emerald-700">Shipping</span>
@@ -292,6 +318,11 @@ if (!hasItems) {
                     <ArrowRight className="ml-2 w-5 h-5" />
                   </Link>
                 </Button>
+                {!isAuthenticated && (
+                  <p className="text-sm text-emerald-600 text-center mb-2">
+                    You will sign in at checkout to complete your order.
+                  </p>
+                )}
                 <Button className="w-full border-emerald-300 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900" variant="outline" asChild>
                   <Link href="/products">
                     Continue Shopping

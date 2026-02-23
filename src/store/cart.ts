@@ -124,11 +124,15 @@ fetchCart: async () => {
     
     // ✅ Only make API call for authenticated users
     const response = await apiClient.get('/cart');
-    const { cart, items, summary } = response.data;
-    
+    const payload = response.data?.data ?? response.data;
+    const { cart, items, summary } = payload ?? {};
+    if (!summary) {
+      set({ isLoading: false, error: 'Invalid cart response' });
+      return;
+    }
     set({
-      cart,
-      items,
+      cart: cart ?? null,
+      items: Array.isArray(items) ? items : [],
       summary,
       itemCount: summary.itemCount,
       isLoading: false,
@@ -207,9 +211,9 @@ addToCart: async (productId: string, quantity: number) => {
       productId,
       quantity,
     });
-    
-    const { cart } = response.data;
-    
+    const payload = response.data?.data ?? response.data;
+    const { cart } = payload ?? {};
+
     // Refresh cart data
     await get().fetchCart();
     
@@ -224,6 +228,7 @@ addToCart: async (productId: string, quantity: number) => {
 },
       updateCartItem: async (cartItemId: string, quantity: number) => {
         if (!apiClient.isAuthenticated()) {
+          get().updateLocalCartItem(cartItemId, quantity);
           return;
         }
 
@@ -247,6 +252,7 @@ addToCart: async (productId: string, quantity: number) => {
 
       removeFromCart: async (cartItemId: string) => {
         if (!apiClient.isAuthenticated()) {
+          get().removeFromLocalCart(cartItemId);
           return;
         }
 
@@ -407,24 +413,32 @@ clearLocalCart: () => {
           for (const item of localItems) {
             await get().addToCart(item.productId, item.quantity);
           }
-          
           // Clear local cart after successful merge
           get().clearLocalCart();
+          // Refresh cart from server so UI shows merged items immediately
+          await get().fetchCart();
         } catch (error) {
           console.error('Failed to merge local cart:', error);
         }
       },
 
-      // Utility methods
+      // Utility methods (consider both server items and local cart for guests)
       getItemQuantity: (productId: string) => {
-        const { items } = get();
-        const item = items.find(item => item.productId === productId);
-        return item?.quantity || 0;
+        const state = get();
+        if (apiClient.isAuthenticated()) {
+          const item = state.items.find(item => item.productId === productId);
+          return item?.quantity || 0;
+        }
+        const local = (state as any).localCartItems?.find((i: LocalCartItem) => i.productId === productId);
+        return local?.quantity || 0;
       },
 
       isInCart: (productId: string) => {
-        const { items } = get();
-        return items.some(item => item.productId === productId);
+        const state = get();
+        if (apiClient.isAuthenticated()) {
+          return state.items.some(item => item.productId === productId);
+        }
+        return (state as any).localCartItems?.some((i: LocalCartItem) => i.productId === productId) ?? false;
       },
 
       clearError: () => {

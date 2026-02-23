@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Mail, ArrowLeft, RefreshCw, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuthStore } from '@/store/auth';
+import { useCartStore } from '@/store/cart';
 import { toast } from 'react-hot-toast';
 
 export default function VerifyOTPPage() {
@@ -18,6 +19,7 @@ export default function VerifyOTPPage() {
   const email = searchParams.get('email') || '';
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const { verifyOTP, resendOTP } = useAuthStore();
+  const { mergeLocalCart } = useCartStore();
 
   useEffect(() => {
     if (!email) {
@@ -100,6 +102,8 @@ export default function VerifyOTPPage() {
     setIsVerifying(true);
     try {
       await verifyOTP(email, otpString);
+      // Merge guest cart into user cart (user is now logged in)
+      await mergeLocalCart();
       toast.success('Email verified successfully! Please log in to continue.');
       router.push('/auth/login');
     } catch (error: any) {

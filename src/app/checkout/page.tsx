@@ -18,8 +18,9 @@ import { useAuthStore } from '@/store/auth';
 // import { useAuthGuard } from '@/lib/useAuthGuard';
 
 export default function CheckoutPage() {
-  const { items, summary, clearCart } = useCartStore();
+  const { items, summary, clearCart, fetchCart, mergeLocalCart, localCartItems, isLoading: isCartLoading, error: cartError } = useCartStore();
   const { user, isAuthenticated } = useAuthStore();
+  const [mergeAttempted, setMergeAttempted] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [step, setStep] = useState(1); // 1: Delivery, 2: Payment, 3: Confirmation
   const [orderId, setOrderId] = useState<string | null>(null);
@@ -47,11 +48,12 @@ export default function CheckoutPage() {
     previewUrl: ''
   });
 
-  const totalPrice = summary?.estimatedTotal || 0;
-  const totalItems = summary?.itemCount || 0;
-  const shippingCost = deliveryMethod === 'store-pickup' ? 0 : 0; // No delivery charges
-  const tax = totalPrice * 0.08;
-  const finalTotal = totalPrice + shippingCost + tax;
+  // Use API summary to avoid double-counting tax/shipping (backend returns subtotal, estimatedTax, estimatedShipping, estimatedTotal)
+  const totalPrice = summary?.subtotal ?? 0;
+  const totalItems = summary?.itemCount ?? 0;
+  const tax = summary?.estimatedTax ?? totalPrice * 0.08;
+  const shippingCost = deliveryMethod === 'store-pickup' ? 0 : (summary?.estimatedShipping ?? 0);
+  const finalTotal = summary?.estimatedTotal ?? totalPrice + tax + shippingCost;
 
   // Store locations data
   const storeLocations = [
@@ -68,9 +70,27 @@ export default function CheckoutPage() {
   useEffect(() => {
     if (!isAuthenticated) {
       toast.error('Please login to proceed to checkout');
-      router.push('/login?redirect=/checkout');
+      router.push('/login?returnUrl=' + encodeURIComponent('/checkout'));
+      return;
     }
-  }, [isAuthenticated, router]);
+    fetchCart();
+  }, [isAuthenticated, router, fetchCart]);
+
+  // Safety: if user is logged in but cart items are empty and they have guest cart items, merge and refetch
+  useEffect(() => {
+    if (!isAuthenticated || mergeAttempted || !localCartItems?.length || (items?.length ?? 0) > 0) return;
+    let cancelled = false;
+    (async () => {
+      setMergeAttempted(true);
+      try {
+        await mergeLocalCart();
+        if (!cancelled) await fetchCart();
+      } catch (e) {
+        console.error('Checkout: merge guest cart failed', e);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [isAuthenticated, mergeAttempted, localCartItems, items?.length, mergeLocalCart, fetchCart]);
 
   // Load user data including postcode from database
   useEffect(() => {
@@ -275,6 +295,10 @@ export default function CheckoutPage() {
 
 // Step 1: Create Order with Delivery Details
 const handleContinueToPayment = async () => {
+  if (!items?.length) {
+    toast.error('Your cart is empty. Add items before proceeding to payment.');
+    return;
+  }
   setIsProcessing(true);
   try {
     // Store delivery details in localStorage
@@ -283,7 +307,7 @@ const handleContinueToPayment = async () => {
       selectedStore: deliveryMethod === 'store-pickup' ? selectedStore : null,
       userPostcode: deliveryMethod === 'delivery' ? userPostcode : null,
       timestamp: new Date().toISOString(),
-      items: items.map(item => ({
+      items: (items ?? []).map(item => ({
         id: item.id,
         productId: item.productId,
         name: item.product.name,
@@ -309,7 +333,7 @@ const handleContinueToPayment = async () => {
     localStorage.setItem('orderTotalAmount', finalTotal.toString());
     
     // Also store cart items summary for thank you page
-    localStorage.setItem('orderItems', JSON.stringify(items.map(item => ({
+    localStorage.setItem('orderItems', JSON.stringify((items ?? []).map(item => ({
       name: item.product.name,
       quantity: item.quantity,
       price: item.product.price,
@@ -409,17 +433,50 @@ const handleContinueToPayment = async () => {
     }
   };
 
-  if (items.length === 0 && step !== 3) {
+  // Show loading when: loading cart, or merging guest cart (authenticated with local items but no server items yet)
+  const isMergingGuestCart = isAuthenticated && (localCartItems?.length ?? 0) > 0 && (items?.length ?? 0) === 0;
+  if ((!items || items.length === 0) && step !== 3) {
+    if (isAuthenticated && (isCartLoading || isMergingGuestCart)) {
+      return (
+        <MainLayout>
+          <div className="min-h-screen flex items-center justify-center">
+            <div className="text-center">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mx-auto mb-4"></div>
+              <p className="text-emerald-700">
+                {isMergingGuestCart ? 'Merging your cart...' : 'Loading your cart...'}
+              </p>
+            </div>
+          </div>
+        </MainLayout>
+      );
+    }
     return (
       <ErrorBoundary>
         <MainLayout>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div className="text-center">
-              <h1 className="text-2xl font-bold text-emerald-900 mb-4">Your cart is empty</h1>
-              <p className="text-emerald-700 mb-8">Add some items to your cart before checking out.</p>
-              <Button variant="gold" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
-                <Link href="/products">Continue Shopping</Link>
-              </Button>
+              <h1 className="text-2xl font-bold text-emerald-900 mb-4">
+                {cartError ? 'Unable to load your cart' : 'Your cart is empty'}
+              </h1>
+              <p className="text-emerald-700 mb-8">
+                {cartError
+                  ? cartError + ' Please try again or refresh the page.'
+                  : 'Add some items to your cart before checking out.'}
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                {cartError && (
+                  <Button
+                    variant="outline"
+                    className="border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                    onClick={() => fetchCart()}
+                  >
+                    Retry loading cart
+                  </Button>
+                )}
+                <Button variant="gold" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
+                  <Link href="/products">Continue Shopping</Link>
+                </Button>
+              </div>
             </div>
           </div>
         </MainLayout>
@@ -432,7 +489,7 @@ const handleContinueToPayment = async () => {
       <h3 className="text-lg font-semibold text-emerald-900 mb-4">Order Summary</h3>
 
       <div className="space-y-4 mb-6">
-        {items.map((item) => (
+        {(items ?? []).map((item) => (
           <div key={item.id} className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="w-12 h-12 bg-amber-50 rounded-lg flex items-center justify-center">
@@ -460,7 +517,7 @@ const handleContinueToPayment = async () => {
         <div className="flex justify-between">
           <span className="text-emerald-700">Delivery</span>
           <span className="text-emerald-900">
-            {deliveryMethod === 'store-pickup' ? 'Free' : 'Free'}
+            {shippingCost === 0 ? 'Free' : formatCurrency(shippingCost)}
           </span>
         </div>
         <div className="flex justify-between">
@@ -711,7 +768,7 @@ const handleContinueToPayment = async () => {
                     className="bg-amber-500 hover:bg-amber-600 text-white"
                     onClick={handleContinueToPayment}
                     loading={isProcessing}
-                    disabled={deliveryMethod === 'delivery' && !userPostcode}
+                    disabled={(deliveryMethod === 'delivery' && !userPostcode) || !items?.length}
                   >
                     Pay By Bank
                   </Button>

@@ -14,11 +14,15 @@ export function ClientProvider({ children }: ClientProviderProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Rehydrate stores from localStorage
-    useCurrencyStore.persist.rehydrate();
-    useAuthStore.persist.rehydrate();
-    useCartStore.persist.rehydrate();
-    setMounted(true);
+    // Rehydrate stores from localStorage before showing app (avoids cart flash of empty state for guests)
+    const run = async () => {
+      const r1 = useCurrencyStore.persist.rehydrate();
+      const r2 = useAuthStore.persist.rehydrate();
+      const r3 = useCartStore.persist.rehydrate();
+      await Promise.all([Promise.resolve(r1), Promise.resolve(r2), Promise.resolve(r3)]);
+      setMounted(true);
+    };
+    run();
   }, []);
 
   if (!mounted) {
