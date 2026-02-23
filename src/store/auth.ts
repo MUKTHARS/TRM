@@ -6,6 +6,8 @@ import { apiClient } from '@/lib/api';
 interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
+  /** Persisted so we can restore apiClient token after refresh (needed for add-to-cart / API calls). */
+  accessToken: string | null;
   isLoading: boolean;
   error: string | null;
 
@@ -41,6 +43,7 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       user: null,
       isAuthenticated: false,
+      accessToken: null,
       isLoading: false,
       error: null,
 
@@ -54,19 +57,20 @@ export const useAuthStore = create<AuthState>()(
             rememberMe,
           });
 
-          // apiClient.post returns the full response object: { success, message, data: { user, accessToken } }
-          const { user, accessToken } = response.data || {};
+          const data = response?.data ?? response;
+          const inner = data?.data ?? data;
+          const user = inner?.user ?? data?.user;
+          const accessToken = inner?.accessToken ?? data?.accessToken;
 
           if (!user || !accessToken) {
             throw new Error('Invalid response from server');
           }
 
-          // Store tokens (refresh token is in HTTP-only cookie)
-          apiClient.setTokens(accessToken, ''); // Refresh token handled by cookie
-
+          apiClient.setTokens(accessToken, '');
           set({
             user,
             isAuthenticated: true,
+            accessToken,
             isLoading: false,
             error: null,
           });
@@ -110,12 +114,12 @@ export const useAuthStore = create<AuthState>()(
             throw verificationError;
           }
 
-          // If no verification needed (shouldn't happen for new registrations)
           if (accessToken) {
             apiClient.setTokens(accessToken, '');
             set({
               user,
               isAuthenticated: true,
+              accessToken,
               isLoading: false,
               error: null,
             });
@@ -142,18 +146,20 @@ export const useAuthStore = create<AuthState>()(
         try {
           const response = await apiClient.post('/auth/verify-otp', { email, otp });
 
-          const { user, accessToken } = response.data || {};
+          const data = response?.data ?? response;
+          const inner = data?.data ?? data;
+          const user = inner?.user ?? data?.user;
+          const accessToken = inner?.accessToken ?? data?.accessToken;
 
           if (!user || !accessToken) {
             throw new Error('Invalid response from server');
           }
 
-          // FIX-10: Auto-login after OTP verification
           apiClient.setTokens(accessToken, '');
-
           set({
             user,
             isAuthenticated: true,
+            accessToken,
             isLoading: false,
             error: null,
           });
@@ -192,11 +198,11 @@ export const useAuthStore = create<AuthState>()(
           // Continue with logout even if API call fails
           console.error('Logout API call failed:', error);
         } finally {
-          // Clear tokens and state
           apiClient.clearTokens();
           set({
             user: null,
             isAuthenticated: false,
+            accessToken: null,
             isLoading: false,
             error: null,
           });
@@ -221,11 +227,11 @@ export const useAuthStore = create<AuthState>()(
             error: null,
           });
         } catch (error: any) {
-          // If refresh fails, logout user
           apiClient.clearTokens();
           set({
             user: null,
             isAuthenticated: false,
+            accessToken: null,
             isLoading: false,
             error: null,
           });
@@ -283,6 +289,7 @@ export const useAuthStore = create<AuthState>()(
       partialize: (state) => ({
         user: state.user,
         isAuthenticated: state.isAuthenticated,
+        accessToken: state.accessToken,
       }),
       skipHydration: true,
     }
