@@ -173,13 +173,14 @@ const handleConfirmPayment = async () => {
         } catch (err: any) {
           const msg = err?.response?.data?.message || err?.message || 'Order could not be saved';
           console.warn('Create order after payment failed:', err?.response?.data ?? err?.message);
-          toast.error(useFallback ? `Payment recorded, but order not saved: ${msg}` : msg);
+          // Don't toast here when redirecting with fallback; we show one message below
+          if (!useFallback) toast.error(msg);
         }
       }
 
       setHasConfirmed(true);
       clearCart();
-      
+
       const paymentConfirmation = {
         orderId: finalOrderId,
         transactionRef,
@@ -193,12 +194,17 @@ const handleConfirmPayment = async () => {
       localStorage.removeItem('currentOrderId');
       localStorage.removeItem('orderTotalAmount');
       localStorage.removeItem('orderItems');
-      
+
       setTimeout(() => {
         router.push(`/checkout/thank-you?orderId=${finalOrderId}&transactionRef=${transactionRef}${useFallback ? '&fallback=true' : ''}`);
       }, 2000);
-      
-      toast.success(useFallback ? 'Payment confirmed! Redirecting...' : 'Order saved. Redirecting to confirmation...');
+
+      // Single message: success when order saved, clear warning when fallback (order not saved)
+      if (useFallback) {
+        toast('Payment recorded. We couldn’t save your order; our team will follow up. Redirecting…', { icon: '⚠️' });
+      } else {
+        toast.success('Order saved. Redirecting to confirmation...');
+      }
       return;
     }
     
