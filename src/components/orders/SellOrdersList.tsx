@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { apiClient } from '@/lib/api';
+import { apiClient, parseOrdersListResponse } from '@/lib/api';
 import { toast } from 'react-hot-toast';
 import Link from 'next/link';
 import {
@@ -75,10 +75,10 @@ export default function SellOrdersList() {
             params.append('limit', filters.limit.toString());
 
             const response = await apiClient.get(`/sell-orders?${params.toString()}`);
+            const { orders: ordersList, pagination: pag } = parseOrdersListResponse(response);
 
-            const data = response.data?.data || response.data || {};
-            setOrders(data.orders || []);
-            setPagination(data.pagination || pagination);
+            setOrders(ordersList || []);
+            if (pag) setPagination(pag);
         } catch (error: any) {
             console.error("Failed to load sell orders", error);
         } finally {

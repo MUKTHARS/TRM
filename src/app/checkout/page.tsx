@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, CreditCard, Shield, Truck, CheckCircle, Landmark, Upload, MapPin, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -17,8 +17,16 @@ import { useAuthStore } from '@/store/auth';
 // Remove the auth guard import since we'll handle it differently
 // import { useAuthGuard } from '@/lib/useAuthGuard';
 
+// Shape matching cart display items (with product)
+interface CheckoutDisplayItem {
+  id: string;
+  productId: string;
+  product: { id: string; name: string; price: number; metalType?: string };
+  quantity: number;
+}
+
 export default function CheckoutPage() {
-  const { items, summary, clearCart, fetchCart, mergeLocalCart, localCartItems, isLoading: isCartLoading, error: cartError } = useCartStore();
+  const { items, summary, clearCart, fetchCart, mergeLocalCart, localCartItems, isLoading: isCartLoading, error: cartError, itemCount } = useCartStore();
   const { user, isAuthenticated } = useAuthStore();
   const [mergeAttempted, setMergeAttempted] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -27,6 +35,8 @@ export default function CheckoutPage() {
   const [finalOrder, setFinalOrder] = useState<any>(null);
   const [userPostcode, setUserPostcode] = useState<string>('');
   const [loadingUserData, setLoadingUserData] = useState(true);
+  const [guestCheckoutItems, setGuestCheckoutItems] = useState<CheckoutDisplayItem[]>([]);
+  const [guestCheckoutLoading, setGuestCheckoutLoading] = useState(false);
   const router = useRouter();
 
   // Delivery State
@@ -48,12 +58,22 @@ export default function CheckoutPage() {
     previewUrl: ''
   });
 
-  // Use API summary to avoid double-counting tax/shipping (backend returns subtotal, estimatedTax, estimatedShipping, estimatedTotal)
-  const totalPrice = summary?.subtotal ?? 0;
-  const totalItems = summary?.itemCount ?? 0;
-  const tax = summary?.estimatedTax ?? totalPrice * 0.08;
-  const shippingCost = deliveryMethod === 'store-pickup' ? 0 : (summary?.estimatedShipping ?? 0);
-  const finalTotal = summary?.estimatedTotal ?? totalPrice + tax + shippingCost;
+  // Unified display items: for logged-in use API cart items; for guests use fetched guest cart with product details
+  const displayItems: CheckoutDisplayItem[] = isAuthenticated
+    ? (items ?? []).filter((i): i is CheckoutDisplayItem => !!(i as any)?.product)
+    : guestCheckoutItems;
+
+  // Use API summary when logged in; compute from display items when guest
+  const totalPrice = isAuthenticated
+    ? (summary?.subtotal ?? 0)
+    : displayItems.reduce((sum, i) => sum + (Number(i?.product?.price) || 0) * (i?.quantity || 0), 0);
+  const totalItems = isAuthenticated ? (summary?.itemCount ?? 0) : displayItems.reduce((s, i) => s + (i?.quantity || 0), 0);
+  const tax = isAuthenticated ? (summary?.estimatedTax ?? totalPrice * 0.08) : totalPrice * 0.08;
+  const guestShipping = totalPrice >= 1000 ? 0 : 19.68;
+  const shippingCost = deliveryMethod === 'store-pickup' ? 0 : (isAuthenticated ? (summary?.estimatedShipping ?? 0) : guestShipping);
+  const finalTotal = isAuthenticated
+    ? (summary?.estimatedTotal ?? totalPrice + tax + shippingCost)
+    : totalPrice + tax + shippingCost;
 
   // Store locations data
   const storeLocations = [
@@ -66,15 +86,12 @@ export default function CheckoutPage() {
     }
   ];
 
-  // Auth guard effect - Redirect if not authenticated
+  // When authenticated, fetch cart. Guests stay on page and use local cart.
   useEffect(() => {
-    if (!isAuthenticated) {
-      toast.error('Please login to proceed to checkout');
-      router.push('/login?returnUrl=' + encodeURIComponent('/checkout'));
-      return;
+    if (isAuthenticated) {
+      fetchCart();
     }
-    fetchCart();
-  }, [isAuthenticated, router, fetchCart]);
+  }, [isAuthenticated, fetchCart]);
 
   // Safety: if user is logged in but cart items are empty and they have guest cart items, merge and refetch
   useEffect(() => {
@@ -91,6 +108,54 @@ export default function CheckoutPage() {
     })();
     return () => { cancelled = true; };
   }, [isAuthenticated, mergeAttempted, localCartItems, items?.length, mergeLocalCart, fetchCart]);
+
+  // Load guest cart product details when not authenticated (so we can show checkout with items)
+  const fetchGuestCheckoutItems = useCallback(async () => {
+    if (!localCartItems?.length) {
+      setGuestCheckoutItems([]);
+      return;
+    }
+    setGuestCheckoutLoading(true);
+    try {
+      const productPromises = localCartItems.map(async (item) => {
+        try {
+          const response = await apiClient.get(`/products/${item.productId}`);
+          const raw = response.data?.data?.product ?? response.data?.product ?? response.data;
+          const product = raw && typeof raw === 'object' ? raw : null;
+          if (!product || !product.id) return null;
+          return {
+            id: item.productId,
+            productId: item.productId,
+            product: {
+              id: product.id,
+              name: product.name ?? 'Product',
+              price: Number(product.price) || 0,
+              metalType: product.metalType,
+            },
+            quantity: item.quantity,
+          } as CheckoutDisplayItem;
+        } catch (error) {
+          console.error(`Failed to fetch product ${item.productId}:`, error);
+          return null;
+        }
+      });
+      const list = (await Promise.all(productPromises)).filter(Boolean) as CheckoutDisplayItem[];
+      setGuestCheckoutItems(list);
+    } catch (error) {
+      console.error('Failed to fetch guest checkout items:', error);
+      setGuestCheckoutItems([]);
+    } finally {
+      setGuestCheckoutLoading(false);
+    }
+  }, [localCartItems]);
+
+  useEffect(() => {
+    if (!isAuthenticated && localCartItems?.length) {
+      fetchGuestCheckoutItems();
+    } else if (!isAuthenticated) {
+      setGuestCheckoutItems([]);
+    }
+  }, [isAuthenticated, localCartItems, fetchGuestCheckoutItems]);
 
   // Load user data including postcode from database
   useEffect(() => {
@@ -180,19 +245,7 @@ export default function CheckoutPage() {
     }
   }, [user, isAuthenticated]);
 
-  // If not authenticated, show loading or redirect
-  if (!isAuthenticated) {
-    return (
-      <MainLayout>
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mx-auto mb-4"></div>
-            <p className="text-emerald-700">Redirecting to login...</p>
-          </div>
-        </div>
-      </MainLayout>
-    );
-  }
+  // Guests can view checkout; they will be prompted to sign in when clicking Continue to Payment
 
 // Step 1: Create Order with Delivery Details
 // Step 1: Create Order with Delivery Details
@@ -293,67 +346,108 @@ export default function CheckoutPage() {
 // };
 
 
-// Step 1: Create Order with Delivery Details
+// Step 1: Create Order with Delivery Details (or redirect guest to login). Creates real order so it appears in View All Orders.
 const handleContinueToPayment = async () => {
-  if (!items?.length) {
+  if (!displayItems?.length) {
     toast.error('Your cart is empty. Add items before proceeding to payment.');
+    return;
+  }
+  // Require login to proceed to payment
+  if (!isAuthenticated) {
+    toast.error('Please sign in to proceed to payment.');
+    router.push('/login?returnUrl=' + encodeURIComponent('/checkout'));
     return;
   }
   setIsProcessing(true);
   try {
-    // Store delivery details in localStorage
     const deliveryDetails = {
       deliveryMethod,
       selectedStore: deliveryMethod === 'store-pickup' ? selectedStore : null,
       userPostcode: deliveryMethod === 'delivery' ? userPostcode : null,
       timestamp: new Date().toISOString(),
-      items: (items ?? []).map(item => ({
+      items: (displayItems ?? []).map(item => ({
         id: item.id,
         productId: item.productId,
-        name: item.product.name,
+        name: item?.product?.name ?? 'Item',
         quantity: item.quantity,
-        price: item.product.price,
-        total: item.product.price * item.quantity
+        price: item?.product?.price ?? 0,
+        total: (item?.product?.price ?? 0) * item.quantity
       })),
-      summary: {
-        totalPrice,
-        tax,
-        finalTotal,
-        totalItems
-      }
+      summary: { totalPrice, tax, finalTotal, totalItems }
     };
-    
     localStorage.setItem('checkoutDeliveryDetails', JSON.stringify(deliveryDetails));
-    
-    // Generate a temporary order ID (don't call API)
-    const tempOrderId = `temp-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-    
-    // Store order ID in localStorage
-    localStorage.setItem('currentOrderId', tempOrderId);
-    localStorage.setItem('orderTotalAmount', finalTotal.toString());
-    
-    // Also store cart items summary for thank you page
-    localStorage.setItem('orderItems', JSON.stringify((items ?? []).map(item => ({
-      name: item.product.name,
+    localStorage.setItem('orderItems', JSON.stringify((displayItems ?? []).map(item => ({
+      name: item?.product?.name ?? 'Item',
       quantity: item.quantity,
-      price: item.product.price,
-      total: item.product.price * item.quantity
+      price: item?.product?.price ?? 0,
+      total: (item?.product?.price ?? 0) * item.quantity
     }))));
-    
-    console.log('Stored in localStorage:', {
-      orderId: tempOrderId,
-      deliveryDetails,
-      totalAmount: finalTotal
-    });
-    
-    // Clear cart from store (optional - you might want to keep it until payment is confirmed)
-    // clearCart();
-    
-    // Redirect to bank payment page with fallback data
-    router.push(`/checkout/bank-payment?orderId=${tempOrderId}&amount=${finalTotal}&fallback=true`);
-    
+
+    const storeData = storeLocations.find(s => s.id === selectedStore);
+    const firstName = user?.firstName ?? 'Customer';
+    const lastName = user?.lastName ?? 'User';
+    const addressLine1 = deliveryMethod === 'store-pickup'
+      ? (storeData?.address ?? '88 Hatton Garden, London EC1N 8PN')
+      : `Delivery to ${userPostcode || 'saved address'}`;
+    const postalCode = deliveryMethod === 'store-pickup' ? (storeData?.id === 'hatton-garden' ? 'EC1N 8PN' : '') : (userPostcode || '');
+    const deliveryNotes = deliveryMethod === 'store-pickup'
+      ? `Store Pickup - ${storeData?.name ?? 'BRM Metals'}`
+      : `Delivery to postal code: ${userPostcode}`;
+
+    let orderIdToUse: string;
+    let useFallback = true;
+
+    try {
+      // Create address for order (same address used for shipping and billing)
+      const addressRes = await apiClient.post('/addresses', {
+        type: AddressType.SHIPPING,
+        firstName,
+        lastName,
+        addressLine1,
+        city: 'London',
+        state: 'Greater London',
+        country: 'GB',
+        postalCode: postalCode || 'EC1N 8PN',
+        phoneNumber: user?.phoneNumber ?? undefined,
+        isDefault: false,
+      });
+      const createdAddress = addressRes.data?.data ?? addressRes.data;
+      const addressId = createdAddress?.id;
+      if (!addressId) {
+        throw new Error('No address ID returned');
+      }
+
+      // Create real order so it appears in Account > View All Orders
+      const orderPayload = {
+        shippingAddressId: addressId,
+        billingAddressId: addressId,
+        orderItems: (displayItems ?? []).map(item => ({
+          productId: item.productId,
+          quantity: item.quantity,
+          unitPrice: Number(item?.product?.price) || 0,
+        })),
+        notes: `Checkout from Web. ${deliveryNotes}`,
+        deliveryMethod: deliveryMethod === 'store-pickup' ? 'store-pickup' : 'delivery',
+        deliveryNotes,
+      };
+      const orderRes = await apiClient.post('/orders', orderPayload);
+      const order = orderRes.data?.data ?? orderRes.data;
+      if (order?.id) {
+        orderIdToUse = order.id;
+        useFallback = false;
+      } else {
+        throw new Error('No order ID returned');
+      }
+    } catch (apiErr: any) {
+      console.warn('Create order failed, using temp order:', apiErr?.response?.data ?? apiErr?.message);
+      toast.error(apiErr?.response?.data?.message || 'Order could not be created; you can still complete payment.');
+      orderIdToUse = `temp-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    }
+
+    localStorage.setItem('currentOrderId', orderIdToUse);
+    localStorage.setItem('orderTotalAmount', finalTotal.toString());
+    router.push(`/checkout/bank-payment?orderId=${orderIdToUse}&amount=${finalTotal}${useFallback ? '&fallback=true' : ''}`);
     toast.success('Redirecting to payment page...');
-    
   } catch (error: any) {
     console.error('Checkout error:', error);
     toast.error('Failed to proceed to payment. Please try again.');
@@ -433,17 +527,20 @@ const handleContinueToPayment = async () => {
     }
   };
 
-  // Show loading when: loading cart, or merging guest cart (authenticated with local items but no server items yet)
+  // Show loading when: loading cart, merging guest cart, or loading guest checkout items
   const isMergingGuestCart = isAuthenticated && (localCartItems?.length ?? 0) > 0 && (items?.length ?? 0) === 0;
-  if ((!items || items.length === 0) && step !== 3) {
-    if (isAuthenticated && (isCartLoading || isMergingGuestCart)) {
+  const hasNoDisplayItems = !displayItems?.length;
+  const showLoading = (isAuthenticated && (isCartLoading || isMergingGuestCart)) || (!isAuthenticated && localCartItems?.length > 0 && guestCheckoutLoading);
+
+  if (hasNoDisplayItems && step !== 3) {
+    if (showLoading) {
       return (
         <MainLayout>
           <div className="min-h-screen flex items-center justify-center">
             <div className="text-center">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mx-auto mb-4"></div>
               <p className="text-emerald-700">
-                {isMergingGuestCart ? 'Merging your cart...' : 'Loading your cart...'}
+                {isMergingGuestCart ? 'Merging your cart...' : (!isAuthenticated ? 'Loading your cart...' : 'Loading your cart...')}
               </p>
             </div>
           </div>
@@ -454,31 +551,36 @@ const handleContinueToPayment = async () => {
       <ErrorBoundary>
         <MainLayout>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div className="text-center">
-              <h1 className="text-2xl font-bold text-emerald-900 mb-4">
-                {cartError ? 'Unable to load your cart' : 'Your cart is empty'}
-              </h1>
-              <p className="text-emerald-700 mb-8">
-                {cartError
-                  ? cartError + ' Please try again or refresh the page.'
-                  : 'Add some items to your cart before checking out.'}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-                {cartError && (
-                  <Button
-                    variant="outline"
-                    className="border-emerald-300 text-emerald-700 hover:bg-emerald-50"
-                    onClick={() => fetchCart()}
-                  >
-                    Retry loading cart
-                  </Button>
-                )}
-                <Button variant="gold" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
-                  <Link href="/products">Continue Shopping</Link>
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-emerald-900 mb-4">
+              {cartError ? 'Unable to load your cart' : 'Your cart is empty'}
+            </h1>
+            <p className="text-emerald-700 mb-8">
+              {cartError
+                ? cartError + ' Please try again or refresh the page.'
+                : 'Add some items to your cart before checking out.'}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+              {cartError && isAuthenticated && (
+                <Button
+                  variant="outline"
+                  className="border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                  onClick={() => fetchCart()}
+                >
+                  Retry loading cart
                 </Button>
-              </div>
+              )}
+              <Button variant="gold" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
+                <Link href="/products">Continue Shopping</Link>
+              </Button>
+              {!isAuthenticated && (
+                <Button variant="outline" className="border-emerald-300 text-emerald-700 hover:bg-emerald-50" asChild>
+                  <Link href="/login?returnUrl=/checkout">Sign in</Link>
+                </Button>
+              )}
             </div>
           </div>
+        </div>
         </MainLayout>
       </ErrorBoundary>
     );
@@ -489,22 +591,22 @@ const handleContinueToPayment = async () => {
       <h3 className="text-lg font-semibold text-emerald-900 mb-4">Order Summary</h3>
 
       <div className="space-y-4 mb-6">
-        {(items ?? []).map((item) => (
+        {(displayItems ?? []).map((item) => (
           <div key={item.id} className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="w-12 h-12 bg-amber-50 rounded-lg flex items-center justify-center">
                 <span className="text-lg">
-                  {item.product.metalType === 'GOLD' ? '🥇' :
-                    item.product.metalType === 'SILVER' ? '🥈' :
-                      item.product.metalType === 'PLATINUM' ? '🏅' : '⚪'}
+                  {item?.product?.metalType === 'GOLD' ? '🥇' :
+                    item?.product?.metalType === 'SILVER' ? '🥈' :
+                      item?.product?.metalType === 'PLATINUM' ? '🏅' : '⚪'}
                 </span>
               </div>
               <div>
-                <h4 className="font-medium text-emerald-900 text-sm">{item.product.name}</h4>
+                <h4 className="font-medium text-emerald-900 text-sm">{item?.product?.name ?? 'Item'}</h4>
                 <p className="text-sm text-emerald-600">Qty: {item.quantity}</p>
               </div>
             </div>
-            <span className="font-medium text-emerald-900">{formatCurrency(item.product.price * item.quantity)}</span>
+            <span className="font-medium text-emerald-900">{formatCurrency((item?.product?.price ?? 0) * item.quantity)}</span>
           </div>
         ))}
       </div>
@@ -762,15 +864,20 @@ const handleContinueToPayment = async () => {
                   </div>
                 </div>
 
-                <div className="mt-6 flex justify-end">
+                <div className="mt-6 flex flex-col items-end gap-2">
+                  {!isAuthenticated && (
+                    <p className="text-sm text-emerald-700">
+                      Sign in when you click below to complete your order.
+                    </p>
+                  )}
                   <Button
                     variant="gold"
                     className="bg-amber-500 hover:bg-amber-600 text-white"
                     onClick={handleContinueToPayment}
                     loading={isProcessing}
-                    disabled={(deliveryMethod === 'delivery' && !userPostcode) || !items?.length}
+                    disabled={(deliveryMethod === 'delivery' && isAuthenticated && !userPostcode) || !displayItems?.length}
                   >
-                    Pay By Bank
+                    {isAuthenticated ? 'Pay By Bank' : 'Sign in to continue'}
                   </Button>
                 </div>
               </div>

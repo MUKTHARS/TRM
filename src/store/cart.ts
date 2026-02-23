@@ -126,15 +126,29 @@ fetchCart: async () => {
     const response = await apiClient.get('/cart');
     const payload = response.data?.data ?? response.data;
     const { cart, items, summary } = payload ?? {};
-    if (!summary) {
+    const itemsList = Array.isArray(items) ? items : [];
+    // Build summary from API or derive from items so we don't fail on shape mismatch
+    let resolvedSummary = summary && typeof summary.itemCount === 'number' ? summary : null;
+    if (!resolvedSummary && itemsList.length > 0) {
+      const subtotal = itemsList.reduce((s: number, i: any) => s + (Number(i?.product?.price) ?? 0) * (i?.quantity ?? 0), 0);
+      resolvedSummary = {
+        itemCount: itemsList.reduce((s: number, i: any) => s + (i?.quantity ?? 0), 0),
+        subtotal,
+        estimatedTax: subtotal * 0.08,
+        estimatedShipping: subtotal >= 1000 ? 0 : 19.68,
+        estimatedTotal: 0, // frontend will use subtotal + tax + shipping if needed
+      };
+      (resolvedSummary as any).estimatedTotal = resolvedSummary.subtotal + resolvedSummary.estimatedTax + resolvedSummary.estimatedShipping;
+    }
+    if (!resolvedSummary) {
       set({ isLoading: false, error: 'Invalid cart response' });
       return;
     }
     set({
       cart: cart ?? null,
-      items: Array.isArray(items) ? items : [],
-      summary,
-      itemCount: summary.itemCount,
+      items: itemsList,
+      summary: resolvedSummary,
+      itemCount: resolvedSummary.itemCount,
       isLoading: false,
       error: null,
     });
