@@ -380,7 +380,9 @@ export function Header() {
 
   const router = useRouter();
   const { user, isAuthenticated, logout, isAdmin } = useAuthStore();
-  const { itemCount } = useCartStore();
+  const { itemCount, summary } = useCartStore();
+  // When logged in, use server cart count so we don't show stale persisted guest count (e.g. after login)
+  const displayCartCount = isAuthenticated ? (summary?.itemCount ?? 0) : itemCount;
   const { currentCurrency, setCurrency } = useCurrencyStore();
 
   const handleSearch = (e: React.FormEvent) => {
@@ -501,9 +503,9 @@ export function Header() {
               >
                 <div className="relative">
                   <ShoppingCart className="w-6 h-6" />
-                  {itemCount > 0 && (
+                  {displayCartCount > 0 && (
                     <span className="absolute -top-2 -right-2 bg-emerald-500 text-white text-xs font-medium rounded-full w-5 h-5 flex items-center justify-center shadow-lg group-hover:shadow-emerald-500/25 transition-shadow">
-                      {itemCount > 99 ? '99+' : itemCount}
+                      {displayCartCount > 99 ? '99+' : displayCartCount}
                     </span>
                   )}
                 </div>

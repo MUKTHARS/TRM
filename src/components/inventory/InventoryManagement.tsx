@@ -45,6 +45,8 @@ interface InventoryItem {
   quantity: number;
   reservedQuantity: number;
   lowStockThreshold: number;
+  weight?: number | null;
+  unit?: string | null;
   lastRestocked: string | null;
   product: Product;
   updatedAt: string;
@@ -101,12 +103,16 @@ export default function InventoryManagement() {
   const [productIdToDelete, setProductIdToDelete] = useState<string | null>(null);
 
   // Forms
+  const WEIGHT_UNITS = ['g', 'oz', 'kg', 'ct'] as const;
+
   const [form, setForm] = useState({
     productId: "",
     productName: "",
     quantity: 0,
     reservedQuantity: 0,
     lowStockThreshold: 10,
+    weight: 0 as number,
+    unit: "oz" as string,
     file: null as File | null
   });
 
@@ -116,6 +122,7 @@ export default function InventoryManagement() {
     categoryId: "",
     price: 0,
     weight: 0,
+    weightUnit: "oz" as string,
     purity: "24K",
     metalType: "GOLD",
     description: "",
@@ -206,9 +213,9 @@ export default function InventoryManagement() {
   function openAddModal() {
     setEditMode(false);
     setIsCreatingNewProduct(true); // Default to new product flow
-    setForm({ productId: "", productName: "", quantity: 0, reservedQuantity: 0, lowStockThreshold: 10, file: null });
+    setForm({ productId: "", productName: "", quantity: 0, reservedQuantity: 0, lowStockThreshold: 10, weight: 0, unit: "oz", file: null });
     setNewProductForm({
-      name: "", sku: "", categoryId: categories[0]?.id || "", price: 0, weight: 0,
+      name: "", sku: "", categoryId: categories[0]?.id || "", price: 0, weight: 0, weightUnit: "oz",
       purity: "24K", metalType: "GOLD", description: "",
       initialQuantity: 0, lowStockThreshold: 10, imageUrls: [], files: [], specifications: [{ key: "Manufacturer", value: "" }]
     });
@@ -220,12 +227,15 @@ export default function InventoryManagement() {
     setIsCreatingNewProduct(false);
 
     const prod = item.product;
+    const invWeight = item.weight != null ? Number(item.weight) : prod.weight;
+    const invUnit = item.unit ?? "oz";
     setNewProductForm({
       name: prod.name,
       sku: prod.sku,
       categoryId: prod.categoryId,
       price: prod.price,
-      weight: prod.weight,
+      weight: invWeight ?? 0,
+      weightUnit: invUnit,
       purity: prod.purity,
       metalType: prod.metalType,
       description: prod.description || "",
@@ -241,6 +251,8 @@ export default function InventoryManagement() {
       quantity: item.quantity,
       reservedQuantity: item.reservedQuantity,
       lowStockThreshold: item.lowStockThreshold,
+      weight: invWeight ?? 0,
+      unit: invUnit,
       file: null
     });
     setModalOpen(true);
@@ -275,14 +287,17 @@ export default function InventoryManagement() {
          await apiClient.put(`/inventory/${form.productId}`, {
            quantity: form.quantity,
            reservedQuantity: form.reservedQuantity,
-           lowStockThreshold: form.lowStockThreshold
+           lowStockThreshold: form.lowStockThreshold,
+           weight: newProductForm.weight,
+           unit: newProductForm.weightUnit
          });
 
-         // Update Product Images if changed
+         // Update Product Images if changed (max 5)
          if (newProductForm.files.length > 0) {
            const uploadedUrls = await Promise.all(newProductForm.files.map(file => uploadFile(file)));
-           // Combine existing URLs with new uploaded URLs
-           const allImages = [...newProductForm.imageUrls, ...uploadedUrls];
+           // Keep only existing server URLs (not blob preview URLs), add new uploaded URLs, cap at 5
+           const existingUrls = newProductForm.imageUrls.filter((u): u is string => typeof u === 'string' && !u.startsWith('blob:'));
+           const allImages = [...existingUrls, ...uploadedUrls].slice(0, 5);
            await apiClient.put(`/products/${form.productId}`, {
              images: allImages
            });
@@ -304,6 +319,7 @@ export default function InventoryManagement() {
           categoryId: newProductForm.categoryId,
           specifications: specsRecord
         });
+        // Weight/unit are on inventory, already updated above
 
         toast.success("Inventory and Product updated successfully");
       } else if (isCreatingNewProduct) {
@@ -311,13 +327,14 @@ export default function InventoryManagement() {
         let images: string[] = [];
         if (newProductForm.files.length > 0) {
             const uploadedUrls = await Promise.all(newProductForm.files.map(file => uploadFile(file)));
-            images = uploadedUrls;
+            images = uploadedUrls.slice(0, 5);
           } else if (newProductForm.imageUrls.length > 0) {
-            images = newProductForm.imageUrls;
+            images = newProductForm.imageUrls.slice(0, 5);
           }
 
         const productPayload = {
            ...newProductForm,
+           weightUnit: newProductForm.weightUnit,
            images,
            files: undefined,
            imageUrls: undefined,
@@ -342,7 +359,9 @@ export default function InventoryManagement() {
         await apiClient.post('/inventory', {
           productId: form.productId,
           quantity: form.quantity,
-          lowStockThreshold: form.lowStockThreshold
+          lowStockThreshold: form.lowStockThreshold,
+          weight: form.weight,
+          unit: form.unit
         });
         toast.success("Item added to inventory");
       }
@@ -553,7 +572,9 @@ export default function InventoryManagement() {
                       <td className="px-6 py-4 whitespace-nowrap text-right">
                         <div className="flex flex-col items-end gap-0.5">
                           <span className="text-sm font-bold text-gray-900">${item.product?.price?.toLocaleString()}</span>
-                          <span className="text-xs text-gray-500 font-medium">{item.product?.weight} oz</span>
+                          <span className="text-xs text-gray-500 font-medium">
+                            {item.weight != null && item.unit ? `${Number(item.weight)} ${item.unit}` : item.product?.weight != null ? `${item.product.weight} oz` : '—'}
+                          </span>
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
@@ -677,9 +698,15 @@ export default function InventoryManagement() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-gray-700 flex items-center gap-1"><Scale className="w-3 h-3" /> Weight (oz) <span className="text-red-500">*</span></label>
-                      <input type="number" step="0.0001" className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-sm"
-                        value={newProductForm.weight} onChange={e => setNewProductForm(f => ({ ...f, weight: parseFloat(e.target.value) }))} required />
+                      <label className="text-xs font-semibold text-gray-700 flex items-center gap-1"><Scale className="w-3 h-3" /> Weight <span className="text-red-500">*</span></label>
+                      <div className="flex gap-2">
+                        <input type="number" step="0.0001" min={0} className="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-sm"
+                          value={newProductForm.weight || ""} onChange={e => setNewProductForm(f => ({ ...f, weight: parseFloat(e.target.value) || 0 }))} placeholder="e.g. 1" required />
+                        <select className="w-24 px-3.5 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-sm bg-white"
+                          value={newProductForm.weightUnit} onChange={e => setNewProductForm(f => ({ ...f, weightUnit: e.target.value }))}>
+                          {WEIGHT_UNITS.map(u => <option key={u} value={u}>{u}</option>)}
+                        </select>
+                      </div>
                     </div>
 
                     <div className="space-y-1.5">
@@ -883,7 +910,7 @@ export default function InventoryManagement() {
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-gray-100 pt-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 border-t border-gray-100 pt-4">
                     <div className="space-y-1.5">
                       <label className="text-xs font-semibold text-gray-700">Quantity</label>
                       <input type="number" className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-sm"
@@ -898,6 +925,23 @@ export default function InventoryManagement() {
                       <label className="text-xs font-semibold text-gray-700 text-amber-600">Low Stock Alert</label>
                       <input type="number" className="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 outline-none transition-all text-sm"
                         value={form.lowStockThreshold} onChange={e => setForm(f => ({ ...f, lowStockThreshold: Number(e.target.value) }))} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700 flex items-center gap-1"><Scale className="w-3 h-3" /> Weight</label>
+                      <input type="number" step="0.0001" min={0} className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-sm"
+                        value={editMode ? (newProductForm.weight || "") : (form.weight || "")} onChange={e => {
+                          const v = parseFloat(e.target.value) || 0;
+                          if (editMode) setNewProductForm(f => ({ ...f, weight: v })); else setForm(f => ({ ...f, weight: v }));
+                        }} placeholder="e.g. 1" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700">Unit</label>
+                      <select className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-sm bg-white"
+                        value={editMode ? newProductForm.weightUnit : form.unit} onChange={e => {
+                          if (editMode) setNewProductForm(f => ({ ...f, weightUnit: e.target.value })); else setForm(f => ({ ...f, unit: e.target.value }));
+                        }}>
+                        {WEIGHT_UNITS.map(u => <option key={u} value={u}>{u}</option>)}
+                      </select>
                     </div>
                   </div>
                 </div>

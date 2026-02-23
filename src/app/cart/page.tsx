@@ -14,7 +14,7 @@ import { apiClient } from '@/lib/api';
 
 export default function CartPage() {
   const { isAuthenticated } = useAuthStore();
-  const { items, localCartItems, itemCount, updateCartItem, removeFromCart, summary, clearCart, fetchCart } = useCartStore();
+  const { items, localCartItems, itemCount, updateCartItem, removeFromCart, summary, clearCart, fetchCart, isLoading } = useCartStore();
   const [guestProducts, setGuestProducts] = useState<any[]>([]);
   const [guestProductsLoading, setGuestProductsLoading] = useState(false);
 
@@ -124,9 +124,28 @@ const handleClearCart = () => {
   toast.success('Cart cleared');
 };
 
-const hasItems = isAuthenticated ? items.length > 0 : (localCartItems?.length || 0) > 0;
+// When authenticated, only treat as empty after we've finished loading (avoids showing "empty" before fetchCart completes after login)
+const hasItems = isAuthenticated
+  ? (isLoading ? true : items.length > 0)
+  : (localCartItems?.length || 0) > 0;
+const showEmptyState = !hasItems;
 
-if (!hasItems) {
+if (showEmptyState) {
+  // Show loading for authenticated users while cart is being fetched (e.g. right after login)
+  if (isAuthenticated && isLoading) {
+    return (
+      <ErrorBoundary>
+        <MainLayout>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div className="flex flex-col items-center justify-center gap-4">
+              <div className="animate-spin rounded-full h-12 w-12 border-2 border-emerald-500 border-t-transparent" />
+              <p className="text-emerald-700">Loading your cart...</p>
+            </div>
+          </div>
+        </MainLayout>
+      </ErrorBoundary>
+    );
+  }
   return (
     <ErrorBoundary>
       <MainLayout>
@@ -211,13 +230,17 @@ if (!hasItems) {
                     ) : (
                     displayItems.map((item) => (
                       <div key={item.id} className="flex items-center space-x-4 pb-6 border-b border-emerald-100 last:border-b-0 last:pb-0">
-                        {/* Product Image */}
-                        <div className="w-20 h-20 bg-amber-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <span className="text-2xl">
-                            {item.product.metalType === 'GOLD' ? '🥇' : 
-                              item.product.metalType === 'SILVER' ? '🥈' : 
-                              item.product.metalType === 'PLATINUM' ? '🏅' : '⚪'}
-                          </span>
+                        {/* Product Image (up to 5 stored per product; show first here) */}
+                        <div className="w-20 h-20 bg-amber-50 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
+                          {item.product.images?.[0] ? (
+                            <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-cover" />
+                          ) : (
+                            <span className="text-2xl">
+                              {item.product.metalType === 'GOLD' ? '🥇' :
+                                item.product.metalType === 'SILVER' ? '🥈' :
+                                  item.product.metalType === 'PLATINUM' ? '🏅' : '⚪'}
+                            </span>
+                          )}
                         </div>
                         {/* Product Details */}
                         <div className="flex-1 min-w-0">
