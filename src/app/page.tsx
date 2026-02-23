@@ -286,6 +286,7 @@ const HeroCarousel = () => {
     const carouselRef = useRef<HTMLDivElement>(null);
     const slidesRef = useRef<HTMLDivElement>(null);
     const autoSlideRef = useRef<NodeJS.Timeout>();
+    const interactionTimeoutRef = useRef<NodeJS.Timeout>();
 
 const slides = [
     {
@@ -323,7 +324,7 @@ const slides = [
         title: "LBMA-Approved Bullion Bars",
         subtitle: "Acquire investment-grade gold and silver bars from LBMA-approved refiners. Competitive premiums and secure storage options.",
         ctaText: "View Bullion",
-        ctaLink: "/products",
+        ctaLink: "/services/selling-bars",
         trustItems: ["LBMA Approved", "Secure Storage Available", "Competitive Pricing"],
         bgImage: barsImage,
         overlayColor: "bg-black/70"
@@ -333,7 +334,7 @@ const slides = [
         title: "Precious Metals Exchange Services",
         subtitle: "Optimize your holdings with our professional exchange services. Convert between grain weights and bars at competitive rates.",
         ctaText: "Exchange Services",
-        ctaLink: "/services",
+        ctaLink: "/services/exchange",
         trustItems: ["Flexible Conversion Options", "Competitive Rates", "Professional Execution"],
         bgImage: exchangeImage,
         overlayColor: "bg-black/70"
@@ -362,30 +363,69 @@ const slides = [
     };
 
     const startAutoSlide = () => {
+        // Clear any existing interval first
+        if (autoSlideRef.current) {
+            clearInterval(autoSlideRef.current);
+        }
+        
         autoSlideRef.current = setInterval(() => {
-            nextSlide();
+            setCurrentSlide((prev) => (prev + 1) % slides.length);
         }, 5000); // Change slide every 5 seconds
     };
 
     const stopAutoSlide = () => {
         if (autoSlideRef.current) {
             clearInterval(autoSlideRef.current);
+            autoSlideRef.current = undefined;
         }
+    };
+
+    // Handle user interaction - pause auto-slide temporarily
+    const handleUserInteraction = () => {
+        // Stop auto-slide
+        stopAutoSlide();
+        
+        // Clear any existing interaction timeout
+        if (interactionTimeoutRef.current) {
+            clearTimeout(interactionTimeoutRef.current);
+        }
+        
+        // Restart after 8 seconds of inactivity
+        interactionTimeoutRef.current = setTimeout(() => {
+            if (!autoSlideRef.current) {
+                startAutoSlide();
+            }
+        }, 8000);
     };
 
     useEffect(() => {
         startAutoSlide();
-        return () => stopAutoSlide();
-    }, []);
-
-    useEffect(() => {
-        // Reset auto-slide timer whenever slide changes
-        stopAutoSlide();
-        startAutoSlide();
-    }, [currentSlide]);
+        
+        // Add event listeners for user interaction
+        const carousel = carouselRef.current;
+        if (carousel) {
+            carousel.addEventListener('mousedown', handleUserInteraction);
+            carousel.addEventListener('touchstart', handleUserInteraction);
+            carousel.addEventListener('mouseenter', stopAutoSlide);
+            carousel.addEventListener('mouseleave', startAutoSlide);
+        }
+        
+        return () => {
+            stopAutoSlide();
+            if (interactionTimeoutRef.current) {
+                clearTimeout(interactionTimeoutRef.current);
+            }
+            if (carousel) {
+                carousel.removeEventListener('mousedown', handleUserInteraction);
+                carousel.removeEventListener('touchstart', handleUserInteraction);
+                carousel.removeEventListener('mouseenter', stopAutoSlide);
+                carousel.removeEventListener('mouseleave', startAutoSlide);
+            }
+        };
+    }, []); // Empty dependency array - runs once on mount
 
     return (
-        <section className="relative overflow-hidden h-[70vh] flex">
+        <section className="relative overflow-hidden h-[80vh] flex">
             {/* Slides Container - This creates the horizontal layout */}
             <div 
                 ref={carouselRef}
@@ -474,7 +514,10 @@ const slides = [
                 {slides.map((_, index) => (
                     <button
                         key={index}
-                        onClick={() => goToSlide(index)}
+                        onClick={() => {
+                            goToSlide(index);
+                            handleUserInteraction();
+                        }}
                         className={`w-3 h-3 rounded-full transition-all duration-300 ${
                             currentSlide === index 
                                 ? 'bg-amber-400 w-8' 
@@ -484,22 +527,6 @@ const slides = [
                     />
                 ))}
             </div>
-
-            {/* Optional: Add navigation arrows if you want them */}
-            {/* <button
-                onClick={prevSlide}
-                className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-3 rounded-full transition-all duration-300 z-20"
-                aria-label="Previous slide"
-            >
-                <ArrowRight className="w-6 h-6 rotate-180" />
-            </button>
-            <button
-                onClick={nextSlide}
-                className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-3 rounded-full transition-all duration-300 z-20"
-                aria-label="Next slide"
-            >
-                <ArrowRight className="w-6 h-6" />
-            </button> */}
         </section>
     );
 };

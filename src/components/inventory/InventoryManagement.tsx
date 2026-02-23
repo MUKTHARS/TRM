@@ -698,6 +698,11 @@ export default function InventoryManagement() {
                     </div>
 
                     <div className="space-y-1.5">
+
+                      <label className="text-xs font-semibold text-gray-700 flex items-center gap-1"><Scale className="w-3 h-3" /> Weight (gms) <span className="text-red-500">*</span></label>
+                      <input type="number" step="0.0001" className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-sm"
+                        value={newProductForm.weight} onChange={e => setNewProductForm(f => ({ ...f, weight: parseFloat(e.target.value) }))} required />
+
                       <label className="text-xs font-semibold text-gray-700 flex items-center gap-1"><Scale className="w-3 h-3" /> Weight <span className="text-red-500">*</span></label>
                       <div className="flex gap-2">
                         <input type="number" step="0.0001" min={0} className="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-sm"
@@ -707,6 +712,7 @@ export default function InventoryManagement() {
                           {WEIGHT_UNITS.map(u => <option key={u} value={u}>{u}</option>)}
                         </select>
                       </div>
+
                     </div>
 
                     <div className="space-y-1.5">
