@@ -22,6 +22,7 @@ export default function BankPaymentPage() {
   
   const [isProcessing, setIsProcessing] = useState(false);
   const [hasConfirmed, setHasConfirmed] = useState(false);
+  const [orderSaveFailed, setOrderSaveFailed] = useState(false); // true when payment confirmed but order not saved (fallback)
   const [paymentProof, setPaymentProof] = useState<File | null>(null);
   const [transactionRef, setTransactionRef] = useState('');
   const [previewUrl, setPreviewUrl] = useState<string>('');
@@ -178,6 +179,7 @@ const handleConfirmPayment = async () => {
         }
       }
 
+      setOrderSaveFailed(useFallback);
       setHasConfirmed(true);
       clearCart();
 
@@ -492,15 +494,27 @@ const handleConfirmPayment = async () => {
 
                 {/* Payment Status */}
                 {hasConfirmed ? (
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
-                    <div className="flex items-center gap-2 mb-2">
-                      <CheckCircle className="w-5 h-5 text-green-600" />
-                      <span className="font-semibold text-green-900">Payment Confirmed!</span>
+                  orderSaveFailed ? (
+                    <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Clock className="w-5 h-5 text-amber-600" />
+                        <span className="font-semibold text-amber-900">Payment recorded</span>
+                      </div>
+                      <p className="text-sm text-amber-800">
+                        We couldn&apos;t save your order; our team will follow up. Redirecting to confirmation...
+                      </p>
                     </div>
-                    <p className="text-sm text-green-800">
-                      Thank you! Your payment has been confirmed. Redirecting to confirmation...
-                    </p>
-                  </div>
+                  ) : (
+                    <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                      <div className="flex items-center gap-2 mb-2">
+                        <CheckCircle className="w-5 h-5 text-green-600" />
+                        <span className="font-semibold text-green-900">Payment Confirmed!</span>
+                      </div>
+                      <p className="text-sm text-green-800">
+                        Thank you! Your payment has been confirmed. Redirecting to confirmation...
+                      </p>
+                    </div>
+                  )
                 ) : (
                   <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">
                     <div className="flex items-center gap-2 mb-2">
@@ -527,8 +541,17 @@ const handleConfirmPayment = async () => {
                     </div>
                   ) : hasConfirmed ? (
                     <div className="flex items-center justify-center">
-                      <CheckCircle className="w-5 h-5 mr-2" />
-                      Payment Confirmed
+                      {orderSaveFailed ? (
+                        <>
+                          <Clock className="w-5 h-5 mr-2" />
+                          Redirecting…
+                        </>
+                      ) : (
+                        <>
+                          <CheckCircle className="w-5 h-5 mr-2" />
+                          Payment Confirmed
+                        </>
+                      )}
                     </div>
                   ) : (
                     'Confirm Payment'
