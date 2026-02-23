@@ -60,7 +60,7 @@ export default function CheckoutPage() {
 
   // Unified display items: for logged-in use API cart items; for guests use fetched guest cart with product details
   const displayItems: CheckoutDisplayItem[] = isAuthenticated
-    ? (items ?? []).filter((i): i is CheckoutDisplayItem => !!(i as any)?.product)
+    ? ((items ?? []).filter((i) => !!(i as any)?.product) as CheckoutDisplayItem[])
     : guestCheckoutItems;
 
   // Use API summary when logged in; compute from display items when guest
