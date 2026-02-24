@@ -147,7 +147,7 @@ export default function SellingBarsPage() {
         </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="max-w-3xl">
+          <div className="max-w-6xl">
 
             
             <h1 className="text-5xl lg:text-6xl font-light mb-6 leading-tight">
@@ -155,7 +155,7 @@ export default function SellingBarsPage() {
               <span className="block font-bold text-gold-300 mt-2">Best Prices Guaranteed</span>
             </h1>
             
-            <p className="text-xl text-white/90 mb-8 leading-relaxed max-w-2xl">
+            <p className="text-2xl text-white/90 mb-8 leading-relaxed max-w-2xl">
               BRM Metals is a leading buyer of investment bars from 1g to 400oz. 
               We offer competitive rates for all major brands with immediate settlement.
             </p>

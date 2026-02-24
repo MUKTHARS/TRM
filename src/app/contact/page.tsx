@@ -48,9 +48,9 @@ export default function ContactPage() {
               
               <Button size="xl" variant="professional" className="hover:bg-emerald-600/20 border border-amber-200/20 backdrop-blur-sm text-white" asChild>
                 <Link href={`mailto:${CONTACT_INFO.email}`}>
-                    <Mail className="mr-2 w-5 h-5" />
-                    Send Email
-                  </Link>
+                  <Mail className="mr-2 w-5 h-5" />
+                  Send Email
+                </Link>
               </Button>
             </div>
           </div>
@@ -69,15 +69,8 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {[
-              {
-                icon: Phone,
-                title: 'Phone',
-                primary: '+1 (800) RAJA-METAL',
-                secondary: '+1 (800) 725-2638',
-                description: 'Mon-Fri 8AM-8PM EST'
-              },
               {
                 icon: Mail,
                 title: 'Email',
@@ -101,14 +94,14 @@ export default function ContactPage() {
               }
             ].map((contact, index) => (
               <div key={index} className="group">
-                <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 border border-emerald-100 text-center">
+                <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 border border-emerald-100 text-center h-full flex flex-col">
                   <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
                     <contact.icon className="w-8 h-8 text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-emerald-900 mb-3">{contact.title}</h3>
                   <p className="text-emerald-900 font-semibold mb-1">{contact.primary}</p>
                   <p className="text-emerald-700 mb-3">{contact.secondary}</p>
-                  <p className="text-sm text-emerald-600">{contact.description}</p>
+                  <p className="text-sm text-emerald-600 mt-auto">{contact.description}</p>
                 </div>
               </div>
             ))}
@@ -216,7 +209,7 @@ export default function ContactPage() {
                   name="message"
                   rows={6}
                   required
-                  className="w-full px-4 py-3 border border-emerald-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all duration-200 text-emerald-900 resize-vertical"
+                  className="w-full px-4 py-3 border border-emerald-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all duration-200 text-emerald-900"
                   placeholder="Tell us how we can help you..."
                 ></textarea>
               </div>
@@ -289,44 +282,38 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section
-        className="cta-section"
-        style={{
-          background: `
-            linear-gradient(135deg, #0D5C3D 0%, #0A4A32 20%, #083928 40%, #06281E 60%, #041814 80%, #020D09 100%),
-            radial-gradient(ellipse at top right, rgba(212, 175, 55, 0.25) 0%, transparent 50%),
-            radial-gradient(ellipse at bottom left, rgba(212, 175, 55, 0.2) 0%, transparent 50%)
-          `
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/20 via-transparent to-emerald-900/25"></div>
+      {/* CTA Section - Fixed */}
+      <section className="relative py-24 overflow-hidden">
+        {/* Background with proper overlay */}
+        <div 
+          className="absolute inset-0 z-0"
+          style={{
+            background: `
+              linear-gradient(135deg, #0D5C3D 0%, #0A4A32 20%, #083928 40%, #06281E 60%, #041814 80%, #020D09 100%)
+            `
+          }}
+        >
+          {/* Decorative gradient overlays */}
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/20 via-transparent to-emerald-900/25"></div>
+          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl"></div>
+        </div>
         
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
-              Ready to Get Started?
-            </h2>
-            <p className="text-xl lg:text-2xl mb-8 opacity-90 max-w-3xl mx-auto leading-relaxed">
-              Don't wait to secure your financial future. Contact our team today and start building your precious metals portfolio.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <Button size="xl" variant="secondary" className="bg-amber-500 text-white hover:bg-amber-600 shadow-lg" asChild>
-                <Link href="tel:+1-800-RAJA-METAL">
-                  <Phone className="mr-2 w-5 h-5" />
-                  Call Now: (800) RAJA-METAL
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Link>
-              </Button>
-              
-              <Button size="xl" variant="outline" className="border-amber-200 text-white hover:bg-emerald-700 hover:text-white" asChild>
-                <Link href="/auth/register">
-                  <MessageCircle className="mr-2 w-5 h-5" />
-                  Start Trading Account
-                </Link>
-              </Button>
-            </div>
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+          <h2 className="text-4xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            Ready to Get Started?
+          </h2>
+          <p className="text-xl lg:text-2xl text-emerald-100 mb-8 max-w-3xl mx-auto leading-relaxed">
+            Don't wait to secure your financial future. Contact our team today and start building your precious metals portfolio.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <Button size="xl" variant="professional" className="border-2 border-amber-400/30 bg-white/10 backdrop-blur-sm text-white hover:bg-emerald-700 hover:text-white px-8 py-4" asChild>
+              <Link href="/auth/register">
+                <MessageCircle className="mr-2 w-5 h-5" />
+                Start Trading Account
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
