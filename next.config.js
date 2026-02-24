@@ -51,11 +51,11 @@ const nextConfig = {
         destination: '/account/profile',
         permanent: true,
       },
-      {
-        source: '/services',
-        destination: '/services/refining',
-        permanent: false,
-      },
+      // {
+      //   source: '/services',
+      //   destination: '/services/storage',
+      //   permanent: false,
+      // },
     ];
   },
 

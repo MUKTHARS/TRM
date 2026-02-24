@@ -343,7 +343,7 @@ const navigation = [
   },
   {
     name: 'Services',
-    href: '/services',
+    href: '/services/buying-scrap',
     children: [
       { name: 'Buying Scrap Gold/Silver', href: '/services/buying-scrap' },
       { name: 'Selling Bars', href: '/services/selling-bars' },

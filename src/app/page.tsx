@@ -643,20 +643,21 @@ export default function HomePage() {
                 </section>
 
                 {/* Trust Features Section - Full Width */}
-                <section className="py-16 bg-gradient-to-b from-white via-emerald-50/50 to-white relative overflow-hidden">
+                <section className="py-16 bg-gradient-to-b from-white via-white to-white relative overflow-hidden">
                     {/* Decorative background elements */}
                     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                        <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-100/30 rounded-full mix-blend-multiply filter blur-3xl"></div>
+                        <div className="absolute top-0 left-0 w-96 h-96 bg-white/30 rounded-full mix-blend-multiply filter blur-3xl"></div>
+                        {/* <div className="absolute top-0 left-0 w-96 h-96 bg-white/30 rounded-full mix-blend-multiply filter blur-3xl"></div> */}
                         <div className="absolute bottom-0 right-0 w-96 h-96 bg-amber-100/30 rounded-full mix-blend-multiply filter blur-3xl"></div>
                     </div>
 
                     <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
                         <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                             <div className="text-center mb-12">
-                                <h2 className="text-3xl lg:text-3xl font-bold text-emerald-900 mb-4">
-                                    Why Trust BRM Metal
-                                </h2>
-                                <p className="text-xl lg:text-2xl text-emerald-700 max-w-3xl mx-auto">
+                               <h2 className="text-3xl lg:text-3xl font-bold text-gray-900 mb-4">
+    Why Trust BRM Metal
+</h2>
+                                <p className="text-xl lg:text-2xl text-gray-900 max-w-3xl mx-auto">
                                     Industry-leading benefits and commitment to excellence
                                 </p>
                             </div>
@@ -672,8 +673,8 @@ export default function HomePage() {
                                         <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-500 rounded-xl mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
                                             <Star className="w-6 h-6 text-white fill-current" />
                                         </div>
-                                        <h3 className="font-bold text-emerald-900 mb-3 text-xl lg:text-2xl group-hover:text-amber-600 transition-colors">FIVE STAR REVIEWS</h3>
-                                        <p className="text-lg text-emerald-700 mb-4 leading-relaxed">On Trustpilot and Freeindex</p>
+                                        <h3 className="font-bold text-gray-900 mb-3 text-xl lg:text-2xl group-hover:text-amber-600 transition-colors">FIVE STAR REVIEWS</h3>
+                                        <p className="text-lg text-gray-700 mb-4 leading-relaxed">On Trustpilot and Freeindex</p>
                                         <div className="inline-flex items-center text-amber-600 font-medium text-lg group-hover:translate-x-2 transition-transform">
                                             <span>See all reviews</span>
                                             <ArrowRight className="ml-3 w-5 h-5" />
@@ -691,8 +692,8 @@ export default function HomePage() {
                                         <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-500 rounded-xl mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
                                             <DollarSign className="w-6 h-6 text-white" />
                                         </div>
-                                        <h3 className="font-bold text-emerald-900 mb-3 text-xl lg:text-2xl group-hover:text-emerald-700 transition-colors">SAME-DAY PAYMENT</h3>
-                                        <p className="text-lg text-emerald-700 mb-4 leading-relaxed">Gold sales paid same-day</p>
+                                        <h3 className="font-bold text-gray-900 mb-3 text-xl lg:text-2xl group-hover:text-emerald-700 transition-colors">SAME-DAY PAYMENT</h3>
+                                        <p className="text-lg text-gray-700 mb-4 leading-relaxed">Gold sales paid same-day</p>
                                         <div className="inline-flex items-center text-amber-600 font-medium text-lg group-hover:translate-x-2 transition-transform">
                                             <span>Sell gold online</span>
                                             <ArrowRight className="ml-3 w-5 h-5" />
@@ -711,11 +712,11 @@ export default function HomePage() {
                                             <Lock className="w-6 h-6 text-white" />
                                         </div>
 
-                                        <h3 className="font-bold text-emerald-900 mb-3 text-xl lg:text-2xl group-hover:text-emerald-700 transition-colors">
+                                        <h3 className="font-bold text-gray-900 mb-3 text-xl lg:text-2xl group-hover:text-emerald-700 transition-colors">
                                             SECURE TRADING
                                         </h3>
 
-                                        <p className="text-lg text-emerald-700 mb-4 leading-relaxed">
+                                        <p className="text-lg text-gray-700 mb-4 leading-relaxed">
                                             Trade with confidence using bank-level security, encryption, and strict data protection at every step.
                                         </p>
 
@@ -821,10 +822,10 @@ export default function HomePage() {
                 <section className="py-16 bg-gradient-to-b from-emerald-50/30 to-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-12">
-                            <h2 className="text-4xl lg:text-4xl font-bold text-emerald-900 mb-4">
+                            <h2 className="text-4xl lg:text-4xl font-bold text-gray-900 mb-4">
                                 Our Services
                             </h2>
-                            <p className="text-xl lg:text-2xl text-emerald-800 max-w-3xl mx-auto">
+                            <p className="text-xl lg:text-2xl text-gray-800 max-w-3xl mx-auto">
                                 Comprehensive precious metals solutions tailored to your needs
                             </p>
                         </div>
@@ -845,25 +846,25 @@ export default function HomePage() {
                                     </div>
                                 </div>
                                 <div className="p-6">
-                                    <p className="text-emerald-800 mb-6 leading-relaxed">
+                                    <p className="text-gray-800 mb-6 leading-relaxed">
                                         Get top prices for your scrap gold and silver. We accept all forms including jewelry, dental gold, industrial scrap, and more. Instant valuation and same-day payments.
                                     </p>
                                     <div className="space-y-3 mb-6">
-                                        <div className="flex items-center text-sm text-emerald-700">
-                                            <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
+                                        <div className="flex items-center text-sm text-gray-700">
+                                            <CheckCircle className="w-4 h-4 text-gray-600 mr-2 flex-shrink-0" />
                                             Best prices guaranteed
                                         </div>
-                                        <div className="flex items-center text-sm text-emerald-700">
-                                            <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
+                                        <div className="flex items-center text-sm text-gray-700">
+                                            <CheckCircle className="w-4 h-4 text-gray-600 mr-2 flex-shrink-0" />
                                             Free valuation service
                                         </div>
-                                        <div className="flex items-center text-sm text-emerald-700">
-                                            <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
+                                        <div className="flex items-center text-sm text-gray-700">
+                                            <CheckCircle className="w-4 h-4 text-gray-600 mr-2 flex-shrink-0" />
                                             Same-day bank transfer
                                         </div>
                                     </div>
                                     <Link href="/sell">
-                                        <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-3 px-4 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg transform group-hover:scale-105">
+                                        <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-gray-900 font-bold py-3 px-4 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg transform group-hover:scale-105">
                                             Sell Your Scrap Now
                                         </button>
                                     </Link>
@@ -885,25 +886,25 @@ export default function HomePage() {
                                     </div>
                                 </div>
                                 <div className="p-6">
-                                    <p className="text-emerald-800 mb-6 leading-relaxed">
+                                    <p className="text-gray-800 mb-6 leading-relaxed">
                                         Premium prices for your gold, silver, and platinum bars. We buy all sizes and brands with certification. Competitive rates and professional service guaranteed.
                                     </p>
                                     <div className="space-y-3 mb-6">
-                                        <div className="flex items-center text-sm text-emerald-700">
-                                            <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
+                                        <div className="flex items-center text-sm text-gray-700">
+                                            <CheckCircle className="w-4 h-4 text-gray-600 mr-2 flex-shrink-0" />
                                             All bar sizes accepted
                                         </div>
-                                        <div className="flex items-center text-sm text-emerald-700">
-                                            <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
+                                        <div className="flex items-center text-sm text-gray-700">
+                                            <CheckCircle className="w-4 h-4 text-gray-600 mr-2 flex-shrink-0" />
                                             LBMA-approved refineries
                                         </div>
-                                        <div className="flex items-center text-sm text-emerald-700">
-                                            <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
+                                        <div className="flex items-center text-sm text-gray-700">
+                                            <CheckCircle className="w-4 h-4 text-gray-600 mr-2 flex-shrink-0" />
                                             Immediate settlement
                                         </div>
                                     </div>
                                     <Link href="/sell">
-                                        <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-3 px-4 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg transform group-hover:scale-105">
+                                        <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-gray-900 font-bold py-3 px-4 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg transform group-hover:scale-105">
                                             Sell Your Bars
                                         </button>
                                     </Link>
@@ -925,20 +926,20 @@ export default function HomePage() {
                                     </div>
                                 </div>
                                 <div className="p-6">
-                                    <p className="text-emerald-800 mb-6 leading-relaxed">
+                                    <p className="text-gray-800 mb-6 leading-relaxed">
                                         Flexible exchange options: Convert grains to bars or bars to grains. Optimize your holdings with our professional exchange services at competitive rates.
                                     </p>
                                     <div className="space-y-3 mb-6">
-                                        <div className="flex items-center text-sm text-emerald-700">
-                                            <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
+                                        <div className="flex items-center text-sm text-gray-700">
+                                            <CheckCircle className="w-4 h-4 text-gray-600 mr-2 flex-shrink-0" />
                                             Grains to bars conversion
                                         </div>
-                                        <div className="flex items-center text-sm text-emerald-700">
-                                            <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
+                                        <div className="flex items-center text-sm text-gray-700">
+                                            <CheckCircle className="w-4 h-4 text-gray-600 mr-2 flex-shrink-0" />
                                             Bars to grains exchange
                                         </div>
-                                        <div className="flex items-center text-sm text-emerald-700">
-                                            <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
+                                        <div className="flex items-center text-sm text-gray-700">
+                                            <CheckCircle className="w-4 h-4 text-gray-600 mr-2 flex-shrink-0" />
                                             Competitive conversion rates
                                         </div>
                                     </div>
@@ -958,10 +959,10 @@ export default function HomePage() {
                     <div className="w-full px-4 sm:px-6 lg:px-8">
                         <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                             <div className="text-center mb-12">
-                                <h2 className="text-4xl lg:text-4xl font-bold text-emerald-900 mb-4">
+                                <h2 className="text-4xl lg:text-4xl font-bold text-gray-900 mb-4">
                                     Explore Our Products
                                 </h2>
-                                <p className="text-xl lg:text-2xl text-emerald-800 max-w-3xl mx-auto">
+                                <p className="text-xl lg:text-2xl text-gray-800 max-w-3xl mx-auto">
                                     Premium precious metals for every investor
                                 </p>
                             </div>
@@ -1027,7 +1028,7 @@ export default function HomePage() {
                     <div className="w-full px-4 sm:px-6 lg:px-8">
                         <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                             <div className="mb-12">
-                                <h2 className="text-4xl lg:text-4xl font-bold text-emerald-900 mb-4">
+                                <h2 className="text-4xl lg:text-4xl font-bold text-gray-900 mb-4">
                                     Buy Jewellery
                                 </h2>
                             </div>
@@ -1066,7 +1067,7 @@ export default function HomePage() {
                                         
                                         {/* Category and Description */}
                                         <div className="mb-6">
-                                            <p className="text-lg text-emerald-700 leading-relaxed mb-6">
+                                            <p className="text-lg text-gray-700 leading-relaxed mb-6">
                                                 {product.description}
                                             </p>
                                         </div>
@@ -1077,7 +1078,7 @@ export default function HomePage() {
                                                 href="/products"
                                                 className="w-full"
                                             >
-                                                <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-4 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 text-lg h-16 flex items-center justify-center">
+                                                <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-gray-900 font-bold py-4 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 text-lg h-16 flex items-center justify-center">
                                                     {product.category}
                                                 </button>
                                             </Link>
@@ -1093,7 +1094,7 @@ export default function HomePage() {
                 <section className="py-8 bg-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="mb-8">
-                            <h2 className="text-3xl lg:text-3xl font-bold text-emerald-900 mb-2">
+                            <h2 className="text-3xl lg:text-3xl font-bold text-gray-900 mb-2">
                                 Buy Gold Coins and Bars
                             </h2>
                         </div>
@@ -1124,7 +1125,7 @@ export default function HomePage() {
                                         href="/products"
                                         className="w-full mt-auto"
                                     >
-                                        <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-4 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 text-base h-14 flex items-center justify-center">
+                                        <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-gray-900 font-bold py-4 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 text-base h-14 flex items-center justify-center">
                                             {product.category}
                                         </button>
                                     </Link>
@@ -1135,13 +1136,13 @@ export default function HomePage() {
                 </section>
 
                 {/* Popular Gold Coins and Bars Section */}
-                <section className="py-8 bg-gradient-to-b from-emerald-50 to-white">
+                <section className="py-8 bg-gradient-to-b from-white to-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="mb-8">
-                            <h2 className="text-3xl lg:text-3xl font-bold text-emerald-900 mb-2">
+                            <h2 className="text-3xl lg:text-3xl font-bold text-gray-900 mb-2">
                                 Popular Gold Coins and Bars
                             </h2>
-                            <p className="text-xl text-emerald-800 max-w-3xl">
+                            <p className="text-xl text-gray-800 max-w-3xl">
                                 Buy the most popular investment gold bars and coins with low premiums and insured delivery.
                             </p>
                         </div>
@@ -1279,7 +1280,7 @@ export default function HomePage() {
                                         </div>
 
                                         {/* Product Name */}
-                                        <h3 className="font-bold text-emerald-900 mb-4 text-sm leading-snug group-hover:text-emerald-950">
+                                        <h3 className="font-bold text-gray-900 mb-4 text-sm leading-snug group-hover:text-emerald-950">
                                             {product.name}
                                         </h3>
 
@@ -1315,8 +1316,8 @@ export default function HomePage() {
                                         {/* Features */}
                                         <div className="space-y-2 mb-6 border-t border-emerald-100 pt-4 flex-1">
                                             {product.features.map((feature, i) => (
-                                                <div key={i} className="flex items-center text-sm text-emerald-700">
-                                                    <CheckCircle className="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0" />
+                                                <div key={i} className="flex items-center text-sm text-gray-700">
+                                                    <CheckCircle className="w-4 h-4 text-gray-600 mr-2 flex-shrink-0" />
                                                     {feature}
                                                 </div>
                                             ))}
