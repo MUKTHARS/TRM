@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAuthStore } from '@/store/auth';
 import { useAuthGuard } from '@/lib/useAuthGuard';
 import { UserRole } from '@/types';
-import { apiClient } from '@/lib/api';
+import { apiClient, parseOrdersListResponse } from '@/lib/api';
 import { toast } from 'react-hot-toast';
 import Link from 'next/link';
 import AccountLayout from '@/components/layout/AccountLayout';
@@ -116,21 +116,8 @@ export default function OrdersPage() {
         try {
             setLoadingBuy(true);
             const response = await apiClient.get('/orders');
-            console.log('Buy orders response:', response.data);
-            
-            // Handle different response structures
-            let ordersData = [];
-            if (Array.isArray(response.data)) {
-                ordersData = response.data;
-            } else if (response.data?.data) {
-                ordersData = Array.isArray(response.data.data) ? response.data.data : [response.data.data];
-            } else if (response.data?.orders) {
-                ordersData = response.data.orders;
-            } else {
-                ordersData = [];
-            }
-            
-            setBuyOrders(ordersData);
+            const { orders: ordersData } = parseOrdersListResponse(response);
+            setBuyOrders(ordersData ?? []);
         } catch (error: any) {
             console.error('Error fetching buy orders:', error);
             toast.error('Failed to load buy orders');
@@ -143,26 +130,10 @@ export default function OrdersPage() {
         try {
             setLoadingSell(true);
             const response = await apiClient.get('/sell-orders');
-            console.log('Sell orders response:', response.data);
-            
-            // Handle different response structures
-            let ordersData = [];
-            if (Array.isArray(response.data)) {
-                ordersData = response.data;
-            } else if (response.data?.data) {
-                ordersData = Array.isArray(response.data.data) ? response.data.data : [response.data.data];
-            } else if (response.data?.orders) {
-                ordersData = response.data.orders;
-            } else if (response.data?.data?.orders) {
-                ordersData = response.data.data.orders;
-            } else {
-                ordersData = [];
-            }
-            
-            console.log('Processed sell orders:', ordersData);
-            
+            const { orders: ordersData } = parseOrdersListResponse(response);
+            const list = Array.isArray(ordersData) ? ordersData : [];
             // Process sell orders with EXACT SAME LOGIC as details page
-            const processedOrders = ordersData.map((order: any) => {
+            const processedOrders = list.map((order: any) => {
                 // Calculate total estimated value from items - SAME AS DETAILS PAGE
                 let totalEstimatedValue = 0;
                 

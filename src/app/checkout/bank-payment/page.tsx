@@ -10,6 +10,7 @@ import { apiClient } from '@/lib/api';
 import { formatCurrency } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
+import { AddressType } from '@/types';
 
 export default function BankPaymentPage() {
   const router = useRouter();
@@ -21,6 +22,7 @@ export default function BankPaymentPage() {
   
   const [isProcessing, setIsProcessing] = useState(false);
   const [hasConfirmed, setHasConfirmed] = useState(false);
+  const [orderSaveFailed, setOrderSaveFailed] = useState(false); // true when payment confirmed but order not saved (fallback)
   const [paymentProof, setPaymentProof] = useState<File | null>(null);
   const [transactionRef, setTransactionRef] = useState('');
   const [previewUrl, setPreviewUrl] = useState<string>('');
@@ -116,37 +118,95 @@ const handleConfirmPayment = async () => {
     const storedDeliveryDetails = localStorage.getItem('checkoutDeliveryDetails');
     const deliveryDetails = storedDeliveryDetails ? JSON.parse(storedDeliveryDetails) : null;
     
-    // For fallback/localStorage orders, we don't call the API
+    // For temp/fallback orders: create the order in the backend now (after payment) so it's saved in DB
     if (orderId.startsWith('temp-')) {
-      console.log('Processing fallback order without API');
-      
+      let finalOrderId = orderId;
+      let useFallback = true;
+
+      if (user?.id && deliveryDetails?.items?.length) {
+        try {
+          const storeData = storeLocations.find((s: any) => s.id === (deliveryDetails.selectedStore || 'hatton-garden'));
+          const isStorePickup = deliveryDetails.deliveryMethod === 'store-pickup';
+          const firstName = user?.firstName ?? 'Customer';
+          const lastName = user?.lastName ?? 'User';
+          const addressLine1 = isStorePickup
+            ? (storeData?.address ?? '88 Hatton Garden, London EC1N 8PN')
+            : `Delivery to ${deliveryDetails.userPostcode || 'saved address'}`;
+          const postalCode = isStorePickup ? (storeData?.id === 'hatton-garden' ? 'EC1N 8PN' : '') : (deliveryDetails.userPostcode || '');
+          const deliveryNotes = isStorePickup
+            ? `Store Pickup - ${storeData?.name ?? 'BRM Metals'}`
+            : `Delivery to postal code: ${deliveryDetails.userPostcode}`;
+
+          const addressRes = await apiClient.post('/addresses', {
+            type: AddressType.SHIPPING,
+            firstName,
+            lastName,
+            addressLine1,
+            city: 'London',
+            state: 'Greater London',
+            country: 'GB',
+            postalCode: postalCode || 'EC1N 8PN',
+            phoneNumber: (user as any)?.phoneNumber ?? undefined,
+            isDefault: false,
+          });
+          const createdAddress = addressRes.data?.data ?? addressRes.data;
+          const addressId = createdAddress?.id;
+          if (addressId) {
+            const orderPayload = {
+              shippingAddressId: addressId,
+              billingAddressId: addressId,
+              orderItems: (deliveryDetails.items ?? []).map((item: any) => ({
+                productId: item.productId,
+                quantity: item.quantity,
+                unitPrice: Number(item?.price) || 0,
+              })),
+              notes: `Checkout from Web (payment confirmed). ${deliveryNotes}. Bank ref: ${transactionRef}`,
+              deliveryMethod: isStorePickup ? 'store-pickup' : 'delivery',
+              deliveryNotes,
+            };
+            const orderRes = await apiClient.post('/orders', orderPayload);
+            const order = orderRes.data?.data ?? orderRes.data;
+            if (order?.id) {
+              finalOrderId = order.id;
+              useFallback = false;
+            }
+          }
+        } catch (err: any) {
+          const msg = err?.response?.data?.message || err?.message || 'Order could not be saved';
+          console.warn('Create order after payment failed:', err?.response?.data ?? err?.message);
+          // Don't toast here when redirecting with fallback; we show one message below
+          if (!useFallback) toast.error(msg);
+        }
+      }
+
+      setOrderSaveFailed(useFallback);
       setHasConfirmed(true);
       clearCart();
-      
-      // Store confirmation in localStorage for thank you page
+
       const paymentConfirmation = {
-        orderId,
+        orderId: finalOrderId,
         transactionRef,
         amount: totalAmount,
         timestamp: new Date().toISOString(),
         deliveryDetails,
         status: 'PENDING_VERIFICATION'
       };
-      
       localStorage.setItem('paymentConfirmation', JSON.stringify(paymentConfirmation));
-      
-      // Clear checkout data from localStorage
       localStorage.removeItem('checkoutDeliveryDetails');
       localStorage.removeItem('currentOrderId');
       localStorage.removeItem('orderTotalAmount');
       localStorage.removeItem('orderItems');
-      
-      // Redirect to thank you page
+
       setTimeout(() => {
-        router.push(`/checkout/thank-you?orderId=${orderId}&transactionRef=${transactionRef}&fallback=true`);
+        router.push(`/checkout/thank-you?orderId=${finalOrderId}&transactionRef=${transactionRef}${useFallback ? '&fallback=true' : ''}`);
       }, 2000);
-      
-      toast.success('Payment confirmed! Redirecting to confirmation page...');
+
+      // Single message: success when order saved, clear warning when fallback (order not saved)
+      if (useFallback) {
+        toast('Payment recorded. We couldn’t save your order; our team will follow up. Redirecting…', { icon: '⚠️' });
+      } else {
+        toast.success('Order saved. Redirecting to confirmation...');
+      }
       return;
     }
     
@@ -434,15 +494,27 @@ const handleConfirmPayment = async () => {
 
                 {/* Payment Status */}
                 {hasConfirmed ? (
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
-                    <div className="flex items-center gap-2 mb-2">
-                      <CheckCircle className="w-5 h-5 text-green-600" />
-                      <span className="font-semibold text-green-900">Payment Confirmed!</span>
+                  orderSaveFailed ? (
+                    <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Clock className="w-5 h-5 text-amber-600" />
+                        <span className="font-semibold text-amber-900">Payment recorded</span>
+                      </div>
+                      <p className="text-sm text-amber-800">
+                        We couldn&apos;t save your order; our team will follow up. Redirecting to confirmation...
+                      </p>
                     </div>
-                    <p className="text-sm text-green-800">
-                      Thank you! Your payment has been confirmed. Redirecting to confirmation...
-                    </p>
-                  </div>
+                  ) : (
+                    <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                      <div className="flex items-center gap-2 mb-2">
+                        <CheckCircle className="w-5 h-5 text-green-600" />
+                        <span className="font-semibold text-green-900">Payment Confirmed!</span>
+                      </div>
+                      <p className="text-sm text-green-800">
+                        Thank you! Your payment has been confirmed. Redirecting to confirmation...
+                      </p>
+                    </div>
+                  )
                 ) : (
                   <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">
                     <div className="flex items-center gap-2 mb-2">
@@ -469,8 +541,17 @@ const handleConfirmPayment = async () => {
                     </div>
                   ) : hasConfirmed ? (
                     <div className="flex items-center justify-center">
-                      <CheckCircle className="w-5 h-5 mr-2" />
-                      Payment Confirmed
+                      {orderSaveFailed ? (
+                        <>
+                          <Clock className="w-5 h-5 mr-2" />
+                          Redirecting…
+                        </>
+                      ) : (
+                        <>
+                          <CheckCircle className="w-5 h-5 mr-2" />
+                          Payment Confirmed
+                        </>
+                      )}
                     </div>
                   ) : (
                     'Confirm Payment'

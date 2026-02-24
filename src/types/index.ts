@@ -85,6 +85,7 @@ export interface Product extends BaseEntity {
   metalType: MetalType;
   categoryId: string;
   category: Category;
+  /** Product image URLs (max 5). First image is used as primary/thumbnail. */
   images: string[];
   isActive: boolean;
   isFeatured: boolean;

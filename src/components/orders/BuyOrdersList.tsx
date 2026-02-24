@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { apiClient } from '@/lib/api';
+import { apiClient, parseOrdersListResponse } from '@/lib/api';
 import Link from 'next/link';
 import {
     Search,
@@ -117,14 +117,16 @@ export default function BuyOrdersList() {
             params.append('limit', pagination.limit.toString());
 
             const response = await apiClient.get(`/orders?${params.toString()}`);
-            const data = response.data;
+            const { orders: ordersList, pagination: pag } = parseOrdersListResponse(response);
 
-            setOrders(data.orders || []);
-            setPagination(prev => ({
-                ...prev,
-                total: data.pagination?.total || 0,
-                totalPages: data.pagination?.totalPages || 0,
-            }));
+            setOrders(ordersList || []);
+            if (pag) {
+                setPagination(prev => ({
+                    ...prev,
+                    total: pag.total ?? 0,
+                    totalPages: pag.totalPages ?? 0,
+                }));
+            }
         } catch (error) {
             console.error("Failed to fetch orders", error);
             toast.error("Failed to load orders");

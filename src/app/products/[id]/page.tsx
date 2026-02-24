@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Image from 'next/image';
 import Link from 'next/link';
 import { toast } from 'react-hot-toast';
 import {
@@ -56,6 +55,7 @@ export default function ProductDetailsPage() {
     const [loading, setLoading] = useState(true);
     const [quantity, setQuantity] = useState(1);
     const [activeImageIndex, setActiveImageIndex] = useState(0);
+    const [imageError, setImageError] = useState(false);
 
     useEffect(() => {
         if (params?.id) {
@@ -70,6 +70,7 @@ export default function ProductDetailsPage() {
             // Based on controller: data: { product: ... }
             const productData = response.data?.data?.product || response.data?.product || response.data;
             setProduct(productData);
+            setImageError(false);
         } catch (error: any) {
             if (error.response?.status === 404) {
                 toast.error('Product not found');
@@ -146,13 +147,12 @@ export default function ProductDetailsPage() {
                         {/* Image Gallery */}
                         <div className="space-y-6">
                             <div className="relative aspect-square bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl overflow-hidden shadow-lg border border-gray-100">
-                                {product.images && product.images.length > 0 ? (
-                                    <Image
+                                {product.images && product.images.length > 0 && !imageError ? (
+                                    <img
                                         src={product.images[activeImageIndex] || ''}
                                         alt={product.name}
-                                        fill
-                                        className="object-contain p-8 hover:scale-105 transition-transform duration-500"
-                                        priority
+                                        className="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500"
+                                        onError={() => setImageError(true)}
                                     />
                                 ) : (
                                     <div className="w-full h-full flex items-center justify-center text-gray-300">
@@ -180,17 +180,17 @@ export default function ProductDetailsPage() {
                                     {product.images.map((img, idx) => (
                                         <button
                                             key={idx}
-                                            onClick={() => setActiveImageIndex(idx)}
+                                            type="button"
+                                            onClick={() => { setActiveImageIndex(idx); setImageError(false); }}
                                             className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all ${activeImageIndex === idx
                                                 ? 'border-emerald-500 ring-2 ring-emerald-200'
                                                 : 'border-transparent hover:border-emerald-300'
                                                 }`}
                                         >
-                                            <Image
+                                            <img
                                                 src={img}
                                                 alt={`${product.name} thumbnail ${idx + 1}`}
-                                                fill
-                                                className="object-cover"
+                                                className="w-full h-full object-cover"
                                             />
                                         </button>
                                     ))}
