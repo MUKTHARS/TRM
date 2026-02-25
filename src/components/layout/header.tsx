@@ -601,10 +601,6 @@ export function Header() {
             {/* Mobile contact info */}
             <div className="lg:hidden space-y-2">
               <div className="flex items-center space-x-2 text-emerald-800">
-                <span className="text-emerald-600">📞</span>
-                <span>{CONTACT_INFO.phone}</span>
-              </div>
-              <div className="flex items-center space-x-2 text-emerald-800">
                 <span className="text-emerald-600">📧</span>
                 <span>{CONTACT_INFO.email}</span>
               </div>

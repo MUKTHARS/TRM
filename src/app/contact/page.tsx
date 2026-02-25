@@ -108,7 +108,6 @@ export default function ContactPage() {
                   </div>
                   <h3 className="text-xl font-bold text-emerald-900 mb-3">{contact.title}</h3>
                   <p className="text-sm text-emerald-600 mb-5">{contact.primary}</p>
-                  <p className="text-sm text-emerald-600 mt-auto">{contact.description}</p>
                 </div>
               </div>
             ))}
