@@ -304,7 +304,7 @@ export default function TrackingPage() {
             <ul className="text-sm text-blue-800 list-disc list-inside space-y-1">
               <li>Full compensation if lost or damaged</li>
               <li>Signature required on delivery</li>
-              <li>For claims, contact support@brmmetals.co.uk with proof</li>
+              <li>For claims, contact admin@brmmetals.co.uk with proof</li>
             </ul>
           </div>
         </div>

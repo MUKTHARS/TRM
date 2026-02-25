@@ -194,15 +194,14 @@ export default function PrivacyPolicyPage() {
                   </p>
                   <div className="space-y-2 text-emerald-800">
                     <p><strong className="text-emerald-900">Email:</strong> admin@brmmetals.co.uk</p>
-                    <p><strong className="text-emerald-900">Phone:</strong> +1 (800) RAJA-METAL</p>
-                    <p><strong className="text-emerald-900">Mail:</strong> BRM Metal Privacy Officer, 123 Financial District, New York, NY 10004</p>
+                    <p><strong className="text-emerald-900">Mail:</strong> BRM Metal LTD,  Suite 8A, ist Floor, 34-35 Hatton Garden, London, EC1N 8DX</p>
                   </div>
                 </div>
               </div>
 
               <div className="text-center pt-8 border-t border-emerald-200">
                 <p className="text-emerald-700 mb-6">
-                  <strong>Last Updated:</strong> January 1, 2024
+                  <strong>Last Updated:</strong> January 1, 2026
                 </p>
                 <Button variant="premium" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
                   <Link href="/contact">

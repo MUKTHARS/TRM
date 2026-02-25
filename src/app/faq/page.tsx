@@ -235,21 +235,20 @@ export default function HelpAdvicePage() {
   return (
     <MainLayout>
       {/* Hero Section */}
-      <section className="relative py-16 md:py-24 bg-gradient-to-r from-emerald-800 to-emerald-900 text-white overflow-hidden">
+      <section className="relative py-12 md:py-5 bg-gradient-to-r from-emerald-800 to-emerald-900 text-white overflow-hidden">
         <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-10"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <div className="flex justify-center mb-6">
+            <div className="flex justify-center mb-4">
 
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            <h1 className="text-3xl md:text-4xl lg:text-3xl font-bold mb-6">
               Help & Advice Centre
             </h1>
-            <p className="text-xl text-emerald-100 max-w-3xl mx-auto leading-relaxed">
-              Everything you need to know about buying and selling gold and silver with BRM Metals.
-              Can't find your answer? Contact our friendly team.
+            <p className="text-[18px] max-w-1xl">
+              Welcome to our Help & Advice Centre, created to address the most common questions about buying and selling gold and silver. If you can’t find the information you’re looking for here or need further assistance, please feel free to get in touch with us.
             </p>
-            
+          {/* 
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 size="lg"
@@ -276,7 +275,7 @@ export default function HelpAdvicePage() {
                   Contact Support
                 </Link>
               </Button>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
@@ -302,7 +301,7 @@ export default function HelpAdvicePage() {
         </div>
       </section>
 
-      {/* Main Content */}
+      {/*{/* Main Content */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -349,7 +348,7 @@ export default function HelpAdvicePage() {
                         Email Support
                       </Link>
                     </Button>
-                    <Button
+                    {/*<Button
                       className="w-full justify-start"
                       style={{
                         backgroundColor: '#d4af37',
@@ -361,7 +360,7 @@ export default function HelpAdvicePage() {
                         <Phone className="w-4 h-4 mr-2" />
                         Call 0207 404 4000
                       </Link>
-                    </Button>
+                    </Button>*/}
                   </div>
                 </div>
               </div>
@@ -470,9 +469,9 @@ export default function HelpAdvicePage() {
 
                 {(activeCategory === 'payment' || activeCategory === 'delivery' || activeCategory === 'general') && (
                   <div className="bg-emerald-50 rounded-xl p-6 border border-emerald-100">
-                    <h3 className="text-xl font-bold text-emerald-900 mb-3">Still Have Questions?</h3>
+                    {/*<h3 className="text-xl font-bold text-emerald-900 mb-3">Still Have Questions?</h3>
                     <p className="text-emerald-700 mb-4">Our customer support team is here to help with any additional questions.</p>
-                    <div className="flex flex-wrap gap-4">
+                    {/*<div className="flex flex-wrap gap-4">
                       <Button
                         variant="outline"
                         style={{
@@ -500,7 +499,7 @@ export default function HelpAdvicePage() {
                           Call Now
                         </Link>
                       </Button>
-                    </div>
+                    </div>*/}
                   </div>
                 )}
               </div>
@@ -521,45 +520,43 @@ export default function HelpAdvicePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-xl p-6 text-center border border-emerald-100 shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/*<div className="bg-white rounded-xl p-6 text-center border border-emerald-100 shadow-sm">
               <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Phone className="w-6 h-6 text-emerald-600" />
               </div>
               <h3 className="font-bold text-emerald-900 mb-2">Call Us</h3>
               <p className="text-emerald-600 text-sm mb-2">Monday-Friday, 9am-5pm</p>
               <p className="text-emerald-800 font-bold text-lg">0207 404 4000</p>
-            </div>
+            </div>*/}
 
-            <div className="bg-white rounded-xl p-6 text-center border border-emerald-100 shadow-sm">
+            <div className="bg-white rounded-xl p-8 text-center border border-emerald-100 shadow-sm">
               <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Mail className="w-6 h-6 text-emerald-600" />
               </div>
-              <h3 className="font-bold text-emerald-900 mb-2">Email Us</h3>
-              <p className="text-emerald-600 text-sm mb-2">24-hour response guarantee</p>
-              <p className="text-emerald-800 font-bold text-lg">support@brmmetals.com</p>
+              <h3 className="font-bold text-emerald-900 mb-4 text-lg">Email Us</h3>
+              <p className="text-emerald-800 font-bold text-lg">admin@brmmetals.com</p>
             </div>
 
-            <div className="bg-white rounded-xl p-6 text-center border border-emerald-100 shadow-sm">
+            <div className="bg-white rounded-xl p-8 text-center border border-emerald-100 shadow-sm">
               <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <MapPin className="w-6 h-6 text-emerald-600" />
               </div>
-              <h3 className="font-bold text-emerald-900 mb-2">Visit Us</h3>
-              <p className="text-emerald-600 text-sm mb-2">BRM Metals, London</p>
-              <p className="text-emerald-800 font-bold">Mon-Fri: 9am-5pm</p>
-              <p className="text-emerald-700 text-sm mt-1">No appointment needed</p>
+              <h3 className="font-bold text-emerald-900 mb-2 text-lg">Visit Us</h3>
+              <p className="text-emerald-600 text-sm mb-2">BRM Metals, Suite 8A, 1st Floor, 34-35 Hatton Gardens,London, EC1N 8DX</p>
+              <p className="text-emerald-800 font-bold text-sm">Monday-Friday, 9am-5pm</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-gradient-to-r from-emerald-800 to-emerald-900 text-white">
+      <section className="py-16 bg-gradient-to-r from-emerald-100 to-emerald-100 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="text-3xl md:text-4xl text-emerald-900 font-bold mb-6">
             Start Your Journey with BRM Metals
           </h2>
-          <p className="text-xl text-emerald-100 mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl text-emerald-900 mb-8 max-w-2xl mx-auto leading-relaxed">
             Whether you're buying or selling, we're here to provide expert guidance and the best value in precious metals.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -580,7 +577,7 @@ export default function HelpAdvicePage() {
             <Button
               size="lg"
               variant="outline"
-              className="border-white text-white hover:bg-white/10"
+              className=" text-emerald-800 bg-emerald-900/10"
               asChild
             >
               <Link href="/products">
