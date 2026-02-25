@@ -120,16 +120,16 @@ const HorizontalScrollContent = ({ type }: { type: 'sell' | 'buy' }) => {
             description: "We offer unbeatable prices for gold coins, bars, and scrap. Instant valuation and same-day payments.",
             icon: <DollarSign className="w-6 h-6" />
         },
-        {
-            title: "Free Gold Pack Included",
-            description: "Receive a secure gold pack with everything you need to safely send us your gold items.",
-            icon: <Award className="w-6 h-6" />
-        },
-        {
-            title: "7-Day Price Guarantee",
-            description: "Lock in your price for 7 days while you prepare and send your gold to us.",
-            icon: <Shield className="w-6 h-6" />
-        },
+        //{
+        //    title: "Free Gold Pack Included",
+        //    description: "Receive a secure gold pack with everything you need to safely send us your gold items.",
+        //    icon: <Award className="w-6 h-6" />
+        //},
+       // {
+       //     title: "7-Day Price Guarantee",
+       //     description: "Lock in your price for 7 days while you prepare and send your gold to us.",
+       //     icon: <Shield className="w-6 h-6" />
+       // },
         {
             title: "Bank Transfer Same Day",
             description: "Receive payment directly to your bank account on the same day we verify your gold.",

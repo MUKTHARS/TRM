@@ -298,14 +298,8 @@ export default function ExchangePage() {
             Contact us today to discuss your exchange requirements
           </p>
           
-          <div className="grid md:grid-cols-3 gap-8 max-w-3xl mx-auto mb-12">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-              <Phone className="w-10 h-10 text-gold-300 mx-auto mb-4" />
-              <h4 className="text-white font-bold mb-2">Call Us</h4>
-              <p className="text-emerald-200">{CONTACT_INFO.phone}</p>
-            </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+          <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto mb-12">
+<div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
               <Mail className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-white font-bold mb-2">Email</h4>
               <p className="text-emerald-200">exchange@brmmetals.com</p>

@@ -295,15 +295,8 @@ export default function SellingBarsPage() {
             Contact our trading desk today for a competitive quote
           </p>
           
-          <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto mb-12">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-              <Phone className="w-10 h-10 text-gold-300 mx-auto mb-4" />
-              <h4 className="text-sm text-white font-bold mb-2">Call Our Trading Desk</h4>
-              <p className="text-base text-emerald-200">{CONTACT_INFO.phone}</p>
-              {/* <p className="text-emerald-300 text-base mt-2">Mon-Fri: 9am - 5pm</p> */}
-            </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+          <div className="flex justify-center mb-12">
+<div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
               <Mail className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-sm text-white font-bold mb-2">Email Us</h4>
               <p className="text-base text-emerald-200">trading@brmmetals.com</p>

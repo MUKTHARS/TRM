@@ -178,14 +178,8 @@ export default function RefiningPage() {
             Contact our refining specialists today for a confidential consultation and quote
           </p>
           
-          <div className="grid md:grid-cols-3 gap-8 max-w-3xl mx-auto">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-              <Phone className="w-10 h-10 text-gold-300 mx-auto mb-4" />
-              <h4 className="text-white font-bold text-lg mb-2">Call Us Direct</h4>
-              <p className="text-emerald-200">{CONTACT_INFO.phone}</p>
-            </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+          <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+<div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
               <Mail className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-white font-bold text-lg mb-2">Email Inquiry</h4>
               <p className="text-emerald-200">refining@brmmetals.com</p>
@@ -463,7 +457,7 @@ export default function RefiningPage() {
 //             Contact our refining specialists today for a confidential consultation and quote
 //           </p>
           
-//           <div className="grid md:grid-cols-3 gap-8 max-w-3xl mx-auto">
+//           <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
 //             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
 //               <Phone className="w-10 h-10 text-gold-300 mx-auto mb-4" />
 //               <h4 className="text-white font-bold text-lg mb-2">Call Us Direct</h4>

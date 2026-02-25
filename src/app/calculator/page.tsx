@@ -425,7 +425,7 @@ export default function PriceCalculator() {
             </div>
           </div>
 
-          {/* Info Section */}
+          {/* Info Section 
           <div className="mt-12 pt-8 border-t border-emerald-200">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="text-center">
@@ -444,7 +444,7 @@ export default function PriceCalculator() {
                 <p className="text-emerald-700 text-sm">We pay same-day with No Hidden charges</p>
               </div>
             </div>
-          </div>
+          </div>*/}
 
         </div>
       </section>

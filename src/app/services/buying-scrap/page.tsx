@@ -301,24 +301,25 @@ export default function BuyingScrapPage() {
             Contact us today for a free, no-obligation valuation
           </p>
           
-          <div className="grid md:grid-cols-3 gap-8 max-w-3xl mx-auto mb-12">
+          {/*<div className="grid md:grid-cols-3 gap-8 max-w-3xl mx-auto mb-12">
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
               <Phone className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-white font-bold mb-2">Call Us</h4>
-              <p className="text-emerald-200">{CONTACT_INFO.phone}</p>
-            </div>
+              <p className="text-emerald-200">Contact us by phone</p>
+            </div>*/}
             
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5">
               <Mail className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-white font-bold mb-2">Email</h4>
-              <p className="text-emerald-200">sales@brmmetals.com</p>
+              <p className="text-emerald-200">admin@brmmetals.co.uk</p>
             </div>
             
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
               <Clock className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-white font-bold mb-2">Opening Hours</h4>
-              <p className="text-emerald-200">Mon-Fri: 9am - 5pm</p>
+              <p className="text-emerald-200">Mon-Fri: 10am - 5pm</p>
             </div>
+
           </div>
           
           <Button 
@@ -326,6 +327,9 @@ export default function BuyingScrapPage() {
             className="bg-gold-400 text-stone-900 hover:bg-gold-300 font-medium px-12 py-6 text-lg shadow-xl shadow-gold-400/20"
             onClick={() => window.location.href = '/contact'}
           >
+
+          <Button size="lg" className="bg-gold-400 text-stone-900 hover:bg-gold-300 font-medium px-12 py-6 text-lg shadow-xl shadow-gold-400/20">
+
             <ArrowRight className="w-5 h-5 mr-2" />
             Get Your Free Quote
           </Button>

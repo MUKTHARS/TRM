@@ -18,9 +18,9 @@ export const APP_URL =
 // Contact Information
 export const CONTACT_INFO = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'admin@brmmetals.co.uk',
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '+44-000-0000',
-  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'support@brmmetals.co.uk',
-  noreplyEmail: process.env.NEXT_PUBLIC_NOREPLY_EMAIL || 'noreply@brmmetals.co.uk',
+  //phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '+44-000-0000',
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'admin@brmmetals.co.uk',
+  noreplyEmail: process.env.NEXT_PUBLIC_NOREPLY_EMAIL || 'admin@brmmetals.co.uk',
 };
 
 // Currency Configuration
