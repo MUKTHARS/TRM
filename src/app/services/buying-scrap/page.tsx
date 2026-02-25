@@ -249,24 +249,6 @@ export default function BuyingScrapPage() {
               ))}
             </div>
           </div>
-
-          {/* Payment Options */}
-          <div className="bg-stone-50 rounded-3xl p-10">
-            <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">
-              Payment Options
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {paymentOptions.map((option, index) => (
-                <div key={index} className="flex items-center justify-center p-4 bg-white rounded-xl border border-stone-200">
-                  <FileCheck className="w-5 h-5 text-stone-600 mr-2" />
-                  <span className="text-stone-800 font-medium">{option}</span>
-                </div>
-              ))}
-            </div>
-            <p className="text-center text-lg text-stone-600 mt-6">
-              *Minimum purchase £100. Larger quantities attract higher percentage of spot price.
-            </p>
-          </div>
         </div>
       </section>
 
@@ -338,7 +320,16 @@ export default function BuyingScrapPage() {
               <p className="text-emerald-200">Mon-Fri: 10am - 5pm</p>
             </div>
 
+          </div>
+          
+          <Button 
+            size="lg" 
+            className="bg-gold-400 text-stone-900 hover:bg-gold-300 font-medium px-12 py-6 text-lg shadow-xl shadow-gold-400/20"
+            onClick={() => window.location.href = '/contact'}
+          >
+
           <Button size="lg" className="bg-gold-400 text-stone-900 hover:bg-gold-300 font-medium px-12 py-6 text-lg shadow-xl shadow-gold-400/20">
+
             <ArrowRight className="w-5 h-5 mr-2" />
             Get Your Free Quote
           </Button>
