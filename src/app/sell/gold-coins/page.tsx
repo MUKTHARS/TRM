@@ -612,7 +612,7 @@ export default function SellGoldCoins() {
                 </div>
             </section>
 
-            {/* Benefits Section - Full Width */}
+            {/* Benefits Section - Full Width 
             <section className="py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
                     <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -642,7 +642,7 @@ export default function SellGoldCoins() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </section>*/}
         </MainLayout>
     );
 }

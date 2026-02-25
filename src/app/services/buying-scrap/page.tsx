@@ -326,16 +326,16 @@ export default function BuyingScrapPage() {
               <p className="text-emerald-200">{CONTACT_INFO.phone}</p>
             </div>*/}
             
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5">
               <Mail className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-white font-bold mb-2">Email</h4>
-              <p className="text-emerald-200">sales@brmmetals.com</p>
+              <p className="text-emerald-200">admin@brmmetals.co.uk</p>
             </div>
             
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
               <Clock className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-white font-bold mb-2">Opening Hours</h4>
-              <p className="text-emerald-200">Mon-Fri: 9am - 5pm</p>
+              <p className="text-emerald-200">Mon-Fri: 10am - 5pm</p>
             </div>
 
           <Button size="lg" className="bg-gold-400 text-stone-900 hover:bg-gold-300 font-medium px-12 py-6 text-lg shadow-xl shadow-gold-400/20">
