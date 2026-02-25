@@ -318,10 +318,14 @@ export default function ExchangePage() {
             </div>
           </div>
           
-          <Button size="lg" className="bg-gold-400 text-stone-900 hover:bg-gold-300 font-medium px-12 py-6 text-lg shadow-xl shadow-gold-400/20">
-            <ArrowRight className="w-5 h-5 mr-2" />
-            Start Your Exchange
-          </Button>
+           <Button 
+                      size="lg" 
+                      className="bg-gold-400 text-stone-900 hover:bg-gold-300 font-medium px-12 py-6 text-lg shadow-xl shadow-gold-400/20"
+                      onClick={() => window.location.href = '/contact'}
+                    >
+                      <ArrowRight className="w-5 h-5 mr-2" />
+                      Start your Exchange 
+                    </Button>
         </div>
       </section>
     </MainLayout>

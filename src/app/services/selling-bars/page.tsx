@@ -311,10 +311,14 @@ export default function SellingBarsPage() {
             </div>
           </div>
           
-          <Button size="lg" className="bg-gold-400 text-emerald-950 hover:bg-gold-300 font-medium px-12 py-6 text-lg shadow-xl shadow-gold-400/20">
-            <ArrowRight className="w-5 h-5 mr-2" />
-            Get Your Quote Now
-          </Button>
+           <Button 
+                      size="lg" 
+                      className="bg-gold-400 text-stone-900 hover:bg-gold-300 font-medium px-12 py-6 text-lg shadow-xl shadow-gold-400/20"
+                      onClick={() => window.location.href = '/contact'}
+                    >
+                      <ArrowRight className="w-5 h-5 mr-2" />
+                      Get Your Free Quote
+                    </Button>
         </div>
       </section>
     </MainLayout>
