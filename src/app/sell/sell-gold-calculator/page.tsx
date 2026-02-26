@@ -105,13 +105,13 @@ const coinsSections: Section[] = [
         title: 'Sell Silver Coins',
         type: 'quantity',
         rows: [
-            { id: 'sib999', name: '1 Oz Silver Britannia 999 - Mixed Years', price: 41.23, quantity: '' },
-            { id: 'scm', name: '1 Oz Silver Canadian Maple Leaf - Mixed Years', price: 41.23, quantity: '' },
-            { id: 'suse', name: '1 Oz U.S Silver Eagle', price: 41.23, quantity: '' },
-            { id: 'sph', name: '1 Oz Silver Philharmonic - Mixed Years', price: 41.23, quantity: '' },
-            { id: 'san', name: '1 Oz Australia Silver Nugget - Mixed Years', price: 41.23, quantity: '' },
-            { id: 'scp', name: '1 Oz Silver Chinese Panda', price: 41.23, quantity: '' },
-            { id: 'sab', name: '1 Oz Silver American Buffalo', price: 41.23, quantity: '' }
+            { id: 'sib999', name: '1 Oz Silver Britannia 999 - Mixed Years', weightInGrams: 31.1035, quantity: '' },
+            { id: 'scm', name: '1 Oz Silver Canadian Maple Leaf - Mixed Years', weightInGrams: 31.1035, quantity: '' },
+            { id: 'suse', name: '1 Oz U.S Silver Eagle', weightInGrams: 31.1035, quantity: '' },
+            { id: 'sph', name: '1 Oz Silver Philharmonic - Mixed Years', weightInGrams: 31.1035, quantity: '' },
+            { id: 'san', name: '1 Oz Australia Silver Nugget - Mixed Years', weightInGrams: 31.1035, quantity: '' },
+            { id: 'scp', name: '1 Oz Silver Chinese Panda', weightInGrams: 31.1035, quantity: '' },
+            { id: 'sab', name: '1 Oz Silver American Buffalo', weightInGrams: 31.1035, quantity: '' }
         ]
     },
     {
@@ -252,7 +252,7 @@ export default function SellGoldPage() {
               }
               return price * numValue;
           } else {
-              if (sectionId === 'silver-bars' && row.weightInGrams) {
+              if ((sectionId === 'silver-bars' || sectionId === 'silver-coins') && row.weightInGrams) {
                   return silverPricePerGram * row.weightInGrams * numValue;
               }
               return (row.price || 0) * numValue;
@@ -471,7 +471,7 @@ export default function SellGoldPage() {
                                                                 {section.type === 'quantity' && (
                                                                     <>
                                                                         <td className="text-right py-3 px-4 text-amber-600 font-semibold">
-                                                                            {section.id === 'silver-bars' && row.weightInGrams
+                                                                            {(section.id === 'silver-bars' || section.id === 'silver-coins') && row.weightInGrams
                                                                                 ? formatPrice(calculateTotal(section.id, row.id, '1'))
                                                                                 : row.price ? formatPrice(row.price) : '-'}
                                                                         </td>
