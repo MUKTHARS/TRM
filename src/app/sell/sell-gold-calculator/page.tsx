@@ -15,6 +15,7 @@ interface CalculatorRow {
     id: string;
     name: string;
     price?: number;
+    weightInGrams?: number;
     weight?: string;
     quantity?: string;
 }
@@ -118,11 +119,11 @@ const coinsSections: Section[] = [
         title: 'Sell Silver Bars',
         type: 'quantity',
         rows: [
-            { id: 'sb1oz', name: '1 Oz Silver Bar', price: 41.23, quantity: '' },
-            { id: 'sb100g', name: '100g Silver Bar', price: 132.57, quantity: '' },
-            { id: 'sb250g', name: '250g Silver Bar', price: 331.42, quantity: '' },
-            { id: 'sb500g', name: '500g Silver Bar', price: 662.84, quantity: '' },
-            { id: 'sb1kg', name: '1 Kg Silver Bar', price: 1325.68, quantity: '' }
+            { id: 'sb1oz', name: '1 Oz Silver Bar', weightInGrams: 31.1035, quantity: '' },
+            { id: 'sb100g', name: '100g Silver Bar', weightInGrams: 100, quantity: '' },
+            { id: 'sb250g', name: '250g Silver Bar', weightInGrams: 250, quantity: '' },
+            { id: 'sb500g', name: '500g Silver Bar', weightInGrams: 500, quantity: '' },
+            { id: 'sb1kg', name: '1 Kg Silver Bar', weightInGrams: 1000, quantity: '' }
         ]
     }
 ];
@@ -251,6 +252,9 @@ export default function SellGoldPage() {
               }
               return price * numValue;
           } else {
+              if (sectionId === 'silver-bars' && row.weightInGrams) {
+                  return silverPricePerGram * row.weightInGrams * numValue;
+              }
               return (row.price || 0) * numValue;
           }
       };
@@ -467,7 +471,9 @@ export default function SellGoldPage() {
                                                                 {section.type === 'quantity' && (
                                                                     <>
                                                                         <td className="text-right py-3 px-4 text-amber-600 font-semibold">
-                                                                            {row.price ? formatPrice(row.price) : '-'}
+                                                                            {section.id === 'silver-bars' && row.weightInGrams
+                                                                                ? formatPrice(calculateTotal(section.id, row.id, '1'))
+                                                                                : row.price ? formatPrice(row.price) : '-'}
                                                                         </td>
                                                                         <td className="text-right py-3 px-4">
                                                                             <input
