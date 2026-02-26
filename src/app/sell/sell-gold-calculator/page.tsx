@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Shield, Package, CheckCircle, MapPin, Clock, ChevronDown } from 'lucide-react';
 import MainLayout from '@/components/layout/main-layout';
@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { useCurrencyStore } from '@/store/currency';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
+import { apiClient } from '@/lib/api';
 
 interface CalculatorRow {
     id: string;
@@ -164,10 +165,20 @@ const tabCategories: TabCategory[] = [
     { id: 'other', name: 'Other Metals', sections: otherMetalsSections }
 ];
 
-const goldPricePerGram = 60.39;
-const silverPricePerGram = 0.60;
-const platinumPricePerGram = 23.42;
-const palladiumPricePerGram = 31.38;
+const TROY_OZ_TO_GRAM = 31.1035;
+
+// Decimal purity per carat as per LBMA/UK standard
+const GOLD_PURITY: Record<string, number> = {
+    '9ct':  0.375,
+    '10ct': 0.4167,
+    '12ct': 0.50,
+    '14ct': 0.5833,
+    '15ct': 0.625,
+    '18ct': 0.75,
+    '21ct': 0.875,
+    '22ct': 0.9167,
+    '24ct': 1.0,
+};
 
 const getCarat = (name: string): number | null => {
     const match = name.match(/(\d+)ct/i);
@@ -191,6 +202,25 @@ export default function SellGoldPage() {
       const [activeTab, setActiveTab] = useState('jewellery');
       const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['gold-jewelry']));
       const [rowValues, setRowValues] = useState<Record<string, string>>({});
+
+      // Live metal prices per gram (fetched from API)
+      const [goldPricePerGram, setGoldPricePerGram] = useState(0);
+      const [silverPricePerGram, setSilverPricePerGram] = useState(0);
+      const [platinumPricePerGram, setPlatinumPricePerGram] = useState(0);
+      const [palladiumPricePerGram, setPalladiumPricePerGram] = useState(0);
+
+      useEffect(() => {
+          apiClient.get('/pricing/current').then((res: any) => {
+              const prices: any[] = res?.data?.prices ?? [];
+              prices.forEach((p) => {
+                  const perGram = p.currentPrice / TROY_OZ_TO_GRAM;
+                  if (p.metalType === 'GOLD')      setGoldPricePerGram(perGram);
+                  else if (p.metalType === 'SILVER')    setSilverPricePerGram(perGram);
+                  else if (p.metalType === 'PLATINUM')  setPlatinumPricePerGram(perGram);
+                  else if (p.metalType === 'PALLADIUM') setPalladiumPricePerGram(perGram);
+              });
+          }).catch(() => {/* silently keep zeros */});
+      }, []);
   
       const calculateTotal = (sectionId: string, rowId: string, value: string): number => {
           const numValue = parseFloat(value) || 0;
@@ -205,8 +235,10 @@ export default function SellGoldPage() {
           if (row.type === 'weight') {
               let price = 0;
               if (sectionId === 'gold-jewelry') {
-                  const carat = getCarat(row.name);
-                  price = goldPricePerGram * (carat ? carat / 24 : 1);
+                  const match = row.name.match(/(\d+ct)/i);
+                  const key = match ? match[1].toLowerCase() : '24ct';
+                  const purity = GOLD_PURITY[key] ?? 1.0;
+                  price = goldPricePerGram * purity;
               } else if (sectionId === 'silver-jewelry') {
                   const purity = getSilverPurity(row.name);
                   price = silverPricePerGram * (purity ? purity / 1000 : 1);
@@ -249,7 +281,7 @@ export default function SellGoldPage() {
               }
           });
           return total;
-      }, [rowValues]);
+      }, [rowValues, goldPricePerGram, silverPricePerGram, platinumPricePerGram, palladiumPricePerGram]);
   
       const handleProceed = () => {
           if (totalPrice === 0) {
@@ -412,9 +444,14 @@ export default function SellGoldPage() {
                                                                 </>
                                                             )}
                                                             {section.type === 'weight' && (
-                                                                <th className="text-right py-3 px-4 font-medium text-emerald-900 w-40">
-                                                                    Estimate Weight (g)
-                                                                </th>
+                                                                <>
+                                                                    <th className="text-right py-3 px-4 font-medium text-emerald-900 w-32">
+                                                                        Rate/g
+                                                                    </th>
+                                                                    <th className="text-right py-3 px-4 font-medium text-emerald-900 w-40">
+                                                                        Estimate Weight (g)
+                                                                    </th>
+                                                                </>
                                                             )}
                                                             <th className="text-right py-3 px-4 font-medium text-emerald-900 w-32">
                                                                 Total
@@ -446,17 +483,22 @@ export default function SellGoldPage() {
                                                                     </>
                                                                 )}
                                                                 {section.type === 'weight' && (
-                                                                    <td className="text-right py-3 px-4">
-                                                                        <input
-                                                                            type="number"
-                                                                            min="0"
-                                                                            step="0.001"
-                                                                            value={rowValues[row.id] || ''}
-                                                                            onChange={(e) => updateValue(row.id, e.target.value)}
-                                                                            className="w-full px-3 py-2 rounded border border-emerald-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-right text-emerald-900"
-                                                                            placeholder="0"
-                                                                        />
-                                                                    </td>
+                                                                    <>
+                                                                        <td className="text-right py-3 px-4 text-amber-600 font-semibold">
+                                                                            {formatPrice(calculateTotal(section.id, row.id, '1'))}
+                                                                        </td>
+                                                                        <td className="text-right py-3 px-4">
+                                                                            <input
+                                                                                type="number"
+                                                                                min="0"
+                                                                                step="0.001"
+                                                                                value={rowValues[row.id] || ''}
+                                                                                onChange={(e) => updateValue(row.id, e.target.value)}
+                                                                                className="w-full px-3 py-2 rounded border border-emerald-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-right text-emerald-900"
+                                                                                placeholder="0"
+                                                                            />
+                                                                        </td>
+                                                                    </>
                                                                 )}
                                                                 <td className="text-right py-3 px-4 font-semibold text-emerald-900">
                                                                     {formatPrice(calculateTotal(section.id, row.id, rowValues[row.id] || ''))}
