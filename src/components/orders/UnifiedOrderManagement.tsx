@@ -12,9 +12,9 @@ export default function UnifiedOrderManagement() {
     const [activeTab, setActiveTab] = useState<Tab>('buy');
 
     const tabs = [
-        { id: 'buy', label: 'Buy Orders', icon: ShoppingCart },
-        { id: 'sell', label: 'Sell Orders', icon: Package },
-        { id: 'refining', label: 'Refining Orders', icon: FileText },
+        { id: 'buy', label: 'Buy Orders', icon: ShoppingCart, disabled: false },
+        { id: 'sell', label: 'Sell Orders', icon: Package, disabled: false },
+        { id: 'refining', label: 'Refining Orders', icon: FileText, disabled: true },
     ];
 
     return (
@@ -34,18 +34,21 @@ export default function UnifiedOrderManagement() {
                         return (
                             <button
                                 key={tab.id}
-                                onClick={() => setActiveTab(tab.id as Tab)}
+                                onClick={() => !tab.disabled && setActiveTab(tab.id as Tab)}
+                                disabled={tab.disabled}
                                 className={`
                   group inline-flex items-center py-4 px-1 border-b-2 font-medium text-sm transition-all duration-200
-                  ${isActive
-                                        ? 'border-emerald-500 text-emerald-600'
-                                        : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ${tab.disabled
+                                        ? 'border-transparent text-gray-300 cursor-not-allowed'
+                                        : isActive
+                                            ? 'border-emerald-500 text-emerald-600'
+                                            : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                                     }
                 `}
                             >
                                 <Icon className={`
                   -ml-0.5 mr-2 h-5 w-5
-                  ${isActive ? 'text-emerald-500' : 'text-gray-400 group-hover:text-gray-500'}
+                  ${tab.disabled ? 'text-gray-300' : isActive ? 'text-emerald-500' : 'text-gray-400 group-hover:text-gray-500'}
                 `} />
                                 {tab.label}
                             </button>
