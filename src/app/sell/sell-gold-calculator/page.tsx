@@ -236,7 +236,7 @@ export default function SellGoldPage() {
               let price = 0;
               if (sectionId === 'gold-jewelry') {
                   const match = row.name.match(/(\d+ct)/i);
-                  const key = match ? match[1].toLowerCase() : '24ct';
+                  const key = match?.[1] ? match[1].toLowerCase() : '24ct';
                   const purity = GOLD_PURITY[key] ?? 1.0;
                   price = goldPricePerGram * purity;
               } else if (sectionId === 'silver-jewelry') {
