@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PriceTicker } from '@/components/pricing/price-ticker';
+import { apiClient } from '@/lib/api';
 import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
 import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
@@ -53,67 +54,20 @@ function LivePriceDisplay() {
   useEffect(() => {
     const fetchPrices = async () => {
       try {
-        const apiHost = process.env.NEXT_PUBLIC_API_HOST || 'localhost';
-        const apiPort = process.env.NEXT_PUBLIC_API_PORT || '3001';
-        const apiProtocol = process.env.NEXT_PUBLIC_API_PROTOCOL || 'http';
-        const apiVersion = process.env.NEXT_PUBLIC_API_VERSION || 'v1';
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || `${apiProtocol}://${apiHost}:${apiPort}/api/${apiVersion}`;
-        
-        // Fetch both prices and exchange rates from your backend
-        const response = await fetch(`${apiUrl}/pricing/current`);
-        if (response.ok) {
-          const result = await response.json();
-          if (result.success && result.data?.prices) {
-            const goldData = result.data.prices.find((p: any) => p.metalType.toUpperCase() === 'GOLD');
-            const silverData = result.data.prices.find((p: any) => p.metalType.toUpperCase() === 'SILVER');
-            const platinumData = result.data.prices.find((p: any) => p.metalType.toUpperCase() === 'PLATINUM');
-            
-            if (goldData) setGoldPrice(goldData.currentPrice);
-            if (silverData) setSilverPrice(silverData.currentPrice);
-            if (platinumData) setPlatinumPrice(platinumData.currentPrice);
-            
-            // If exchange rates are included in the response, use them
-            if (result.data?.exchangeRates) {
-              setExchangeRates(result.data.exchangeRates);
-              setAvailableCurrencies(Object.keys(result.data.exchangeRates));
-            }
-          }
-        }
-        
-        // If exchange rates weren't in the pricing response, fetch them separately
-        if (Object.keys(exchangeRates).length <= 1) {
-          await fetchExchangeRates();
-        }
-        
+        const result = await apiClient.get('/pricing/current');
+        const prices: any[] = result?.data?.prices ?? [];
+
+        const goldData = prices.find((p: any) => p.metalType?.toUpperCase() === 'GOLD');
+        const silverData = prices.find((p: any) => p.metalType?.toUpperCase() === 'SILVER');
+        const platinumData = prices.find((p: any) => p.metalType?.toUpperCase() === 'PLATINUM');
+
+        if (goldData)    setGoldPrice(Number(goldData.currentPrice));
+        if (silverData)  setSilverPrice(Number(silverData.currentPrice));
+        if (platinumData) setPlatinumPrice(Number(platinumData.currentPrice));
       } catch (error) {
         console.error('Failed to fetch prices:', error);
-        // Fallback to fetching just exchange rates
-        await fetchExchangeRates();
       } finally {
         setLoading(false);
-      }
-    };
-
-    const fetchExchangeRates = async () => {
-      try {
-        const apiHost = process.env.NEXT_PUBLIC_API_HOST || 'localhost';
-        const apiPort = process.env.NEXT_PUBLIC_API_PORT || '3001';
-        const apiProtocol = process.env.NEXT_PUBLIC_API_PROTOCOL || 'http';
-        const apiVersion = process.env.NEXT_PUBLIC_API_VERSION || 'v1';
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || `${apiProtocol}://${apiHost}:${apiPort}/api/${apiVersion}`;
-        
-        const response = await fetch(`${apiUrl}/exchange-rates/current?base=GBP`);
-        if (response.ok) {
-          const result = await response.json();
-          if (result.success && result.data?.rates) {
-            setExchangeRates(result.data.rates);
-            setAvailableCurrencies(['GBP', ...Object.keys(result.data.rates).filter(c => c !== 'GBP')]);
-          }
-        }
-      } catch (error) {
-        console.error('Failed to fetch exchange rates:', error);
-        // If API fails, try a public fallback or use stored rates
-        // You might want to implement a retry mechanism or use cached rates
       }
     };
 
