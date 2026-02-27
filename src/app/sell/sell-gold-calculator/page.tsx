@@ -210,52 +210,83 @@ export default function SellGoldPage() {
       const [platinumPricePerGram, setPlatinumPricePerGram] = useState(0);
       const [palladiumPricePerGram, setPalladiumPricePerGram] = useState(0);
 
+      // Sell config: % of market value per asset type (default 100 = full market rate)
+      const [sellConfig, setSellConfig] = useState<Record<string, number>>({});
+
       useEffect(() => {
           apiClient.get('/pricing/current').then((res: any) => {
               const prices: any[] = res?.data?.prices ?? [];
               prices.forEach((p) => {
                   const perGram = p.currentPrice / TROY_OZ_TO_GRAM;
-                  if (p.metalType === 'GOLD')      setGoldPricePerGram(perGram);
+                  if (p.metalType === 'GOLD')           setGoldPricePerGram(perGram);
                   else if (p.metalType === 'SILVER')    setSilverPricePerGram(perGram);
                   else if (p.metalType === 'PLATINUM')  setPlatinumPricePerGram(perGram);
                   else if (p.metalType === 'PALLADIUM') setPalladiumPricePerGram(perGram);
               });
           }).catch(() => {/* silently keep zeros */});
+
+          apiClient.get('/pricing/sell-config').then((res: any) => {
+              const items: { assetType: string; marketValuePercent: number }[] = res?.data?.config ?? [];
+              const map: Record<string, number> = {};
+              items.forEach(item => { map[item.assetType] = item.marketValuePercent; });
+              setSellConfig(map);
+          }).catch(() => {/* silently use 100% */});
       }, []);
   
+      // Map each calculator section to its admin-configured asset type key
+      const SECTION_ASSET: Record<string, string> = {
+          'gold-jewelry':  'GOLD_JEWELLERY',
+          'gold-coins':    'GOLD_COINS',
+          'gold-bars':     'GOLD_BARS',
+          'silver-jewelry':'SILVER_JEWELLERY',
+          'silver-coins':  'SILVER_COINS',
+          'silver-bars':   'SILVER_BARS',
+          'platinum':      'PLATINUM',
+          'palladium':     'PALLADIUM',
+      };
+
+      // Returns the market-value multiplier (0–1) for a given section
+      const marketMultiplier = (sectionId: string): number => {
+          const assetKey = SECTION_ASSET[sectionId];
+          const pct = assetKey !== undefined ? (sellConfig[assetKey] ?? 100) : 100;
+          return pct / 100;
+      };
+
       const calculateTotal = (sectionId: string, rowId: string, value: string): number => {
           const numValue = parseFloat(value) || 0;
           if (numValue <= 0) return 0;
-  
+
           const allRows = tabCategories.flatMap(tab =>
               tab.sections.flatMap(sec => sec.rows.map(row => ({ ...row, sectionId: sec.id, type: sec.type })))
           );
           const row = allRows.find(r => r.id === rowId);
           if (!row) return 0;
-  
+
+          const mMult = marketMultiplier(sectionId);
+
           if (row.type === 'weight') {
               let price = 0;
               if (sectionId === 'gold-jewelry') {
                   const match = row.name.match(/(\d+ct)/i);
                   const key = match?.[1] ? match[1].toLowerCase() : '24ct';
                   const purity = GOLD_PURITY[key] ?? 1.0;
-                  price = goldPricePerGram * purity;
+                  price = goldPricePerGram * purity * mMult;
               } else if (sectionId === 'silver-jewelry') {
                   const purity = getSilverPurity(row.name);
-                  price = silverPricePerGram * (purity ? purity / 1000 : 1);
+                  price = silverPricePerGram * (purity ? purity / 1000 : 1) * mMult;
               } else if (sectionId === 'platinum') {
                   const purity = getPlatinumPalladiumPurity(row.name);
-                  price = platinumPricePerGram * (purity ? purity / 1000 : 1);
+                  price = platinumPricePerGram * (purity ? purity / 1000 : 1) * mMult;
               } else if (sectionId === 'palladium') {
                   const purity = getPlatinumPalladiumPurity(row.name);
-                  price = palladiumPricePerGram * (purity ? purity / 1000 : 1);
+                  price = palladiumPricePerGram * (purity ? purity / 1000 : 1) * mMult;
               }
               return price * numValue;
           } else {
               if ((sectionId === 'silver-bars' || sectionId === 'silver-coins') && row.weightInGrams) {
-                  return silverPricePerGram * row.weightInGrams * numValue;
+                  return silverPricePerGram * row.weightInGrams * mMult * numValue;
               }
-              return (row.price || 0) * numValue;
+              return (row.price || 0) * mMult * numValue;
           }
       };
   
@@ -285,7 +316,7 @@ export default function SellGoldPage() {
               }
           });
           return total;
-      }, [rowValues, goldPricePerGram, silverPricePerGram, platinumPricePerGram, palladiumPricePerGram]);
+      }, [rowValues, goldPricePerGram, silverPricePerGram, platinumPricePerGram, palladiumPricePerGram, sellConfig]);
   
       const handleProceed = () => {
           if (totalPrice === 0) {

@@ -17,12 +17,14 @@ import {
   MessageSquare,
   FileCheck,
   ChevronRight,
+  TrendingDown,
 } from 'lucide-react';
 
 const adminLinks = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, description: "Overview & Stats" },
   { label: "Order Management", href: "/dashboard/orders", icon: ShoppingCart, description: "Track & Process Orders" },
   { label: "Inventory Management", href: "/dashboard/inventory", icon: Package, description: "Stock & Products" },
+  { label: "Pricing Management", href: "/dashboard/pricing", icon: TrendingDown, description: "Sell Rates & Margins" },
   // { label: "Quotes Management", href: "/dashboard/quotes", icon: FileText, description: "Price Quotes" },
   { label: "User Management", href: "/dashboard/users", icon: Users, description: "Customers & Staff" },
   { label: "KYC Management", href: "/dashboard/kyc", icon: Shield, description: "Verify Identities" },
