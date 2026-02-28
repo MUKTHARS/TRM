@@ -164,59 +164,6 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Financial Highlights */}
-        {stats.financials && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-2xl p-6 text-white shadow-xl shadow-emerald-900/10 relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                <DollarSign className="w-24 h-24" />
-              </div>
-              <div className="relative z-10">
-                <p className="text-emerald-100 font-medium mb-1">Total Revenue</p>
-                <h3 className="text-3xl font-bold tracking-tight">{formatCurrency(stats.financials.revenue)}</h3>
-                <div className="mt-4 flex items-center gap-2 text-emerald-100 text-sm">
-                  <TrendingUp className="w-4 h-4" />
-                  <span>+12.5% from last month</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-lg shadow-gray-200/50 relative overflow-hidden group hover:border-amber-200 transition-colors">
-              <div className="relative z-10">
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <p className="text-gray-500 font-medium mb-1">Total Payouts</p>
-                    <h3 className="text-3xl font-bold text-gray-900">{formatCurrency(stats.financials.payouts)}</h3>
-                  </div>
-                  <div className="bg-amber-100 p-2 rounded-lg">
-                    <Wallet className="w-6 h-6 text-amber-600" />
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 text-gray-400 text-sm">
-                  <span>Processed payments</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-lg shadow-gray-200/50 relative overflow-hidden group hover:border-indigo-200 transition-colors">
-              <div className="relative z-10">
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <p className="text-gray-500 font-medium mb-1">Refining Fees</p>
-                    <h3 className="text-3xl font-bold text-gray-900">{formatCurrency(stats.financials.refiningFees)}</h3>
-                  </div>
-                  <div className="bg-indigo-100 p-2 rounded-lg">
-                    <TrendingUp className="w-6 h-6 text-indigo-600" />
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 text-gray-400 text-sm">
-                  <span>Service revenue</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* Main Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <Link href="/dashboard/users" className="group">
