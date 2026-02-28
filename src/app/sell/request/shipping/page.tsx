@@ -106,6 +106,7 @@ export default function ShippingMethodPage() {
   });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userProfile, setUserProfile] = useState<any>(null);
+  const [showAuthPrompt, setShowAuthPrompt] = useState(false);
 
   useEffect(() => {
     console.log('🔍 Session storage check:');
@@ -166,8 +167,6 @@ export default function ShippingMethodPage() {
 
     // Check authentication before submitting
     if (!apiClient.isAuthenticated()) {
-      toast.error('Please login to submit your sell request');
-      
       // Save all current data to sessionStorage
       const pendingData = {
         step1Data,
@@ -175,12 +174,12 @@ export default function ShippingMethodPage() {
         collectionDetails,
         timestamp: new Date().toISOString()
       };
-      
       sessionStorage.setItem('pendingSellRequest', JSON.stringify(pendingData));
-      
-      // Redirect to login with return URL
-      const returnUrl = encodeURIComponent('/sell/request/shipping');
-      router.push(`/login?returnUrl=${returnUrl}`);
+      setShowAuthPrompt(true);
+      // Scroll to the auth prompt
+      setTimeout(() => {
+        document.getElementById('auth-prompt')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
       return;
     }
 
@@ -765,6 +764,47 @@ export default function ShippingMethodPage() {
                         </ul>
                       </div>
 
+                    </div>
+                  </div>
+                )}
+
+                {/* Inline Auth Prompt */}
+                {showAuthPrompt && (
+                  <div id="auth-prompt" className="bg-blue-50 border border-blue-200 rounded-xl p-6 text-center">
+                    <div className="flex justify-center mb-3">
+                      <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                      </div>
+                    </div>
+                    <h3 className="text-lg font-bold text-blue-900 mb-1">Sign in to continue</h3>
+                    <p className="text-blue-700 text-sm mb-4">
+                      You need to be signed in to submit your sell request. Your selections have been saved.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                      <Button
+                        type="button"
+                        onClick={() => {
+                          const returnUrl = encodeURIComponent('/sell/request/shipping');
+                          router.push(`/login?returnUrl=${returnUrl}`);
+                        }}
+                        style={{ backgroundColor: '#d4af37', color: '#1a472a' }}
+                        className="hover:bg-amber-500"
+                      >
+                        Sign In
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => {
+                          const returnUrl = encodeURIComponent('/sell/request/shipping');
+                          router.push(`/register?returnUrl=${returnUrl}`);
+                        }}
+                        style={{ borderColor: '#d4af37', color: '#1a472a' }}
+                      >
+                        Create an Account
+                      </Button>
                     </div>
                   </div>
                 )}
