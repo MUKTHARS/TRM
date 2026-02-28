@@ -90,7 +90,7 @@ const extractEstimatedValueFromNotes = (notes: string | null): number => {
 
 export default function OrdersPage() {
     const { user, isChecking } = useAuthGuard([UserRole.CUSTOMER]);
-    const [activeTab, setActiveTab] = useState<'buy' | 'sell'>('buy');
+    const [activeTab, setActiveTab] = useState<'buy' | 'sell' | 'refining'>('buy');
 
     // --- Buy Orders State ---
     const [buyOrders, setBuyOrders] = useState<Order[]>([]);
