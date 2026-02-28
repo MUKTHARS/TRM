@@ -93,11 +93,7 @@ create_backup() {
     
     mkdir -p "$BACKUP_DIR"
     
-    # Backup node_modules and .next
-    if [ -d "$SCRIPT_DIR/node_modules" ]; then
-        tar -czf "$BACKUP_DIR/${BACKUP_NAME}_node_modules.tar.gz" -C "$SCRIPT_DIR" node_modules 2>/dev/null || warning "Failed to backup node_modules"
-    fi
-    
+    # Backup .next only (skip node_modules - too large, can cause OOM/stuck deployments)
     if [ -d "$SCRIPT_DIR/.next" ]; then
         tar -czf "$BACKUP_DIR/${BACKUP_NAME}_next.tar.gz" -C "$SCRIPT_DIR" .next 2>/dev/null || warning "Failed to backup .next"
     fi
