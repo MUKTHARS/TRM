@@ -765,15 +765,6 @@ export default function ShippingMethodPage() {
                         </ul>
                       </div>
 
-                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                        <h3 className="font-bold text-blue-900 mb-2 flex items-center gap-2">
-                          <Phone className="w-5 h-5 text-blue-600" />
-                          Need Assistance?
-                        </h3>
-                        <p className="text-blue-800 text-sm">
-                          Call us at <span className="font-bold">020 7123 4567</span> to schedule an appointment or ask questions about your visit.
-                        </p>
-                      </div>
                     </div>
                   </div>
                 )}
