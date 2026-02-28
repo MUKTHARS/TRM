@@ -872,7 +872,8 @@ const handleContinueToPayment = async () => {
                   )}
                   <Button
                     variant="gold"
-                    className="bg-amber-500 hover:bg-amber-600 text-white"
+                    style={{ background: '#d4af37', color: '#1a472a' }}
+                    className="hover:bg-amber-500 shadow-2xl transform hover:scale-105 transition-all duration-300"
                     onClick={handleContinueToPayment}
                     loading={isProcessing}
                     disabled={(deliveryMethod === 'delivery' && isAuthenticated && !userPostcode) || !displayItems?.length}

@@ -139,11 +139,15 @@ export default function ContactPage() {
                   Thank you for reaching out. Our team will get back to you within 24 hours.
                 </p>
                 <Button
+                  size="xl"
                   variant="premium"
-                  onClick={() => setStatus('idle')}
-                  className="bg-amber-500 hover:bg-amber-600 text-white"
+                  className="bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 px-6 border border-emerald-400"
+                  asChild
                 >
-                  Send Another Message
+                  <Link href="/">
+                    Continue to browse
+                    <ArrowRight className="ml-3 w-5 h-5" />
+                  </Link>
                 </Button>
               </div>
             ) : (

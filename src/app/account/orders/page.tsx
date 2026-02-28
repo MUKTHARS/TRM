@@ -90,7 +90,7 @@ const extractEstimatedValueFromNotes = (notes: string | null): number => {
 
 export default function OrdersPage() {
     const { user, isChecking } = useAuthGuard([UserRole.CUSTOMER]);
-    const [activeTab, setActiveTab] = useState<'buy' | 'sell' | 'refining'>('sell');
+    const [activeTab, setActiveTab] = useState<'buy' | 'sell'>('buy');
 
     // --- Buy Orders State ---
     const [buyOrders, setBuyOrders] = useState<Order[]>([]);
@@ -324,7 +324,6 @@ export default function OrdersPage() {
                 <div className="flex p-1 bg-emerald-50/50 rounded-2xl gap-2 border border-emerald-100/50">
                     <TabButton id="buy" label="Buy Orders" icon={ShoppingCart} />
                     <TabButton id="sell" label="Sell Orders" icon={Package} />
-                    <TabButton id="refining" label="Refining" icon={FileText} />
                 </div>
 
                 {/* Content Area */}
@@ -349,15 +348,6 @@ export default function OrdersPage() {
                                 </div>
                     )}
 
-                    {activeTab === 'refining' && (
-                        loadingRefining ? <OrdersSkeleton /> :
-                            refiningOrders.length === 0 ? <EmptyState type="refining" /> :
-                                <div className="grid grid-cols-1 gap-4">
-                                    {refiningOrders.map(order => (
-                                        <OrderCard key={order.id} data={order} type="refining" />
-                                    ))}
-                                </div>
-                    )}
                 </div>
             </div>
         </AccountLayout>

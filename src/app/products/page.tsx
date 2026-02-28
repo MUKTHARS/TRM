@@ -61,12 +61,6 @@ interface FilterState {
   sortBy: string;
 }
 
-const metals = ['Gold', 'Silver', 'Platinum'];
-const categories = ['Coins', 'Bars', 'Jewellery'];
-
-const weights = ['1 g', '5 g', '10 g', '100 g', '1 kg', '5 kg', '10 kg'];
-
-const purities = ['99.9%', '99.99%', '22k', '24k', '18k'];
 const sortOptions = [
   { value: 'featured', label: 'Featured First' },
   { value: 'price-low', label: 'Price: Low to High' },
@@ -569,7 +563,10 @@ export default function ProductsPage() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [weights, setWeights] = useState<string[]>([]); // from inventory (API)
+  const [weights, setWeights] = useState<string[]>([]);
+  const [dynamicMetals, setDynamicMetals] = useState<string[]>([]);
+  const [dynamicCategories, setDynamicCategories] = useState<string[]>([]);
+  const [dynamicPurities, setDynamicPurities] = useState<string[]>([]);
 
   const { addToCart } = useCartStore();
 
@@ -590,9 +587,6 @@ export default function ProductsPage() {
         const response = await apiClient.get('/products');
         const data = response.data ?? response;
         const productsData = data.products || data.data?.products || [];
-        if (data.filters?.weights && Array.isArray(data.filters.weights)) {
-          setWeights(data.filters.weights);
-        }
 
         if (Array.isArray(productsData)) {
           const mappedProducts = productsData.map((p: any) => ({
@@ -619,6 +613,16 @@ export default function ProductsPage() {
             sku: p.sku
           }));
           setProducts(mappedProducts);
+
+          // Derive unique filter values from actual products
+          const uniqueMetals = Array.from(new Set(mappedProducts.map((p: Product) => p.metal).filter((m: string) => m && m !== 'Unknown'))).sort() as string[];
+          const uniqueCategories = Array.from(new Set(mappedProducts.map((p: Product) => p.category).filter((c: string) => c && c !== 'Uncategorized'))).sort() as string[];
+          const uniqueWeights = Array.from(new Set(mappedProducts.map((p: Product) => p.weight).filter((w: string) => w && w !== 'N/A'))).sort() as string[];
+          const uniquePurities = Array.from(new Set(mappedProducts.map((p: Product) => p.purity).filter((p: string) => p && p !== 'N/A'))).sort() as string[];
+          setDynamicMetals(uniqueMetals);
+          setDynamicCategories(uniqueCategories);
+          setWeights(uniqueWeights);
+          setDynamicPurities(uniquePurities);
         }
       } catch (error) {
         console.error('Failed to fetch products:', error);
@@ -850,28 +854,32 @@ export default function ProductsPage() {
               </FilterSection>
 
               {/* Metal Type */}
-              <FilterSection title="Metal Type">
-                {metals.map(metal => (
-                  <CheckboxFilter
-                    key={metal}
-                    label={metal}
-                    checked={filters.metal.includes(metal)}
-                    onChange={() => toggleArrayFilter('metal', metal)}
-                  />
-                ))}
-              </FilterSection>
+              {dynamicMetals.length > 0 && (
+                <FilterSection title="Metal Type">
+                  {dynamicMetals.map(metal => (
+                    <CheckboxFilter
+                      key={metal}
+                      label={metal}
+                      checked={filters.metal.includes(metal)}
+                      onChange={() => toggleArrayFilter('metal', metal)}
+                    />
+                  ))}
+                </FilterSection>
+              )}
 
               {/* Category */}
-              <FilterSection title="Category">
-                {categories.map(category => (
-                  <CheckboxFilter
-                    key={category}
-                    label={category}
-                    checked={filters.category.some(c => c.toLowerCase() === category.toLowerCase())}
-                    onChange={() => toggleArrayFilter('category', category)}
-                  />
-                ))}
-              </FilterSection>
+              {dynamicCategories.length > 0 && (
+                <FilterSection title="Category">
+                  {dynamicCategories.map(category => (
+                    <CheckboxFilter
+                      key={category}
+                      label={category}
+                      checked={filters.category.some(c => c.toLowerCase() === category.toLowerCase())}
+                      onChange={() => toggleArrayFilter('category', category)}
+                    />
+                  ))}
+                </FilterSection>
+              )}
 
               {/* Price Range */}
               <FilterSection title="Price Range">
@@ -914,16 +922,18 @@ export default function ProductsPage() {
               )}
 
               {/* Purity */}
-              <FilterSection title="Purity">
-                {purities.map(purity => (
-                  <CheckboxFilter
-                    key={purity}
-                    label={purity}
-                    checked={filters.purity.includes(purity)}
-                    onChange={() => toggleArrayFilter('purity', purity)}
-                  />
-                ))}
-              </FilterSection>
+              {dynamicPurities.length > 0 && (
+                <FilterSection title="Purity">
+                  {dynamicPurities.map(purity => (
+                    <CheckboxFilter
+                      key={purity}
+                      label={purity}
+                      checked={filters.purity.includes(purity)}
+                      onChange={() => toggleArrayFilter('purity', purity)}
+                    />
+                  ))}
+                </FilterSection>
+              )}
 
               {/* Availability */}
               <FilterSection title="Availability">

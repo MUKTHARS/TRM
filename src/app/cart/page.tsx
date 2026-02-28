@@ -156,7 +156,7 @@ if (showEmptyState) {
             <p className="text-emerald-700 mb-8">
               Looks like you haven't added any precious metals to your cart yet.
             </p>
-            <Button variant="gold" className="bg-amber-500 hover:bg-amber-600 text-white" size="lg" asChild>
+            <Button variant="gold" style={{ background: '#d4af37', color: '#1a472a' }} className="hover:bg-amber-500 shadow-2xl transform hover:scale-105 transition-all duration-300" size="lg" asChild>
               <Link href="/products">
                 Start Shopping
                 <ArrowRight className="ml-2 w-5 h-5" />

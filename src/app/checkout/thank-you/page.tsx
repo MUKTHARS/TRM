@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { CheckCircle, ShoppingBag, Home, Package, Mail, Phone, FileText, Download, Share2, Clock } from 'lucide-react';
+import { CheckCircle, ShoppingBag, Home, Package, Mail, FileText, Download, Share2, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 import { formatCurrency } from '@/lib/utils';
@@ -547,21 +547,13 @@ Thank you for choosing BRM Metals!
                       <Mail className="w-5 h-5 text-amber-300 flex-shrink-0 mt-0.5" />
                       <div>
                         <p className="font-semibold">Email Support</p>
-                        <p className="text-emerald-200 text-sm">orders@brmmetals.com</p>
+                        <p className="text-emerald-200 text-sm">admin@brmmetals.co.uk</p>
                       </div>
                     </div>
-                    
-                    <div className="flex items-start gap-3">
-                      <Phone className="w-5 h-5 text-amber-300 flex-shrink-0 mt-0.5" />
-                      <div>
-                        <p className="font-semibold">Phone Support</p>
-                        <p className="text-emerald-200 text-sm">020 7405 1234</p>
-                      </div>
-                    </div>
-                    
+
                     <div className="pt-4 border-t border-emerald-700">
                       <p className="text-emerald-200 text-sm">
-                        Our team is available Monday-Friday, 9am-5pm to assist you with your order.
+                        Our team is available Monday–Friday, 9am–3pm to assist you with your order.
                       </p>
                     </div>
                   </div>
@@ -602,7 +594,8 @@ Thank you for choosing BRM Metals!
           <div className="mt-12 text-center">
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
-                className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white px-8 py-6 rounded-xl text-lg font-semibold shadow-lg"
+                style={{ background: '#d4af37', color: '#1a472a' }}
+                className="hover:bg-amber-500 shadow-2xl transform hover:scale-105 transition-all duration-300 px-8 py-6 rounded-xl text-lg font-semibold"
                 size="lg"
                 asChild
               >
