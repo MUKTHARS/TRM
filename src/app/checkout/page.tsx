@@ -354,7 +354,6 @@ const handleContinueToPayment = async () => {
   }
   // Require login to proceed to payment
   if (!isAuthenticated) {
-    toast.error('Please sign in to proceed to payment.');
     router.push('/login?returnUrl=' + encodeURIComponent('/checkout'));
     return;
   }
