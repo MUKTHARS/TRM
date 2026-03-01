@@ -87,11 +87,20 @@ const metals = [
     }
 ];
 
+const unitConversions: Record<'oz' | 'g' | 'kg', number> = {
+    oz: 1,
+    g: 1 / 31.1035,
+    kg: 1000 / 31.1035,
+};
+
 export default function PricingPage() {
     const [priceData, setPriceData] = useState(defaultPriceData);
     const [selectedMetal, setSelectedMetal] = useState('gold');
+    const [displayUnit, setDisplayUnit] = useState<'oz' | 'g' | 'kg'>('oz');
     const { prices, loading: isLoading, lastFetched, fetchCurrentPrices } = usePrices();
     const { history, loading: historyLoading, fetchHistory } = useHistoricalPrices();
+
+    const convertPrice = (price: number) => price * unitConversions[displayUnit];
 
     const mapPricesToComponent = (allPrices: any[]): typeof defaultPriceData => {
         const data = { ...defaultPriceData };
@@ -192,6 +201,22 @@ export default function PricingPage() {
                             <Clock className="w-4 h-4 mr-1" />
                             Last updated: {lastFetched?.toLocaleTimeString() || 'Loading...'}
                         </div>
+                        {/* Unit toggle */}
+                        <div className="flex items-center rounded-lg border border-emerald-200 overflow-hidden">
+                            {(['oz', 'g', 'kg'] as const).map((unit) => (
+                                <button
+                                    key={unit}
+                                    onClick={() => setDisplayUnit(unit)}
+                                    className={`px-3 py-1.5 text-sm font-medium transition-colors ${
+                                        displayUnit === unit
+                                            ? 'bg-emerald-700 text-white'
+                                            : 'text-emerald-700 hover:bg-emerald-50'
+                                    }`}
+                                >
+                                    {unit}
+                                </button>
+                            ))}
+                        </div>
                         <Button
                             style={{
                                 borderColor: '#d4af37',
@@ -240,16 +265,16 @@ export default function PricingPage() {
 
                                 <div className="space-y-2">
                                     <div className="text-2xl font-bold text-emerald-900">
-                                        {formatPrice(data.current)}
+                                        {formatPrice(convertPrice(data.current))}
                                         <span className="text-sm font-normal text-emerald-700 ml-1">
-                                            /{metal.unit}
+                                            /{displayUnit}
                                         </span>
                                     </div>
 
                                     <div className={`flex items-center space-x-2 text-sm ${isPositive ? 'text-emerald-600' : 'text-red-400'
                                         }`}>
                                         <span>
-                                            {isPositive ? '+' : ''}{formatPrice(data.change)}
+                                            {isPositive ? '+' : ''}{formatPrice(convertPrice(data.change))}
                                         </span>
                                         <span>
                                             ({isPositive ? '+' : ''}{data.changePercent.toFixed(2)}%)
@@ -257,8 +282,8 @@ export default function PricingPage() {
                                     </div>
 
                                     <div className="text-xs text-emerald-700 space-y-1">
-                                        <div>High: {formatPrice(data.high24h)}</div>
-                                        <div>Low: {formatPrice(data.low24h)}</div>
+                                        <div>High: {formatPrice(convertPrice(data.high24h))}</div>
+                                        <div>Low: {formatPrice(convertPrice(data.low24h))}</div>
                                     </div>
                                 </div>
                             </div>
@@ -285,7 +310,8 @@ export default function PricingPage() {
                                 <div className="bg-emerald-50 rounded-lg p-4 border border-emerald-100">
                                     <div className="text-sm text-emerald-700 mb-1">Current Price</div>
                                     <div className="text-2xl font-bold text-emerald-900">
-                                        {formatPrice(selectedMetalData.current)}
+                                        {formatPrice(convertPrice(selectedMetalData.current))}
+                                        <span className="text-sm font-normal text-emerald-700 ml-1">/{displayUnit}</span>
                                     </div>
                                 </div>
 
@@ -303,14 +329,14 @@ export default function PricingPage() {
                                 <div className="bg-emerald-50 rounded-lg p-4 border border-emerald-100">
                                     <div className="text-sm text-emerald-700 mb-1">24H High</div>
                                     <div className="text-xl font-semibold text-emerald-900">
-                                        {formatPrice(selectedMetalData.high24h)}
+                                        {formatPrice(convertPrice(selectedMetalData.high24h))}
                                     </div>
                                 </div>
 
                                 <div className="bg-emerald-50 rounded-lg p-4 border border-emerald-100">
                                     <div className="text-sm text-emerald-700 mb-1">24H Low</div>
                                     <div className="text-xl font-semibold text-emerald-900">
-                                        {formatPrice(selectedMetalData.low24h)}
+                                        {formatPrice(convertPrice(selectedMetalData.low24h))}
                                     </div>
                                 </div>
                             </div>
@@ -324,7 +350,7 @@ export default function PricingPage() {
                                     selectedMetalData.history.map((point: any, index: number) => (
                                         <div key={index} className="flex items-center justify-between">
                                             <span className="text-sm text-emerald-800">{point.time}</span>
-                                            <span className="font-medium text-emerald-900">{formatPrice(point.price)}</span>
+                                            <span className="font-medium text-emerald-900">{formatPrice(convertPrice(point.price))}</span>
                                         </div>
                                     ))
                                 ) : (

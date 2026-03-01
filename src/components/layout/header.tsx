@@ -38,7 +38,7 @@ function LivePriceDisplay() {
   const [platinumPrice, setPlatinumPrice] = useState<number | null>(null);
   const [exchangeRates, setExchangeRates] = useState<Record<string, number>>({ GBP: 1 });
   const [loading, setLoading] = useState(true);
-  const [displayUnit, setDisplayUnit] = useState<'oz' | 'g' | 'kg'>('oz');
+  const [displayUnit, setDisplayUnit] = useState<'oz' | 'g' | 'kg'>('g');
   const [displayCurrency, setDisplayCurrency] = useState<'GBP' | 'USD' | 'EUR'>('GBP');
   const [showUnitMenu, setShowUnitMenu] = useState(false);
   const [showCurrencyMenu, setShowCurrencyMenu] = useState(false);
