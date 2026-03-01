@@ -8,13 +8,6 @@ export const metadata = {
   description: 'Learn how to read UK hallmarks, understand assay offices, and verify the authenticity and fineness of precious metals.',
 };
 
-const assayOffices = [
-  { city: 'London', mark: 'Leopard\'s Head', established: '1300', symbol: '🐆' },
-  { city: 'Birmingham', mark: 'Anchor', established: '1773', symbol: '⚓' },
-  { city: 'Edinburgh', mark: 'Castle', established: '1457', symbol: '🏰' },
-  { city: 'Sheffield', mark: 'Rose', established: '1773', symbol: '🌹' },
-];
-
 const goldFineness = [
   { mark: '999', carats: '24ct', purity: '99.9%', colour: 'bg-amber-400', description: 'Pure gold — investment bars & coins' },
   { mark: '916', carats: '22ct', purity: '91.6%', colour: 'bg-amber-500', description: 'Sovereign-grade gold, jewellery' },
@@ -150,26 +143,6 @@ export default function HallmarkAssayGuidePage() {
                 <div className="text-3xl mb-4">{c.icon}</div>
                 <h3 className="text-lg font-bold text-emerald-900 mb-2">{c.title}</h3>
                 <p className="text-emerald-600 text-sm leading-relaxed">{c.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* UK Assay Offices */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <h2 className="text-4xl font-bold text-emerald-900 mb-4">The Four UK Assay Offices</h2>
-            <p className="text-emerald-700 text-lg max-w-2xl mx-auto">Only these four offices are authorised to hallmark precious metals in the United Kingdom.</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {assayOffices.map(office => (
-              <div key={office.city} className="bg-emerald-900 text-white rounded-2xl p-6 text-center hover:bg-emerald-800 transition-colors">
-                <div className="text-4xl mb-3">{office.symbol}</div>
-                <h3 className="text-xl font-bold mb-1">{office.city}</h3>
-                <p className="text-amber-300 font-semibold text-sm mb-2">{office.mark}</p>
-                <p className="text-emerald-300 text-xs">Est. {office.established}</p>
               </div>
             ))}
           </div>
