@@ -32,9 +32,7 @@ const footerLinks = {
     { name: 'Royal Mail Delivery', href: '/services/delivery' },
   ],
   education: [
-    { name: 'Investment Guide', href: '/education/investment-guide' },
     { name: 'Market News', href: '/education/news' },
-    { name: 'Blog', href: '/education/blog' },
     { name: 'Price Charts', href: '/pricing/charts' },
     { name: 'Price Calculator', href: '/sell/sell-gold-calculator' },
   ],
