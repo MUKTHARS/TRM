@@ -28,11 +28,8 @@ const footerLinks = {
     { name: 'All Products', href: '/products' },
   ],
   services: [
-    { name: 'Metals Refining', href: '/services/refining' },
-    { name: 'Secure Storage', href: '/services/storage' },
-    { name: 'Investment Consultation', href: '/services/consultation' },
-    { name: 'Price Alerts', href: '/pricing/alerts' },
-    { name: 'Market Analysis', href: '/education/analysis' },
+    { name: 'Hallmark Assay Guide', href: '/services/hallmark-assay-guide' },
+    { name: 'Royal Mail Delivery', href: '/services/delivery' },
   ],
   education: [
     { name: 'Investment Guide', href: '/education/investment-guide' },
