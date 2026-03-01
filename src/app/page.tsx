@@ -33,20 +33,8 @@ import goldCoin6 from '@/assets/goldcoinsandbars/170.png';
 import goldCoin7 from '@/assets/goldcoinsandbars/40.png';
 import bannerImage from '@/assets/images/BRM H1.png';
 import bannerImage2 from '@/assets/images/cover2.webp';
-import popularImg1Front from '@/assets/PopularGoldCoinsandBarsSection/best-value-1-oz-gold-krugerrand-1.jpg';
-import popularImg1Back from '@/assets/PopularGoldCoinsandBarsSection/best-value-1-oz-gold-krugerrand-2.jpg';
-import popularImg2Front from '@/assets/PopularGoldCoinsandBarsSection/the-memorial-sovereign-2022-gold-coin-1.jpg';
-import popularImg2Back from '@/assets/PopularGoldCoinsandBarsSection/the-memorial-sovereign-2022-gold-coin-2.jpg';
-import popularImg3Front from '@/assets/PopularGoldCoinsandBarsSection/metalor-singapore-50g-gold-cast-bar-1.jpg';
-import popularImg3Back from '@/assets/PopularGoldCoinsandBarsSection/metalor-singapore-50g-gold-cast-bar-2.jpg';
-import popularImg4Front from '@/assets/PopularGoldCoinsandBarsSection/vxhtslvibbeg.png';
-import popularImg5Front from '@/assets/PopularGoldCoinsandBarsSection/ftdcrtdphhbf.png';
-import popularImg6Front from '@/assets/PopularGoldCoinsandBarsSection/ggvolkssdffp.png';
-import popularImg7Front from '@/assets/PopularGoldCoinsandBarsSection/gogdtqbvywjy.jpg';
-import popularImg8Front from '@/assets/PopularGoldCoinsandBarsSection/best-value-gold-sovereign--25-coins-in-tube-1.png';
-import popularImg9Front from '@/assets/PopularGoldCoinsandBarsSection/wvfebpnmrukm.png';
-import popularImg10Front from '@/assets/PopularGoldCoinsandBarsSection/zxrecdflzpzg.jpg';
-import popularImg11Front from '@/assets/PopularGoldCoinsandBarsSection/msmpccredeqg.png';
+import { apiClient } from '@/lib/api';
+import { formatPrice } from '@/lib/currency';
 import goldShowcase from '@/assets/productsshowcase/gold.avif';
 import silverShowcase from '@/assets/productsshowcase/silver.avif';
 import platinumShowcase from '@/assets/productsshowcase/platinum.jpg';
@@ -533,9 +521,31 @@ const slides = [
 
 export default function HomePage() {
     const [isVisible, setIsVisible] = useState(false);
+    const [featuredProducts, setFeaturedProducts] = useState<any[]>([]);
+    const [productsLoading, setProductsLoading] = useState(true);
 
     useEffect(() => {
         setIsVisible(true);
+    }, []);
+
+    useEffect(() => {
+        const fetchFeatured = async () => {
+            try {
+                const response = await apiClient.get('/products');
+                const data = response.data ?? response;
+                const all: any[] = data.products || data.data?.products || [];
+                // Show featured first, fill up to 8 from the rest
+                const featured = all.filter((p: any) => p.isFeatured);
+                const others = all.filter((p: any) => !p.isFeatured);
+                const top = [...featured, ...others].slice(0, 8);
+                setFeaturedProducts(top);
+            } catch {
+                // silently fail — section simply stays empty
+            } finally {
+                setProductsLoading(false);
+            }
+        };
+        fetchFeatured();
     }, []);
 
     return (
@@ -1135,11 +1145,12 @@ export default function HomePage() {
                     </div>
                 </section>
 
-                {/* Popular Gold Coins and Bars Section */}
+                {/* Popular Products Section — dynamic from backend */}
+                {(productsLoading || featuredProducts.length > 0) && (
                 <section className="py-8 bg-gradient-to-b from-white to-white">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="mb-8">
-                            <h2 className="text-3xl lg:text-3xl font-bold text-gray-900 mb-2">
+                            <h2 className="text-3xl font-bold text-gray-900 mb-2">
                                 Popular Gold Coins and Bars
                             </h2>
                             <p className="text-xl text-gray-800 max-w-3xl">
@@ -1147,192 +1158,73 @@ export default function HomePage() {
                             </p>
                         </div>
 
-                        {/* Products Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                            {[
-                                {
-                                    name: 'Gold Half Sovereign 2026',
-                                    price: '£401.08',
-                                    badges: ['VAT FREE', 'CGT FREE'],
-                                    isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
-                                    imageFront: popularImg7Front,
-                                    imageBack: popularImg7Front
-                                },
-                                {
-                                    name: 'Gold Sovereign - Mixed Years',
-                                    price: '£772.44',
-                                    badges: ['VAT FREE', 'CGT FREE'],
-                                    bestValue: '4.0%',
-                                    isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
-                                    imageFront: popularImg6Front,
-                                    imageBack: popularImg4Front
-                                },
-                                {
-                                    name: 'The Memorial Sovereign 2022 Gold Coin',
-                                    price: '£794.72',
-                                    badges: ['VAT FREE', 'CGT FREE'],
-                                    isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
-                                    imageFront: popularImg1Front,
-                                    imageBack: popularImg1Back
-                                },
-                                {
-                                    name: 'Best Value 1 Oz Gold Krugerrand ( Random Year )',
-                                    price: '£3175.38',
-                                    originalPrice: '£3238.54',
-                                    savePercentage: '2.0%',
-                                    badges: ['VAT FREE'],
-                                    isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
-                                    imageFront: popularImg2Front,
-                                    imageBack: popularImg2Back
-                                },
-                                {
-                                    name: '2026 Gold Britannia 1 Oz',
-                                    price: '£3254.86',
-                                    badges: ['VAT FREE'],
-                                    bestValue: '3.0%',
-                                    isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
-                                    imageFront: popularImg9Front,
-                                    imageBack: popularImg10Front
-                                },
-                                {
-                                    name: 'Metalor Singapore 50g Gold Cast Bar',
-                                    price: '£5268.45',
-                                    badges: ['VAT FREE'],
-                                    bestValue: '3.7%',
-                                    isMultibuy: false,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
-                                    imageFront: popularImg3Front,
-                                    imageBack: popularImg3Back
-                                },
-                                {
-                                    name: '2026 Gold Britannia 1 Oz - 5 Coin - Pre Order',
-                                    price: '£16400.68',
-                                    badges: ['VAT FREE', 'CGT FREE'],
-                                    isMultibuy: true,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
-                                    imageFront: popularImg5Front,
-                                    imageBack: popularImg11Front
-                                    
-                                },
-                                {
-                                    name: 'Gold Sovereign - 25 Coins - Mixed Years',
-                                    price: '£19311.05',
-                                    badges: ['VAT FREE', 'CGT FREE'],
-                                    isMultibuy: true,
-                                    features: ['WITH FREE STORAGE *', 'Collection or FREE Delivery *'],
-                                    imageFront: popularImg8Front,
-                                    imageBack: popularImg6Front
-                                }
-                            ].map((product, index) => (
-                                <Link
-                                    key={index}
-                                    href="/products"
-                                    className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-2 flex flex-col"
-                                >
-                                    <div className="p-6 flex flex-col h-full">
-                                        {/* Badges */}
-                                        <div className="flex flex-wrap gap-2 mb-4">
-                                            {product.isMultibuy && (
-                                                <span className="inline-block bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">
-                                                    Multibuy
-                                                </span>
-                                            )}
-                                            {product.badges.map((badge, i) => (
-                                                <span
-                                                    key={i}
-                                                    className="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full"
-                                                >
-                                                    {badge}
-                                                </span>
-                                            ))}
-                                        </div>
-
-                                        {/* Product Image */}
-                                        <div className="relative w-full h-48 rounded-xl mb-6 overflow-hidden bg-white flex items-center justify-center" style={{ perspective: '1000px' }}>
-                                            <div className="w-full h-full flex items-center justify-center transition-transform duration-500 group-hover:[transform:rotateY(180deg)]" style={{ transformStyle: 'preserve-3d' }}>
-                                                {/* Front Side */}
-                                                <div className="absolute w-full h-full flex items-center justify-center" style={{ backfaceVisibility: 'hidden' }}>
-                                                    <Image
-                                                        src={product.imageFront}
-                                                        alt={`${product.name} - Front`}
-                                                        width={200}
-                                                        height={200}
-                                                        className="w-auto h-auto max-h-48 max-w-full"
-                                                    />
-                                                </div>
-                                                
-                                                {/* Back Side */}
-                                                <div className="absolute w-full h-full flex items-center justify-center" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
-                                                    <Image
-                                                        src={product.imageBack}
-                                                        alt={`${product.name} - Back`}
-                                                        width={200}
-                                                        height={200}
-                                                        className="w-auto h-auto max-h-48 max-w-full"
-                                                    />
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        {/* Product Name */}
-                                        <h3 className="font-bold text-gray-900 mb-4 text-sm leading-snug group-hover:text-emerald-950">
-                                            {product.name}
-                                        </h3>
-
-                                        {/* Price Section */}
-                                        <div className="mb-4">
-                                            <div className="flex items-baseline space-x-2 mb-2">
-                                                <span className="text-2xl font-bold text-emerald-900">
-                                                    from
-                                                </span>
-                                            </div>
-                                            <div className="flex items-center space-x-3">
-                                                <span className="text-3xl font-bold text-emerald-900">
-                                                    {product.price}
-                                                </span>
-                                                {product.originalPrice && (
-                                                    <span className="text-lg text-gray-400 line-through">
-                                                        {product.originalPrice}
+                        {productsLoading ? (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                {Array.from({ length: 8 }).map((_, i) => (
+                                    <div key={i} className="bg-white rounded-2xl shadow-md border border-emerald-100 p-6 animate-pulse">
+                                        <div className="w-full h-48 bg-emerald-50 rounded-xl mb-4" />
+                                        <div className="h-4 bg-emerald-100 rounded mb-2 w-3/4" />
+                                        <div className="h-6 bg-emerald-100 rounded mb-4 w-1/2" />
+                                        <div className="h-10 bg-amber-100 rounded" />
+                                    </div>
+                                ))}
+                            </div>
+                        ) : (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                {featuredProducts.map((product) => (
+                                    <Link
+                                        key={product.id}
+                                        href={`/products/${product.id}`}
+                                        className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-emerald-100 hover:border-emerald-400 hover:-translate-y-2 flex flex-col"
+                                    >
+                                        <div className="p-6 flex flex-col h-full">
+                                            {/* Featured badge */}
+                                            {product.isFeatured && (
+                                                <div className="mb-3">
+                                                    <span className="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">
+                                                        Featured
                                                     </span>
+                                                </div>
+                                            )}
+
+                                            {/* Product Image */}
+                                            <div className="w-full h-48 rounded-xl mb-4 overflow-hidden bg-emerald-50 flex items-center justify-center">
+                                                {product.images?.[0] ? (
+                                                    <img
+                                                        src={product.images[0]}
+                                                        alt={product.name}
+                                                        className="w-auto h-auto max-h-48 max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                                                    />
+                                                ) : (
+                                                    <div className="text-4xl">🥇</div>
                                                 )}
                                             </div>
-                                            {product.savePercentage && (
-                                                <div className="mt-2 text-emerald-600 font-semibold text-sm">
-                                                    SAVE {product.savePercentage}
-                                                </div>
-                                            )}
-                                            {product.bestValue && (
-                                                <div className="mt-2 text-emerald-600 font-semibold text-sm">
-                                                    Best Value: {product.bestValue}
-                                                </div>
-                                            )}
-                                        </div>
 
-                                        {/* Features */}
-                                        <div className="space-y-2 mb-6 border-t border-emerald-100 pt-4 flex-1">
-                                            {product.features.map((feature, i) => (
-                                                <div key={i} className="flex items-center text-sm text-gray-700">
-                                                    <CheckCircle className="w-4 h-4 text-gray-600 mr-2 flex-shrink-0" />
-                                                    {feature}
-                                                </div>
-                                            ))}
-                                        </div>
+                                            {/* Product Name */}
+                                            <h3 className="font-bold text-gray-900 mb-3 text-sm leading-snug group-hover:text-emerald-800 flex-1">
+                                                {product.name}
+                                            </h3>
 
-                                        {/* CTA Button */}
-                                        <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-3 rounded-lg transition-all duration-300 group-hover:shadow-lg transform group-hover:scale-105 mt-auto">
-                                            View Details
-                                        </button>
-                                    </div>
-                                </Link>
-                            ))}
-                        </div>
+                                            {/* Price */}
+                                            <div className="mb-4">
+                                                <p className="text-xs text-emerald-700 mb-0.5">from</p>
+                                                <p className="text-2xl font-bold text-emerald-900">
+                                                    {formatPrice(Number(product.price))}
+                                                </p>
+                                            </div>
+
+                                            {/* CTA Button */}
+                                            <button className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-900 font-bold py-3 rounded-lg transition-all duration-300 group-hover:shadow-lg mt-auto">
+                                                View Details
+                                            </button>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
+                        )}
                     </div>
                 </section>
+                )}
 
                 {/* Testimonials Section */}
                 <section className="py-8 bg-gradient-to-b from-emerald-50 to-white">
