@@ -36,7 +36,7 @@ const footerLinks = {
     { name: 'Market News', href: '/education/news' },
     { name: 'Blog', href: '/education/blog' },
     { name: 'Price Charts', href: '/pricing/charts' },
-    { name: 'Metal Calculator', href: '/calculator' },
+    { name: 'Price Calculator', href: '/sell/sell-gold-calculator' },
   ],
   company: [
     { name: 'About Us', href: '/about' },
