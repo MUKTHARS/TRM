@@ -113,6 +113,14 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="BRM Metal" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="msapplication-TileColor" content="#1a472a" />
+
+        {/* Microsoft Clarity */}
+        <script
+          type="text/javascript"
+          dangerouslySetInnerHTML={{
+            __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","vphzvdn8x4");`,
+          }}
+        />
       </head>
       <body className={`${inter.className} antialiased bg-white text-emerald-900`}>
         <Providers>
