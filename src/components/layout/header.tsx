@@ -365,7 +365,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className="bg-white/50 backdrop-blur-xl shadow-sm sticky top-0 z-50 transition-all duration-300">
+    <header className="bg-white/75 backdrop-blur-xl shadow-sm sticky top-0 z-50 transition-all duration-300">
       {/* Combined top bar with live prices - disappears on scroll */}
       <div 
         className={`bg-transparent text-emerald-900 transition-all duration-300 ${
