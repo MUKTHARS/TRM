@@ -571,7 +571,7 @@ export default function InventoryManagement() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-right">
                         <div className="flex flex-col items-end gap-0.5">
-                          <span className="text-sm font-bold text-gray-900">${item.product?.price?.toLocaleString()}</span>
+                          <span className="text-sm font-bold text-gray-900">£{item.product?.price?.toLocaleString()}</span>
                           <span className="text-xs text-gray-500 font-medium">
                             {item.weight != null && item.unit ? `${Number(item.weight)} ${item.unit}` : item.product?.weight != null ? `${item.product.weight} oz` : '—'}
                           </span>
