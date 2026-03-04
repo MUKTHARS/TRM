@@ -58,26 +58,26 @@ const coinsSections: Section[] = [
         title: 'Sell Gold Coins',
         type: 'quantity',
         rows: [
-            { id: 'gsc', name: 'Gold Sovereign - Mixed Years', price: 718.09, quantity: '' },
-            { id: 'ghs', name: 'Gold Half Sovereign', price: 355.34, quantity: '' },
-            { id: 'gk1oz', name: '1 Oz Gold Krugerrand (Random Year)', price: 3021.75, quantity: '' },
-            { id: 'gk05oz', name: '1/2 Oz Gold Krugerrand (Mixed Years)', price: 1510.43, quantity: '' },
-            { id: 'gk025oz', name: '1/4 Oz Gold Krugerrand', price: 755.22, quantity: '' },
-            { id: 'gk01oz', name: '1/10 Oz Gold Krugerrand', price: 301.91, quantity: '' },
-            { id: 'gb1oz', name: '1 Oz Gold Britannia', price: 3055.20, quantity: '' },
-            { id: 'gb1oz2012', name: '1 Oz Gold Britannia - Pre 2012', price: 3021.75, quantity: '' },
-            { id: 'gb05oz24', name: '1/2 Oz Gold Britannia - 24ct version', price: 1511.85, quantity: '' },
-            { id: 'gb025oz', name: '1/4 Oz Gold Britannia Mixed Dates', price: 755.44, quantity: '' },
-            { id: 'gb01oz', name: '1/10 Oz Gold Britannia', price: 305.52, quantity: '' },
-            { id: 'gn1oz', name: '1 Oz Gold Nugget (Mixed Years)', price: 3023.71, quantity: '' },
-            { id: 'gm1oz', name: '1 Oz Gold Maple (Mixed Years)', price: 3023.71, quantity: '' },
-            { id: 'gp1oz', name: '1 Oz Gold Panda', price: 3023.71, quantity: '' },
-            { id: 'gap1oz', name: '1 Oz Austrian Philharmonic', price: 3023.71, quantity: '' },
-            { id: 'gmxp', name: 'Mexican Gold 50 Pesos', price: 3228.44, quantity: '' },
-            { id: 'amge', name: 'American $20 Gold Eagle Liberty Head', price: 2895.61, quantity: '' },
-            { id: 'amd', name: 'American Dollar Gold', price: 3021.75, quantity: '' },
-            { id: 'sf20', name: '20 Swiss Franc Gold Coin', price: 558.51, quantity: '' },
-            { id: 'fr20', name: 'French 20 Francs', price: 558.51, quantity: '' }
+            { id: 'gsc', name: 'Gold Sovereign - Mixed Years', weightInGrams: 7.3224, quantity: '' },
+            { id: 'ghs', name: 'Gold Half Sovereign', weightInGrams: 3.6612, quantity: '' },
+            { id: 'gk1oz', name: '1 Oz Gold Krugerrand (Random Year)', weightInGrams: 31.1035, quantity: '' },
+            { id: 'gk05oz', name: '1/2 Oz Gold Krugerrand (Mixed Years)', weightInGrams: 15.5518, quantity: '' },
+            { id: 'gk025oz', name: '1/4 Oz Gold Krugerrand', weightInGrams: 7.7759, quantity: '' },
+            { id: 'gk01oz', name: '1/10 Oz Gold Krugerrand', weightInGrams: 3.1103, quantity: '' },
+            { id: 'gb1oz', name: '1 Oz Gold Britannia', weightInGrams: 31.1035, quantity: '' },
+            { id: 'gb1oz2012', name: '1 Oz Gold Britannia - Pre 2012', weightInGrams: 31.1035, quantity: '' },
+            { id: 'gb05oz24', name: '1/2 Oz Gold Britannia - 24ct version', weightInGrams: 15.5518, quantity: '' },
+            { id: 'gb025oz', name: '1/4 Oz Gold Britannia Mixed Dates', weightInGrams: 7.7759, quantity: '' },
+            { id: 'gb01oz', name: '1/10 Oz Gold Britannia', weightInGrams: 3.1103, quantity: '' },
+            { id: 'gn1oz', name: '1 Oz Gold Nugget (Mixed Years)', weightInGrams: 31.1035, quantity: '' },
+            { id: 'gm1oz', name: '1 Oz Gold Maple (Mixed Years)', weightInGrams: 31.1035, quantity: '' },
+            { id: 'gp1oz', name: '1 Oz Gold Panda', weightInGrams: 31.1035, quantity: '' },
+            { id: 'gap1oz', name: '1 Oz Austrian Philharmonic', weightInGrams: 31.1035, quantity: '' },
+            { id: 'gmxp', name: 'Mexican Gold 50 Pesos', weightInGrams: 37.5, quantity: '' },
+            { id: 'amge', name: 'American $20 Gold Eagle Liberty Head', weightInGrams: 30.0926, quantity: '' },
+            { id: 'amd', name: 'American Dollar Gold', weightInGrams: 31.1035, quantity: '' },
+            { id: 'sf20', name: '20 Swiss Franc Gold Coin', weightInGrams: 5.8064, quantity: '' },
+            { id: 'fr20', name: 'French 20 Francs', weightInGrams: 5.8064, quantity: '' }
         ]
     },
     {
@@ -85,19 +85,19 @@ const coinsSections: Section[] = [
         title: 'Sell Gold Bars',
         type: 'quantity',
         rows: [
-            { id: 'gb1g', name: '1g Gold Bar', price: 97.23, quantity: '' },
-            { id: 'gb2g', name: '2g Gold Bar', price: 194.45, quantity: '' },
-            { id: 'gb25g', name: '2.5g Gold Bar', price: 243.06, quantity: '' },
-            { id: 'gb5g', name: '5g Gold Bar', price: 486.13, quantity: '' },
-            { id: 'gb10g', name: '10g Gold Bar', price: 972.25, quantity: '' },
-            { id: 'gb20g', name: '20g Gold Bar', price: 1944.51, quantity: '' },
-            { id: 'gb50g', name: '50g Gold Bar', price: 4861.27, quantity: '' },
-            { id: 'gb100g', name: '100g Gold Bar', price: 9722.53, quantity: '' },
-            { id: 'gb250g', name: '250g Gold Bar', price: 24306.33, quantity: '' },
-            { id: 'gb500g', name: '500g Gold Bar', price: 48612.66, quantity: '' },
-            { id: 'gb1000g', name: '1000g Gold Bar', price: 97225.33, quantity: '' },
-            { id: 'gb05oz', name: '1/2 Oz Gold Bar', price: 1511.85, quantity: '' },
-            { id: 'gb1oz', name: '1 Oz Gold Bar', price: 3023.71, quantity: '' }
+            { id: 'gb1g', name: '1g Gold Bar', weightInGrams: 1, quantity: '' },
+            { id: 'gb2g', name: '2g Gold Bar', weightInGrams: 2, quantity: '' },
+            { id: 'gb25g', name: '2.5g Gold Bar', weightInGrams: 2.5, quantity: '' },
+            { id: 'gb5g', name: '5g Gold Bar', weightInGrams: 5, quantity: '' },
+            { id: 'gb10g', name: '10g Gold Bar', weightInGrams: 10, quantity: '' },
+            { id: 'gb20g', name: '20g Gold Bar', weightInGrams: 20, quantity: '' },
+            { id: 'gb50g', name: '50g Gold Bar', weightInGrams: 50, quantity: '' },
+            { id: 'gb100g', name: '100g Gold Bar', weightInGrams: 100, quantity: '' },
+            { id: 'gb250g', name: '250g Gold Bar', weightInGrams: 250, quantity: '' },
+            { id: 'gb500g', name: '500g Gold Bar', weightInGrams: 500, quantity: '' },
+            { id: 'gb1000g', name: '1000g Gold Bar', weightInGrams: 1000, quantity: '' },
+            { id: 'gb05oz', name: '1/2 Oz Gold Bar', weightInGrams: 15.5518, quantity: '' },
+            { id: 'gb1oz', name: '1 Oz Gold Bar', weightInGrams: 31.1035, quantity: '' }
         ]
     },
     {
@@ -285,6 +285,9 @@ export default function SellGoldPage() {
           } else {
               if ((sectionId === 'silver-bars' || sectionId === 'silver-coins') && row.weightInGrams) {
                   return silverPricePerGram * row.weightInGrams * mMult * numValue;
+              }
+              if ((sectionId === 'gold-bars' || sectionId === 'gold-coins') && row.weightInGrams) {
+                  return goldPricePerGram * row.weightInGrams * mMult * numValue;
               }
               return (row.price || 0) * mMult * numValue;
           }
@@ -502,7 +505,7 @@ export default function SellGoldPage() {
                                                                 {section.type === 'quantity' && (
                                                                     <>
                                                                         <td className="text-right py-3 px-4 text-amber-600 font-semibold">
-                                                                            {(section.id === 'silver-bars' || section.id === 'silver-coins') && row.weightInGrams
+                                                                            {row.weightInGrams
                                                                                 ? formatPrice(calculateTotal(section.id, row.id, '1'))
                                                                                 : row.price ? formatPrice(row.price) : '-'}
                                                                         </td>
