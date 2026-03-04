@@ -365,10 +365,10 @@ export function Header() {
   }, []);
 
   return (
-    <header className="bg-white/95 backdrop-blur-xl shadow-lg sticky top-0 z-50 transition-all duration-300">
+    <header className="bg-white/50 backdrop-blur-xl shadow-sm sticky top-0 z-50 transition-all duration-300">
       {/* Combined top bar with live prices - disappears on scroll */}
       <div 
-        className={`bg-white text-emerald-900 border-b border-emerald-100 transition-all duration-300 ${
+        className={`bg-transparent text-emerald-900 transition-all duration-300 ${
           isScrolled ? 'h-0 opacity-0 overflow-hidden' : 'h-14 opacity-100'
         }`}
       >
@@ -395,9 +395,7 @@ export function Header() {
 
       {/* Main navigation bar - moves up when top bar disappears */}
       <div 
-        className={`bg-white border-b border-emerald-100 transition-all duration-300 ${
-          isScrolled ? '' : ''
-        }`}
+        className="bg-transparent transition-all duration-300"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className={`flex items-center justify-between transition-all duration-300 ${
@@ -533,7 +531,7 @@ export function Header() {
 
       {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-emerald-100">
+        <div className="lg:hidden bg-white/80 backdrop-blur-xl">
           <div className="px-4 py-4 space-y-4">
             {/* Mobile logo */}
             <Link href="/" className="flex items-center justify-center mb-4" onClick={() => setMobileMenuOpen(false)}>
