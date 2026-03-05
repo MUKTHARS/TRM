@@ -728,20 +728,12 @@ export default function SellGoldPage() {
               <div className="text-sm p-4">
                 <table className="w-full">
                   <tbody>
-                    {[
-                      { type: 'Gold 9ct', price: '£36.36/G' },
-                      { type: 'Gold 10ct', price: '£40.43/G' },
-                      { type: 'Gold 12ct', price: '£48.48/G' },
-                      { type: 'Gold 14ct', price: '£56.72/G' },
-                      { type: 'Gold 15ct', price: '£60.60/G' },
-                      { type: 'Gold 18ct', price: '£72.72/G' },
-                      { type: 'Gold 21ct', price: '£84.84/G' },
-                      { type: 'Gold 22ct', price: '£88.81/G' },
-                      { type: 'Gold 24ct', price: '£96.96/G' },
-                    ].map((item) => (
-                      <tr key={item.type} className="border-b border-emerald-100">
-                        <td className="py-3 px-2 text-emerald-900">{item.type}</td>
-                        <td className="py-3 px-2 text-right font-bold text-amber-600">{item.price}</td>
+                    {Object.entries(GOLD_PURITY).map(([carat, purity]) => (
+                      <tr key={carat} className="border-b border-emerald-100">
+                        <td className="py-3 px-2 text-emerald-900">Gold {carat.toUpperCase()}</td>
+                        <td className="py-3 px-2 text-right font-bold text-amber-600">
+                          {goldPricePerGram > 0 ? `£${(goldPricePerGram * purity).toFixed(2)}/g` : '—'}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -758,17 +750,21 @@ export default function SellGoldPage() {
                 <table className="w-full">
                   <tbody>
                     {[
-                      { type: 'Gold Sovereign - Mixed Years', price: '£818.43' },
-                      { type: 'Gold Half Sovereign', price: '£405.00' },
-                      { type: '1 Oz Gold Krugerrand (Random Year)', price: '£3,443.98' },
-                      { type: '1/2 Oz Gold Krugerrand (Mixed Years)', price: '£1,721.48' },
-                      { type: '1 Oz Gold Britannia', price: '£3,482.11' },
-                      { type: '1 Oz Gold Britannia - Pre 2012', price: '£3,443.98' },
-                      { type: '1/2 Oz Gold Britannia - 24ct version', price: '£1,723.11' },
+                      { type: 'Gold Sovereign - Mixed Years', weightInGrams: 7.3224 },
+                      { type: 'Gold Half Sovereign', weightInGrams: 3.6612 },
+                      { type: '1 Oz Gold Krugerrand (Random Year)', weightInGrams: 31.1035 },
+                      { type: '1/2 Oz Gold Krugerrand (Mixed Years)', weightInGrams: 15.5518 },
+                      { type: '1 Oz Gold Britannia', weightInGrams: 31.1035 },
+                      { type: '1 Oz Gold Britannia - Pre 2012', weightInGrams: 31.1035 },
+                      { type: '1/2 Oz Gold Britannia - 24ct version', weightInGrams: 15.5518 },
                     ].map((item) => (
                       <tr key={item.type} className="border-b border-emerald-100">
                         <td className="py-3 px-2 text-emerald-900">{item.type}</td>
-                        <td className="py-3 px-2 text-right font-bold text-amber-600">{item.price}</td>
+                        <td className="py-3 px-2 text-right font-bold text-amber-600">
+                          {goldPricePerGram > 0
+                            ? `£${(goldPricePerGram * item.weightInGrams).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                            : '—'}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -785,20 +781,24 @@ export default function SellGoldPage() {
                 <table className="w-full">
                   <tbody>
                     {[
-                      { type: '1g Gold Bar', price: '£110.81' },
-                      { type: '5g Gold Bar', price: '£554.05' },
-                      { type: '10g Gold Bar', price: '£1,108.11' },
-                      { type: '20g Gold Bar', price: '£2,216.21' },
-                      { type: '50g Gold Bar', price: '£5,540.54' },
-                      { type: '100g Gold Bar', price: '£11,081.07' },
-                      { type: '250g Gold Bar', price: '£27,702.68' },
-                      { type: '500g Gold Bar', price: '£55,405.37' },
-                      { type: '1000g Gold Bar', price: '£110,810.73' },
-                      { type: '1 Oz Gold Bar', price: '£3,446.21' },
+                      { type: '1g Gold Bar', weightInGrams: 1 },
+                      { type: '5g Gold Bar', weightInGrams: 5 },
+                      { type: '10g Gold Bar', weightInGrams: 10 },
+                      { type: '20g Gold Bar', weightInGrams: 20 },
+                      { type: '50g Gold Bar', weightInGrams: 50 },
+                      { type: '100g Gold Bar', weightInGrams: 100 },
+                      { type: '250g Gold Bar', weightInGrams: 250 },
+                      { type: '500g Gold Bar', weightInGrams: 500 },
+                      { type: '1000g Gold Bar', weightInGrams: 1000 },
+                      { type: '1 Oz Gold Bar', weightInGrams: 31.1035 },
                     ].map((item) => (
                       <tr key={item.type} className="border-b border-emerald-100">
                         <td className="py-3 px-2 text-emerald-900">{item.type}</td>
-                        <td className="py-3 px-2 text-right font-bold text-amber-600">{item.price}</td>
+                        <td className="py-3 px-2 text-right font-bold text-amber-600">
+                          {goldPricePerGram > 0
+                            ? `£${(goldPricePerGram * item.weightInGrams).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                            : '—'}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
