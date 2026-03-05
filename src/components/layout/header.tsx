@@ -171,62 +171,29 @@ function LivePriceDisplay() {
             </div>
           </div>
 
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 relative">
-              <Image 
-                src={goldBarIcon} 
-                alt="Gold bar" 
-                width={140} 
-                height={40}
-                className="w-full h-full object-contain"
-              />
+          <div className="flex items-center space-x-2">
+            <div className="w-8 h-8 relative">
+              <Image src={goldBarIcon} alt="Gold bar" width={140} height={40} className="w-full h-full object-contain" />
             </div>
-            <div className="flex flex-col">
-              <span className="text-sm  text-gray-600">Gold</span>
-              <span className="text-sm  text-gray-600">
-                {displayCurrency} {getConvertedPrice(goldPrice)}/{getUnitSymbol()}
-              </span>
-            </div>
+            <span className="text-xs text-gray-600">Gold {displayCurrency === 'GBP' ? '£' : displayCurrency === 'USD' ? '$' : '€'}{getConvertedPrice(goldPrice)}/{getUnitSymbol()}</span>
           </div>
-          
-          <div className="h-8 w-px bg-emerald-600"></div>
-          
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 relative">
-              <Image 
-                src={silverBarIcon} 
-                alt="Silver bar" 
-                width={40} 
-                height={40}
-                className="w-full h-full object-contain"
-              />
+
+          <div className="h-6 w-px bg-emerald-600"></div>
+
+          <div className="flex items-center space-x-2">
+            <div className="w-8 h-8 relative">
+              <Image src={silverBarIcon} alt="Silver bar" width={40} height={40} className="w-full h-full object-contain" />
             </div>
-            <div className="flex flex-col">
-              <span className="text-sm  text-gray-600">Silver</span>
-              <span className="text-sm  text-gray-600">
-                {displayCurrency} {getConvertedPrice(silverPrice)}/{getUnitSymbol()}
-              </span>
-            </div>
+            <span className="text-xs text-gray-600">Silver {displayCurrency === 'GBP' ? '£' : displayCurrency === 'USD' ? '$' : '€'}{getConvertedPrice(silverPrice)}/{getUnitSymbol()}</span>
           </div>
-          
-          <div className="h-8 w-px bg-emerald-600"></div>
-          
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 relative">
-              <Image 
-                src={platinumBarIcon} 
-                alt="Platinum bar" 
-                width={40} 
-                height={40}
-                className="w-full h-full object-contain"
-              />
+
+          <div className="h-6 w-px bg-emerald-600"></div>
+
+          <div className="flex items-center space-x-2">
+            <div className="w-8 h-8 relative">
+              <Image src={platinumBarIcon} alt="Platinum bar" width={40} height={40} className="w-full h-full object-contain" />
             </div>
-            <div className="flex flex-col">
-              <span className="text-sm text-gray-600">Platinum</span>
-              <span className="text-sm  text-gray-600">
-                {displayCurrency} {getConvertedPrice(platinumPrice)}/{getUnitSymbol()}
-              </span>
-            </div>
+            <span className="text-xs text-gray-600">Platinum {displayCurrency === 'GBP' ? '£' : displayCurrency === 'USD' ? '$' : '€'}{getConvertedPrice(platinumPrice)}/{getUnitSymbol()}</span>
           </div>
           
           <div className="h-8 w-px bg-emerald-600"></div>

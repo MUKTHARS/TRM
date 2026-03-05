@@ -187,26 +187,6 @@ export default function SellOrdersList() {
                             </div>
                         </div>
 
-                        <div className="relative group">
-                            <Package className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-600 group-hover:text-emerald-700 transition-colors pointer-events-none" />
-                            <select
-                                value={filters.metalType}
-                                onChange={(e) => setFilters({ ...filters, metalType: e.target.value, page: 1 })}
-                                className="appearance-none pl-10 pr-10 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-gray-700 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 hover:bg-gray-50 transition-all cursor-pointer min-w-[160px]"
-                            >
-                                <option value="">All Metals</option>
-                                <option value="GOLD">Gold</option>
-                                <option value="SILVER">Silver</option>
-                                <option value="PLATINUM">Platinum</option>
-                                <option value="PALLADIUM">Palladium</option>
-                            </select>
-                            <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 group-hover:text-gray-600 transition-colors">
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </div>
-                        </div>
-
                         <div className="flex items-center gap-2">
                             <div className="relative">
                                 <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
