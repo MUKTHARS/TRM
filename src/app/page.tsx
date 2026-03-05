@@ -279,10 +279,10 @@ const HeroCarousel = () => {
 const slides = [
     {
         type: 'sell' as const,
-        title: "Premium Gold Acquisition Services",
+        title: "Sell Your Gold with Confidence",
         subtitle: "We offer competitive valuations for gold coins, bars, and jewellery. Transparent pricing with immediate settlement.",
         ctaText: "Sell Gold Now",
-        ctaLink: "/sell",
+        ctaLink: "/sell/sell-gold-calculator",
         trustItems: ["Complimentary Valuation", "Instant Settlement", "7-Day Price Lock"],
         bgImage: bannerImage,
         overlayColor: "bg-black/70"
