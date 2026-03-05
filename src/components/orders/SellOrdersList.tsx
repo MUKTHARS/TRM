@@ -17,7 +17,8 @@ import {
     Edit2,
     Trash2,
     X,
-    AlertTriangle
+    AlertTriangle,
+    Calendar
 } from 'lucide-react';
 
 interface SellOrder {
@@ -52,6 +53,16 @@ export default function SellOrdersList() {
         limit: 10,
         total: 0,
         totalPages: 0,
+    });
+
+    const [dateFrom, setDateFrom] = useState("");
+    const [dateTo, setDateTo] = useState("");
+
+    const filteredOrders = orders.filter(order => {
+        const created = new Date(order.createdAt);
+        if (dateFrom && created < new Date(dateFrom)) return false;
+        if (dateTo && created > new Date(dateTo + 'T23:59:59')) return false;
+        return true;
     });
 
     const [selectedOrder, setSelectedOrder] = useState<SellOrder | null>(null);
@@ -196,8 +207,32 @@ export default function SellOrdersList() {
                             </div>
                         </div>
 
+                        <div className="flex items-center gap-2">
+                            <div className="relative">
+                                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                                <input
+                                    type="date"
+                                    value={dateFrom}
+                                    onChange={e => setDateFrom(e.target.value)}
+                                    className="pl-9 pr-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-gray-700 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 hover:bg-gray-50 transition-all cursor-pointer"
+                                    title="From date"
+                                />
+                            </div>
+                            <span className="text-gray-400 text-sm">–</span>
+                            <div className="relative">
+                                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                                <input
+                                    type="date"
+                                    value={dateTo}
+                                    onChange={e => setDateTo(e.target.value)}
+                                    className="pl-9 pr-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-gray-700 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 hover:bg-gray-50 transition-all cursor-pointer"
+                                    title="To date"
+                                />
+                            </div>
+                        </div>
+
                         <button
-                            onClick={() => setFilters({ ...filters, status: '', metalType: '', search: '', page: 1 })}
+                            onClick={() => { setFilters({ ...filters, status: '', metalType: '', search: '', page: 1 }); setDateFrom(''); setDateTo(''); }}
                             className="px-4 py-2.5 border border-gray-200 rounded-xl text-gray-600 hover:bg-gray-50 text-sm font-medium transition-colors"
                         >
                             Clear
@@ -235,7 +270,7 @@ export default function SellOrdersList() {
                                         </div>
                                     </td>
                                 </tr>
-                            ) : orders.length === 0 ? (
+                            ) : filteredOrders.length === 0 ? (
                                 <tr>
                                     <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
                                         <Package className="h-12 w-12 text-gray-300 mx-auto mb-3" />
@@ -244,7 +279,7 @@ export default function SellOrdersList() {
                                     </td>
                                 </tr>
                             ) : (
-                                orders.map((order) => (
+                                filteredOrders.map((order) => (
                                     <tr key={order.id} className="hover:bg-emerald-50/30 transition-colors group">
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">

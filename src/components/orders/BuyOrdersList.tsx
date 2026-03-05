@@ -87,6 +87,8 @@ export default function BuyOrdersList() {
     const [orders, setOrders] = useState<Order[]>([]);
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("");
+    const [dateFrom, setDateFrom] = useState("");
+    const [dateTo, setDateTo] = useState("");
     const [loading, setLoading] = useState(false);
 
     // Modal State
@@ -201,6 +203,13 @@ export default function BuyOrdersList() {
         }
     };
 
+    const filteredOrders = orders.filter(order => {
+        const created = new Date(order.createdAt);
+        if (dateFrom && created < new Date(dateFrom)) return false;
+        if (dateTo && created > new Date(dateTo + 'T23:59:59')) return false;
+        return true;
+    });
+
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
@@ -225,9 +234,9 @@ export default function BuyOrdersList() {
                         />
                     </div>
 
-                    <div className="flex items-center gap-2 w-full md:w-auto">
+                    <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
                         <div className="relative group">
-                            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-600 group-hover:text-emerald-700 transition-colors pointer-events-none" />
+                            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-600 pointer-events-none" />
                             <select
                                 value={status}
                                 onChange={e => setStatus(e.target.value)}
@@ -241,11 +250,43 @@ export default function BuyOrdersList() {
                                 <option value="DELIVERED">Delivered</option>
                                 <option value="CANCELLED">Cancelled</option>
                             </select>
-                            <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 group-hover:text-gray-600 transition-colors">
+                            <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                                 </svg>
                             </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <div className="relative">
+                                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                                <input
+                                    type="date"
+                                    value={dateFrom}
+                                    onChange={e => setDateFrom(e.target.value)}
+                                    className="pl-9 pr-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-gray-700 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 hover:bg-gray-50 transition-all cursor-pointer"
+                                    title="From date"
+                                />
+                            </div>
+                            <span className="text-gray-400 text-sm">–</span>
+                            <div className="relative">
+                                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                                <input
+                                    type="date"
+                                    value={dateTo}
+                                    onChange={e => setDateTo(e.target.value)}
+                                    className="pl-9 pr-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-gray-700 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 hover:bg-gray-50 transition-all cursor-pointer"
+                                    title="To date"
+                                />
+                            </div>
+                            {(dateFrom || dateTo) && (
+                                <button
+                                    onClick={() => { setDateFrom(''); setDateTo(''); }}
+                                    className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all"
+                                    title="Clear date filter"
+                                >
+                                    <X className="w-4 h-4" />
+                                </button>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -275,10 +316,10 @@ export default function BuyOrdersList() {
                                         </div>
                                     </td>
                                 </tr>
-                            ) : orders.length === 0 ? (
+                            ) : filteredOrders.length === 0 ? (
                                 <tr><td colSpan={6} className="text-center py-12 text-gray-500">No orders found.</td></tr>
                             ) : (
-                                orders.map(order => (
+                                filteredOrders.map(order => (
                                     <tr key={order.id} className="hover:bg-emerald-50/30 transition-colors group">
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
