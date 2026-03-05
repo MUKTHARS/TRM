@@ -10,7 +10,6 @@ import {
     Eye,
     ChevronLeft,
     ChevronRight,
-    RefreshCw,
     Filter,
     ArrowUpDown,
     ArrowRight,
@@ -211,16 +210,15 @@ export default function SellOrdersList() {
                             </div>
                         </div>
 
-                        <button
-                            onClick={() => { setFilters({ ...filters, status: '', metalType: '', search: '', page: 1 }); setDateFrom(''); setDateTo(''); }}
-                            className="px-4 py-2.5 border border-gray-200 rounded-xl text-gray-600 hover:bg-gray-50 text-sm font-medium transition-colors"
-                        >
-                            Clear
-                        </button>
-
-                        <button onClick={fetchOrders} className="p-2.5 text-gray-500 hover:text-emerald-600 hover:bg-emerald-50 rounded-xl transition-all" title="Refresh">
-                            <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
-                        </button>
+                        {(dateFrom || dateTo) && (
+                            <button
+                                onClick={() => { setDateFrom(''); setDateTo(''); }}
+                                className="p-2.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"
+                                title="Clear dates"
+                            >
+                                <X className="w-4 h-4" />
+                            </button>
+                        )}
                     </div>
                 </div>
             </div>
