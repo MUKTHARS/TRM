@@ -16,6 +16,9 @@ export default function PurchaseTermsPage() {
     section6: true,
     section7: true,
     section8: true,
+    section9: true,
+    section10: true,
+    section11: true,
   });
 
 const toggleSection = (section: keyof typeof openSections) => {
@@ -78,6 +81,9 @@ const toggleSection = (section: keyof typeof openSections) => {
                 section6: true,
                 section7: true,
                 section8: true,
+                section9: true,
+                section10: true,
+                section11: true,
               })}
               className="text-emerald-700 border-emerald-300 hover:bg-emerald-50"
             >
@@ -95,6 +101,9 @@ const toggleSection = (section: keyof typeof openSections) => {
                 section6: false,
                 section7: false,
                 section8: false,
+                section9: false,
+                section10: false,
+                section11: false,
               })}
               className="text-emerald-700 border-emerald-300 hover:bg-emerald-50"
             >
@@ -108,253 +117,291 @@ const toggleSection = (section: keyof typeof openSections) => {
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="prose prose-lg max-w-none">
-            {/* 1) About Us */}
+            {/* 1. About BRM Metals Ltd */}
             <div className="bg-gradient-to-r from-emerald-50 to-white rounded-2xl mb-8 border border-emerald-100 overflow-hidden">
-              <div 
+              <div
                 className="flex items-center justify-between p-8 cursor-pointer hover:bg-emerald-100/50 transition-colors"
                 onClick={() => toggleSection('section1')}
               >
                 <div className="flex items-center">
                   <Scale className="w-8 h-8 text-amber-500 mr-3" />
-                  <h2 className="text-2xl font-bold text-emerald-900 m-0">1) About Us</h2>
+                  <h2 className="text-2xl font-bold text-emerald-900 m-0">1. About BRM Metals Ltd</h2>
                 </div>
                 <div className="text-amber-500">
                   {openSections.section1 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
                 </div>
               </div>
-              
+
               {openSections.section1 && (
-                <div className="px-8 pb-8">
-                  <p className="text-emerald-800 leading-relaxed mb-4">
-                    We are a private limited company registered in England and Wales with number 15006340 whose registered office is at 1st Floor, Suite 8A, 34-35 Hatton Garden, London EC1N 8DX. Our VAT number is 448421587.
+                <div className="px-8 pb-8 space-y-3">
+                  <p className="text-emerald-800 leading-relaxed">
+                    BRM Metals Ltd is a precious metals dealer based in Hatton Garden, London. Our business specialises in the buying and selling of precious metals including Gold, Silver, Platinum, and Palladium.
                   </p>
                   <p className="text-emerald-800 leading-relaxed">
-                    This website www.brmmetals.co.uk is owned and operated by;<br />
-                    BRM Metals LTD<br />
-                    Email: <a href="mailto:admin@brmmetals.co.uk" className="text-amber-600 hover:underline">admin@brmmetals.co.uk</a>
+                    Our website and services allow customers to purchase investment metals such as bullion bars, coins, and other precious metal products.
+                  </p>
+                  <p className="text-emerald-800 leading-relaxed">
+                    For enquiries regarding purchases or orders, customers may contact our support team via email or our website contact form.
                   </p>
                 </div>
               )}
             </div>
 
             <div className="space-y-8">
-              {/* 2) Making a contract with us */}
+              {/* 2. Placing an Order */}
               <div className="bg-white rounded-xl border border-emerald-100 overflow-hidden">
-                <div 
+                <div
                   className="flex items-center justify-between p-6 cursor-pointer hover:bg-emerald-50 transition-colors"
                   onClick={() => toggleSection('section2')}
                 >
                   <h2 className="text-2xl font-bold text-emerald-900 flex items-center">
                     <FileText className="w-6 h-6 text-amber-500 mr-2" />
-                    2) Making a contract with us
+                    2. Placing an Order
                   </h2>
                   <div className="text-amber-500">
                     {openSections.section2 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
                   </div>
                 </div>
-                
+
                 {openSections.section2 && (
-                  <div className="p-6 border-t border-emerald-100 space-y-4">
-                    <p><span className="font-semibold">2.1</span> When you place an order with us, you are making an offer to buy goods, a contract is only formed once if your order is accepted by us, the seller. Please note, taking payment does not indicate acceptance. If ultimately your order is rejected for any reason, a refund will be made in full immediately.</p>
-                    
-                    <p><span className="font-semibold">2.2</span> Once your order has been accepted you will receive a dispatch notification email.</p>
-                    
-                    <p><span className="font-semibold">2.3</span> In the unlikely event that the goods are no longer available, or that we have made a mis-pricing mistake, we will advise you of this. We reserve the right to cancel your order in these circumstances and terminate your contract with us. Please note: We are under no obligation to provide our product to you at the in-correct price, even if you have received payment confirmation for your order, if the pricing error is apparent and could have been recognised easily as a mis-pricing. Should we need to terminating your contact and cancel your order, we will assess to see whether any default or problem can be resolved by contacting you to try and remedy the breach, in the case of in-correct pricing, this would be to give you the opportunity to buy the item at the correct price. However, when we consider that in our opinion the breech of contact cannot be remedied or it is a result of uncontrollable factors outside our control, information provided to our site by 3rd party suppliers which are inaccurate with regards to precious metals spot pricing we reserve the right to terminate the contract, transaction or service. Termination of our contract will be provided as a written notice.</p>
-                    
-                    <p><span className="font-semibold">2.4</span> Images of products on this website are for illustrative purposes only.</p>
-                    
-                    <p><span className="font-semibold">2.5</span> Whilst we try to be as accurate as possible, all information provided is approximate and is provided in good faith.</p>
-                    
-                    <p><span className="font-semibold">2.6</span> We are entitled to refuse any order made by you for any reason.</p>
-                    
-                    <p><span className="font-semibold">2.7</span> Price Match Promise is only available on certain products and is at the discretion of BRM Metals Ltd. We reserve the right to withdraw this at any time. To benefit from our Price Promise you must contact us before placing your order, and we will only consider Price Matching if the following conditions are met:</p>
-                    <ul className="space-y-2 ml-8 list-disc">
-                      <li>we will price match only against a VAT registered UK retailer where the price of the items in comparison is in GBP. Price match excludes all retailers who are Auction sites/ Market places</li>
-                      <li>the cost to deliver the item will be considered as part of our price match promise, and our promise excludes vouchers, discount codes, and other promotional material which may have reduced the price item we are being compared to.</li>
-                      <li>the product must be identical in condition, date and specification and must be an in-stock item.</li>
-                    </ul>
-                    
-                    <p><span className="font-semibold">2.8</span> This contract is covered by English law.</p>
-                    
-                    <p><span className="font-semibold">2.9</span> By placing an order with us, you agree to and accept these terms, as well as our privacy policy and the terms of website use.</p>
+                  <div className="p-6 border-t border-emerald-100 space-y-3">
+                    <p><span className="font-semibold">2.1 Order Submission</span> — When you place an order with BRM Metals Ltd, you are submitting a request to purchase goods. An order becomes legally binding only once it has been reviewed and accepted by our team.</p>
+                    <p><span className="font-semibold">2.2 Order Confirmation</span> — After submitting an order, you will receive confirmation that your order has been received. A contract between you and BRM Metals Ltd is formed only when the order has been accepted and dispatched.</p>
+                    <p><span className="font-semibold">2.3 Pricing Errors</span> — In rare situations where a product price is incorrect due to technical or administrative errors, we reserve the right to cancel the order and provide a full refund.</p>
+                    <p><span className="font-semibold">2.4 Product Images and Descriptions</span> — Images displayed on our website are provided for illustration purposes only. While we aim to ensure accuracy, slight variations may occur in appearance or packaging.</p>
+                    <p><span className="font-semibold">2.5 Order Refusal</span> — BRM Metals Ltd reserves the right to decline or cancel any order at our discretion where necessary.</p>
+                    <p><span className="font-semibold">2.6 Applicable Law</span> — All purchase agreements are governed by the laws of England and Wales.</p>
                   </div>
                 )}
               </div>
 
-              {/* 3) How to place an order */}
+              {/* 3. Pricing and Market Fluctuations */}
               <div className="bg-white rounded-xl border border-emerald-100 overflow-hidden">
-                <div 
+                <div
                   className="flex items-center justify-between p-6 cursor-pointer hover:bg-emerald-50 transition-colors"
                   onClick={() => toggleSection('section3')}
                 >
                   <h2 className="text-2xl font-bold text-emerald-900 flex items-center">
                     <Package className="w-6 h-6 text-amber-500 mr-2" />
-                    3) How to place an order
+                    3. Pricing and Market Fluctuations
                   </h2>
                   <div className="text-amber-500">
                     {openSections.section3 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
                   </div>
                 </div>
-                
+
                 {openSections.section3 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p><span className="font-semibold">3.1</span> You can use our website to place an order by selecting the product you wish to buy and adding it to your basket. Items you do not require can be removed from your basket at any time.</p>
-                    <p><span className="font-semibold">3.2</span> Carriage charges will be shown prior to you placing your order.</p>
-                    <p><span className="font-semibold">3.3</span> You will be required to pay for the goods in full at the time of ordering.</p>
-                    <p><span className="font-semibold">3.4</span> We use secure payment facilities for online purchases.</p>
-                    <p><span className="font-semibold">3.5</span> Promotional prices only apply during the period stated.</p>
-                    <p><span className="font-semibold">3.6</span> All prices quoted on our website are in UK pounds.</p>
-                    <p><span className="font-semibold">3.7</span> Once your order has been confirmed, changes may not be possible or may incur additional charges or delays.</p>
-                    <p><span className="font-semibold">3.8</span> Once your order has been dispatched we will send you an email confirming same.</p>
+                    <p>Precious metal prices change constantly due to movements in global markets. All prices listed on our website are based on live market data influenced by international bullion markets such as the London Bullion Market Association.</p>
+                    <p>Because of this:</p>
+                    <ul className="space-y-2 ml-8 list-disc">
+                      <li>prices may change without notice</li>
+                      <li>orders must be paid promptly to secure the quoted price</li>
+                    </ul>
+                    <p>If an order cannot be completed due to market movement or payment issues, BRM Metals Ltd reserves the right to cancel the transaction.</p>
                   </div>
                 )}
               </div>
 
-              {/* 4) Identification (KYC & AML Requirements) */}
+              {/* 4. Identity Verification (KYC & AML) */}
               <div className="bg-white rounded-xl border border-emerald-100 overflow-hidden">
-                <div 
+                <div
                   className="flex items-center justify-between p-6 cursor-pointer hover:bg-emerald-50 transition-colors"
                   onClick={() => toggleSection('section4')}
                 >
                   <h2 className="text-2xl font-bold text-emerald-900 flex items-center">
                     <Shield className="w-6 h-6 text-amber-500 mr-2" />
-                    4) Identification (KYC & AML Requirements)
+                    4. Identity Verification (KYC &amp; AML)
                   </h2>
                   <div className="text-amber-500">
                     {openSections.section4 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
                   </div>
                 </div>
-                
+
                 {openSections.section4 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p><span className="font-semibold">4.1</span> In accordance with our Know Your Customer (KYC) and Anti-Money Laundering (AML) obligations, BRM Metals Ltd may request valid identification (ID) and/or proof of address from any customer prior to processing or completing an order.</p>
-                    <p><span className="font-semibold">4.2</span> Our system will automatically request the required documentation when deemed necessary. You are required to provide the requested ID within three (3) days of receiving this request.</p>
-                    <p><span className="font-semibold">4.3</span> Failure to provide satisfactory identification within this timeframe will result in your order being deemed unsuccessful, regardless of whether payment has been made.</p>
-                    <p><span className="font-semibold">4.4</span> In such cases, BRM Metals Ltd reserves the right to cancel the order and refund any payment received, less any applicable administrative or banking charges.</p>
-                    <p><span className="font-semibold">4.5</span> As BRM Metals operates on a live precious metals market, prices fluctuate in real time. We are therefore unable to reserve or guarantee the price of your items if the required identification documents are not received within the stated timeframe.</p>
-                    <p><span className="font-semibold">4.6</span> We reserve the right to request additional documentation or verification at any time if we consider it necessary to comply with our legal or regulatory obligations. Failure to cooperate with such requests may result in the suspension or termination of your account and/or cancellation of outstanding orders.</p>
+                    <p>To comply with UK financial regulations, BRM Metals Ltd may request identity verification documents before completing certain transactions. Customers may be required to provide:</p>
+                    <ul className="space-y-2 ml-8 list-disc">
+                      <li>a valid government-issued ID</li>
+                      <li>proof of address</li>
+                    </ul>
+                    <p>Failure to provide the requested documents within the required timeframe may result in order cancellation and refund of payment.</p>
+                    <p>Additional checks may also be carried out where necessary to comply with anti-money laundering regulations.</p>
                   </div>
                 )}
               </div>
 
-              {/* 5) Delivery & Carriage Charges */}
+              {/* 5. Payment */}
               <div className="bg-white rounded-xl border border-emerald-100 overflow-hidden">
-                <div 
+                <div
                   className="flex items-center justify-between p-6 cursor-pointer hover:bg-emerald-50 transition-colors"
                   onClick={() => toggleSection('section5')}
                 >
                   <h2 className="text-2xl font-bold text-emerald-900 flex items-center">
-                    <Truck className="w-6 h-6 text-amber-500 mr-2" />
-                    5) Delivery & Carriage Charges
+                    <CreditCard className="w-6 h-6 text-amber-500 mr-2" />
+                    5. Payment
                   </h2>
                   <div className="text-amber-500">
                     {openSections.section5 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
                   </div>
                 </div>
-                
+
                 {openSections.section5 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p><span className="font-semibold">5.1</span> Goods will normally be dispatched from our stock within 24 hours and any estimated dispatch date is an estimate, which can change without notice.</p>
-                    <p><span className="font-semibold">5.2</span> We reserve the right to hold an order for any further KYC/AML/other fraud check that we deem appropriate, which may result in a delay to the 'agreed' time for the delivery of your goods.</p>
-                    <p><span className="font-semibold">5.3</span> We will normally deliver goods within 2-3 working days of dispatch, unless a premium service has been purchased.</p>
-                    <p><span className="font-semibold">5.4</span> Your order may arrive in more than one delivery.</p>
-                    <p><span className="font-semibold">5.5</span> We can deliver our products anywhere in mainland Great Britain and Northern Ireland. Unfortunately, we do not deliver to the Channel Islands.</p>
-                    <p><span className="font-semibold">5.6</span> We will deliver the goods to the premises you specify on your order. When placing an order on card, your delivery address must match your credit/debit card's billing address.</p>
-                    <p><span className="font-semibold">5.7</span> It is your responsibility to ensure that you can securely receive the goods and that they cannot be intercepted by others at that address. You must be able to personally accept delivery of your order.</p>
-                    <p><span className="font-semibold">5.8</span> We are unable to accept any liability for packages that have been delivered to houses of multiple occupancy, work addresses, PO boxes, mail boxes or where a postal redirection is in place once signed for or confirmed by our couriers as delivered to that address. We will not accept responsibility for loss or damage or if you instruct the delivery company to leave the goods unattended or in a safe space.</p>
-                    <p><span className="font-semibold">5.9</span> All parcels are securely packaged and dispatched using insured and tracked delivery services. All deliveries are GPS-tracked, and delivery confirmation data (including GPS coordinates, time stamp, and recipient signature) will be considered conclusive evidence of successful delivery. If your parcel is signed for at your delivery location or confirmed as delivered by the courier to your address, this will be deemed a completed and successful delivery. Upon receipt of your parcel, you are required to inspect it immediately for any signs of damage, tampering, or interference. In the event that a parcel appears to have been tampered with, damaged, or compromised in any way, you must notify BRM Metals Ltd in writing within 7 calendar days of delivery. Failure to notify us within this timeframe will be deemed as your acceptance that the parcel was received in full, intact, and without issue. We will not accept any claims or liability for missing or tampered goods after this 7-day period has elapsed.</p>
-                    <p><span className="font-semibold">5.10</span> Sometimes, for reasons beyond our control we may be prevented from delivering your goods as planned. These might include things such as accidents, breakdowns, fire, flood, storm, severe weather, acts of god, war, riot, civil commotion, malicious damage or the default of our suppliers. We will try to put things right as soon as possible however we can't be responsible where this causes a delay or failure in delivering your goods.</p>
-                    <p><span className="font-semibold">5.11</span> Royal Mail may still choose to deliver your parcel in a Covid-secure way which may mean that the parcel will be placed at your door, and the postman will take your name rather than an electronic signature. This will constitute a successful delivery and ownership of your goods passes to you, and we will not be held liable after this point.</p>
+                    <p>Full payment must be made before any goods are dispatched. We accept payment through approved secure payment methods offered on our website.</p>
+                    <p>Orders will only be processed once payment has been successfully confirmed.</p>
                   </div>
                 )}
               </div>
 
-              {/* 6) Cancellation and returns */}
+              {/* 6. Delivery and Shipping */}
               <div className="bg-white rounded-xl border border-emerald-100 overflow-hidden">
-                <div 
+                <div
                   className="flex items-center justify-between p-6 cursor-pointer hover:bg-emerald-50 transition-colors"
                   onClick={() => toggleSection('section6')}
                 >
                   <h2 className="text-2xl font-bold text-emerald-900 flex items-center">
-                    <RefreshCw className="w-6 h-6 text-amber-500 mr-2" />
-                    6) Cancellation and returns
+                    <Truck className="w-6 h-6 text-amber-500 mr-2" />
+                    6. Delivery and Shipping
                   </h2>
                   <div className="text-amber-500">
                     {openSections.section6 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
                   </div>
                 </div>
-                
+
                 {openSections.section6 && (
-                  <div className="p-6 border-t border-emerald-100 space-y-4">
-                    <p className="font-semibold text-emerald-800">Your Rights to Cancel a Product Contract</p>
-                    
-                    <p><span className="font-semibold">6.1. Cancellations.</span> Under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013 and the Consumer Protection (Distance Selling) Regulations 2000, the right to cancel does not apply to our sales. This exemption is due to the nature of the products we supply, the prices of which are subject to fluctuations in the financial markets that are beyond our control. Should you choose to cancel an order after payment has been made—whether due to a price change or for any other reason—we reserve the right to apply a cancellation fee of 2.5% of the total order value. In addition, we reserve the right to recover any losses incurred as a result of fluctuations in the underlying metal price between the time of purchase and the time of cancellation.</p>
-                    
-                    <p><span className="font-semibold">6.2 Faulty or Damaged Products.</span> If you receive a product that is faulty—such as a coin or bar with a defect in condition—please notify us within 3 working days of receiving your order. You can contact us by telephone during our business hours (Monday to Friday, 9am–4pm) or by email at <a href="mailto:admin@brmmetals.co.uk" className="text-amber-600 hover:underline">admin@brmmetals.co.uk</a></p>
-                    
-                    <p><span className="font-semibold">6.3 Returns and Shipping Costs.</span> You are responsible for the cost of returning any items to us, unless the product is defective or not as described, in which case we will provide a prepaid postal bag for the return. When returning items, we strongly recommend using Royal Mail Special Delivery to ensure the parcel is fully insured and trackable. Please retain your proof of postage and receipt, as we cannot be held responsible for items lost or damaged in transit.</p>
-                    
-                    <p><span className="font-semibold">6.4 Refunds.</span> If an item is deemed to be defective, damaged, or not as described, we will refund the full purchase amount, including any reasonable postal charges incurred in returning the item. Refunds will be issued using the original payment method. Please note that no refund will be processed until the returned item has been received and inspected. Once the item arrives at our premises and the issue has been verified, the refund will be issued immediately and no later than 14 days from the date of receipt.</p>
+                  <div className="p-6 border-t border-emerald-100 space-y-3">
+                    <p><span className="font-semibold">6.1 Dispatch Time</span> — Orders are typically prepared and dispatched within one working day, subject to stock availability and verification checks.</p>
+                    <p><span className="font-semibold">6.2 Delivery Time</span> — Standard delivery normally takes 2–3 working days following dispatch unless an alternative delivery option has been selected.</p>
+                    <p><span className="font-semibold">6.3 Delivery Locations</span> — We currently deliver to customers located within mainland United Kingdom and Northern Ireland.</p>
+                    <p><span className="font-semibold">6.4 Delivery Address</span> — Items will be delivered to the address provided during checkout. Customers must ensure that someone is available to securely receive the delivery.</p>
+                    <p><span className="font-semibold">6.5 Secure Delivery</span> — All orders are packaged securely and shipped using tracked and insured courier services. Once a parcel is confirmed as delivered by the courier, the delivery will be considered successfully completed.</p>
+                    <p><span className="font-semibold">6.6 Delivery Issues</span> — Customers must report any missing or damaged items within 7 days of receiving the parcel so that we can investigate the issue.</p>
                   </div>
                 )}
               </div>
 
-              {/* 7) Faulty Goods / Guarantee */}
+              {/* 7. Order Cancellation */}
               <div className="bg-white rounded-xl border border-emerald-100 overflow-hidden">
-                <div 
+                <div
                   className="flex items-center justify-between p-6 cursor-pointer hover:bg-emerald-50 transition-colors"
                   onClick={() => toggleSection('section7')}
                 >
                   <h2 className="text-2xl font-bold text-emerald-900 flex items-center">
-                    <AlertTriangle className="w-6 h-6 text-amber-500 mr-2" />
-                    7) Faulty Goods / Guarantee
+                    <RefreshCw className="w-6 h-6 text-amber-500 mr-2" />
+                    7. Order Cancellation
                   </h2>
                   <div className="text-amber-500">
                     {openSections.section7 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
                   </div>
                 </div>
-                
+
                 {openSections.section7 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p><span className="font-semibold">7.1</span> If there is a problem with the goods, please notify us by email or in writing providing details of the problem. It's helpful if you can provide us with a digital photograph of the problem as this normally saves you having to return the goods for inspection. We will deal with the matter in accordance with your legal rights. Any issue must be reported within 14 days of receipt of your items. BRM Metals bear no responsibility for items beyond this date.</p>
-                    
-                    <p><span className="font-semibold">7.2</span> If an exchange is necessary, this will be arranged without unreasonable delay and without charge. Replacement goods will not be dispatched until the original goods have been received and checked by us. The cost of returning goods to us is your responsibility; however on inspection we will refund your reasonable postage costs, providing that the goods are found to be faulty. If the goods are not faulty, we will return them to you, however you will be required to cover our reasonable postage costs.</p>
-                    
-                    <p><span className="font-semibold">7.3</span> Within this time scale we will replace defective goods free of charge, at our discretion, providing that you have returned to us any faulty goods upon request.</p>
-                    
-                    <p><span className="font-semibold">7.4</span> All items sent from BRM Metals are checked, sealed and recorded on CCTV before being dispatched to our customers. We use Royal Mail Special Delivery or a 3rd Party courier for safe delivery of our orders. Please ensure that any item that has been tampered with or appears to have been damaged during transit is not signed for and is instead rejected before signing and taking delivery. Once an item has been signed for, we are no longer responsible for the articles contained within. Upon accepting our terms and conditions you are agreeing to this policy. In the rare event that an item is lost in transit, BRM Metals reserves the right to issue a refund for the order rather than provide a replacement. This decision will be made at our discretion, following investigation with the relevant courier and in accordance with our insurance and delivery policies.</p>
-                    
-                    <p><span className="font-semibold">7.5</span> All items sold are described in their correct condition. Investment products are non-returnable unless faulty. Please take special note that all items described as Bullion Grade show wear consistent with the heritage of the coin, and are the best value coins that you can buy for their weight and purity. BRM Metals will not accept returns due to fair wear on investment gold described as Bullion Condition unless faulty.</p>
-                    
-                    <p><span className="font-semibold">7.6</span> In the event of a claim relating to items delivered by us, BRM Metals will conduct a full investigation, which may include consultation with third-party sources. If, after thorough investigation, the claim is found to arise from a breach of these Terms and Conditions, BRM Metals Ltd shall not be held liable. To ensure that claims are properly investigated, your full cooperation is required. This includes providing relevant information, responding to phone inquiries, and supplying photographic evidence where requested.</p>
+                    <p>Due to the nature of precious metals trading, prices fluctuate based on financial markets. For this reason, purchases of bullion products may be exempt from standard cancellation rights under UK distance selling regulations.</p>
+                    <p>If a customer requests cancellation after placing an order, BRM Metals Ltd may apply a cancellation fee to cover administrative costs and potential market losses resulting from price changes.</p>
                   </div>
                 )}
               </div>
 
-              {/* 8) Disclaimer */}
+              {/* 8. Faulty or Damaged Items */}
               <div className="bg-white rounded-xl border border-emerald-100 overflow-hidden">
-                <div 
+                <div
                   className="flex items-center justify-between p-6 cursor-pointer hover:bg-emerald-50 transition-colors"
                   onClick={() => toggleSection('section8')}
                 >
                   <h2 className="text-2xl font-bold text-emerald-900 flex items-center">
-                    <XCircle className="w-6 h-6 text-amber-500 mr-2" />
-                    8) Disclaimer
+                    <AlertTriangle className="w-6 h-6 text-amber-500 mr-2" />
+                    8. Faulty or Damaged Items
                   </h2>
                   <div className="text-amber-500">
                     {openSections.section8 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
                   </div>
                 </div>
-                
+
                 {openSections.section8 && (
-                  <div className="p-6 border-t border-emerald-100 space-y-4">
-                    <p><span className="font-semibold">8.1</span> This disclaimer statement applies to: https://www.brmmetals.co.uk. This website is run by BRM Metals Ltd and as a Company we are committed to providing up-to-date information before posting onto our site. However, BRM Metals does not warrant that the information on display on our site is always showing the latest, accurate, complete information or is free from any third-party intellectual property rights or copyright.</p>
-                    
-                    <p>In no event shall BRM Metals be liable for any damages whatsoever (including, without limitation damages for loss of business profits, information, or any other pecuniary loss) arising by the use or non-use of the information on display on our website, or by the use of inaccurate or incomplete information provided hereon, is hereby excluded unless wilful intent or gross negligence is given.</p>
-                    
-                    <p>BRM Metals reserves the right to amend and update their website at any time.</p>
-                    
-                    <p><span className="font-semibold">8.2 External Links:</span> External links from this website must be distinguished from BRM Metals Ltd website. BRM Garden Metals takes no responsibility for the informatician contained on external links which may be embedded on our site for the information, or views expressed. BRM Metals does not adopt such an external website or the information presented as its own and neither assumes any responsibility for the availability of such external website nor for the content and accuracy of the information supplied. With regards to liability over this information contained within external links, provisions under the disclaimer section apply accordingly.</p>
+                  <div className="p-6 border-t border-emerald-100 space-y-3">
+                    <p>If you receive an item that appears damaged or defective, please contact our team as soon as possible. Customers may be asked to provide photographs of the issue so that we can review the matter quickly.</p>
+                    <p>Where a product is confirmed to be faulty or not as described, we will arrange either:</p>
+                    <ul className="space-y-2 ml-8 list-disc">
+                      <li>a replacement product, or</li>
+                      <li>a refund once the item has been returned and inspected.</li>
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              {/* 9. Investment Bullion Products */}
+              <div className="bg-white rounded-xl border border-emerald-100 overflow-hidden">
+                <div
+                  className="flex items-center justify-between p-6 cursor-pointer hover:bg-emerald-50 transition-colors"
+                  onClick={() => toggleSection('section9')}
+                >
+                  <h2 className="text-2xl font-bold text-emerald-900 flex items-center">
+                    <CheckCircle className="w-6 h-6 text-amber-500 mr-2" />
+                    9. Investment Bullion Products
+                  </h2>
+                  <div className="text-amber-500">
+                    {openSections.section9 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
+                  </div>
+                </div>
+
+                {openSections.section9 && (
+                  <div className="p-6 border-t border-emerald-100 space-y-3">
+                    <p>Products sold as investment bullion may include coins or bars that show minor marks or wear consistent with bullion trading. Such cosmetic wear does not affect the intrinsic metal value and will not normally be considered a product defect.</p>
+                    <p>Returns based solely on aesthetic condition will generally not be accepted unless the product is significantly damaged or incorrectly described.</p>
+                  </div>
+                )}
+              </div>
+
+              {/* 10. Liability */}
+              <div className="bg-white rounded-xl border border-emerald-100 overflow-hidden">
+                <div
+                  className="flex items-center justify-between p-6 cursor-pointer hover:bg-emerald-50 transition-colors"
+                  onClick={() => toggleSection('section10')}
+                >
+                  <h2 className="text-2xl font-bold text-emerald-900 flex items-center">
+                    <XCircle className="w-6 h-6 text-amber-500 mr-2" />
+                    10. Liability
+                  </h2>
+                  <div className="text-amber-500">
+                    {openSections.section10 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
+                  </div>
+                </div>
+
+                {openSections.section10 && (
+                  <div className="p-6 border-t border-emerald-100 space-y-3">
+                    <p>BRM Metals Ltd will not be responsible for indirect losses such as:</p>
+                    <ul className="space-y-2 ml-8 list-disc">
+                      <li>loss of profits</li>
+                      <li>business interruption</li>
+                      <li>financial losses caused by market fluctuations</li>
+                    </ul>
+                    <p>Our liability for any claim relating to purchased goods will be limited to the total purchase price paid for the product. Nothing in these Terms affects your statutory rights under UK consumer law.</p>
+                  </div>
+                )}
+              </div>
+
+              {/* 11. Website Disclaimer */}
+              <div className="bg-white rounded-xl border border-emerald-100 overflow-hidden">
+                <div
+                  className="flex items-center justify-between p-6 cursor-pointer hover:bg-emerald-50 transition-colors"
+                  onClick={() => toggleSection('section11')}
+                >
+                  <h2 className="text-2xl font-bold text-emerald-900 flex items-center">
+                    <Shield className="w-6 h-6 text-amber-500 mr-2" />
+                    11. Website Disclaimer
+                  </h2>
+                  <div className="text-amber-500">
+                    {openSections.section11 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
+                  </div>
+                </div>
+
+                {openSections.section11 && (
+                  <div className="p-6 border-t border-emerald-100 space-y-3">
+                    <p>The information provided on our website is intended for general guidance only. While we aim to keep all product information accurate and up to date, we cannot guarantee that all information will always be completely accurate or current.</p>
+                    <p>BRM Metals Ltd reserves the right to update, modify, or remove website content at any time without prior notice.</p>
+                    <p>Links to third-party websites are provided for convenience only, and BRM Metals Ltd accepts no responsibility for the content or policies of external websites.</p>
                   </div>
                 )}
               </div>
