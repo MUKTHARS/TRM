@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Mail, MapPin, Clock, MessageCircle, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Clock, Phone, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CONTACT_INFO } from '@/lib/config';
 import MainLayout from '@/components/layout/main-layout';
@@ -69,9 +69,10 @@ export default function ContactPage() {
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
               <span className="text-white block mb-2 drop-shadow-lg">Contact Us</span>
-              
             </h1>
-
+            <p className="text-lg md:text-xl text-emerald-100 max-w-3xl mx-auto leading-relaxed">
+              If you would like to sell your precious metals, enquire about our services, or speak with our team, please feel free to contact BRM Metals. We are always happy to assist customers, traders, and investors with their precious metal needs.
+            </p>
           </div>
         </div>
       </section>
@@ -83,22 +84,27 @@ export default function ContactPage() {
 
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
             {[
               {
                 icon: Mail,
                 title: 'Email',
-                primary: CONTACT_INFO.email
+                primary: 'info@brmmetals.co.uk'
+              },
+              {
+                icon: Phone,
+                title: 'Phone',
+                primary: '+44 7341 725333'
               },
               {
                 icon: MapPin,
                 title: 'Address',
-                primary: 'Suite 8A, 1st Floor, 34-35 Hatton Gardens,London, EC1N 8DX'
+                primary: '34–35 Hatton Garden, First Floor, Suite 8A, Farringdon, London EC1N 8DX, United Kingdom'
               },
               {
                 icon: Clock,
                 title: 'Business Hours',
-                primary: 'Monday - Friday 10:00 AM - 6:00 PM'
+                primary: 'Mon–Fri: 9:00 AM – 5:30 PM\nSaturday: By Appointment\nSunday: Closed'
               }
             ].map((contact, index) => (
               <div key={index} className="group">
@@ -107,7 +113,7 @@ export default function ContactPage() {
                     <contact.icon className="w-8 h-8 text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-emerald-900 mb-3">{contact.title}</h3>
-                  <p className="text-sm text-emerald-600 mb-5">{contact.primary}</p>
+                  <p className="text-sm text-emerald-600 mb-5 whitespace-pre-line">{contact.primary}</p>
                 </div>
               </div>
             ))}
@@ -122,9 +128,15 @@ export default function ContactPage() {
             <h2 className="text-4xl lg:text-3xl font-bold text-emerald-900 mb-6">
               Send Us a Message
             </h2>
-            <p className="text-xl text-emerald-800 max-w-1xl mx-auto leading-relaxed">
-              To get in touch, please complete your details below and we will get back to you as soon as we can.
+            <p className="text-xl text-emerald-800 max-w-2xl mx-auto leading-relaxed mb-6">
+              You can also contact us using the form below and a member of our team will respond to your enquiry as soon as possible.
             </p>
+            <ul className="text-base text-emerald-700 max-w-sm mx-auto text-left list-disc list-inside space-y-1">
+              <li>Your name</li>
+              <li>Your contact details</li>
+              <li>The type of metal you wish to sell or purchase</li>
+              <li>Any additional information regarding your enquiry</li>
+            </ul>
           </div>
 
           <div className="bg-gradient-to-br from-white to-emerald-50 rounded-3xl p-8 lg:p-12 shadow-xl border border-emerald-100">
