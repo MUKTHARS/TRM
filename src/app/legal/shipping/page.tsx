@@ -178,6 +178,42 @@ export default function ShippingPolicyPage() {
               </div>
 
               <div>
+                <h2 className="text-3xl font-bold text-emerald-900 mb-6">Sending Items to Us</h2>
+                <div className="bg-amber-50 rounded-xl border border-amber-200 p-6 space-y-4">
+                  <p className="text-amber-800 leading-relaxed">
+                    Due to the high value of precious metals such as gold, silver, and other valuable items, BRM Metals Ltd strongly recommends that customers buy or sell precious metals <strong>in person whenever possible</strong>.
+                  </p>
+                  <div>
+                    <p className="text-amber-900 font-semibold mb-2">Meeting in person allows customers to:</p>
+                    <ul className="space-y-1">
+                      {[
+                        'Understand the true value of their precious metals',
+                        'Receive a transparent explanation of pricing',
+                        'Watch live testing and analysis using professional equipment such as XRF X-ray testing machines',
+                        'Discuss results of melting tests or other verification methods, if required'
+                      ].map((item, i) => (
+                        <li key={i} className="flex items-start gap-2 text-amber-800">
+                          <CheckCircle className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <p className="text-amber-800 leading-relaxed">
+                    If the quoted value of an item appears lower than expected, our team will be able to clearly explain the reason in person, ensuring full transparency and trust in the valuation process.
+                  </p>
+                  <div className="bg-white border border-amber-300 rounded-xl p-4">
+                    <p className="text-amber-900 leading-relaxed mb-2">
+                      <strong>Sending items by post?</strong> We strongly recommend using <strong>Royal Mail Special Delivery</strong> or another fully insured service. This provides protection and claim eligibility in the event of loss, theft, or damage during transit.
+                    </p>
+                    <p className="text-red-700 font-semibold text-sm">
+                      BRM Metals Ltd cannot accept responsibility for parcels sent without appropriate insurance or secure delivery services.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
                 <h2 className="text-3xl font-bold text-emerald-900 mb-6">Delivery Issues</h2>
                 <div className="space-y-6">
                   <div className="bg-white rounded-xl p-6 border border-emerald-100">
