@@ -33,8 +33,7 @@ export default function AboutPage() {
             </h1>
             
             <p className="text-xl lg:text-2xl text-white leading-relaxed max-w-4xl mx-auto mb-8">
-              Your trusted partner in precious metals trading since 1995. 
-              Building wealth through expertise, integrity, and innovation.
+              A family-run precious metals business specialising in the buying and selling of gold, silver, platinum, and palladium.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -58,7 +57,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission Section */}
-      <section className="py-24 bg-gradient-to-b from-white to-emerald-50">
+      {/* <section className="py-24 bg-gradient-to-b from-white to-emerald-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
             <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-6">
@@ -98,56 +97,88 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
+      </section> */}
+
+      {/* Story Section — white bg, gold left-border paragraphs */}
+      <section className="py-24 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-10 text-center">
+            Our Story
+          </h2>
+          <div className="space-y-6">
+            {[
+              'BRM Metals is a family-run precious metals business specialising in the buying and selling of gold, silver, platinum, and palladium. With nearly a decade of experience in the precious metals industry, we have built a strong reputation for transparency, accurate metal analysis, and competitive pricing.',
+              'Our core business involves purchasing scrap jewellery and precious metal items from individual customers, traders, and businesses. Using professional testing and analysis methods, our experienced team carefully evaluates the purity and value of each metal to ensure fair and accurate pricing for every transaction.',
+              'With our combined experience in the gold industry, the team at BRM Metals is committed to providing reliable and professional services. We pride ourselves on offering some of the best prices for customers who want to sell their gold and other precious metals.',
+              'In addition to buying precious metals, we also offer investors the opportunity to purchase gold coins, gold bars, and gold grains. We also provide exchange services where scrap gold can be converted into investment-grade gold bars at competitive market premiums.',
+              'At BRM Metals, integrity, fair pricing, accurate purity analysis, and expert knowledge are at the heart of everything we do. Our goal is to provide a trusted marketplace where customers and investors can confidently buy and sell precious metals.'
+            ].map((text, i) => (
+              <div key={i} className="flex gap-5">
+                <div className="w-1 flex-shrink-0 rounded-full bg-gradient-to-b from-amber-400 to-amber-600"></div>
+                <p className="text-lg text-emerald-800 leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* Story Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-6">
-                Our Story
-              </h2>
-              <div className="space-y-6 text-emerald-800 leading-relaxed">
-                <p>
-                  Founded in 1995 by precious metals expert Rajesh Kumar, BRM Metal began as a small 
-                  family business with a simple mission: to provide honest, transparent precious metals 
-                  trading services to individual investors.
-                </p>
-                <p>
-                  Over nearly three decades, we've grown into a trusted platform serving thousands of 
-                  clients worldwide, while maintaining our commitment to personal service and integrity. 
-                  Our team combines traditional precious metals expertise with cutting-edge technology 
-                  to deliver an unparalleled investment experience.
-                </p>
-                <p>
-                  Today, BRM Metal stands as a leader in the precious metals industry, offering 
-                  comprehensive services from trading and storage to consultation and market analysis. 
-                  We're proud to have helped our clients preserve and grow their wealth through 
-                  strategic precious metals investments.
-                </p>
+      {/* What We Stand For Section — gradient bg, numbered cards */}
+      <section className="py-24 bg-gradient-to-b from-emerald-50 to-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-10 text-center">
+            What We Stand For
+          </h2>
+          <div className="space-y-5">
+            {[
+              'At BRM Metals, we operate on a foundation of integrity, transparency, and customer trust. Every transaction, whether buying or selling precious metals, is handled with accuracy, fairness, and professionalism.',
+              'We pride ourselves on providing clear pricing, prompt payments, and accurate purity assessments for gold, silver, platinum, and palladium. There are no hidden fees, and our experienced team ensures every customer receives the best value for their precious metals.',
+              'For investors and buyers, we offer a wide selection of gold coins, bars, and bullion at competitive market premiums. Our transparent processes make it easy for both first-time buyers and seasoned investors to confidently purchase or sell precious metals.',
+              'From the trade to the public, our goal is to make every interaction simple, secure, and trustworthy. At BRM Metals, we stand by quality, honesty, and exceptional customer service in everything we do.'
+            ].map((text, i) => (
+              <div key={i} className="flex gap-5 bg-white rounded-2xl p-6 shadow-sm border border-emerald-100">
+                <span className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white text-sm font-bold flex items-center justify-center shadow">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p className="text-lg text-emerald-800 leading-relaxed self-center">{text}</p>
               </div>
-            </div>
-            
-            {/* <div className="grid grid-cols-2 gap-6">
-              {[
-                { number: '28+', label: 'Years of Experience' },
-                { number: '50K+', label: 'Satisfied Customers' },
-                { number: '£2B+', label: 'Precious Metals Traded' },
-                { number: '99.9%', label: 'Customer Satisfaction' }
-              ].map((stat, index) => (
-                <div key={index} className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-6 text-center border border-emerald-100 shadow-sm">
-                  <div className="text-3xl lg:text-4xl font-bold text-amber-600 mb-2">{stat.number}</div>
-                  <div className="text-emerald-900 font-medium">{stat.label}</div>
-                </div>
-              ))}
-            </div> */}
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Investing in Our Customers Section — dark emerald bg, white text */}
+      <section
+        className="py-24"
+        style={{
+          background: 'linear-gradient(135deg, #0D5C3D 0%, #0A4A32 20%, #083928 40%, #06281E 60%, #041814 80%, #020D09 100%)'
+        }}
+      >
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10 text-center">
+            Investing in Our Customers
+          </h2>
+          <div className="space-y-6 text-lg text-emerald-100 leading-relaxed">
+            <p>
+              At BRM Metals, we take great pride in the reputation we have built within the precious metals industry. As a family-run business, we understand the importance of trust, transparency, and excellent customer service. Our goal is to provide every customer with a professional and reliable experience when buying or selling precious metals.
+            </p>
+            <p>
+              Our team has extensive knowledge and experience in the precious metals market. We carefully analyse and test gold, silver, platinum, and palladium to ensure accurate purity assessment and fair pricing for every transaction.
+            </p>
+            <p>
+              We are always happy to assist customers with any enquiries about selling scrap gold, purchasing investment metals, or understanding the value of their precious metal items. Our friendly team is committed to providing honest advice and clear information so that customers can make confident decisions.
+            </p>
+            <p>
+              At BRM Metals, we strive to offer competitive prices when customers sell their precious metals. We also ensure that our gold coins, gold bars, and bullion products are available at competitive market premiums, giving investors excellent value when purchasing precious metals.
+            </p>
+            <p className="text-amber-300 font-semibold">
+              Customer trust, fair pricing, and professional service are at the heart of everything we do at BRM Metals.
+            </p>
           </div>
         </div>
       </section>
 
       {/* Team Section */}
-      <section className="py-24 bg-gradient-to-b from-white to-emerald-50">
+      {/* <section className="py-24 bg-gradient-to-b from-white to-emerald-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
             <h2 className="text-4xl lg:text-5xl font-bold text-emerald-900 mb-6">
@@ -194,7 +225,7 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Values Section */}
       <section className="py-24 bg-white">
