@@ -8,11 +8,11 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: {
-    default: 'BRM Metals',
+    default: 'BRM Metals | Buy & Sell Gold, Silver & Precious Metals in London',
     template: '%s | BRM Metals',
   },
-  description: 'Professional metals trading platform with real-time pricing and secure transactions',
-  keywords: ['metals', 'gold', 'silver', 'platinum', 'trading', 'investment', 'brm metal'],
+  description: "BRM Metals offers competitive prices for gold, silver, and platinum. Buy bullion coins & bars or sell your precious metals with instant valuations. Based in London's Hatton Garden.",
+  keywords: ['gold buyer london', 'sell gold london', 'buy gold bars', 'gold price today', 'precious metals london', 'hatton garden gold', 'metals', 'gold', 'silver', 'platinum', 'trading', 'investment', 'brm metal'],
   authors: [{ name: 'BRM Metals' }],
   creator: 'BRM Metals',
   publisher: 'BRM Metals',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || 
+    process.env.NEXT_PUBLIC_APP_URL ||
     `${process.env.NEXT_PUBLIC_APP_PROTOCOL || 'http'}://${process.env.NEXT_PUBLIC_APP_HOST || 'localhost'}:${process.env.NEXT_PUBLIC_APP_PORT || '3000'}`
   ),
   alternates: {
@@ -147,7 +147,7 @@ export default function RootLayout({
                     e.preventDefault();
                     const targetId = this.getAttribute('href');
                     if (targetId === '#') return;
-                    
+
                     const targetElement = document.querySelector(targetId);
                     if (targetElement) {
                       window.scrollTo({
@@ -158,7 +158,7 @@ export default function RootLayout({
                   });
                 });
               });
-              
+
               // Add theme detection
               function getThemePreference() {
                 if (typeof window !== 'undefined') {
@@ -170,6 +170,49 @@ export default function RootLayout({
                 return 'light';
               }
             `,
+          }}
+        />
+
+        {/* Organization + LocalBusiness JSON-LD */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": ["Organization", "LocalBusiness", "JewelryStore"],
+              "@id": "https://brmmetals.co.uk/#organization",
+              "name": "BRM Metals",
+              "url": "https://brmmetals.co.uk",
+              "logo": "https://brmmetals.co.uk/favicon.svg",
+              "description": "London's trusted precious metals dealer. Buy and sell gold, silver, platinum and palladium at competitive prices.",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Hatton Garden",
+                "addressLocality": "London",
+                "addressRegion": "England",
+                "postalCode": "EC1N 8AA",
+                "addressCountry": "GB"
+              },
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 51.5194,
+                "longitude": -0.1087
+              },
+              "telephone": "+44-20-0000-0000",
+              "email": "info@brmmetals.co.uk",
+              "openingHoursSpecification": [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                  "opens": "09:00",
+                  "closes": "17:30"
+                }
+              ],
+              "sameAs": [
+                "https://brmmetals.co.uk"
+              ],
+              "priceRange": "££"
+            }),
           }}
         />
       </body>

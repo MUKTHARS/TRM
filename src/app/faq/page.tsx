@@ -550,6 +550,107 @@ export default function HelpAdvicePage() {
         </div>
       </section>
 
+      {/* FAQPage JSON-LD */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does your online gold price calculator work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Our easy-to-use online calculator provides instant valuations for scrap gold, silver, coins, and bars. Simply enter the weight or quantity, click \"Calculate Price,\" and see your result instantly. We guarantee the price you see is the price you'll receive when you lock it in."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you guarantee your prices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes! We are one of the few UK gold buyers who allow you to lock in prices. The price displayed on screen is guaranteed when you proceed with the sale. Prices are updated daily using LBMA rates for accuracy."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I visit your store to sell directly?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Absolutely! We have a secure counter at our London office. No appointment is needed during business hours: Monday-Friday, 9am-5pm. Bring your items for an instant, no-obligation valuation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What types of gold do you buy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We buy all types and carats of gold including jewellery, scrap gold, coins, and bars. We also purchase silver, platinum, and palladium. Hallmarked and un-hallmarked items receive the same price after testing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are hallmarks and how do they affect pricing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hallmarks are official UK marks guaranteeing metal content. Common values: .999 (24ct/99.9%), .916 (22ct/91.6%), .750 (18ct/75%), .375 (9ct/37.5%). We pay the same for hallmarked and un-hallmarked items after testing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What payment methods do you offer when I sell?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All payments are made same-day. We offer Bank Transfer (Faster Payments, clears within 2 hours), PayPal (sent directly to your account), Cheque (dispatched via Royal Mail 1st Class), and Cash (available in-store only, £8,000 limit per household annually)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How quickly will I receive payment?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We process payments the same day your items are verified. Bank transfers typically clear within 2 hours, PayPal payments are instant, and cheques are dispatched via next-day delivery."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I send my items to you?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You have two secure options: Request a Gold Pack (we send a pre-paid Special Delivery pack with your unique Enquiry ID) or use Royal Mail Special Delivery (send items yourself with tracking and insurance up to £2,500). Always include your 6-digit Enquiry ID, full name, and contact details inside the parcel."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my shipment tracked and insured?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes! Royal Mail Special Delivery provides full tracking with guaranteed next-working-day delivery by 1pm. Insurance is included up to £2,500 per parcel. For higher values, split items across multiple insured parcels."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is your store located?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "BRM Metals, Suite 8A, 1st Floor, 34-35 Hatton Gardens, London, EC1N 8DX. Nearest tube: Chancery Lane or Farringdon (7 min walk). Open Monday-Friday, 9am-5pm."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you buy metals other than gold?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes! We purchase silver, platinum, and palladium in jewellery, bars, and coins. Check our \"Sell Gold\" form for current rates or contact us directly for specific valuations."
+                }
+              }
+            ]
+          })
+        }}
+      />
+
       {/* Final CTA */}
       <section className="py-16 bg-gradient-to-r from-emerald-100 to-emerald-100 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

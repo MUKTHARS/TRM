@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Gold Price Charts | BRM Metals',
-  description: 'Live gold price charts and historical data from BRM Metals.',
+  title: 'Live Gold Price Today in GBP | BRM Metals',
+  description: 'Track the live gold price in GBP per gram, troy ounce and kilogram. Updated in real-time from London gold market. BRM Metals.',
 };
 
 export default function GoldPriceChartsPage() {
