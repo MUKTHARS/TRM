@@ -157,28 +157,28 @@ export default function TermsOfServicePage() {
               <div>
                 <h2 className="text-3xl font-bold text-emerald-900 mb-6 flex items-center">
                   <AlertTriangle className="w-8 h-8 text-amber-500 mr-3" />
-                  5. Cancellation and Returns
+                  4. Cancellation and Returns
                 </h2>
                 <div className="bg-white rounded-xl p-6 border border-emerald-100 space-y-3">
-                  <p><span className="font-semibold">5.1 Consumer Returns</span> — Our returns policy applies only to individual customers and may not apply to business purchases.</p>
-                  <p><span className="font-semibold">5.2 Return Period</span> — Customers may return eligible items within 14 days from the date of dispatch. Returned items must be: unused, in original condition, and returned with all original packaging and documentation.</p>
-                  <p><span className="font-semibold">5.3 Return Shipping</span> — Where applicable, we may provide a prepaid return label. Items should be securely packaged and proof of postage should be retained. If customers choose to use their own shipping method, they are responsible for any costs and should ensure the parcel is fully insured during transit.</p>
-                  <p><span className="font-semibold">5.4 Return Address</span> — Returned goods should be sent to the BRM Metals Ltd return address provided at the time of return request.</p>
-                  <p><span className="font-semibold">5.5 Refund Processing</span> — Once the returned item has been received and inspected, refunds will be issued promptly using the original payment method.</p>
+                  <p><span className="font-semibold">4.1 Consumer Returns</span> — Our returns policy applies only to individual customers and may not apply to business purchases.</p>
+                  <p><span className="font-semibold">4.2 Return Period</span> — Customers may return eligible items within 14 days from the date of dispatch. Returned items must be: unused, in original condition, and returned with all original packaging and documentation.</p>
+                  <p><span className="font-semibold">4.3 Return Shipping</span> — Where applicable, we may provide a prepaid return label. Items should be securely packaged and proof of postage should be retained. If customers choose to use their own shipping method, they are responsible for any costs and should ensure the parcel is fully insured during transit.</p>
+                  <p><span className="font-semibold">4.4 Return Address</span> — Returned goods should be sent to the BRM Metals Ltd return address provided at the time of return request.</p>
+                  <p><span className="font-semibold">4.5 Refund Processing</span> — Once the returned item has been received and inspected, refunds will be issued promptly using the original payment method.</p>
                 </div>
               </div>
 
-              {/* 6. Faulty or Damaged Goods */}
+              {/* 5. Faulty or Damaged Goods */}
               <div>
                 <h2 className="text-3xl font-bold text-emerald-900 mb-6 flex items-center">
                   <AlertTriangle className="w-8 h-8 text-amber-500 mr-3" />
-                  6. Faulty or Damaged Goods
+                  5. Faulty or Damaged Goods
                 </h2>
                 <div className="bg-white rounded-xl p-6 border border-emerald-100 space-y-3">
-                  <p><span className="font-semibold">6.1 Reporting Issues</span> — If you believe an item you received is faulty or damaged, please contact our team with details of the issue. Providing photographs may help us resolve the matter more quickly.</p>
-                  <p><span className="font-semibold">6.2 Exchanges</span> — If a replacement is required, we will arrange this without unnecessary delay and at no additional cost.</p>
-                  <p><span className="font-semibold">6.3 Inspection of Faulty Items</span> — Before sending a replacement item, we may need to receive and inspect the original item to confirm the issue.</p>
-                  <p><span className="font-semibold">6.4 Customer Rights</span> — Nothing in these Terms and Conditions affects your statutory rights under UK consumer protection laws.</p>
+                  <p><span className="font-semibold">5.1 Reporting Issues</span> — If you believe an item you received is faulty or damaged, please contact our team with details of the issue. Providing photographs may help us resolve the matter more quickly.</p>
+                  <p><span className="font-semibold">5.2 Exchanges</span> — If a replacement is required, we will arrange this without unnecessary delay and at no additional cost.</p>
+                  <p><span className="font-semibold">5.3 Inspection of Faulty Items</span> — Before sending a replacement item, we may need to receive and inspect the original item to confirm the issue.</p>
+                  <p><span className="font-semibold">5.4 Customer Rights</span> — Nothing in these Terms and Conditions affects your statutory rights under UK consumer protection laws.</p>
                 </div>
               </div>
 
