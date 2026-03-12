@@ -99,6 +99,32 @@ export default function AboutPage() {
         </div>
       </section> */}
 
+      {/* About Intro Section */}
+      <section className="py-20 bg-white border-b border-emerald-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl lg:text-4xl font-bold text-emerald-900 mb-3">
+              We Buy and Sell Gold &amp; Precious Metals
+            </h2>
+            <p className="text-amber-600 font-semibold text-lg">(GPS — Gold, Platinum, Silver)</p>
+          </div>
+          <div className="space-y-5">
+            {[
+              'Welcome to BRM Metals, a trusted precious metals dealer based in Hatton Garden, London – the heart of the UK\'s gold and jewellery trade. We specialise in buying and selling gold, silver, platinum, and palladium, offering competitive market prices and professional service to both individuals and trade customers.',
+              'Whether you are looking to sell scrap gold, unwanted jewellery, or invest in precious metals, BRM Metals provides a reliable and transparent service. Our experienced team carefully tests and analyses every item to determine accurate purity and value, ensuring that our customers receive fair and competitive prices.',
+              'At BRM Metals, we buy scrap jewellery, broken gold items, gold coins, and other precious metals from customers, traders, jewellers, and businesses. We also supply gold coins, gold bars, and precious metal grains for investors and industry professionals at competitive market premiums.',
+              'Located in Hatton Garden, London\'s famous jewellery district, we welcome customers who prefer to visit us in person. For those who are unable to visit, we also offer convenient options to discuss your requirements and arrange transactions securely.',
+              'With nearly a decade of experience in the precious metals industry, BRM Metals is committed to professionalism, transparency, and customer trust. Whether you are selling precious metals or looking to invest in GPS, our team is here to provide expert guidance and competitive prices.'
+            ].map((text, i) => (
+              <div key={i} className="flex gap-5">
+                <div className="w-1 flex-shrink-0 rounded-full bg-gradient-to-b from-amber-400 to-amber-600"></div>
+                <p className="text-lg text-emerald-800 leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Story Section — white bg, gold left-border paragraphs */}
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

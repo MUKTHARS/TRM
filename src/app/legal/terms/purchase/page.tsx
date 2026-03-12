@@ -51,7 +51,7 @@ const toggleSection = (section: keyof typeof openSections) => {
               </span>
             </h1>
             <p className="text-xl text-white leading-relaxed max-w-3xl mx-auto">
-              Set out below are the standard terms and conditions of BRM Metals Limited  which apply in respect of the gold, silver, platinum and palladium purchasing services (the 'Services') offered via BRMML's website, www.brmmetals.co.uk (the 'Website'). References to 'BRM Metals', 'we', 'us' and 'our' are to BRMML.
+              These Terms and Conditions apply to customers purchasing precious metals from BRM Metals Ltd through our website, by telephone, or at our premises. By placing an order with BRM Metals Ltd, you confirm that you have read and accepted these terms.
             </p>
           </div>
         </div>
@@ -135,8 +135,14 @@ const toggleSection = (section: keyof typeof openSections) => {
               {openSections.section1 && (
                 <div className="px-8 pb-8 space-y-3">
                   <p className="text-emerald-800 leading-relaxed">
-                    BRM Metals Ltd is a precious metals dealer based in Hatton Garden, London. Our business specialises in the buying and selling of precious metals including Gold, Silver, Platinum, and Palladium.
+                    BRM Metals Ltd is a precious metals dealer based in Hatton Garden, London. Our business specialises in the buying and selling of precious metals including:
                   </p>
+                  <ul className="space-y-1 ml-6 list-disc text-emerald-800">
+                    <li>Gold</li>
+                    <li>Silver</li>
+                    <li>Platinum</li>
+                    <li>Palladium</li>
+                  </ul>
                   <p className="text-emerald-800 leading-relaxed">
                     Our website and services allow customers to purchase investment metals such as bullion bars, coins, and other precious metal products.
                   </p>
@@ -271,12 +277,14 @@ const toggleSection = (section: keyof typeof openSections) => {
 
                 {openSections.section6 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p><span className="font-semibold">6.1 Dispatch Time</span> — Orders are typically prepared and dispatched within one working day, subject to stock availability and verification checks.</p>
-                    <p><span className="font-semibold">6.2 Delivery Time</span> — Standard delivery normally takes 2–3 working days following dispatch unless an alternative delivery option has been selected.</p>
-                    <p><span className="font-semibold">6.3 Delivery Locations</span> — We currently deliver to customers located within mainland United Kingdom and Northern Ireland.</p>
-                    <p><span className="font-semibold">6.4 Delivery Address</span> — Items will be delivered to the address provided during checkout. Customers must ensure that someone is available to securely receive the delivery.</p>
-                    <p><span className="font-semibold">6.5 Secure Delivery</span> — All orders are packaged securely and shipped using tracked and insured courier services. Once a parcel is confirmed as delivered by the courier, the delivery will be considered successfully completed.</p>
-                    <p><span className="font-semibold">6.6 Delivery Issues</span> — Customers must report any missing or damaged items within 7 days of receiving the parcel so that we can investigate the issue.</p>
+                    <p><span className="font-semibold">6.1 Dispatch Time</span> — Orders are usually dispatched within 24 hours, subject to product availability. Dispatch dates are estimates and may occasionally change.</p>
+                    <p><span className="font-semibold">6.2 Delivery Time</span> — Standard delivery typically takes 2–3 working days after dispatch unless a faster delivery service has been selected.</p>
+                    <p><span className="font-semibold">6.3 Multiple Shipments</span> — Orders containing multiple items may be delivered in separate packages if required.</p>
+                    <p><span className="font-semibold">6.4 Delivery Locations</span> — We currently deliver to mainland Great Britain and Northern Ireland. Unfortunately, we are unable to deliver to the Channel Islands.</p>
+                    <p><span className="font-semibold">6.5 Delivery Address</span> — Goods will be delivered to the address provided when placing the order. Customers are responsible for ensuring that someone is available to receive the delivery safely.</p>
+                    <p><span className="font-semibold">6.6 Responsibility for Deliveries</span> — BRM Metals Ltd cannot accept responsibility for deliveries made to shared accommodation, workplaces, PO boxes, or redirected addresses once they have been confirmed as delivered by the courier.</p>
+                    <p><span className="font-semibold">6.7 Checking Your Order</span> — Please check your items upon delivery. If any items are missing, damaged, or incorrect, you must notify us within 7 days of receiving your order.</p>
+                    <p><span className="font-semibold">6.8 Delays Beyond Our Control</span> — Occasionally deliveries may be delayed due to circumstances beyond our control such as severe weather, transport disruptions, accidents, or supplier issues. While we will do our best to resolve the situation quickly, we cannot be held responsible for delays caused by such events.</p>
                   </div>
                 )}
               </div>
