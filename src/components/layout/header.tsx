@@ -483,7 +483,7 @@ export function Header() {
                   <Button variant="ghost" className="text-emerald-800 hover:text-emerald-700 hover:bg-emerald-50 px-6" asChild>
                     <Link href="/login">Login</Link>
                   </Button>
-                  <Button variant="premium" className="bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 px-6 border border-emerald-400" asChild>
+                  <Button variant="default" className="bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 px-6 border border-emerald-400" asChild>
                     <Link href="/register" className="flex items-center space-x-2">
                       <User className="w-4 h-4" />
                       <span className="font-semibold">Register Now</span>
@@ -574,7 +574,7 @@ export function Header() {
                     Login
                   </Link>
                 </Button>
-                <Button variant="premium" className="flex-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 border border-emerald-400" asChild>
+                <Button variant="default" className="flex-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 border border-emerald-400" asChild>
                   <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center space-x-2">
                     <User className="w-4 h-4" />
                     <span className="font-semibold">Register Now</span>

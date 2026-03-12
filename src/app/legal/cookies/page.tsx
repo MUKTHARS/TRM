@@ -234,7 +234,7 @@ export default function CookiePolicyPage() {
                   <strong>Last Updated:</strong> January 1, 2024
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button variant="premium" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
+                  <Button variant="default" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
                     <Link href="/contact">
                       Contact Us About Cookies
                       <ArrowRight className="ml-2 w-4 h-4" />

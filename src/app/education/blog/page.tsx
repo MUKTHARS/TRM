@@ -93,7 +93,7 @@ export default function BlogPage() {
                   <p className="text-sm text-emerald-700">Chief Investment Officer</p>
                 </div>
               </div>
-              <Button variant="premium" size="lg" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
+              <Button variant="default" size="lg" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
                 <Link href="/education/investment-guide">
                   Read Full Article
                   <ArrowRight className="ml-2 w-4 h-4" />

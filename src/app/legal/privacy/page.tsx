@@ -203,7 +203,7 @@ export default function PrivacyPolicyPage() {
                 <p className="text-emerald-700 mb-6">
                   <strong>Last Updated:</strong> January 1, 2026
                 </p>
-                <Button variant="premium" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
+                <Button variant="default" className="bg-amber-500 hover:bg-amber-600 text-white" asChild>
                   <Link href="/contact">
                     Contact Privacy Team
                     <ArrowRight className="ml-2 w-4 h-4" />
