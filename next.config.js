@@ -79,7 +79,7 @@ const nextConfig = {
     };
   },
 
-  // Headers for security
+  // Headers for security and caching
   async headers() {
     return [
       {
@@ -97,6 +97,24 @@ const nextConfig = {
             key: 'Referrer-Policy',
             value: 'strict-origin-when-cross-origin',
           },
+        ],
+      },
+      {
+        source: '/images/(.*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
+        source: '/(.*\\.(?:jpg|jpeg|png|gif|webp|svg|ico|woff|woff2|ttf|otf))',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
+        source: '/_next/static/(.*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
       },
     ];

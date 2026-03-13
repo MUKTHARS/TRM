@@ -4,7 +4,7 @@ import './globals.css';
 import { Providers } from './providers';
 import { APP_URL } from '@/lib/config';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
   title: {
@@ -102,9 +102,7 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon.svg" />
         <link rel="manifest" href="/site.webmanifest" />
 
-        {/* Add preconnect for fonts and APIs */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Fonts are loaded via next/font/google — no external font link tags needed */}
 
         {/* Add meta tags for PWA */}
         <meta name="application-name" content="BRM Metals" />

@@ -353,6 +353,7 @@ export function Header() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 text-emerald-800 hover:text-emerald-600 transition-colors"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -419,6 +420,7 @@ export function Header() {
               <Link
                 href="/cart"
                 className="relative p-2 text-emerald-800 hover:text-emerald-700 transition-colors group"
+                aria-label="View shopping cart"
               >
                 <div className="relative">
                   <ShoppingCart className="w-6 h-6" />
@@ -437,6 +439,7 @@ export function Header() {
                   <button
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
                     className="flex items-center space-x-2 p-2 text-emerald-800 hover:text-emerald-700 transition-colors"
+                    aria-label="Open user menu"
                   >
                     <div className="w-8 h-8 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-full flex items-center justify-center">
                       <span className="text-white text-sm font-medium">
