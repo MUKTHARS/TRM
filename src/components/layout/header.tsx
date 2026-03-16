@@ -294,6 +294,7 @@ const navigation = [
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileOpenItem, setMobileOpenItem] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
@@ -334,8 +335,8 @@ export function Header() {
   return (
     <header className={`backdrop-blur-xl sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/50 shadow-md' : 'bg-white/25 shadow-sm'}`}>
       {/* Combined top bar with live prices - disappears on scroll */}
-      <div 
-        className={`bg-transparent text-emerald-900 transition-all duration-300 ${
+      <div
+        className={`hidden md:block bg-transparent text-emerald-900 transition-all duration-300 ${
           isScrolled ? 'h-0 opacity-0 overflow-hidden' : 'h-14 opacity-100'
         }`}
       >
@@ -488,12 +489,12 @@ export function Header() {
                   )}
                 </div>
               ) : (
-                <div className="flex items-center space-x-2 lg:space-x-3">
-                  <Button variant="ghost" className="text-emerald-800 hover:text-emerald-700 hover:bg-emerald-50 px-3 lg:px-6 text-sm" asChild>
+                <div className="hidden lg:flex items-center space-x-3">
+                  <Button variant="ghost" className="text-emerald-800 hover:text-emerald-700 hover:bg-emerald-50 px-6" asChild>
                     <Link href="/login">Login</Link>
                   </Button>
-                  <Button variant="default" className="bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 px-3 lg:px-6 border border-emerald-400 text-sm" asChild>
-                    <Link href="/register" className="flex items-center space-x-1 lg:space-x-2">
+                  <Button variant="default" className="bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 px-6 border border-emerald-400" asChild>
+                    <Link href="/register" className="flex items-center space-x-2">
                       <User className="w-4 h-4" />
                       <span className="font-semibold">Register Now</span>
                     </Link>
@@ -518,6 +519,21 @@ export function Header() {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white/80 backdrop-blur-xl">
           <div className="px-4 py-4 space-y-4">
+            {/* Mobile auth buttons - top of menu */}
+            {!isAuthenticated && (
+              <div className="flex space-x-3 pb-4 border-b border-emerald-100">
+                <Button variant="ghost" className="flex-1 text-emerald-800 hover:text-emerald-700 hover:bg-emerald-50" asChild>
+                  <Link href="/login" onClick={() => setMobileMenuOpen(false)}>Login</Link>
+                </Button>
+                <Button variant="default" className="flex-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 border border-emerald-400" asChild>
+                  <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center space-x-2">
+                    <User className="w-4 h-4" />
+                    <span className="font-semibold">Register Now</span>
+                  </Link>
+                </Button>
+              </div>
+            )}
+
             {/* Mobile logo */}
             <Link href="/" className="flex items-center justify-center mb-4" onClick={() => setMobileMenuOpen(false)}>
               <Image
@@ -556,29 +572,46 @@ export function Header() {
             </form>
 
             {/* Mobile navigation */}
-            <nav className="space-y-2">
+            <nav className="space-y-1">
               {navigation.map((item) => (
-                <div key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="block py-2 text-emerald-800 hover:text-emerald-700 transition-colors font-medium"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                  {item.children && (
-                    <div className="ml-4 space-y-1">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.name}
-                          href={child.href}
-                          className="block py-1 text-sm text-emerald-600 hover:text-emerald-700 transition-colors"
-                          onClick={() => setMobileMenuOpen(false)}
-                        >
-                          {child.name}
-                        </Link>
-                      ))}
-                    </div>
+                <div key={item.name} className="border-b border-emerald-50 last:border-0">
+                  {item.children ? (
+                    <>
+                      <button
+                        className="flex items-center justify-between w-full py-3 text-emerald-800 hover:text-emerald-700 transition-colors font-medium"
+                        onClick={() => setMobileOpenItem(mobileOpenItem === item.name ? null : item.name)}
+                      >
+                        <span>{item.name}</span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-emerald-600 transition-transform duration-200 ${
+                            mobileOpenItem === item.name ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      {mobileOpenItem === item.name && (
+                        <div className="pb-2 space-y-1">
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.name}
+                              href={child.href}
+                              className="flex items-center pl-4 py-2 text-sm text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors"
+                              onClick={() => { setMobileMenuOpen(false); setMobileOpenItem(null); }}
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-3 flex-shrink-0"></span>
+                              {child.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="block py-3 text-emerald-800 hover:text-emerald-700 transition-colors font-medium"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.name}
+                    </Link>
                   )}
                 </div>
               ))}
