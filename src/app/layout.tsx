@@ -197,7 +197,7 @@ export default function RootLayout({
                 "longitude": -0.1087
               },
               "telephone": "+44-20-0000-0000",
-              "email": "info@brmmetals.co.uk",
+              "email": "admin@brmmetals.co.uk",
               "openingHoursSpecification": [
                 {
                   "@type": "OpeningHoursSpecification",

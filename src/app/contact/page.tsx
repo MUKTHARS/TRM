@@ -89,7 +89,7 @@ export default function ContactPage() {
               {
                 icon: Mail,
                 title: 'Email',
-                primary: 'info@brmmetals.co.uk'
+                primary: 'admin@brmmetals.co.uk'
               },
               {
                 icon: Phone,
