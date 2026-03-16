@@ -96,58 +96,6 @@ export default function ShippingPolicyPage() {
                 </div>
               </div>
 
-              <div>
-                <h2 className="text-3xl font-bold text-emerald-900 mb-6">International Shipping</h2>
-                <div className="bg-amber-50 rounded-xl p-6 border border-amber-100 mb-6">
-                  <div className="flex items-center mb-4">
-                    <Globe className="w-6 h-6 text-amber-600 mr-3" />
-                    <h3 className="text-lg font-semibold text-emerald-900 m-0">Global Delivery</h3>
-                  </div>
-                  <p className="text-emerald-800 leading-relaxed m-0">
-                    We ship to most countries worldwide. International shipping times and costs vary by destination. 
-                    Additional customs duties and taxes may apply.
-                  </p>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <h3 className="text-xl font-semibold text-emerald-900 mb-4">Shipping Zones</h3>
-                    <div className="space-y-3">
-                      {[
-                        { zone: 'Zone 1 (North America)', time: '3-5 days', cost: '£50' },
-                        { zone: 'Zone 2 (Europe)', time: '5-7 days', cost: '£75' },
-                        { zone: 'Zone 3 (Asia Pacific)', time: '7-10 days', cost: '£100' },
-                        { zone: 'Zone 4 (Other)', time: '10-14 days', cost: '£125' }
-                      ].map((zone, index) => (
-                        <div key={index} className="flex justify-between items-center p-3 bg-emerald-50 rounded-lg border border-emerald-100">
-                          <div>
-                            <p className="font-medium text-emerald-900">{zone.zone}</p>
-                            <p className="text-sm text-emerald-700">{zone.time}</p>
-                          </div>
-                          <p className="font-semibold text-emerald-900">{zone.cost}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <h3 className="text-xl font-semibold text-emerald-900 mb-4">Important Notes</h3>
-                    <ul className="space-y-2">
-                      {[
-                        'Customs duties are buyer responsibility',
-                        'Some countries have import restrictions',
-                        'Delivery times may vary during peak seasons',
-                        'Tracking available for all international shipments'
-                      ].map((note, index) => (
-                        <li key={index} className="flex items-start text-sm">
-                          <CheckCircle className="w-4 h-4 text-amber-500 mr-2 mt-0.5 flex-shrink-0" />
-                          <span className="text-emerald-800">{note}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
 
               <div>
                 <h2 className="text-3xl font-bold text-emerald-900 mb-6">Security & Insurance</h2>
