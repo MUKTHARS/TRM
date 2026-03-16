@@ -502,7 +502,7 @@ export function Header() {
                   {item.children ? (
                     <>
                       <button
-                        className="flex items-center justify-between w-full py-3 text-emerald-800 hover:text-emerald-700 transition-colors font-medium"
+                        className="flex items-center justify-between w-full py-3 text-sm text-emerald-800 hover:text-emerald-700 transition-colors font-semibold"
                         onClick={() => setMobileOpenItem(mobileOpenItem === item.name ? null : item.name)}
                       >
                         <span>{item.name}</span>
@@ -513,12 +513,12 @@ export function Header() {
                         />
                       </button>
                       {mobileOpenItem === item.name && (
-                        <div className="pb-2 space-y-1">
+                        <div className="pb-2 space-y-0.5">
                           {item.children.map((child) => (
                             <Link
                               key={child.name}
                               href={child.href}
-                              className="flex items-center pl-4 py-2 text-sm text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors"
+                              className="flex items-center pl-4 py-1.5 text-xs text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors"
                               onClick={() => { setMobileMenuOpen(false); setMobileOpenItem(null); }}
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-3 flex-shrink-0"></span>
@@ -531,7 +531,7 @@ export function Header() {
                   ) : (
                     <Link
                       href={item.href}
-                      className="block py-3 text-emerald-800 hover:text-emerald-700 transition-colors font-medium"
+                      className="block py-3 text-sm text-emerald-800 hover:text-emerald-700 transition-colors font-semibold"
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {item.name}

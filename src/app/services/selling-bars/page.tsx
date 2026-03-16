@@ -237,15 +237,13 @@ export default function SellingBarsPage() {
                     </div>
                   </div>
                 ) : (
-                  /* Step 2: Image Right, Content Left */
+                  /* Step 2: Image Right on desktop, Image First on mobile */
                   <div className="grid md:grid-cols-2 gap-12 items-stretch">
-                    {/* Content Column - Left */}
-                    <div className="bg-white rounded-3xl p-10 shadow-xl border border-stone-100 flex flex-col justify-center min-h-[500px]">
-                      
-                      
+                    {/* Content Column - Left on desktop, second on mobile */}
+                    <div className="order-2 md:order-1 bg-white rounded-3xl p-10 shadow-xl border border-stone-100 flex flex-col justify-center min-h-[500px]">
                       <h3 className="text-3xl font-bold text-gray-900 mb-4">{step.step}</h3>
                       <p className="text-xl text-gray-600 mb-6 leading-relaxed">{step.description}</p>
-                      
+
                       {/* Metals list for step 2 */}
                       <div className="mt-6 space-y-3">
                         <p className="text-lg font-medium text-gray-700">Elements detected:</p>
@@ -258,10 +256,10 @@ export default function SellingBarsPage() {
                         </div>
                       </div>
                     </div>
-                    
-                    {/* Image Column - Right */}
-                    <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl bg-stone-200">
-                      <Image 
+
+                    {/* Image Column - Right on desktop, first on mobile */}
+                    <div className="order-1 md:order-2 relative h-[500px] rounded-3xl overflow-hidden shadow-2xl bg-stone-200">
+                      <Image
                         src={step.image}
                         alt={step.step}
                         fill
