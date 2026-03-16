@@ -46,7 +46,6 @@ const footerLinks = {
     { name: 'Privacy Policy', href: '/legal/privacy' },
     { name: 'Terms of Service', href: '/legal/terms' },
     { name: 'Cookie Policy', href: '/legal/cookies' },
-    { name: 'Refund Policy', href: '/legal/refunds' },
     { name: 'Shipping Policy', href: '/legal/shipping' },
   ],
 };

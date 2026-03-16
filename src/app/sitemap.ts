@@ -74,7 +74,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: '/legal/terms/sell',             changeFrequency: 'yearly',  priority: 0.4 },
         { url: '/legal/privacy',                changeFrequency: 'yearly',  priority: 0.4 },
         { url: '/legal/cookies',                changeFrequency: 'yearly',  priority: 0.3 },
-        { url: '/legal/refunds',                changeFrequency: 'yearly',  priority: 0.4 },
         { url: '/legal/shipping',               changeFrequency: 'yearly',  priority: 0.4 },
     ];
 

@@ -249,11 +249,6 @@ export default function ShippingPolicyPage() {
                       <ArrowRight className="ml-2 w-4 h-4" />
                     </Link>
                   </Button>
-                  <Button variant="outline" className="border-emerald-300 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900" asChild>
-                    <Link href="/legal/refunds">
-                      View Refund Policy
-                    </Link>
-                  </Button>
                 </div>
               </div>
             </div>
