@@ -349,13 +349,8 @@ export function Header() {
               <LivePriceDisplay />
             </div>
 
-            {/* Right side - menu button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-emerald-800 hover:text-emerald-600 transition-colors"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            {/* Empty div to balance flex layout */}
+            <div className="lg:hidden w-10"></div>
           </div>
         </div>
       </div>
@@ -368,6 +363,20 @@ export function Header() {
           <div className={`flex items-center justify-between transition-all duration-300 ${
             isScrolled ? 'h-28' : 'h-28'
           }`}>
+            {/* Mobile/Tablet Logo - only visible below lg */}
+            <div className="flex lg:hidden items-center">
+              <Link href="/" className="flex items-center">
+                <Image
+                  src={logoImage}
+                  alt="BRM Metals London"
+                  width={140}
+                  height={140}
+                  className="h-20 w-auto object-contain"
+                  priority
+                />
+              </Link>
+            </div>
+
             {/* Desktop Navigation with Logo - LEFT ALIGNED */}
             <div className="hidden lg:flex items-center flex-1">
               <nav className="flex items-center space-x-1">
@@ -414,7 +423,7 @@ export function Header() {
             </div>
 
             {/* Right side actions */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2 lg:space-x-4">
               {/* Cart */}
               <Link
                 href="/cart"
@@ -479,18 +488,27 @@ export function Header() {
                   )}
                 </div>
               ) : (
-                <div className="hidden lg:flex items-center space-x-3">
-                  <Button variant="ghost" className="text-emerald-800 hover:text-emerald-700 hover:bg-emerald-50 px-6" asChild>
+                <div className="flex items-center space-x-2 lg:space-x-3">
+                  <Button variant="ghost" className="text-emerald-800 hover:text-emerald-700 hover:bg-emerald-50 px-3 lg:px-6 text-sm" asChild>
                     <Link href="/login">Login</Link>
                   </Button>
-                  <Button variant="default" className="bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 px-6 border border-emerald-400" asChild>
-                    <Link href="/register" className="flex items-center space-x-2">
+                  <Button variant="default" className="bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 px-3 lg:px-6 border border-emerald-400 text-sm" asChild>
+                    <Link href="/register" className="flex items-center space-x-1 lg:space-x-2">
                       <User className="w-4 h-4" />
                       <span className="font-semibold">Register Now</span>
                     </Link>
                   </Button>
                 </div>
               )}
+
+              {/* Mobile/Tablet hamburger menu button */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden p-2 text-emerald-800 hover:text-emerald-600 transition-colors"
+                aria-label="Toggle menu"
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
             </div>
           </div>
         </div>
@@ -566,22 +584,6 @@ export function Header() {
               ))}
             </nav>
 
-            {/* Mobile auth buttons */}
-            {!isAuthenticated && (
-              <div className="flex space-x-3 pt-4 border-t border-emerald-100">
-                <Button variant="ghost" className="flex-1 text-emerald-800 hover:text-emerald-700 hover:bg-emerald-50" asChild>
-                  <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
-                    Login
-                  </Link>
-                </Button>
-                <Button variant="default" className="flex-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 border border-emerald-400" asChild>
-                  <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center space-x-2">
-                    <User className="w-4 h-4" />
-                    <span className="font-semibold">Register Now</span>
-                  </Link>
-                </Button>
-              </div>
-            )}
           </div>
         </div>
       )}
