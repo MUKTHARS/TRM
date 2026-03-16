@@ -193,20 +193,20 @@ export default function ExchangePage() {
                     </div>
                   ) : (
                     <div className="grid md:grid-cols-2 gap-8 items-center">
-                      {/* Content Column - Left */}
-                      <div className="bg-white rounded-3xl p-8 shadow-lg border border-stone-100">
+                      {/* Content Column - Left on desktop, second on mobile */}
+                      <div className="order-2 md:order-1 bg-white rounded-3xl p-8 shadow-lg border border-stone-100">
                         {/* <div className="w-16 h-16 bg-stone-50 rounded-xl flex items-center justify-center text-stone-700 mb-6">
                           {service.icon}
                         </div> */}
-                        
+
                         <h3 className="text-2xl font-bold text-gray-900 mb-4">
                           {service.title}
                         </h3>
-                        
+
                         <p className="text-lg text-gray-600 mb-6">
                           {service.description}
                         </p>
-                        
+
                         <div className="space-y-2">
                           <h4 className="text-base font-semibold text-stone-800">Common exchanges:</h4>
                           {service.examples.map((example, idx) => (
@@ -217,10 +217,10 @@ export default function ExchangePage() {
                           ))}
                         </div>
                       </div>
-                      
-                      {/* Image Column - Right */}
-                      <div className="relative h-[400px] rounded-3xl overflow-hidden shadow-xl bg-stone-200">
-                        <Image 
+
+                      {/* Image Column - Right on desktop, first on mobile */}
+                      <div className="order-1 md:order-2 relative h-[400px] rounded-3xl overflow-hidden shadow-xl bg-stone-200">
+                        <Image
                           src={service.image}
                           alt={service.title}
                           fill

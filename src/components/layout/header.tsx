@@ -5,17 +5,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
-  Search,
   ShoppingCart,
   User,
   Menu,
   X,
   ChevronDown,
   LogOut,
-  Package,
-  Coins,
-  BarChart3,
-  Globe
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PriceTicker } from '@/components/pricing/price-ticker';
@@ -23,11 +18,9 @@ import { apiClient } from '@/lib/api';
 import { useAuthStore } from '@/store/auth';
 import { useCartStore } from '@/store/cart';
 import { useCurrencyStore, currencies, type Currency } from '@/store/currency';
-import { API_BASE_URL, CONTACT_INFO } from '@/lib/config';
 import logoImage from '@/assets/logov6_nobg.png';
 import goldBarIcon from '@/assets/images/goldbar.webp';
 import silverBarIcon from '@/assets/images/silverbar.webp';
-import chartIcon from '@/assets/images/chartIcon.png';
 import platinumBarIcon from '@/assets/images/platinum.png';
 
 
@@ -39,10 +32,9 @@ function LivePriceDisplay() {
   const [exchangeRates, setExchangeRates] = useState<Record<string, number>>({ GBP: 1 });
   const [loading, setLoading] = useState(true);
   const [displayUnit, setDisplayUnit] = useState<'oz' | 'g' | 'kg'>('g');
-  const [displayCurrency, setDisplayCurrency] = useState<'GBP' | 'USD' | 'EUR'>('GBP');
+  const [displayCurrency] = useState<'GBP' | 'USD' | 'EUR'>('GBP');
   const [showUnitMenu, setShowUnitMenu] = useState(false);
   const [showCurrencyMenu, setShowCurrencyMenu] = useState(false);
-  const [availableCurrencies, setAvailableCurrencies] = useState<string[]>(['GBP']);
 
   // Unit conversions (these are fixed mathematical conversions, not API-dependent)
   const unitConversions = {
@@ -108,113 +100,88 @@ function LivePriceDisplay() {
     }
   };
 
-  return (
+  const currencySymbol = displayCurrency === 'GBP' ? '£' : displayCurrency === 'USD' ? '$' : '€';
+
+  const metals = [
+    { label: 'Gold',     icon: goldBarIcon,     price: goldPrice },
+    { label: 'Silver',   icon: silverBarIcon,   price: silverPrice },
+    { label: 'Platinum', icon: platinumBarIcon, price: platinumPrice },
+  ];
+
+  const UnitSelector = () => (
     <div className="relative">
-      <Link href="/pricing" className="flex items-center text-white hover:text-gold-300 transition-colors">
-        <div className="flex items-center space-x-6">
-          {/* Unit and Currency Selector */}
-          <div className="flex items-center space-x-2 mr-2">
-            <div className="relative">
-            
-              {showCurrencyMenu && (
-                <div className="absolute top-full left-0 mt-1 w-16 bg-white rounded-md shadow-lg border border-gray-200 z-50">
-                  {availableCurrencies.map((currency) => (
-                    <button
-                      key={currency}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setDisplayCurrency(currency as 'GBP' | 'USD' | 'EUR');
-                        setShowCurrencyMenu(false);
-                      }}
-                      className={`w-full px-2 py-1 text-xs text-left hover:bg-gray-50 ${
-                        displayCurrency === currency ? 'font-bold text-emerald-600' : 'text-gray-700'
-                      }`}
-                    >
-                      {currency}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-            
-            <div className="relative">
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  setShowUnitMenu(!showUnitMenu);
-                  setShowCurrencyMenu(false);
-                }}
-                className="px-2 py-1 text-xs font-bold text-gray-600 bg-gray-100 rounded hover:bg-gray-200 flex items-center space-x-1"
-              >
-                <span>{displayUnit}</span>
-                <ChevronDown className="w-3 h-3" />
-              </button>
-              {showUnitMenu && (
-                <div className="absolute top-full left-0 mt-1 w-16 bg-white rounded-md shadow-lg border border-gray-200 z-50">
-                  {(['oz', 'g', 'kg'] as const).map((unit) => (
-                    <button
-                      key={unit}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setDisplayUnit(unit);
-                        setShowUnitMenu(false);
-                      }}
-                      className={`w-full px-2 py-1 text-xs text-left hover:bg-gray-50 ${
-                        displayUnit === unit ? 'font-bold text-emerald-600' : 'text-gray-700'
-                      }`}
-                    >
-                      {unit}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 relative">
-              <Image src={goldBarIcon} alt="Gold bar" width={140} height={40} className="w-full h-full object-contain" />
-            </div>
-            <span className="text-xs text-gray-600">Gold {displayCurrency === 'GBP' ? '£' : displayCurrency === 'USD' ? '$' : '€'}{getConvertedPrice(goldPrice)}/{getUnitSymbol()}</span>
-          </div>
-
-          <div className="h-6 w-px bg-emerald-600"></div>
-
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 relative">
-              <Image src={silverBarIcon} alt="Silver bar" width={40} height={40} className="w-full h-full object-contain" />
-            </div>
-            <span className="text-xs text-gray-600">Silver {displayCurrency === 'GBP' ? '£' : displayCurrency === 'USD' ? '$' : '€'}{getConvertedPrice(silverPrice)}/{getUnitSymbol()}</span>
-          </div>
-
-          <div className="h-6 w-px bg-emerald-600"></div>
-
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 relative">
-              <Image src={platinumBarIcon} alt="Platinum bar" width={40} height={40} className="w-full h-full object-contain" />
-            </div>
-            <span className="text-xs text-gray-600">Platinum {displayCurrency === 'GBP' ? '£' : displayCurrency === 'USD' ? '$' : '€'}{getConvertedPrice(platinumPrice)}/{getUnitSymbol()}</span>
-          </div>
-          
-          <div className="h-8 w-px bg-emerald-600"></div>
-          
-          <div className="flex items-center space-x-3">
-            <div className="flex flex-col">
-              <span className="text-sm font-bold text-gray-600">Charts</span>
-            </div>
-          </div>
+      <button
+        onClick={(e) => { e.preventDefault(); setShowUnitMenu(!showUnitMenu); setShowCurrencyMenu(false); }}
+        className="px-2 py-1 text-xs font-bold text-gray-600 bg-gray-100 rounded hover:bg-gray-200 flex items-center space-x-1"
+      >
+        <span>{displayUnit}</span>
+        <ChevronDown className="w-3 h-3" />
+      </button>
+      {showUnitMenu && (
+        <div className="absolute top-full right-0 mt-1 w-16 bg-white rounded-md shadow-lg border border-gray-200 z-50">
+          {(['oz', 'g', 'kg'] as const).map((unit) => (
+            <button
+              key={unit}
+              onClick={(e) => { e.preventDefault(); setDisplayUnit(unit); setShowUnitMenu(false); }}
+              className={`w-full px-2 py-1 text-xs text-left hover:bg-gray-50 ${displayUnit === unit ? 'font-bold text-emerald-600' : 'text-gray-700'}`}
+            >
+              {unit}
+            </button>
+          ))}
         </div>
-      </Link>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="relative w-full">
+
+      {/* ── Mobile card layout (inside hamburger dropdown, <md) ── */}
+      <div className="md:hidden">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wide">Live Prices</span>
+          <UnitSelector />
+        </div>
+        <Link href="/pricing">
+          <div className="grid grid-cols-3 gap-2">
+            {metals.map(({ label, icon, price }) => (
+              <div key={label} className="flex flex-col items-center bg-emerald-50 hover:bg-emerald-100 transition-colors rounded-xl p-2">
+                <div className="w-8 h-8 relative mb-1">
+                  <Image src={icon} alt={label} width={40} height={40} className="w-full h-full object-contain" />
+                </div>
+                <span className="text-xs font-semibold text-gray-700">{label}</span>
+                <span className="text-xs text-emerald-600 font-bold">{currencySymbol}{getConvertedPrice(price)}/{getUnitSymbol()}</span>
+              </div>
+            ))}
+          </div>
+        </Link>
+      </div>
+
+      {/* ── Desktop horizontal layout (in top bar, md+) ── */}
+      <div className="hidden md:block">
+        <Link href="/pricing" className="flex items-center transition-colors">
+          <div className="flex items-center space-x-4">
+            <UnitSelector />
+            {metals.map(({ label, icon, price }, i) => (
+              <React.Fragment key={label}>
+                {i > 0 && <div className="h-5 w-px bg-emerald-600" />}
+                <div className="flex items-center space-x-2">
+                  <div className="w-7 h-7 relative">
+                    <Image src={icon} alt={label} width={40} height={40} className="w-full h-full object-contain" />
+                  </div>
+                  <span className="text-xs text-gray-600">{label} {currencySymbol}{getConvertedPrice(price)}/{getUnitSymbol()}</span>
+                </div>
+              </React.Fragment>
+            ))}
+            <div className="h-5 w-px bg-emerald-600" />
+            <span className="text-sm font-bold text-gray-600">Charts</span>
+          </div>
+        </Link>
+      </div>
 
       {/* Click outside to close menus */}
       {(showUnitMenu || showCurrencyMenu) && (
-        <div
-          className="fixed inset-0 z-40"
-          onClick={() => {
-            setShowUnitMenu(false);
-            setShowCurrencyMenu(false);
-          }}
-        />
+        <div className="fixed inset-0 z-40" onClick={() => { setShowUnitMenu(false); setShowCurrencyMenu(false); }} />
       )}
     </div>
   );
@@ -294,9 +261,8 @@ const navigation = [
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [mobileOpenItem, setMobileOpenItem] = useState<string | null>(null);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   const router = useRouter();
@@ -304,15 +270,6 @@ export function Header() {
   const { itemCount, summary } = useCartStore();
   // When logged in, use server cart count so we don't show stale persisted guest count (e.g. after login)
   const displayCartCount = isAuthenticated ? (summary?.itemCount ?? 0) : itemCount;
-  const { currentCurrency, setCurrency } = useCurrencyStore();
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      router.push(`/products/search?q=${encodeURIComponent(searchQuery.trim())}`);
-      setSearchQuery('');
-    }
-  };
 
   const handleLogout = async () => {
     await logout();
@@ -334,8 +291,8 @@ export function Header() {
   return (
     <header className={`backdrop-blur-xl sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/50 shadow-md' : 'bg-white/25 shadow-sm'}`}>
       {/* Combined top bar with live prices - disappears on scroll */}
-      <div 
-        className={`bg-transparent text-emerald-900 transition-all duration-300 ${
+      <div
+        className={`hidden md:block bg-transparent text-emerald-900 transition-all duration-300 ${
           isScrolled ? 'h-0 opacity-0 overflow-hidden' : 'h-14 opacity-100'
         }`}
       >
@@ -349,14 +306,8 @@ export function Header() {
               <LivePriceDisplay />
             </div>
 
-            {/* Right side - menu button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-emerald-800 hover:text-emerald-600 transition-colors"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            {/* Empty div to balance flex layout */}
+            <div className="lg:hidden w-10"></div>
           </div>
         </div>
       </div>
@@ -369,6 +320,20 @@ export function Header() {
           <div className={`flex items-center justify-between transition-all duration-300 ${
             isScrolled ? 'h-28' : 'h-28'
           }`}>
+            {/* Mobile/Tablet Logo - only visible below lg */}
+            <div className="flex lg:hidden items-center">
+              <Link href="/" className="flex items-center">
+                <Image
+                  src={logoImage}
+                  alt="BRM Metals London"
+                  width={140}
+                  height={140}
+                  className="h-20 w-auto object-contain"
+                  priority
+                />
+              </Link>
+            </div>
+
             {/* Desktop Navigation with Logo - LEFT ALIGNED */}
             <div className="hidden lg:flex items-center flex-1">
               <nav className="flex items-center space-x-1">
@@ -415,7 +380,7 @@ export function Header() {
             </div>
 
             {/* Right side actions */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2 lg:space-x-4">
               {/* Cart */}
               <Link
                 href="/cart"
@@ -494,6 +459,15 @@ export function Header() {
                   </Button>
                 </div>
               )}
+
+              {/* Mobile/Tablet hamburger menu button */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden p-2 text-emerald-800 hover:text-emerald-600 transition-colors"
+                aria-label="Toggle menu"
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
             </div>
           </div>
         </div>
@@ -503,79 +477,11 @@ export function Header() {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white/80 backdrop-blur-xl">
           <div className="px-4 py-4 space-y-4">
-            {/* Mobile logo */}
-            <Link href="/" className="flex items-center justify-center mb-4" onClick={() => setMobileMenuOpen(false)}>
-              <Image
-                src={logoImage}
-                alt="BRM Metals London"
-                width={200}
-                height={200}
-                className="h-24 w-auto object-contain"
-                priority
-              />
-            </Link>
-
-            {/* Mobile live prices */}
-            <div className="md:hidden">
-              <LivePriceDisplay />
-            </div>
-
-            {/* Mobile contact info */}
-            <div className="lg:hidden space-y-2">
-              <div className="flex items-center space-x-2 text-emerald-800">
-                <span className="text-emerald-600">📧</span>
-                <span>{CONTACT_INFO.email}</span>
-              </div>
-            </div>
-
-            {/* Mobile search */}
-            <form onSubmit={handleSearch} className="relative">
-              <input
-                type="text"
-                placeholder="Search products..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 text-sm border border-emerald-200 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-emerald-800"
-              />
-              <Search className="absolute left-3 top-2.5 w-4 h-4 text-emerald-500" />
-            </form>
-
-            {/* Mobile navigation */}
-            <nav className="space-y-2">
-              {navigation.map((item) => (
-                <div key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="block py-2 text-emerald-800 hover:text-emerald-700 transition-colors font-medium"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                  {item.children && (
-                    <div className="ml-4 space-y-1">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.name}
-                          href={child.href}
-                          className="block py-1 text-sm text-emerald-600 hover:text-emerald-700 transition-colors"
-                          onClick={() => setMobileMenuOpen(false)}
-                        >
-                          {child.name}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </nav>
-
-            {/* Mobile auth buttons */}
+            {/* Mobile auth buttons - top of menu */}
             {!isAuthenticated && (
-              <div className="flex space-x-3 pt-4 border-t border-emerald-100">
+              <div className="flex space-x-3 pb-4 border-b border-emerald-100">
                 <Button variant="ghost" className="flex-1 text-emerald-800 hover:text-emerald-700 hover:bg-emerald-50" asChild>
-                  <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
-                    Login
-                  </Link>
+                  <Link href="/login" onClick={() => setMobileMenuOpen(false)}>Login</Link>
                 </Button>
                 <Button variant="default" className="flex-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500 hover:from-emerald-600 hover:via-emerald-500 hover:to-emerald-600 text-white shadow-lg hover:shadow-emerald-500/50 border border-emerald-400" asChild>
                   <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center space-x-2">
@@ -585,6 +491,58 @@ export function Header() {
                 </Button>
               </div>
             )}
+
+            {/* Mobile live prices */}
+            <div className="md:hidden">
+              <LivePriceDisplay />
+            </div>
+
+            {/* Mobile navigation */}
+            <nav className="space-y-1">
+              {navigation.map((item) => (
+                <div key={item.name} className="border-b border-emerald-50 last:border-0">
+                  {item.children ? (
+                    <>
+                      <button
+                        className="flex items-center justify-between w-full py-3 text-sm text-emerald-800 hover:text-emerald-700 transition-colors font-semibold"
+                        onClick={() => setMobileOpenItem(mobileOpenItem === item.name ? null : item.name)}
+                      >
+                        <span>{item.name}</span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-emerald-600 transition-transform duration-200 ${
+                            mobileOpenItem === item.name ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      {mobileOpenItem === item.name && (
+                        <div className="pb-2 space-y-0.5">
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.name}
+                              href={child.href}
+                              className="flex items-center pl-4 py-1.5 text-xs text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors"
+                              onClick={() => { setMobileMenuOpen(false); setMobileOpenItem(null); }}
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-3 flex-shrink-0"></span>
+                              {child.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="block py-3 text-sm text-emerald-800 hover:text-emerald-700 transition-colors font-semibold"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.name}
+                    </Link>
+                  )}
+                </div>
+              ))}
+            </nav>
+
           </div>
         </div>
       )}
