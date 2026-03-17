@@ -377,12 +377,22 @@ export default function CustomerDashboardPage() {
     <AccountLayout>
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-4xl font-bold text-emerald-900 mb-2">
-          Welcome back, {user?.firstName}!
-        </h1>
-        <p className="text-lg text-emerald-700">
-          Here's an overview of your trading activity
-        </p>
+        <div className="flex items-start justify-between flex-wrap gap-2">
+          <div>
+            <h1 className="text-4xl font-bold text-emerald-900 mb-2">
+              Welcome back, {user?.firstName}!
+            </h1>
+            <p className="text-lg text-emerald-700">
+              Here's an overview of your trading activity
+            </p>
+          </div>
+          {user?.customerId && (
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2 text-right">
+              <p className="text-xs text-emerald-600 uppercase tracking-wide font-medium">Customer ID</p>
+              <p className="text-lg font-mono font-bold text-emerald-800">{user.customerId}</p>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* KYC Status Banner */}

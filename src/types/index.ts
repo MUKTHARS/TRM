@@ -9,6 +9,7 @@ export interface BaseEntity {
 export interface User extends BaseEntity {
   metadata: any;
   email: string;
+  customerId?: string;
   firstName: string;
   lastName: string;
   phoneNumber?: string;

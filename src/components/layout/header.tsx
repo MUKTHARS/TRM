@@ -422,6 +422,9 @@ export function Header() {
                             {user?.firstName} {user?.lastName}
                           </p>
                           <p className="text-xs text-emerald-600">{user?.email}</p>
+                          {user?.customerId && (
+                            <p className="text-xs font-mono text-emerald-500 mt-0.5">ID: {user.customerId}</p>
+                          )}
                         </div>
 
                         <Link
