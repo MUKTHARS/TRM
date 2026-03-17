@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import { Providers } from './providers';
 import { APP_URL } from '@/lib/config';
@@ -132,6 +133,15 @@ export default function RootLayout({
         <Providers>
           {children}
         </Providers>
+
+        {/* Chat Widget */}
+        <Script
+          id="chat-widget"
+          strategy="lazyOnload"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var w=window.innerWidth;var i=document.createElement("iframe");i.src="/chatbot-proxy/1991dfcd-c8bc-44be-b613-d7886f96c23e/087ef9b1-fc9d-43d9-9016-f6124ef59252";i.style.position="fixed";i.style.bottom="0px";i.style.right="0px";i.style.zIndex="9999";i.style.border="none";document.body.appendChild(i);window.addEventListener("message",function(e){if(e.data.width&&e.data.height){w>=600?i.width=e.data.width:i.width='400px';i.height=e.data.height;}});})();`,
+          }}
+        />
 
         {/* Add smooth scrolling script */}
         <script
