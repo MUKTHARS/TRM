@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, FileText, Scale, AlertTriangle, CheckCircle, ShoppingCart, DollarSign } from 'lucide-react';
+import { ArrowRight, FileText, Scale, AlertTriangle, CheckCircle, ShoppingCart, PoundSterling } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
 
@@ -75,7 +75,7 @@ export default function TermsOfServicePage() {
               <Link href="/legal/terms/sell" className="group">
                 <div className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-8 border border-emerald-200 hover:border-amber-400 transition-all duration-300 hover:shadow-xl">
                   <div className="flex items-center mb-4">
-                    <DollarSign className="w-10 h-10 text-amber-500 mr-3" />
+                    <PoundSterling className="w-10 h-10 text-amber-500 mr-3" />
                     <h3 className="text-2xl font-bold text-emerald-900">Selling Terms</h3>
                   </div>
                   <p className="text-emerald-700 mb-6">

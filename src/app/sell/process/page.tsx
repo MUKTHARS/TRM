@@ -8,7 +8,7 @@ import {
   Package,
   Truck,
   Scale,
-  DollarSign,
+  PoundSterling,
   Shield,
   Clock,
   ArrowRight,
@@ -107,7 +107,7 @@ const processSteps: ProcessStep[] = [
     number: 6,
     title: 'Receive Payment',
     description: 'Get paid quickly via your preferred method once evaluation is complete',
-    icon: DollarSign,
+    icon: PoundSterling,
     details: [
       'Bank transfer (1-2 business days)',
       'Check by mail (5-7 business days)',

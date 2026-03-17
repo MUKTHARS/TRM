@@ -10,7 +10,7 @@ import {
   Activity,
   ArrowUpRight,
   ArrowDownRight,
-  DollarSign,
+  PoundSterling,
   Briefcase,
   Clock
 } from "lucide-react";
@@ -151,7 +151,7 @@ export default function AdminAnalyticsDashboard() {
               </h3>
             </div>
             <div className="p-2 bg-emerald-50 text-emerald-600 rounded-md group-hover:bg-emerald-100 transition-colors">
-              <DollarSign className="w-5 h-5" />
+              <PoundSterling className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-center text-xs">

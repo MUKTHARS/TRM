@@ -21,7 +21,7 @@ import {
   Lock,
   CreditCard,
   Banknote,
-  DollarSign
+  PoundSterling
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MainLayout from '@/components/layout/main-layout';
@@ -442,7 +442,7 @@ export default function ShippingMethodPage() {
                       )}
                       {step1Data.paymentMethod === 'cash' && (
                         <div className="flex items-center gap-2">
-                          <DollarSign className="w-4 h-4" />
+                          <PoundSterling className="w-4 h-4" />
                           <span>Cash (In-person)</span>
                         </div>
                       )}

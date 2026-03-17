@@ -17,7 +17,7 @@ import {
     Globe,
     Lock,
     Clock,
-    DollarSign,
+    PoundSterling,
     TrendingDown,
     Quote
 } from 'lucide-react';
@@ -106,7 +106,7 @@ const HorizontalScrollContent = ({ type }: { type: 'sell' | 'buy' }) => {
         {
             title: "Get Top Prices for Your Gold",
             description: "We offer unbeatable prices for gold coins, bars, and scrap. Instant valuation and same-day payments.",
-            icon: <DollarSign className="w-6 h-6" />
+            icon: <PoundSterling className="w-6 h-6" />
         },
         //{
         //    title: "Free Gold Pack Included",
@@ -700,7 +700,7 @@ export default function HomePage() {
                                     <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                     <div className="relative z-10">
                                         <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-500 rounded-xl mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
-                                            <DollarSign className="w-6 h-6 text-white" />
+                                            <PoundSterling className="w-6 h-6 text-white" />
                                         </div>
                                         <h3 className="font-bold text-gray-900 mb-3 text-xl lg:text-2xl group-hover:text-emerald-700 transition-colors">SAME-DAY PAYMENT</h3>
                                         <p className="text-lg text-gray-700 mb-4 leading-relaxed">Gold sales paid same-day</p>
@@ -748,7 +748,7 @@ export default function HomePage() {
                             {[
                                 { number: 28, suffix: '+', label: 'Years of Experience', icon: Clock, isDecimal: false },
                                 { number: 50, suffix: 'K+', label: 'Satisfied Customers', icon: Users, isDecimal: false },
-                                { number: 2, suffix: 'B+', label: 'Precious Metals Traded', icon: DollarSign, isDecimal: false },
+                                { number: 2, suffix: 'B+', label: 'Precious Metals Traded', icon: PoundSterling, isDecimal: false },
                                 { number: 99.9, suffix: '%', label: 'Customer Satisfaction', icon: Star, isDecimal: true }
                             ].map((stat, index) => (
                                 <div

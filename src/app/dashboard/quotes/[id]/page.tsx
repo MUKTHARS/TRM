@@ -14,7 +14,7 @@ import {
     Phone,
     Mail,
     Scale,
-    DollarSign,
+    PoundSterling,
     Clock,
     CheckCircle,
     AlertCircle,
@@ -320,7 +320,7 @@ export default function QuoteDetailsPage() {
                         {/* Financials */}
                         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
                             <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                                <DollarSign className="w-5 h-5 text-emerald-600" />
+                                <PoundSterling className="w-5 h-5 text-emerald-600" />
                                 Financial Overview
                             </h2>
 

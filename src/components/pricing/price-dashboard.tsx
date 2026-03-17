@@ -10,7 +10,7 @@ import {
     Activity,
     AlertCircle,
     Target,
-    DollarSign
+    PoundSterling
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
@@ -390,7 +390,7 @@ export function PriceDashboard({
 
                     <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
                         <h3 className="text-base font-bold text-emerald-900 mb-4 flex items-center">
-                            <DollarSign className="w-5 h-5 mr-2 text-emerald-600" />
+                            <PoundSterling className="w-5 h-5 mr-2 text-emerald-600" />
                             Quick Tools
                         </h3>
 

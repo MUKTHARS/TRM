@@ -9,7 +9,7 @@ import {
   Mail,
   Phone,
   FileText,
-  DollarSign,
+  PoundSterling,
   AlertCircle,
   Loader2,
   ArrowRight,
@@ -320,7 +320,7 @@ export default function SellRequestPage() {
                 {/* Payment Options */}
                 <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
                   <h2 className="text-xl font-bold text-emerald-900 mb-6 flex items-center">
-                    <DollarSign className="w-5 h-5 mr-2 text-emerald-600" />
+                    <PoundSterling className="w-5 h-5 mr-2 text-emerald-600" />
                     Payment Details
                   </h2>
 
@@ -378,7 +378,7 @@ export default function SellRequestPage() {
                                 ? 'bg-emerald-100 text-emerald-600'
                                 : 'bg-gray-100 text-gray-600'
                             }`}>
-                              <DollarSign className="w-5 h-5" />
+                              <PoundSterling className="w-5 h-5" />
                             </div>
                             <div className="flex-1">
                               <h3 className="font-bold text-emerald-900">Cash</h3>

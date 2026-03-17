@@ -12,7 +12,7 @@ import {
   FileText,
   AlertCircle,
   TrendingUp,
-  DollarSign,
+  PoundSterling,
   Clock,
   Activity,
   ArrowRight,
