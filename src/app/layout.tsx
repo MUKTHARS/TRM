@@ -223,6 +223,7 @@ export default function RootLayout({
             }),
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: `document.addEventListener("DOMContentLoaded",function(){var w=window.innerWidth;var i=document.createElement("iframe");i.src="https://bot.saple.ai/1991dfcd-c8bc-44be-b613-d7886f96c23e/087ef9b1-fc9d-43d9-9016-f6124ef59252";i.style.position="fixed";i.style.bottom="0px";i.style.right="0px";i.style.zIndex="999";i.style.border="none";i.style.background="transparent";i.setAttribute("allowtransparency","true");document.body.appendChild(i);const c=i.contentWindow;window.addEventListener("message",function(e){if(e.data.width&&e.data.height){w>=600?i.width=e.data.width:i.width="400px";i.height=e.data.height;}})});` }} />
       </body>
     </html>
   );
