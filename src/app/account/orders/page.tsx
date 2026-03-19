@@ -19,7 +19,8 @@ import {
     TrendingUp,
     FileText,
     PoundSterling,
-    Scale
+    Scale,
+    XCircle
 } from 'lucide-react';
 
 interface Order {
@@ -104,6 +105,10 @@ export default function OrdersPage() {
     const [refiningOrders, setRefiningOrders] = useState<RefiningOrder[]>([]);
     const [loadingRefining, setLoadingRefining] = useState(true);
 
+    // --- Cancel Confirmation State ---
+    const [cancellingId, setCancellingId] = useState<string | null>(null);
+    const [cancelConfirmId, setCancelConfirmId] = useState<string | null>(null);
+
     useEffect(() => {
         if (user && !isChecking) {
             if (activeTab === 'buy') fetchBuyOrders();
@@ -183,6 +188,23 @@ export default function OrdersPage() {
             toast.error('Failed to load sell orders');
         } finally {
             setLoadingSell(false);
+        }
+    };
+
+    const handleCancelRequest = (id: string) => setCancelConfirmId(id);
+
+    const handleCancelConfirm = async () => {
+        if (!cancelConfirmId) return;
+        setCancellingId(cancelConfirmId);
+        setCancelConfirmId(null);
+        try {
+            await apiClient.delete(`/sell-orders/${cancelConfirmId}`);
+            toast.success('Order cancelled successfully');
+            setSellOrders(prev => prev.map(o => o.id === cancelConfirmId ? { ...o, status: 'CANCELLED' } : o));
+        } catch (error: any) {
+            toast.error(error?.response?.data?.message || 'Failed to cancel order');
+        } finally {
+            setCancellingId(null);
         }
     };
 
@@ -343,13 +365,44 @@ export default function OrdersPage() {
                             sellOrders.length === 0 ? <EmptyState type="sell" /> :
                                 <div className="grid grid-cols-1 gap-4">
                                     {sellOrders.map(order => (
-                                        <OrderCard key={order.id} data={order} type="sell" />
+                                        <OrderCard key={order.id} data={order} type="sell" onCancel={handleCancelRequest} />
                                     ))}
                                 </div>
                     )}
 
                 </div>
             </div>
+
+            {/* Cancel Confirmation Modal */}
+            {cancelConfirmId && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+                    <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full mx-4">
+                        <div className="flex items-center gap-3 mb-4">
+                            <div className="p-2 bg-red-100 rounded-xl">
+                                <XCircle className="w-6 h-6 text-red-600" />
+                            </div>
+                            <h2 className="text-lg font-bold text-gray-900">Cancel Order</h2>
+                        </div>
+                        <p className="text-sm text-gray-600 mb-6">
+                            Are you sure you want to cancel this order? This action cannot be undone.
+                        </p>
+                        <div className="flex gap-3">
+                            <button
+                                onClick={() => setCancelConfirmId(null)}
+                                className="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-700 font-medium hover:bg-gray-50 transition-colors"
+                            >
+                                Keep Order
+                            </button>
+                            <button
+                                onClick={handleCancelConfirm}
+                                className="flex-1 py-2.5 rounded-xl bg-red-600 text-white font-medium hover:bg-red-700 transition-colors"
+                            >
+                                Yes, Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </AccountLayout>
     );
 }
@@ -391,7 +444,9 @@ const EmptyState = ({ type }: { type: 'buy' | 'sell' | 'refining' }) => {
     );
 };
 
-const OrderCard = ({ data, type }: { data: any, type: 'buy' | 'sell' | 'refining' }) => {
+const CANCELLABLE_STATUSES = ['PENDING', 'QUOTE_ACCEPTED', 'SHIPPED'];
+
+const OrderCard = ({ data, type, onCancel }: { data: any, type: 'buy' | 'sell' | 'refining', onCancel?: (id: string) => void }) => {
     // Extract estimated value from item notes - SAME LOGIC AS DETAILS PAGE
     const extractEstimatedValueFromNotes = (notes: string | null): number => {
         if (!notes) return 0;
@@ -577,12 +632,23 @@ const OrderCard = ({ data, type }: { data: any, type: 'buy' | 'sell' | 'refining
                             )}
                         </p>
                     </div>
-                    <Link
-                        href={`/account/${type === 'buy' ? 'orders' : type === 'sell' ? 'sell-orders' : 'refining-orders'}/${data.id}`}
-                        className="p-2.5 rounded-lg border border-gray-200 text-gray-500 hover:text-emerald-600 hover:border-emerald-200 hover:bg-emerald-50 transition-colors"
-                    >
-                        <Eye className="w-5 h-5" />
-                    </Link>
+                    <div className="flex items-center gap-2">
+                        {type === 'sell' && CANCELLABLE_STATUSES.includes(data.status?.toUpperCase()) && onCancel && (
+                            <button
+                                onClick={() => onCancel(data.id)}
+                                className="p-2.5 rounded-lg border border-red-200 text-red-400 hover:text-red-600 hover:border-red-400 hover:bg-red-50 transition-colors"
+                                title="Cancel order"
+                            >
+                                <XCircle className="w-5 h-5" />
+                            </button>
+                        )}
+                        <Link
+                            href={`/account/${type === 'buy' ? 'orders' : type === 'sell' ? 'sell-orders' : 'refining-orders'}/${data.id}`}
+                            className="p-2.5 rounded-lg border border-gray-200 text-gray-500 hover:text-emerald-600 hover:border-emerald-200 hover:bg-emerald-50 transition-colors"
+                        >
+                            <Eye className="w-5 h-5" />
+                        </Link>
+                    </div>
                 </div>
             </div>
         </div>
