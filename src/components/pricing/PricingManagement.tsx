@@ -18,6 +18,7 @@ type AssetType =
 interface AssetConfig {
     assetType: AssetType;
     sellEnabled: boolean;
+    buyEnabled: boolean;
     marketValuePercent: number;
 }
 
@@ -63,7 +64,7 @@ function SellTab() {
                 const data: AssetConfig[] = res?.data?.config ?? [];
                 const sorted = ASSET_ORDER.map(at => {
                     const found = data.find((d: AssetConfig) => d.assetType === at);
-                    return found ?? { assetType: at, sellEnabled: false, marketValuePercent: 100 };
+                    return found ?? { assetType: at, sellEnabled: false, buyEnabled: false, marketValuePercent: 100 };
                 });
                 setConfigs(sorted);
             })
@@ -198,16 +199,148 @@ function SellTab() {
     );
 }
 
+interface BuyAssetConfig {
+    assetType: AssetType;
+    buyEnabled: boolean;
+    marketValuePercent: number;
+}
+
 function BuyTab() {
+    const [configs, setConfigs] = useState<BuyAssetConfig[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
+
+    useEffect(() => {
+        apiClient.get('/pricing/buy-config')
+            .then((res: any) => {
+                const data: BuyAssetConfig[] = res?.data?.config ?? [];
+                const sorted = ASSET_ORDER.map(at => {
+                    const found = data.find((d: BuyAssetConfig) => d.assetType === at);
+                    return found ?? { assetType: at, buyEnabled: false, marketValuePercent: 100 };
+                });
+                setConfigs(sorted);
+            })
+            .catch(() => toast.error('Failed to load buy pricing config'))
+            .finally(() => setLoading(false));
+    }, []);
+
+    function update(assetType: AssetType, field: keyof BuyAssetConfig, value: boolean | number) {
+        setConfigs(prev => prev.map(c => c.assetType === assetType ? { ...c, [field]: value } : c));
+    }
+
+    async function handleSave() {
+        for (const c of configs) {
+            if (c.marketValuePercent < 0 || c.marketValuePercent > 200) {
+                toast.error(`${ASSET_LABELS[c.assetType].label}: % must be between 0 and 200`);
+                return;
+            }
+        }
+        setSaving(true);
+        try {
+            await apiClient.put('/pricing/buy-config', { items: configs });
+            toast.success('Buy pricing settings saved');
+        } catch {
+            toast.error('Failed to save settings');
+        } finally {
+            setSaving(false);
+        }
+    }
+
+    const grouped = GROUP_ORDER.map(group => ({
+        group,
+        items: configs.filter(c => ASSET_LABELS[c.assetType].group === group),
+    }));
+
     return (
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 flex flex-col items-center justify-center py-20 text-center">
-            <div className="w-14 h-14 rounded-full bg-emerald-50 flex items-center justify-center mb-4">
-                <ShoppingBag className="w-7 h-7 text-emerald-500" />
+        <div className="space-y-6">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                <div className="grid grid-cols-[1fr_160px_180px] px-6 py-3 bg-gray-50 border-b border-gray-100">
+                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Asset</span>
+                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider text-center">Buy Enabled</span>
+                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">% of Market Value</span>
+                </div>
+
+                {loading ? (
+                    <div className="flex items-center justify-center py-16 text-gray-400">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-500 mr-3" />
+                        Loading…
+                    </div>
+                ) : (
+                    grouped.map(({ group, items }) => (
+                        <div key={group}>
+                            <div className="px-6 py-2 bg-gray-50/70 border-y border-gray-100">
+                                <span className="text-xs font-semibold uppercase tracking-widest text-gray-400">{group}</span>
+                            </div>
+                            {items.map(config => {
+                                const meta = ASSET_LABELS[config.assetType];
+                                return (
+                                    <div
+                                        key={config.assetType}
+                                        className="grid grid-cols-[1fr_160px_180px] items-center px-6 py-4 border-b border-gray-50 hover:bg-emerald-50/30 transition-colors last:border-b-0"
+                                    >
+                                        <div className="flex items-center gap-3">
+                                            <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${ICON_BG[meta.group]}`}>
+                                                <AssetIcon group={meta.group} />
+                                            </div>
+                                            <div>
+                                                <div className="font-semibold text-gray-900 text-sm">{meta.label}</div>
+                                                <div className="text-xs text-gray-400 mt-0.5">{meta.tag}</div>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center justify-center gap-2">
+                                            <label className="relative inline-flex items-center cursor-pointer">
+                                                <input
+                                                    type="checkbox"
+                                                    className="sr-only peer"
+                                                    checked={config.buyEnabled}
+                                                    onChange={e => update(config.assetType, 'buyEnabled', e.target.checked)}
+                                                />
+                                                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-emerald-500/30 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500" />
+                                            </label>
+                                            <span className={`text-xs font-medium w-7 ${config.buyEnabled ? 'text-emerald-600' : 'text-gray-400'}`}>
+                                                {config.buyEnabled ? 'On' : 'Off'}
+                                            </span>
+                                        </div>
+
+                                        <div className="flex justify-end">
+                                            <div className="relative w-28">
+                                                <input
+                                                    type="number"
+                                                    min={0}
+                                                    max={200}
+                                                    step={0.1}
+                                                    value={config.marketValuePercent}
+                                                    onChange={e => {
+                                                        const v = parseFloat(e.target.value);
+                                                        if (!isNaN(v)) update(config.assetType, 'marketValuePercent', Math.min(200, Math.max(0, v)));
+                                                    }}
+                                                    className="w-full pr-8 pl-3 py-2 text-right border border-gray-200 rounded-lg text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 bg-gray-50 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                                />
+                                                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-emerald-600 pointer-events-none">%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    ))
+                )}
             </div>
-            <h3 className="text-lg font-semibold text-gray-700 mb-1">Buy Pricing</h3>
-            <p className="text-sm text-gray-400 max-w-xs">
-                Buy pricing configuration will be available here in a future update.
-            </p>
+
+            <div className="flex items-center justify-between">
+                <p className="text-xs text-gray-400">
+                    These % values are applied to the live market rate shown to customers when buying
+                </p>
+                <button
+                    onClick={handleSave}
+                    disabled={saving || loading}
+                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
+                >
+                    <Save className="w-4 h-4" />
+                    {saving ? 'Saving…' : 'Save Settings'}
+                </button>
+            </div>
         </div>
     );
 }
