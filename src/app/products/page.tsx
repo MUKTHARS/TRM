@@ -584,7 +584,7 @@ export default function ProductsPage() {
     const fetchProducts = async () => {
       setLoading(true);
       try {
-        const response = await apiClient.get('/products');
+        const response = await apiClient.get('/products?limit=500');
         const data = response.data ?? response;
         const productsData = data.products || data.data?.products || [];
 
@@ -592,7 +592,7 @@ export default function ProductsPage() {
           const mappedProducts = productsData.map((p: any) => ({
             id: p.id,
             name: p.name,
-            price: Number(p.price),
+            price: p.displayPrice !== undefined ? Number(p.displayPrice) : Number(p.price),
             originalPrice: undefined, // Backend doesn't have original price yet
             metal: p.metalType ? p.metalType.charAt(0) + p.metalType.slice(1).toLowerCase() : 'Unknown',
             metalType: p.metalType,
@@ -641,7 +641,9 @@ export default function ProductsPage() {
     const searchParam = searchParams.get('search');
 
     if (metalParam) {
-      setFilters(prev => ({ ...prev, metal: [metalParam] }));
+      // Normalize to title case to match product.metal format (e.g. GOLD → Gold)
+      const normalised = metalParam.charAt(0).toUpperCase() + metalParam.slice(1).toLowerCase();
+      setFilters(prev => ({ ...prev, metal: [normalised] }));
     }
     if (searchParam) {
       setSearchTerm(searchParam);

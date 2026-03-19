@@ -31,6 +31,7 @@ interface Product {
     name: string;
     description: string;
     price: number;
+    displayPrice?: number;
     sku: string;
     stockQuantity: number;
     images: string[];
@@ -213,7 +214,7 @@ export default function ProductDetailsPage() {
                             <div className="flex items-center justify-between mb-8">
                                 <div>
                                     <p className="text-3xl font-bold text-amber-600">
-                                        {formatCurrency(product.price)}
+                                        {formatCurrency(product.displayPrice ?? product.price)}
                                     </p>
                                     <p className="text-sm text-gray-500 mt-1">
                                         Include taxes & fees

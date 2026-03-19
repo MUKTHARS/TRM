@@ -531,7 +531,7 @@ export default function HomePage() {
     useEffect(() => {
         const fetchFeatured = async () => {
             try {
-                const response = await apiClient.get('/products');
+                const response = await apiClient.get('/products?limit=500');
                 const data = response.data ?? response;
                 const all: any[] = data.products || data.data?.products || [];
                 // Show featured first, fill up to 8 from the rest
@@ -1209,7 +1209,7 @@ export default function HomePage() {
                                             <div className="mb-4">
                                                 <p className="text-xs text-emerald-700 mb-0.5">from</p>
                                                 <p className="text-2xl font-bold text-emerald-900">
-                                                    {formatPrice(Number(product.price))}
+                                                    {formatPrice(Number(product.displayPrice ?? product.price))}
                                                 </p>
                                             </div>
 
