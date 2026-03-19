@@ -478,7 +478,6 @@ export default function CustomerDashboardPage() {
               { id: 'overview', label: 'Overview', icon: Activity },
               { id: 'buy', label: 'Buy History', icon: ShoppingCart },
               { id: 'sell', label: 'Sell History', icon: Package },
-              { id: 'refine', label: 'Refine History', icon: FileText },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -821,60 +820,6 @@ export default function CustomerDashboardPage() {
             </div>
           )}
 
-          {/* Refine History Tab */}
-          {activeTab === 'refine' && (
-            <div>
-              <h3 className="text-2xl font-bold text-emerald-900 mb-6">Refining Order History</h3>
-              {stats && stats.refiningOrders.length > 0 ? (
-                <div className="space-y-3">
-                  {stats.refiningOrders.map((order) => (
-                    <div key={order.id} className="flex items-center justify-between p-5 border-2 border-emerald-100 rounded-xl hover:border-blue-300 hover:shadow-md transition-all">
-                      <div className="flex items-center gap-4 flex-1">
-                        <div className="p-3 bg-blue-50 rounded-xl">
-                          <FileText className="w-6 h-6 text-blue-600" />
-                        </div>
-                        <div className="flex-1">
-                          <p className="font-bold text-lg text-emerald-900">{order.orderNumber}</p>
-                          <p className="text-sm text-emerald-700 flex items-center gap-2 mt-1">
-                            <Calendar className="w-4 h-4" />
-                            {formatDate(order.createdAt)}
-                          </p>
-                        </div>
-                        <div className="text-right mr-4">
-                          {order.finalNetValue ? (
-                            <>
-                              <p className="text-sm text-emerald-700 mb-1">Net Value</p>
-                              <p className="font-bold text-xl text-emerald-900">{formatCurrency(order.finalNetValue)}</p>
-                            </>
-                          ) : (
-                            <p className="text-sm text-emerald-600">Pending assay</p>
-                          )}
-                        </div>
-                        <div>
-                          {getStatusBadge(order.status)}
-                        </div>
-                      </div>
-                      <Link
-                        href={`/account/refining-orders/${order.id}`}
-                        className="ml-4 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors flex items-center gap-2"
-                      >
-                        <Eye className="w-4 h-4" />
-                        View
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-16">
-                  <FileText className="w-16 h-16 text-emerald-300 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-emerald-900 mb-2">No Refining Orders Yet</h3>
-                  <p className="text-emerald-700 mb-6 max-w-md mx-auto">
-                    Refining services will appear here once you place an order
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </AccountLayout>
