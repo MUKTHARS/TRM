@@ -379,10 +379,10 @@ export default function CustomerDashboardPage() {
       <div className="mb-8">
         <div className="flex items-start justify-between flex-wrap gap-2">
           <div>
-            <h1 className="text-4xl font-bold text-emerald-900 mb-2">
+            <h1 className="text-2xl font-bold text-emerald-900 mb-1">
               Welcome back, {user?.firstName}!
             </h1>
-            <p className="text-lg text-emerald-700">
+            <p className="text-sm text-emerald-700">
               Here's an overview of your trading activity
             </p>
           </div>
@@ -397,7 +397,7 @@ export default function CustomerDashboardPage() {
 
       {/* KYC Status Banner */}
       {user?.kycStatus !== 'VERIFIED' && (
-        <div className={`${kycConfig.bg} border-2 ${kycConfig.border} rounded-2xl p-6 mb-8`}>
+        <div className={`${kycConfig.bg} border-2 ${kycConfig.border} rounded-xl p-4 mb-6`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className={`p-3 rounded-xl ${kycConfig.bg} border-2 ${kycConfig.border}`}>
@@ -426,44 +426,44 @@ export default function CustomerDashboardPage() {
       )}
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div className="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-200 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-          <div className="flex items-center justify-between mb-4">
-            <div className="p-3 bg-green-100 rounded-xl">
-              <ShoppingCart className="w-6 h-6 text-green-600" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div className="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl shadow p-4 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-3">
+            <div className="p-2 bg-green-100 rounded-lg">
+              <ShoppingCart className="w-5 h-5 text-green-600" />
             </div>
             <TrendingUp className="w-5 h-5 text-green-600" />
           </div>
           <h3 className="text-sm font-semibold text-green-800 mb-1">Buy Orders</h3>
-          <p className="text-3xl font-bold text-green-900 mb-2">{buyOrdersCount}</p>
+          <p className="text-2xl font-bold text-green-900 mb-1">{buyOrdersCount}</p>
           <Link href="#" onClick={(e) => { e.preventDefault(); setActiveTab('buy'); }} className="text-sm text-green-700 hover:text-green-800 font-medium flex items-center gap-1">
             View all <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
 
-        <div className="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-200 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-          <div className="flex items-center justify-between mb-4">
-            <div className="p-3 bg-purple-100 rounded-xl">
-              <Package className="w-6 h-6 text-purple-600" />
+        <div className="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-200 rounded-xl shadow p-4 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-3">
+            <div className="p-2 bg-purple-100 rounded-lg">
+              <Package className="w-5 h-5 text-purple-600" />
             </div>
             <TrendingUp className="w-5 h-5 text-purple-600" />
           </div>
           <h3 className="text-sm font-semibold text-purple-800 mb-1">Sell Orders</h3>
-          <p className="text-3xl font-bold text-purple-900 mb-2">{sellOrdersCount}</p>
+          <p className="text-2xl font-bold text-purple-900 mb-1">{sellOrdersCount}</p>
           <Link href="/account/sell-orders" onClick={(e) => { e.preventDefault(); setActiveTab('sell'); }} className="text-sm text-purple-700 hover:text-purple-800 font-medium flex items-center gap-1">
             View all <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-          <div className="flex items-center justify-between mb-4">
-            <div className="p-3 bg-blue-100 rounded-xl">
-              <FileText className="w-6 h-6 text-blue-600" />
+        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow p-4 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-3">
+            <div className="p-2 bg-blue-100 rounded-lg">
+              <FileText className="w-5 h-5 text-blue-600" />
             </div>
             <TrendingUp className="w-5 h-5 text-blue-600" />
           </div>
           <h3 className="text-sm font-semibold text-blue-800 mb-1">Refining Orders</h3>
-          <p className="text-3xl font-bold text-blue-900 mb-2">{stats?.summary.totalRefiningOrders || 0}</p>
+          <p className="text-2xl font-bold text-blue-900 mb-1">{stats?.summary.totalRefiningOrders || 0}</p>
           <Link href="#" onClick={(e) => { e.preventDefault(); setActiveTab('refine'); }} className="text-sm text-blue-700 hover:text-blue-800 font-medium flex items-center gap-1">
             View all <ArrowRight className="w-3 h-3" />
           </Link>
@@ -471,7 +471,7 @@ export default function CustomerDashboardPage() {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 overflow-hidden">
+      <div className="bg-white rounded-xl shadow border border-emerald-100 overflow-hidden">
         <div className="border-b border-emerald-100">
           <div className="flex gap-2 p-2">
             {[
@@ -494,14 +494,14 @@ export default function CustomerDashboardPage() {
           </div>
         </div>
 
-        <div className="p-8">
+        <div className="p-5">
           {/* Overview Tab */}
           {activeTab === 'overview' && (
             <div className="space-y-8">
               {/* Recent Buy Orders */}
               {displayBuyOrders.length > 0 && (
                 <div>
-                  <h3 className="text-xl font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-emerald-900 mb-3 flex items-center gap-2">
                     <ShoppingCart className="w-5 h-5 text-green-600" />
                     Recent Buy Orders
                   </h3>
@@ -546,7 +546,7 @@ export default function CustomerDashboardPage() {
               {/* Recent Sell Orders */}
               {displaySellOrders.length > 0 && (
                 <div>
-                  <h3 className="text-xl font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-emerald-900 mb-3 flex items-center gap-2">
                     <Package className="w-5 h-5 text-purple-600" />
                     Recent Sell Orders
                   </h3>
@@ -606,7 +606,7 @@ export default function CustomerDashboardPage() {
               {/* Recent Refining Orders */}
               {stats && stats.refiningOrders.length > 0 && (
                 <div>
-                  <h3 className="text-xl font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-emerald-900 mb-3 flex items-center gap-2">
                     <FileText className="w-5 h-5 text-blue-600" />
                     Recent Refining Orders
                   </h3>
@@ -649,7 +649,7 @@ export default function CustomerDashboardPage() {
                   <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-full flex items-center justify-center">
                     <Activity className="w-12 h-12 text-emerald-600" />
                   </div>
-                  <h3 className="text-2xl font-bold text-emerald-900 mb-2">No Activity Yet</h3>
+                  <h3 className="text-base font-bold text-emerald-900 mb-2">No Activity Yet</h3>
                   <p className="text-emerald-700 mb-6 max-w-md mx-auto">
                     Start trading precious metals to see your activity here
                   </p>
@@ -677,7 +677,7 @@ export default function CustomerDashboardPage() {
           {/* Buy History Tab */}
           {activeTab === 'buy' && (
             <div>
-              <h3 className="text-2xl font-bold text-emerald-900 mb-6">Buy Order History</h3>
+              <h3 className="text-lg font-bold text-emerald-900 mb-4">Buy Order History</h3>
               {loadingBuyOrders ? (
                 <div className="text-center py-16">
                   <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"></div>
@@ -689,7 +689,7 @@ export default function CustomerDashboardPage() {
                     <div key={order.id} className="flex items-center justify-between p-5 border-2 border-emerald-100 rounded-xl hover:border-green-300 hover:shadow-md transition-all">
                       <div className="flex items-center gap-4 flex-1">
                         <div className="p-3 bg-green-50 rounded-xl">
-                          <ShoppingCart className="w-6 h-6 text-green-600" />
+                          <ShoppingCart className="w-5 h-5 text-green-600" />
                         </div>
                         <div className="flex-1">
                           <p className="font-bold text-lg text-emerald-900">{order.orderNumber}</p>
@@ -705,7 +705,7 @@ export default function CustomerDashboardPage() {
                         </div>
                         <div className="text-right mr-4">
                           <p className="text-sm text-emerald-700 mb-1">Total Amount</p>
-                          <p className="font-bold text-xl text-emerald-900">{formatCurrency(order.totalAmount)}</p>
+                          <p className="font-bold text-base text-emerald-900">{formatCurrency(order.totalAmount)}</p>
                         </div>
                         <div>
                           {getStatusBadge(order.status)}
@@ -724,7 +724,7 @@ export default function CustomerDashboardPage() {
               ) : (
                 <div className="text-center py-16">
                   <ShoppingCart className="w-16 h-16 text-emerald-300 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-emerald-900 mb-2">No Buy Orders Yet</h3>
+                  <h3 className="text-base font-bold text-emerald-900 mb-2">No Buy Orders Yet</h3>
                   <p className="text-emerald-700 mb-6 max-w-md mx-auto">
                     Start shopping for precious metals to see your buy history here
                   </p>
@@ -743,7 +743,7 @@ export default function CustomerDashboardPage() {
           {/* Sell History Tab */}
           {activeTab === 'sell' && (
             <div>
-              <h3 className="text-2xl font-bold text-emerald-900 mb-6">Sell Order History</h3>
+              <h3 className="text-lg font-bold text-emerald-900 mb-4">Sell Order History</h3>
               {loadingSellOrders ? (
                 <div className="text-center py-16">
                   <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
@@ -758,7 +758,7 @@ export default function CustomerDashboardPage() {
                       <div key={order.id} className="flex items-center justify-between p-5 border-2 border-emerald-100 rounded-xl hover:border-purple-300 hover:shadow-md transition-all">
                         <div className="flex items-center gap-4 flex-1">
                           <div className="p-3 bg-purple-50 rounded-xl">
-                            <Package className="w-6 h-6 text-purple-600" />
+                            <Package className="w-5 h-5 text-purple-600" />
                           </div>
                           <div className="flex-1">
                             <p className="font-bold text-lg text-emerald-900">{order.orderNumber}</p>
@@ -771,7 +771,7 @@ export default function CustomerDashboardPage() {
                             {valueInfo.isFinal ? (
                               <>
                                 <p className="text-sm text-emerald-700 mb-1">Final Price</p>
-                                <p className="font-bold text-xl text-emerald-900 flex items-center justify-end gap-1">
+                                <p className="font-bold text-base text-emerald-900 flex items-center justify-end gap-1">
                                   <PoundSterling className="w-5 h-5" />
                                   {formatCurrencyValue(valueInfo.amount)}
                                 </p>
@@ -779,7 +779,7 @@ export default function CustomerDashboardPage() {
                             ) : (
                               <>
                                 <p className="text-sm text-amber-700 mb-1">Estimated Value</p>
-                                <p className="font-bold text-xl text-amber-800 flex items-center justify-end gap-1">
+                                <p className="font-bold text-base text-amber-800 flex items-center justify-end gap-1">
                                   <PoundSterling className="w-5 h-5" />
                                   {formatCurrencyValue(valueInfo.amount)}
                                 </p>
@@ -804,7 +804,7 @@ export default function CustomerDashboardPage() {
               ) : (
                 <div className="text-center py-16">
                   <Package className="w-16 h-16 text-emerald-300 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-emerald-900 mb-2">No Sell Orders Yet</h3>
+                  <h3 className="text-base font-bold text-emerald-900 mb-2">No Sell Orders Yet</h3>
                   <p className="text-emerald-700 mb-6 max-w-md mx-auto">
                     Start selling your precious metals to see your sell history here
                   </p>
