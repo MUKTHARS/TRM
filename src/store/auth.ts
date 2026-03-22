@@ -74,6 +74,11 @@ export const useAuthStore = create<AuthState>()(
             isLoading: false,
             error: null,
           });
+
+          // Identify the logged-in user to the Saple bot
+          if (typeof window !== 'undefined' && (window as any).sapleBot) {
+            (window as any).sapleBot('identify', { customer_id: user.email });
+          }
         } catch (error: any) {
           const errorMessage = error.response?.data?.message || error.message || 'Login failed';
           set({
