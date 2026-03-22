@@ -277,6 +277,14 @@ export function Header() {
     router.push('/');
   };
 
+  // On page load, identify already-logged-in user to Saple bot
+  // The bot embed script queues this if the iframe isn't ready yet
+  useEffect(() => {
+    if (isAuthenticated && user?.email && (window as any).sapleBot) {
+      (window as any).sapleBot('identify', { customer_id: user.email });
+    }
+  }, [isAuthenticated, user?.email]);
+
   // Detect scroll to toggle classes
   useEffect(() => {
     const handleScroll = () => {
