@@ -198,7 +198,7 @@ export default function SellOrderDetailsPage() {
                             <div className="space-y-4 mb-6">
                                 <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
                                     <span className="text-gray-600 text-sm font-medium">Quoted Price</span>
-                                    <span className="font-bold text-gray-900 text-lg">${Number(order.quotedPrice).toFixed(2)}</span>
+                                    <span className="font-bold text-gray-900 text-lg">£{Number(order.quotedPrice).toFixed(2)}</span>
                                 </div>
 
                                 {order.finalPrice ? (

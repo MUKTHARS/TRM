@@ -54,6 +54,28 @@ export default function OrderDetailsPage() {
     const router = useRouter();
     const [order, setOrder] = useState<OrderDetail | null>(null);
     const [loading, setLoading] = useState(true);
+    const [downloadingInvoice, setDownloadingInvoice] = useState(false);
+
+    const handleDownloadInvoice = async () => {
+        if (!order) return;
+        try {
+            setDownloadingInvoice(true);
+            const response = await apiClient.get(`/orders/${order.id}/invoice`, { responseType: 'blob' });
+            const url = window.URL.createObjectURL(new Blob([response.data], { type: 'application/pdf' }));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `Invoice-${order.orderNumber}.pdf`);
+            document.body.appendChild(link);
+            link.click();
+            link.parentNode?.removeChild(link);
+            window.URL.revokeObjectURL(url);
+            toast.success('Invoice downloaded');
+        } catch {
+            toast.error('Failed to download invoice');
+        } finally {
+            setDownloadingInvoice(false);
+        }
+    };
 
     useEffect(() => {
         if (params?.id && !isChecking) {
@@ -138,11 +160,12 @@ export default function OrderDetailsPage() {
                     </div>
                     <div className="flex gap-2">
                         <button
-                            onClick={() => toast.success('Downloading invoice...')}
-                            className="px-4 py-2 border border-emerald-200 rounded-lg text-emerald-700 hover:bg-emerald-50 flex items-center gap-2 transition-colors"
+                            onClick={handleDownloadInvoice}
+                            disabled={downloadingInvoice}
+                            className="px-4 py-2 border border-emerald-200 rounded-lg text-emerald-700 hover:bg-emerald-50 flex items-center gap-2 transition-colors disabled:opacity-50"
                         >
                             <Download className="w-4 h-4" />
-                            Invoice
+                            {downloadingInvoice ? 'Downloading...' : 'Invoice'}
                         </button>
                     </div>
                 </div>

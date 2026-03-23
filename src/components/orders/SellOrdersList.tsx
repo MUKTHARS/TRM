@@ -415,7 +415,7 @@ export default function SellOrdersList() {
                                         <div className="mt-2 text-sm text-gray-900 space-y-1">
                                             <div className="flex justify-between py-2 border-b border-gray-100">
                                                 <span className="text-gray-500">Quoted Price</span>
-                                                <span className="font-medium">${selectedOrder.quotedPrice.toFixed(2)}</span>
+                                                <span className="font-medium">£{selectedOrder.quotedPrice.toFixed(2)}</span>
                                             </div>
                                             {selectedOrder.finalPrice && (
                                                 <div className="flex justify-between py-2 border-b border-gray-100">

@@ -46,6 +46,28 @@ export default function BuyOrderDetailsPage() {
     const [loading, setLoading] = useState(true);
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+    const [downloadingInvoice, setDownloadingInvoice] = useState(false);
+
+    const handleDownloadInvoice = async () => {
+        if (!order) return;
+        try {
+            setDownloadingInvoice(true);
+            const response = await apiClient.get(`/orders/${order.id}/invoice`, { responseType: 'blob' });
+            const url = window.URL.createObjectURL(new Blob([response.data], { type: 'application/pdf' }));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `Invoice-${order.orderNumber}.pdf`);
+            document.body.appendChild(link);
+            link.click();
+            link.parentNode?.removeChild(link);
+            window.URL.revokeObjectURL(url);
+            toast.success('Invoice downloaded');
+        } catch {
+            toast.error('Failed to download invoice');
+        } finally {
+            setDownloadingInvoice(false);
+        }
+    };
 
     useEffect(() => {
         if (params?.id) {
@@ -122,13 +144,13 @@ export default function BuyOrderDetailsPage() {
                         </div>
                     </div>
                     <div className="flex gap-2">
-                        <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 font-medium transition-colors text-sm">
+                        <button onClick={() => window.print()} className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 font-medium transition-colors text-sm">
                             <Printer className="w-4 h-4" />
                             Print
                         </button>
-                        <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 font-medium transition-colors text-sm">
+                        <button onClick={handleDownloadInvoice} disabled={downloadingInvoice} className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 font-medium transition-colors text-sm disabled:opacity-50">
                             <Download className="w-4 h-4" />
-                            Download Invoice
+                            {downloadingInvoice ? 'Downloading...' : 'Download Invoice'}
                         </button>
                     </div>
                 </div>
