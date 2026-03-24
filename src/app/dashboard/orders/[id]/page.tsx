@@ -53,7 +53,8 @@ export default function BuyOrderDetailsPage() {
         try {
             setDownloadingInvoice(true);
             const response = await apiClient.get(`/orders/${order.id}/invoice`, { responseType: 'blob' });
-            const url = window.URL.createObjectURL(new Blob([response.data], { type: 'application/pdf' }));
+            // apiClient.get returns response.data directly; with responseType:'blob' that IS the Blob
+            const url = window.URL.createObjectURL(new Blob([response as any], { type: 'application/pdf' }));
             const link = document.createElement('a');
             link.href = url;
             link.setAttribute('download', `Invoice-${order.orderNumber}.pdf`);
