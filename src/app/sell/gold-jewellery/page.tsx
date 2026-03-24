@@ -159,10 +159,10 @@ export default function SellGoldJewellery() {
                 <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
                     <div className="max-w-3xl">
                         <h1 className="text-4xl md:text-5xl lg:text-5xl font-bold mb-6 text-white">
-                            Sell Gold Jewellery
+                            Sell Your Scrap Jewellery in the UK – Online or Visit Our London Shop
                         </h1>
                         <p className="text-xl text-white mb-8 leading-relaxed">
-                            Turn your gold jewellery into cash today. We buy all types of gold jewellery including rings, necklaces, bracelets, earrings, and more. Get top prices based on weight and purity.
+                            Sell your gold online or in person at our London shop with BRM Metals. Our process is simple, transparent, and designed to give you the best possible value for your gold and precious metals.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4">
                             {/* <Button
@@ -186,6 +186,33 @@ export default function SellGoldJewellery() {
                                 How It Works
                             </Button> */}
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Intro Overview */}
+            <section className="py-14 bg-white border-b border-emerald-100">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <p className="text-2xl text-emerald-800 leading-relaxed">
+                        Simply enter the weight and carat of your items into our online gold calculator to receive a guaranteed gold price based on live market rates.
+                    </p>
+                    <p className="text-xl text-emerald-700">
+                        Sell your gold for cash with one of the UK's most trusted gold buyers.
+                    </p>
+                    <div className="bg-emerald-50 rounded-2xl p-8 border border-emerald-100">
+                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">We buy all items containing precious metals, including:</h3>
+                        <ul className="space-y-4">
+                            {[
+                                'Gold jewellery (necklaces, rings, bracelets)',
+                                'Gold coins and gold bars',
+                                'Silver, platinum, and palladium',
+                            ].map((item, i) => (
+                                <li key={i} className="flex items-start gap-3 text-xl text-emerald-800">
+                                    <span className="text-amber-500 font-bold text-2xl mt-0.5">✓</span>
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
             </section>
@@ -233,6 +260,34 @@ export default function SellGoldJewellery() {
                                 Broken, damaged, or out-of-style jewellery accepted. We pay for the gold content.
                             </p>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Guaranteed Gold Prices */}
+            <section className="py-16 bg-white">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900">
+                        Guaranteed Gold Prices Based on Live Market Rates
+                    </h2>
+                    <p className="text-2xl text-emerald-700">
+                        We are one of the few companies in the UK that can guarantee your gold price.
+                    </p>
+                    {[
+                        { title: 'Live Market Rates', desc: 'Our prices are based on live market rates displayed on our website.' },
+                        { title: 'No Hidden Deductions', desc: 'What you see is what you get — no hidden deductions.' },
+                        { title: 'Best Available Price', desc: 'Whether selling a single item or a large quantity, you\'ll always receive our best available price.' },
+                    ].map((item, i) => (
+                        <div key={i} className="bg-emerald-50 rounded-2xl p-8 border border-emerald-100">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-3">{item.title}</h3>
+                            <p className="text-xl text-emerald-700">{item.desc}</p>
+                        </div>
+                    ))}
+                    <div className="bg-amber-50 border-l-4 border-amber-400 rounded-2xl p-8">
+                        <p className="text-xl font-bold text-amber-900 mb-2">Important:</p>
+                        <p className="text-xl text-amber-800">
+                            The spot price is the global raw gold rate — but what truly matters is the actual payout you receive. At BRM Metals, we clearly display your real payout price, not just market estimates.
+                        </p>
                     </div>
                 </div>
             </section>
@@ -497,6 +552,216 @@ export default function SellGoldJewellery() {
                 </div>
             </section>
 
+            {/* Lock in Your Gold Price */}
+            <section className="py-16 bg-white">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900">
+                        Lock in Your Gold Price Today
+                    </h2>
+                    <p className="text-2xl text-emerald-700">
+                        Gold prices change constantly. Don't risk market fluctuations — lock in your price today using our online calculator.
+                    </p>
+                    <ul className="space-y-4">
+                        {[
+                            'Open: Monday to Friday, 09:00 – 16:00',
+                            'No appointment necessary for in-store visits',
+                            'Quick, simple, and secure process',
+                        ].map((item, i) => (
+                            <li key={i} className="flex items-center gap-3 text-xl text-emerald-800">
+                                <span className="text-amber-500 font-bold text-2xl">✓</span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="bg-emerald-50 rounded-2xl p-8 border border-emerald-100">
+                        <p className="text-2xl font-bold text-emerald-900 mb-3">Sell Online from Anywhere in the UK</p>
+                        <p className="text-xl text-emerald-700 mb-6">If you are unable to visit our London shop, you can still sell your gold quickly and securely online.</p>
+                        <Button
+                            size="lg"
+                            style={{ backgroundColor: '#d4af37', color: '#1a472a' }}
+                            className="hover:bg-amber-500 shadow-lg px-8"
+                            onClick={() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' })}
+                        >
+                            Get Instant Quote
+                            <ArrowRight className="w-5 h-5 ml-2" />
+                        </Button>
+                    </div>
+                </div>
+            </section>
+
+            {/* Sell Online Step by Step */}
+            <section className="py-16 bg-emerald-50">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-10">
+                        Sell Online from Anywhere in the UK
+                    </h2>
+                    <div className="space-y-5">
+                        {[
+                            { step: '1', text: 'Use your smartphone to access our live gold calculator on the BRM Metals website' },
+                            { step: '2', text: 'Enter your item details to receive a price estimate' },
+                            { step: '3', text: 'Send your gold securely using Royal Mail Special Delivery (insured and trackable)' },
+                            { step: '4', text: 'Once received, we test and analyse your items' },
+                            { step: '5', text: 'If you accept our quote, you receive same-day bank transfer' },
+                        ].map((item, i) => (
+                            <div key={i} className="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm flex items-start gap-5">
+                                <div className="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <span className="text-2xl font-bold text-amber-600">{item.step}</span>
+                                </div>
+                                <p className="text-xl text-emerald-700 mt-3">{item.text}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <p className="text-lg text-emerald-600 mt-8 italic">
+                        We strongly recommend all customers use fully insured delivery services to ensure maximum security when sending valuables.
+                    </p>
+                </div>
+            </section>
+
+            {/* Gold Testing & Valuation Process */}
+            <section className="py-16 bg-white">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900">
+                        Our Gold Testing &amp; Valuation Process
+                    </h2>
+                    <p className="text-2xl text-emerald-700">
+                        We follow a strict and transparent process to ensure accurate valuation.
+                    </p>
+                    {[
+                        {
+                            title: 'Hallmarked Jewellery',
+                            points: ['Up to 93% of live gold value based on our website price quote', 'Fast and efficient evaluation'],
+                        },
+                        {
+                            title: 'Advanced XRF Testing',
+                            points: ['Non-destructive, highly accurate testing method', 'Immediate and transparent results'],
+                        },
+                        {
+                            title: 'Non-Hallmarked Jewellery',
+                            points: ['Small sample filing for testing', 'XRF analysis to determine purity'],
+                        },
+                        {
+                            title: 'Antique or Heavily Plated Items',
+                            points: ['Items are melted into a bar', 'Sample drilled and tested', 'Final purity confirmed for accurate payout'],
+                        },
+                    ].map((item, i) => (
+                        <div key={i} className="bg-emerald-50 rounded-2xl p-8 border border-emerald-100">
+                            <h3 className="text-2xl font-bold text-emerald-900 mb-4">{item.title}</h3>
+                            <ul className="space-y-3">
+                                {item.points.map((pt, j) => (
+                                    <li key={j} className="flex items-start gap-3 text-xl text-emerald-700">
+                                        <span className="text-amber-500 font-bold text-2xl mt-0.5">✓</span>
+                                        {pt}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                    <div className="bg-amber-50 border-l-4 border-amber-400 rounded-2xl p-8">
+                        <p className="text-xl font-bold text-amber-900 mb-2">Price Adjustments for Impurities</p>
+                        <p className="text-xl text-amber-800">
+                            If your jewellery contains mixed metals or impurities, the final price will reflect the true gold content. We always explain this clearly before proceeding.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            {/* Fully Secure & Transparent Service */}
+            <section className="py-16 bg-emerald-50">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <div className="bg-white rounded-2xl p-8 border border-emerald-100 shadow-sm">
+                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Fully Secure &amp; Transparent Service</h3>
+                        <ul className="space-y-4">
+                            {[
+                                'All items processed under CCTV surveillance',
+                                'Secure handling at our London facility',
+                                'Transparent valuations with no hidden fees',
+                            ].map((pt, i) => (
+                                <li key={i} className="flex items-start gap-3 text-xl text-emerald-700">
+                                    <span className="text-amber-500 font-bold text-2xl mt-0.5">✓</span>{pt}
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="text-lg text-emerald-600 mt-6 italic">
+                            We have built a strong reputation with thousands of satisfied customers across the UK, offering a safe and reliable gold-selling experience.
+                        </p>
+                    </div>
+
+                    <div className="bg-white rounded-2xl p-8 border border-emerald-100 shadow-sm">
+                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Selling Gold Over £2,500</h3>
+                        <ul className="space-y-4">
+                            {[
+                                'We recommend splitting parcels to maintain full insurance coverage',
+                                'Alternatively, visit our London shop for high-value transactions',
+                            ].map((pt, i) => (
+                                <li key={i} className="flex items-start gap-3 text-xl text-emerald-700">
+                                    <span className="text-amber-500 font-bold text-2xl mt-0.5">✓</span>{pt}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div className="bg-white rounded-2xl p-8 border border-emerald-100 shadow-sm">
+                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Fast &amp; Secure Payment</h3>
+                        <ul className="space-y-4">
+                            {[
+                                'Gold received and verified quickly',
+                                'Same-day payment via bank transfer (Faster Payments Service)',
+                                'Safe, secure, and hassle-free process',
+                            ].map((pt, i) => (
+                                <li key={i} className="flex items-start gap-3 text-xl text-emerald-700">
+                                    <span className="text-amber-500 font-bold text-2xl mt-0.5">✓</span>{pt}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            {/* Do You Pay More for Gold Coins & Bars? */}
+            <section className="py-16 bg-white">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-900">
+                        Do You Pay More for Gold Coins &amp; Bars?
+                    </h2>
+                    <p className="text-2xl text-emerald-700">
+                        Yes — we offer higher-than-scrap prices for investment gold.
+                    </p>
+                    <ul className="space-y-4">
+                        {[
+                            'Gold coins and bars are typically 22ct or 24ct',
+                            'Higher purity means higher value',
+                            'Prices updated daily based on live market rates',
+                        ].map((item, i) => (
+                            <li key={i} className="flex items-center gap-3 text-xl text-emerald-800">
+                                <span className="text-amber-500 font-bold text-2xl">✓</span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="bg-emerald-50 rounded-2xl p-8 border border-emerald-100">
+                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Why Choose BRM Metals?</h3>
+                        <ul className="space-y-4">
+                            {[
+                                'Up to 93% payout based on live gold prices',
+                                'Real-time gold price calculator',
+                                'UK-wide service (online & in-store)',
+                                'Trusted and transparent valuations',
+                                'Advanced XRF testing technology',
+                                'Fast same-day payments',
+                                'Secure and professional service',
+                            ].map((item, i) => (
+                                <li key={i} className="flex items-center gap-3 text-xl text-emerald-800">
+                                    <span className="text-amber-500 font-bold text-2xl">✓</span>
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            
             {/* FAQ Section */}
             <section className="py-16 bg-emerald-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -543,6 +808,7 @@ export default function SellGoldJewellery() {
                     </div>
                 </div>
             </section>
+
         </MainLayout>
     );
 }
