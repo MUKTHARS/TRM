@@ -935,15 +935,15 @@ const handleContinueToPayment = async () => {
                         </div>
                         <div className="flex justify-between">
                           <span className="text-blue-800 font-medium">Account Name:</span>
-                          <span className="text-blue-900">BRM Metals Ltd</span>
+                          <span className="text-blue-900">BRM METALS</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-blue-800 font-medium">Sort Code:</span>
-                          <span className="text-blue-900">30-00-00</span>
+                          <span className="text-blue-900">30-99-50</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-blue-800 font-medium">Account Number:</span>
-                          <span className="text-blue-900">12345678</span>
+                          <span className="text-blue-900">78440768</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-blue-800 font-medium">Reference:</span>

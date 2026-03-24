@@ -92,9 +92,9 @@ export default function BankPaymentPage() {
 
   const bankDetails = {
     bankName: 'Lloyds Bank',
-    accountName: 'BRM Metals Ltd',
-    sortCode: '30-00-00',
-    accountNumber: '12345678',
+    accountName: 'BRM METALS',
+    sortCode: '30-99-50',
+    accountNumber: '78440768',
     reference: orderNumber || (orderId ? `ORDER-${orderId.slice(0, 8).toUpperCase()}` : 'BRM-METAL-ORDER'),
     iban: 'GB33BUKB20201512345678',
     swift: 'BUKBGB22'
