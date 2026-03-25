@@ -228,6 +228,7 @@ export default function SellEstimate() {
     const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['gold-jewelry']));
     const [rowValues, setRowValues] = useState<Record<string, string>>({});
     const [goldPricePerGram, setGoldPricePerGram] = useState(0);
+    const [sellMultipliers, setSellMultipliers] = useState<Record<string, number>>({});
 
     useEffect(() => {
         apiClient.get('/pricing/current').then((res: any) => {
@@ -235,6 +236,13 @@ export default function SellEstimate() {
             prices.forEach((p) => {
                 if (p.metalType === 'GOLD') setGoldPricePerGram(p.currentPrice / TROY_OZ_TO_GRAM);
             });
+        }).catch(() => {});
+
+        apiClient.get('/pricing/sell-config').then((res: any) => {
+            const config: any[] = res?.data?.config ?? [];
+            const map: Record<string, number> = {};
+            config.forEach((c) => { map[c.assetType] = Number(c.marketValuePercent) / 100; });
+            setSellMultipliers(map);
         }).catch(() => {});
     }, []);
 
@@ -888,7 +896,7 @@ export default function SellEstimate() {
                                                     <td className="px-6 py-4 text-emerald-900">{coin.name}</td>
                                                     <td className="px-6 py-4 text-right text-amber-600 font-bold">
                                                         {goldPricePerGram > 0
-                                                            ? `£${(goldPricePerGram * coin.weightInGrams).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                                                            ? `£${(goldPricePerGram * coin.weightInGrams * (sellMultipliers['GOLD_COINS'] ?? 1)).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
                                                             : '—'}
                                                     </td>
                                                 </tr>
@@ -909,7 +917,7 @@ export default function SellEstimate() {
                                                     <td className="px-6 py-4 text-emerald-900">{bar.name}</td>
                                                     <td className="px-6 py-4 text-right text-amber-600 font-bold">
                                                         {goldPricePerGram > 0
-                                                            ? `£${(goldPricePerGram * bar.weightInGrams).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                                                            ? `£${(goldPricePerGram * bar.weightInGrams * (sellMultipliers['GOLD_BARS'] ?? 1)).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
                                                             : '—'}
                                                     </td>
                                                 </tr>
