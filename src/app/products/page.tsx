@@ -190,11 +190,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
                   Out of Stock
                 </div>
               )}
-              {product.inStock && (
-                <div className="absolute bottom-2 right-2 bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-xs font-medium">
-                  {`Available: ${product.availableQuantity ?? 0}`}
-                </div>
-              )}
             </div>
           </div>
 
@@ -204,20 +199,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
               <div className="flex items-start justify-between mb-2">
                 <div className="flex-1">
                   <div className="flex items-center space-x-2 mb-2">
-                    <span className={`px-2 py-1 text-xs font-medium rounded-full ${product.metal === 'Gold' ? 'bg-gradient-to-r from-amber-300 to-amber-400 text-emerald-900' :
-                      product.metal === 'Silver' ? 'bg-gradient-to-r from-slate-300 to-slate-400 text-slate-800' :
-                        product.metal === 'Platinum' ? 'bg-gradient-to-r from-gray-300 to-gray-400 text-gray-800' :
-                          'bg-gradient-to-r from-emerald-300 to-emerald-400 text-emerald-900'
-                      }`}>
-                      {product.metal}
-                    </span>
-                    {product.rating && (
-                      <div className="flex items-center space-x-1">
-                        <Star className="w-4 h-4 text-amber-400 fill-current" />
-                        <span className="text-sm text-emerald-700">
-                          {product.rating.toFixed(1)} ({product.reviews})
-                        </span>
-                      </div>
+                    {product.inStock && (
+                      <span className="px-2 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700">
+                        Available: {product.availableQuantity ?? 0}
+                      </span>
                     )}
                   </div>
                   <h3 className="text-xl font-semibold text-emerald-900 mb-2">
@@ -352,11 +337,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
               Out of Stock
             </div>
           )}
-          {product.inStock && (
-            <div className="absolute bottom-2 right-2 bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-xs font-medium">
-              {`Available: ${product.availableQuantity ?? 0}`}
-            </div>
-          )}
 
           <button
             onClick={() => setIsWishlisted(!isWishlisted)}
@@ -369,20 +349,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode, onAddToCar
 
       <div className="p-4">
         <div className="flex items-center justify-between mb-2">
-          <span className={`px-2 py-1 text-xs font-medium rounded-full ${product.metal === 'Gold' ? 'bg-gradient-to-r from-amber-300 to-amber-400 text-emerald-900' :
-            product.metal === 'Silver' ? 'bg-gradient-to-r from-slate-300 to-slate-400 text-slate-800' :
-              product.metal === 'Platinum' ? 'bg-gradient-to-r from-gray-300 to-gray-400 text-gray-800' :
-                'bg-gradient-to-r from-emerald-300 to-emerald-400 text-emerald-900'
-            }`}>
-            {product.metal}
-          </span>
-          {product.rating && (
-            <div className="flex items-center space-x-1">
-              <Star className="w-4 h-4 text-amber-400 fill-current" />
-              <span className="text-sm text-emerald-700">
-                {product.rating.toFixed(1)} ({product.reviews})
-              </span>
-            </div>
+          {product.inStock && (
+            <span className="px-2 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700">
+              Available: {product.availableQuantity ?? 0}
+            </span>
           )}
         </div>
 
