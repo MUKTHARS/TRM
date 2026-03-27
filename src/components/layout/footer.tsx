@@ -79,7 +79,7 @@ export function Footer() {
   return (
     <footer className="bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 text-white relative">
       {/* Subtle background pattern */}
-      <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/5 to-amber-500/5"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/5 to-amber-500/5 pointer-events-none"></div>
       
       {/* Features section */}
       <div className="border-b border-emerald-700 relative">
@@ -287,7 +287,7 @@ export function Footer() {
 
       {/* Bottom section */}
       <div className="relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/5 via-transparent to-amber-500/5"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/5 via-transparent to-amber-500/5 pointer-events-none"></div>
         <div className="border-t border-emerald-700">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
