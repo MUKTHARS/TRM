@@ -141,19 +141,19 @@ export function Footer() {
                     {CONTACT_INFO.email}
                   </span>
               </div>
-              <div className="flex items-start space-x-3 group">
+              <a
+                href="https://maps.app.goo.gl/UZXbWeKJ97FAcXU69"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start space-x-3 group"
+              >
                 <div className="w-10 h-10 bg-emerald-700/50 rounded-lg flex items-center justify-center group-hover:bg-emerald-600/70 transition-colors border border-emerald-600/30">
                   <MapPin className="w-5 h-5 text-amber-300" />
                 </div>
-                <a
-                  href="https://maps.app.goo.gl/UZXbWeKJ97FAcXU69"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-emerald-100 group-hover:text-white transition-colors hover:underline"
-                >
+                <span className="text-emerald-100 group-hover:text-white transition-colors hover:underline">
                   1st floor suite 8A, 34-35 Hatton Garden, London EC1N 8DX
-                </a>
-              </div>
+                </span>
+              </a>
             </div>
           </div>
 
