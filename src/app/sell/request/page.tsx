@@ -520,7 +520,7 @@ export default function SellRequestPage() {
                         <MapPin className="w-6 h-6 text-emerald-600" />
                         Send Items To Our London Office
                       </h3>
-                      <p className="text-lg font-semibold mb-3 text-amber-700">BRM Metals</p>
+                      <p className="text-lg font-semibold mb-3 text-amber-700">Titan Forge Metals</p>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div className="space-y-2 text-lg">
                           <p className="font-bold text-emerald-900">1st floor suite 8A</p>
@@ -599,7 +599,7 @@ export default function SellRequestPage() {
                 <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-start space-x-3">
                   <AlertCircle className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
                   <div className="text-sm text-amber-800">
-                    <strong>BRM Metals Commitment:</strong> All valuations are estimates. Final payment is determined after professional assay. If you're not satisfied with our offer, we return your items at no cost with full insurance coverage.
+                    <strong>Titan Forge Metals Commitment:</strong> All valuations are estimates. Final payment is determined after professional assay. If you're not satisfied with our offer, we return your items at no cost with full insurance coverage.
                   </div>
                 </div>
 

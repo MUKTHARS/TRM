@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx prisma:*)"
+    ],
+    "additionalDirectories": [
+      "c:\\saple.ai\\brm_metal_frontend\\src\\app\\account\\orders\\[id]",
+      "c:\\saple.ai\\brm_metal_frontend\\src\\app\\dashboard\\orders\\[id]"
+    ]
+  }
+}

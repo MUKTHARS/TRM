@@ -33,7 +33,7 @@ export default function BankPaymentPage() {
   const [storeLocations] = useState<any[]>([
     {
       id: 'hatton-garden',
-      name: 'BRM Metals - Hatton Garden',
+      name: 'Titan Forge Metals - Hatton Garden',
       address: '88 Hatton Garden, London EC1N 8PN',
       hours: 'Mon-Fri: 9am-5:30pm, Sat: 10am-4pm',
       phone: '020 7405 1234'
@@ -92,7 +92,7 @@ export default function BankPaymentPage() {
 
   const bankDetails = {
     bankName: 'Lloyds Bank',
-    accountName: 'BRM METALS',
+    accountName: 'TITAN FORGE METALS',
     sortCode: '30-99-50',
     accountNumber: '78440768',
     reference: orderNumber || (orderId ? `ORDER-${orderId.slice(0, 8).toUpperCase()}` : 'BRM-METAL-ORDER'),
@@ -142,7 +142,7 @@ export default function BankPaymentPage() {
               : `Delivery to ${deliveryDetails.userPostcode || 'saved address'}`;
             const postalCode = isStorePickup ? (storeData?.id === 'hatton-garden' ? 'EC1N 8PN' : '') : (deliveryDetails.userPostcode || '');
             const deliveryNotes = isStorePickup
-              ? `Store Pickup - ${storeData?.name ?? 'BRM Metals'}`
+              ? `Store Pickup - ${storeData?.name ?? 'Titan Forge Metals'}`
               : `Delivery to postal code: ${deliveryDetails.userPostcode}`;
             const addressRes = await apiClient.post('/addresses', {
               type: AddressType.SHIPPING,
@@ -236,7 +236,7 @@ export default function BankPaymentPage() {
 
   const deliveryMethod = deliveryDetails?.deliveryMethod;
   const isStorePickup = deliveryMethod === 'store-pickup';
-  const storeName = storeLocations.find(s => s.id === deliveryDetails?.selectedStore)?.name || 'BRM Metals – Hatton Garden';
+  const storeName = storeLocations.find(s => s.id === deliveryDetails?.selectedStore)?.name || 'Titan Forge Metals – Hatton Garden';
 
   return (
     <MainLayout>
@@ -468,7 +468,7 @@ export default function BankPaymentPage() {
                 <div className="space-y-2 text-sm text-gray-600">
                   <p className="flex items-center gap-2">
                     <Mail className="w-4 h-4 text-gray-400" />
-                    admin@brmmetals.co.uk
+                    admin@titanforgemetals.co.uk
                   </p>
                   <p className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-gray-400" />

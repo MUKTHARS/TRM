@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
                 <h2 className="text-2xl font-bold text-emerald-900 m-0">Privacy Policy</h2>
               </div>
               <p className="text-emerald-800 leading-relaxed">
-                This Privacy Policy explains how BRM Metals Ltd collects, uses, stores, and protects personal information when you use our services, visit our premises, or interact with our website.
+                This Privacy Policy explains how Titan Forge Metals Ltd collects, uses, stores, and protects personal information when you use our services, visit our premises, or interact with our website.
               </p>
               <p className="text-emerald-800 leading-relaxed">
                 We are committed to safeguarding customer information and ensuring that all personal data is handled responsibly and securely in accordance with applicable UK data protection laws, including the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.
@@ -66,7 +66,7 @@ export default function PrivacyPolicyPage() {
                   <Eye className="w-8 h-8 text-amber-500 mr-3" />
                   1. Information We Collect
                 </h2>
-                <p className="text-emerald-800 leading-relaxed mb-4">To provide our services effectively, we may collect certain personal information when you interact with BRM Metals Ltd.</p>
+                <p className="text-emerald-800 leading-relaxed mb-4">To provide our services effectively, we may collect certain personal information when you interact with Titan Forge Metals Ltd.</p>
                 <div className="space-y-4">
                   {[
                     {
@@ -105,7 +105,7 @@ export default function PrivacyPolicyPage() {
                   <div className="bg-white rounded-xl p-6 border border-emerald-100">
                     <h3 className="text-lg font-semibold text-emerald-900 mb-2">Compliance and Fraud Prevention</h3>
                     <p className="text-emerald-800 leading-relaxed mb-2">In certain cases, we may request identification or other documentation to meet regulatory requirements and help prevent fraud or financial crime. Information provided for these purposes may be verified through relevant agencies where required by law.</p>
-                    <p className="text-emerald-800 leading-relaxed">BRM Metals Ltd does not conduct credit checks, and any interaction with our company will not affect your credit rating.</p>
+                    <p className="text-emerald-800 leading-relaxed">Titan Forge Metals Ltd does not conduct credit checks, and any interaction with our company will not affect your credit rating.</p>
                   </div>
                 </div>
               </div>
@@ -132,7 +132,7 @@ export default function PrivacyPolicyPage() {
               <div>
                 <h2 className="text-3xl font-bold text-emerald-900 mb-6">3. Sharing of Personal Information</h2>
                 <div className="bg-white rounded-xl p-6 border border-emerald-100 space-y-3">
-                  <p className="text-emerald-800 leading-relaxed">BRM Metals Ltd respects customer privacy and does not sell or rent personal data to third parties.</p>
+                  <p className="text-emerald-800 leading-relaxed">Titan Forge Metals Ltd respects customer privacy and does not sell or rent personal data to third parties.</p>
                   <p className="text-emerald-800 leading-relaxed">Information may only be shared under limited circumstances, including:</p>
                   {['Where required by law', 'When requested by law enforcement or regulatory authorities', 'When necessary to comply with financial or anti-money laundering regulations'].map((item, i) => (
                     <div key={i} className="flex items-start">
@@ -161,7 +161,7 @@ export default function PrivacyPolicyPage() {
                   <p className="text-emerald-800 leading-relaxed">You have the right to request access to the personal information we hold about you.</p>
                   <p className="text-emerald-800 leading-relaxed">If you believe any information we hold is incorrect or outdated, you may request that it be corrected.</p>
                   <p className="text-emerald-800 leading-relaxed">Customers may also request that their personal data be removed where legally permissible.</p>
-                  <p className="text-emerald-800 leading-relaxed">To make a request regarding your personal data, please contact BRM Metals Ltd using the contact details provided on our website.</p>
+                  <p className="text-emerald-800 leading-relaxed">To make a request regarding your personal data, please contact Titan Forge Metals Ltd using the contact details provided on our website.</p>
                 </div>
               </div>
 
@@ -210,7 +210,7 @@ export default function PrivacyPolicyPage() {
               <div>
                 <h2 className="text-3xl font-bold text-emerald-900 mb-6">9. Changes to This Policy</h2>
                 <div className="bg-white rounded-xl p-6 border border-emerald-100 space-y-3">
-                  <p className="text-emerald-800 leading-relaxed">BRM Metals Ltd may update this Privacy Policy from time to time to reflect changes in legal requirements or business practices.</p>
+                  <p className="text-emerald-800 leading-relaxed">Titan Forge Metals Ltd may update this Privacy Policy from time to time to reflect changes in legal requirements or business practices.</p>
                   <p className="text-emerald-800 leading-relaxed">Any updates will be published on our website and will take effect immediately upon publication.</p>
                 </div>
               </div>
@@ -218,14 +218,14 @@ export default function PrivacyPolicyPage() {
               {/* Policies and Statements */}
               <div className="pt-4">
                 <h2 className="text-3xl font-bold text-emerald-900 mb-4">Policies and Statements</h2>
-                <p className="text-emerald-800 leading-relaxed mb-8">This section outlines the key regulatory, ethical, and operational policies followed by BRM Metals Ltd. These policies demonstrate our commitment to responsible trading, regulatory compliance, and transparent business practices within the precious metals industry.</p>
+                <p className="text-emerald-800 leading-relaxed mb-8">This section outlines the key regulatory, ethical, and operational policies followed by Titan Forge Metals Ltd. These policies demonstrate our commitment to responsible trading, regulatory compliance, and transparent business practices within the precious metals industry.</p>
 
                 <div className="space-y-8">
                   {/* AML Policy */}
                   <div className="bg-gradient-to-r from-emerald-50 to-white rounded-xl p-6 border border-emerald-100">
                     <h3 className="text-2xl font-bold text-emerald-900 mb-4">Anti-Money Laundering (AML) Policy Statement – 2026</h3>
                     <div className="space-y-3">
-                      <p className="text-emerald-800 leading-relaxed">As a precious metals dealer operating in the bullion and scrap metal sector, BRM Metals Ltd recognises the importance of preventing financial crime and ensuring that our services are not misused for money laundering or terrorist financing.</p>
+                      <p className="text-emerald-800 leading-relaxed">As a precious metals dealer operating in the bullion and scrap metal sector, Titan Forge Metals Ltd recognises the importance of preventing financial crime and ensuring that our services are not misused for money laundering or terrorist financing.</p>
                       <p className="text-emerald-800 leading-relaxed">Our company maintains strict internal procedures developed in line with current UK legislation, including:</p>
                       {['Proceeds of Crime Act 2002', 'Terrorism Act 2000', 'Money Laundering Regulations 2007', 'Money Laundering and Terrorist Financing (Amendment) Regulations 2024'].map((item, i) => (
                         <div key={i} className="flex items-start">
@@ -248,7 +248,7 @@ export default function PrivacyPolicyPage() {
                       </div>
                       <div>
                         <h4 className="font-semibold text-emerald-900 mb-2">Customer Due Diligence</h4>
-                        <p className="text-emerald-800 leading-relaxed">BRM Metals Ltd applies a risk-based approach to customer verification and may conduct identity checks where required, collecting identification documents, contact information, and transaction records, all handled in compliance with applicable data protection regulations.</p>
+                        <p className="text-emerald-800 leading-relaxed">Titan Forge Metals Ltd applies a risk-based approach to customer verification and may conduct identity checks where required, collecting identification documents, contact information, and transaction records, all handled in compliance with applicable data protection regulations.</p>
                       </div>
                     </div>
                   </div>
@@ -257,7 +257,7 @@ export default function PrivacyPolicyPage() {
                   <div className="bg-gradient-to-r from-emerald-50 to-white rounded-xl p-6 border border-emerald-100">
                     <h3 className="text-2xl font-bold text-emerald-900 mb-4">Fair Precious Metals Policy</h3>
                     <div className="space-y-3">
-                      <p className="text-emerald-800 leading-relaxed">BRM Metals Ltd is committed to responsible sourcing and ethical trading practices. Our policies aim to ensure that all precious metals handled through our business originate from legitimate sources.</p>
+                      <p className="text-emerald-800 leading-relaxed">Titan Forge Metals Ltd is committed to responsible sourcing and ethical trading practices. Our policies aim to ensure that all precious metals handled through our business originate from legitimate sources.</p>
                       <p className="text-emerald-800 leading-relaxed">Customers using our services confirm that:</p>
                       {['They are 18 years of age or older', 'They have the legal authority to sell the metals they provide', 'The metals are free from any legal claim or dispute', 'All information provided during a transaction is accurate and truthful'].map((item, i) => (
                         <div key={i} className="flex items-start">
@@ -268,7 +268,7 @@ export default function PrivacyPolicyPage() {
                       <p className="text-emerald-800 leading-relaxed">For transactions exceeding certain values, customers may be asked to provide valid identification or proof of address in order to meet regulatory requirements.</p>
                       <div>
                         <h4 className="font-semibold text-emerald-900 mb-2">Trade Customer Declaration</h4>
-                        <p className="text-emerald-800 leading-relaxed mb-2">Businesses wishing to trade with BRM Metals Ltd must confirm that they are the legitimate owners of goods being sold, that goods have been obtained from lawful sources, and that their operations comply with relevant national and international laws. Trade partners must also confirm their business practices do not involve child labour and follow applicable environmental and responsible sourcing standards.</p>
+                        <p className="text-emerald-800 leading-relaxed mb-2">Businesses wishing to trade with Titan Forge Metals Ltd must confirm that they are the legitimate owners of goods being sold, that goods have been obtained from lawful sources, and that their operations comply with relevant national and international laws. Trade partners must also confirm their business practices do not involve child labour and follow applicable environmental and responsible sourcing standards.</p>
                       </div>
                     </div>
                   </div>
@@ -277,10 +277,10 @@ export default function PrivacyPolicyPage() {
                   <div className="bg-gradient-to-r from-emerald-50 to-white rounded-xl p-6 border border-emerald-100">
                     <h3 className="text-2xl font-bold text-emerald-900 mb-4">Confidentiality and Data Protection Policy – 2026</h3>
                     <div className="space-y-3">
-                      <p className="text-emerald-800 leading-relaxed">BRM Metals Ltd is committed to protecting personal data and maintaining the confidentiality of customer information. Our data protection framework is designed to comply with the UK General Data Protection Regulation and Data Protection Act 2018.</p>
+                      <p className="text-emerald-800 leading-relaxed">Titan Forge Metals Ltd is committed to protecting personal data and maintaining the confidentiality of customer information. Our data protection framework is designed to comply with the UK General Data Protection Regulation and Data Protection Act 2018.</p>
                       <div>
                         <h4 className="font-semibold text-emerald-900 mb-2">Data Processing Principles</h4>
-                        <p className="text-emerald-800 leading-relaxed mb-2">Personal data processed by BRM Metals Ltd will be:</p>
+                        <p className="text-emerald-800 leading-relaxed mb-2">Personal data processed by Titan Forge Metals Ltd will be:</p>
                         {['Collected for legitimate and clearly defined purposes', 'Handled in a lawful and transparent manner', 'Limited to what is necessary for business operations', 'Kept accurate and up to date', 'Retained only for as long as required by law or operational needs'].map((item, i) => (
                           <div key={i} className="flex items-start">
                             <CheckCircle className="w-4 h-4 text-amber-500 mr-3 mt-0.5 flex-shrink-0" />
@@ -303,7 +303,7 @@ export default function PrivacyPolicyPage() {
                   <div className="bg-gradient-to-r from-emerald-50 to-white rounded-xl p-6 border border-emerald-100">
                     <h3 className="text-2xl font-bold text-emerald-900 mb-4">Social, Ethical and Environmental Principles</h3>
                     <div className="space-y-4">
-                      <p className="text-emerald-800 leading-relaxed">BRM Metals Ltd recognises its responsibility to operate in a socially responsible and environmentally conscious manner. Our business principles focus on three key areas:</p>
+                      <p className="text-emerald-800 leading-relaxed">Titan Forge Metals Ltd recognises its responsibility to operate in a socially responsible and environmentally conscious manner. Our business principles focus on three key areas:</p>
                       {[
                         { title: 'Social Responsibility', desc: 'We are committed to maintaining ethical working conditions and ensuring that all individuals connected with our business are treated fairly and respectfully.' },
                         { title: 'Ethical Trading', desc: 'Our company actively works to prevent the circulation of illegally obtained precious metals and supports responsible sourcing practices throughout the supply chain.' },
@@ -317,7 +317,7 @@ export default function PrivacyPolicyPage() {
                           </div>
                         </div>
                       ))}
-                      <p className="text-emerald-800 leading-relaxed pt-2">BRM Metals Ltd continuously reviews and updates its policies to ensure compliance with evolving regulations and industry standards. Our objective is to maintain a trusted and transparent environment where customers, investors, and trade partners can conduct precious metals transactions with confidence.</p>
+                      <p className="text-emerald-800 leading-relaxed pt-2">Titan Forge Metals Ltd continuously reviews and updates its policies to ensure compliance with evolving regulations and industry standards. Our objective is to maintain a trusted and transparent environment where customers, investors, and trade partners can conduct precious metals transactions with confidence.</p>
                     </div>
                   </div>
                 </div>

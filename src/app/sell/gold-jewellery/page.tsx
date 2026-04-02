@@ -162,7 +162,7 @@ export default function SellGoldJewellery() {
                             Sell Your Scrap Jewellery in the UK – Online or Visit Our London Shop
                         </h1>
                         <p className="text-xl text-white mb-8 leading-relaxed">
-                            Sell your gold online or in person at our London shop with BRM Metals. Our process is simple, transparent, and designed to give you the best possible value for your gold and precious metals.
+                            Sell your gold online or in person at our London shop with Titan Forge Metals. Our process is simple, transparent, and designed to give you the best possible value for your gold and precious metals.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4">
                             {/* <Button
@@ -221,7 +221,7 @@ export default function SellGoldJewellery() {
             <section className="py-16 bg-emerald-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-                        Why Sell Gold Jewellery to BRM Metals?
+                        Why Sell Gold Jewellery to Titan Forge Metals?
                     </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
@@ -286,7 +286,7 @@ export default function SellGoldJewellery() {
                     <div className="bg-amber-50 border-l-4 border-amber-400 rounded-2xl p-8">
                         <p className="text-xl font-bold text-amber-900 mb-2">Important:</p>
                         <p className="text-xl text-amber-800">
-                            The spot price is the global raw gold rate — but what truly matters is the actual payout you receive. At BRM Metals, we clearly display your real payout price, not just market estimates.
+                            The spot price is the global raw gold rate — but what truly matters is the actual payout you receive. At Titan Forge Metals, we clearly display your real payout price, not just market estimates.
                         </p>
                     </div>
                 </div>
@@ -597,7 +597,7 @@ export default function SellGoldJewellery() {
                     </h2>
                     <div className="space-y-5">
                         {[
-                            { step: '1', text: 'Use your smartphone to access our live gold calculator on the BRM Metals website' },
+                            { step: '1', text: 'Use your smartphone to access our live gold calculator on the Titan Forge Metals website' },
                             { step: '2', text: 'Enter your item details to receive a price estimate' },
                             { step: '3', text: 'Send your gold securely using Royal Mail Special Delivery (insured and trackable)' },
                             { step: '4', text: 'Once received, we test and analyse your items' },
@@ -740,7 +740,7 @@ export default function SellGoldJewellery() {
                     </ul>
 
                     <div className="bg-emerald-50 rounded-2xl p-8 border border-emerald-100">
-                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Why Choose BRM Metals?</h3>
+                        <h3 className="text-2xl font-bold text-emerald-900 mb-6">Why Choose Titan Forge Metals?</h3>
                         <ul className="space-y-4">
                             {[
                                 'Up to 93% payout based on live gold prices',

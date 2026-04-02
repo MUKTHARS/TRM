@@ -32,8 +32,8 @@ export async function POST(req: NextRequest) {
     const subjectLabel = subjectLabels[subject] || subject;
 
     await transporter.sendMail({
-      from: `"BRM Metals Contact Form" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
-      to: 'admin@brmmetals.co.uk',
+      from: `"Titan Forge Metals Contact Form" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
+      to: 'admin@titanforgemetals.co.uk',
       replyTo: email,
       subject: `Contact Form: ${subjectLabel}`,
       html: `
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
             <p style="margin: 0; white-space: pre-wrap; color: #333; line-height: 1.6;">${message}</p>
           </div>
 
-          <p style="margin-top: 24px; font-size: 12px; color: #999;">Sent from the BRM Metals contact form at brmmetals.co.uk</p>
+          <p style="margin-top: 24px; font-size: 12px; color: #999;">Sent from the Titan Forge Metals contact form at titanforgemetals.co.uk</p>
         </div>
       `,
     });

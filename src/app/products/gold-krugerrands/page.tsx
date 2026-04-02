@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Buy Gold Krugerrands | BRM Metals',
-  description: 'Buy gold Krugerrand coins from BRM Metals.',
+  title: 'Buy Gold Krugerrands | Titan Forge Metals',
+  description: 'Buy gold Krugerrand coins from Titan Forge Metals.',
 };
 
 export default function BuyGoldKrugerrandsPage() {

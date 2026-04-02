@@ -110,11 +110,11 @@ export default function AboutPage() {
           </div>
           <div className="space-y-5">
             {[
-              'Welcome to BRM Metals, a trusted precious metals dealer based in Hatton Garden, London – the heart of the UK\'s gold and jewellery trade. We specialise in buying and selling gold, silver, platinum, and palladium, offering competitive market prices and professional service to both individuals and trade customers.',
-              'Whether you are looking to sell scrap gold, unwanted jewellery, or invest in precious metals, BRM Metals provides a reliable and transparent service. Our experienced team carefully tests and analyses every item to determine accurate purity and value, ensuring that our customers receive fair and competitive prices.',
-              'At BRM Metals, we buy scrap jewellery, broken gold items, gold coins, and other precious metals from customers, traders, jewellers, and businesses. We also supply gold coins, gold bars, and precious metal grains for investors and industry professionals at competitive market premiums.',
+              'Welcome to Titan Forge Metals, a trusted precious metals dealer based in Hatton Garden, London – the heart of the UK\'s gold and jewellery trade. We specialise in buying and selling gold, silver, platinum, and palladium, offering competitive market prices and professional service to both individuals and trade customers.',
+              'Whether you are looking to sell scrap gold, unwanted jewellery, or invest in precious metals, Titan Forge Metals provides a reliable and transparent service. Our experienced team carefully tests and analyses every item to determine accurate purity and value, ensuring that our customers receive fair and competitive prices.',
+              'At Titan Forge Metals, we buy scrap jewellery, broken gold items, gold coins, and other precious metals from customers, traders, jewellers, and businesses. We also supply gold coins, gold bars, and precious metal grains for investors and industry professionals at competitive market premiums.',
               'Located in Hatton Garden, London\'s famous jewellery district, we welcome customers who prefer to visit us in person. For those who are unable to visit, we also offer convenient options to discuss your requirements and arrange transactions securely.',
-              'With nearly a decade of experience in the precious metals industry, BRM Metals is committed to professionalism, transparency, and customer trust. Whether you are selling precious metals or looking to invest in GPS, our team is here to provide expert guidance and competitive prices.'
+              'With nearly a decade of experience in the precious metals industry, Titan Forge Metals is committed to professionalism, transparency, and customer trust. Whether you are selling precious metals or looking to invest in GPS, our team is here to provide expert guidance and competitive prices.'
             ].map((text, i) => (
               <div key={i} className="flex gap-5">
                 <div className="w-1 flex-shrink-0 rounded-full bg-gradient-to-b from-amber-400 to-amber-600"></div>
@@ -133,11 +133,11 @@ export default function AboutPage() {
           </h2>
           <div className="space-y-6">
             {[
-              'BRM Metals is a family-run precious metals business specialising in the buying and selling of gold, silver, platinum, and palladium. With nearly a decade of experience in the precious metals industry, we have built a strong reputation for transparency, accurate metal analysis, and competitive pricing.',
+              'Titan Forge Metals is a family-run precious metals business specialising in the buying and selling of gold, silver, platinum, and palladium. With nearly a decade of experience in the precious metals industry, we have built a strong reputation for transparency, accurate metal analysis, and competitive pricing.',
               'Our core business involves purchasing scrap jewellery and precious metal items from individual customers, traders, and businesses. Using professional testing and analysis methods, our experienced team carefully evaluates the purity and value of each metal to ensure fair and accurate pricing for every transaction.',
-              'With our combined experience in the gold industry, the team at BRM Metals is committed to providing reliable and professional services. We pride ourselves on offering some of the best prices for customers who want to sell their gold and other precious metals.',
+              'With our combined experience in the gold industry, the team at Titan Forge Metals is committed to providing reliable and professional services. We pride ourselves on offering some of the best prices for customers who want to sell their gold and other precious metals.',
               'In addition to buying precious metals, we also offer investors the opportunity to purchase gold coins, gold bars, and gold grains. We also provide exchange services where scrap gold can be converted into investment-grade gold bars at competitive market premiums.',
-              'At BRM Metals, integrity, fair pricing, accurate purity analysis, and expert knowledge are at the heart of everything we do. Our goal is to provide a trusted marketplace where customers and investors can confidently buy and sell precious metals.'
+              'At Titan Forge Metals, integrity, fair pricing, accurate purity analysis, and expert knowledge are at the heart of everything we do. Our goal is to provide a trusted marketplace where customers and investors can confidently buy and sell precious metals.'
             ].map((text, i) => (
               <div key={i} className="flex gap-5">
                 <div className="w-1 flex-shrink-0 rounded-full bg-gradient-to-b from-amber-400 to-amber-600"></div>
@@ -156,10 +156,10 @@ export default function AboutPage() {
           </h2>
           <div className="space-y-5">
             {[
-              'At BRM Metals, we operate on a foundation of integrity, transparency, and customer trust. Every transaction, whether buying or selling precious metals, is handled with accuracy, fairness, and professionalism.',
+              'At Titan Forge Metals, we operate on a foundation of integrity, transparency, and customer trust. Every transaction, whether buying or selling precious metals, is handled with accuracy, fairness, and professionalism.',
               'We pride ourselves on providing clear pricing, prompt payments, and accurate purity assessments for gold, silver, platinum, and palladium. There are no hidden fees, and our experienced team ensures every customer receives the best value for their precious metals.',
               'For investors and buyers, we offer a wide selection of gold coins, bars, and bullion at competitive market premiums. Our transparent processes make it easy for both first-time buyers and seasoned investors to confidently purchase or sell precious metals.',
-              'From the trade to the public, our goal is to make every interaction simple, secure, and trustworthy. At BRM Metals, we stand by quality, honesty, and exceptional customer service in everything we do.'
+              'From the trade to the public, our goal is to make every interaction simple, secure, and trustworthy. At Titan Forge Metals, we stand by quality, honesty, and exceptional customer service in everything we do.'
             ].map((text, i) => (
               <div key={i} className="flex gap-5 bg-white rounded-2xl p-6 shadow-sm border border-emerald-100">
                 <span className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white text-sm font-bold flex items-center justify-center shadow">
@@ -185,7 +185,7 @@ export default function AboutPage() {
           </h2>
           <div className="space-y-6 text-lg text-emerald-100 leading-relaxed">
             <p>
-              At BRM Metals, we take great pride in the reputation we have built within the precious metals industry. As a family-run business, we understand the importance of trust, transparency, and excellent customer service. Our goal is to provide every customer with a professional and reliable experience when buying or selling precious metals.
+              At Titan Forge Metals, we take great pride in the reputation we have built within the precious metals industry. As a family-run business, we understand the importance of trust, transparency, and excellent customer service. Our goal is to provide every customer with a professional and reliable experience when buying or selling precious metals.
             </p>
             <p>
               Our team has extensive knowledge and experience in the precious metals market. We carefully analyse and test gold, silver, platinum, and palladium to ensure accurate purity assessment and fair pricing for every transaction.
@@ -194,10 +194,10 @@ export default function AboutPage() {
               We are always happy to assist customers with any enquiries about selling scrap gold, purchasing investment metals, or understanding the value of their precious metal items. Our friendly team is committed to providing honest advice and clear information so that customers can make confident decisions.
             </p>
             <p>
-              At BRM Metals, we strive to offer competitive prices when customers sell their precious metals. We also ensure that our gold coins, gold bars, and bullion products are available at competitive market premiums, giving investors excellent value when purchasing precious metals.
+              At Titan Forge Metals, we strive to offer competitive prices when customers sell their precious metals. We also ensure that our gold coins, gold bars, and bullion products are available at competitive market premiums, giving investors excellent value when purchasing precious metals.
             </p>
             <p className="text-amber-300 font-semibold">
-              Customer trust, fair pricing, and professional service are at the heart of everything we do at BRM Metals.
+              Customer trust, fair pricing, and professional service are at the heart of everything we do at Titan Forge Metals.
             </p>
           </div>
         </div>

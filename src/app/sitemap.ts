@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-const BASE_URL = 'https://brmmetals.co.uk';
+const BASE_URL = 'https://titanforgemetals.co.uk';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const now = new Date();

@@ -61,7 +61,7 @@ export default function LoginPage() {
       // Merge guest cart with user cart after login
       await mergeLocalCart();
       
-      toast.success('Welcome back to BRM Metals!');
+      toast.success('Welcome back to Titan Forge Metals!');
 
       // Check if there's a valid return URL first
       if (isValidReturnUrl(returnUrl)) {

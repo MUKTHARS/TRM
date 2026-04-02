@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Live Gold Price Today in GBP | BRM Metals',
-  description: 'Track the live gold price in GBP per gram, troy ounce and kilogram. Updated in real-time from London gold market. BRM Metals.',
+  title: 'Live Gold Price Today in GBP | Titan Forge Metals',
+  description: 'Track the live gold price in GBP per gram, troy ounce and kilogram. Updated in real-time from London gold market. Titan Forge Metals.',
 };
 
 export default function GoldPriceChartsPage() {

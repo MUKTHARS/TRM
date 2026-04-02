@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Gold & Silver Prices | BRM Metals',
-  description: 'Current gold and silver prices from BRM Metals.',
+  title: 'Gold & Silver Prices | Titan Forge Metals',
+  description: 'Current gold and silver prices from Titan Forge Metals.',
 };
 
 export default function PricesPage() {

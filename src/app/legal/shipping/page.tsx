@@ -129,7 +129,7 @@ export default function ShippingPolicyPage() {
                 <h2 className="text-3xl font-bold text-emerald-900 mb-6">Sending Items to Us</h2>
                 <div className="bg-amber-50 rounded-xl border border-amber-200 p-6 space-y-4">
                   <p className="text-amber-800 leading-relaxed">
-                    Due to the high value of precious metals such as gold, silver, and other valuable items, BRM Metals Ltd strongly recommends that customers buy or sell precious metals <strong>in person whenever possible</strong>.
+                    Due to the high value of precious metals such as gold, silver, and other valuable items, Titan Forge Metals Ltd strongly recommends that customers buy or sell precious metals <strong>in person whenever possible</strong>.
                   </p>
                   <div>
                     <p className="text-amber-900 font-semibold mb-2">Meeting in person allows customers to:</p>
@@ -155,7 +155,7 @@ export default function ShippingPolicyPage() {
                       <strong>Sending items by post?</strong> We strongly recommend using <strong>Royal Mail Special Delivery</strong> or another fully insured service. This provides protection and claim eligibility in the event of loss, theft, or damage during transit.
                     </p>
                     <p className="text-red-700 font-semibold text-sm">
-                      BRM Metals Ltd cannot accept responsibility for parcels sent without appropriate insurance or secure delivery services.
+                      Titan Forge Metals Ltd cannot accept responsibility for parcels sent without appropriate insurance or secure delivery services.
                     </p>
                   </div>
                 </div>

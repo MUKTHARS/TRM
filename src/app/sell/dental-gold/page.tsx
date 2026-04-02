@@ -188,7 +188,7 @@ export default function SellDentalGold() {
             <section className="py-16 bg-emerald-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-12 text-center">
-                        Why Sell Dental Gold to BRM Metals?
+                        Why Sell Dental Gold to Titan Forge Metals?
                     </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">

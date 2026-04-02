@@ -212,7 +212,7 @@ export default function SellGoldCoins() {
                 <div className="relative w-full px-4 sm:px-6 lg:px-8">
                     <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-16 text-center">
-                            Why Sell Gold Coins to BRM Metals?
+                            Why Sell Gold Coins to Titan Forge Metals?
                         </h2>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-16">
@@ -237,7 +237,7 @@ export default function SellGoldCoins() {
                                         Trusted & Secure
                                     </h3>
                                     <p className="text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] text-xl leading-relaxed">
-                                        Thousands of 5-star reviews. Fully insured service with CCTV surveillance at our BRM Metals facility.
+                                        Thousands of 5-star reviews. Fully insured service with CCTV surveillance at our Titan Forge Metals facility.
                                     </p>
                                 </div>
                             </div>
@@ -545,7 +545,7 @@ export default function SellGoldCoins() {
                                 </div>
                                 <h3 className="text-3xl font-bold text-emerald-900 mb-6">Send Your Coins</h3>
                                 <p className="text-2xl text-emerald-700 leading-relaxed">
-                                    Use our free insured postage pack or visit us in BRM Metals, London.
+                                    Use our free insured postage pack or visit us in Titan Forge Metals, London.
                                 </p>
                             </div>
 
@@ -879,7 +879,7 @@ export default function SellGoldCoins() {
 
 //     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //         <h2 className="text-4xl md:text-5xl font-bold text-emerald-900 mb-12 text-center">
-//             Why Sell Gold Coins to BRM Metals?
+//             Why Sell Gold Coins to Titan Forge Metals?
 //         </h2>
 
 //         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
@@ -903,7 +903,7 @@ export default function SellGoldCoins() {
 //                         Trusted & Secure
 //                     </h3>
 //                     <p className="text-white/95 drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
-//                         Thousands of 5-star reviews. Fully insured service with CCTV surveillance at our BRM Metals facility.
+//                         Thousands of 5-star reviews. Fully insured service with CCTV surveillance at our Titan Forge Metals facility.
 //                     </p>
 //                 </div>
 //             </div>
@@ -1204,7 +1204,7 @@ export default function SellGoldCoins() {
 //                             </div>
 //                             <h3 className="text-xl font-bold text-emerald-900 mb-4">Send Your Coins</h3>
 //                             <p className="text-emerald-700">
-//                                 Use our free insured postage pack or visit us in BRM Metals, London.
+//                                 Use our free insured postage pack or visit us in Titan Forge Metals, London.
 //                             </p>
 //                         </div>
 

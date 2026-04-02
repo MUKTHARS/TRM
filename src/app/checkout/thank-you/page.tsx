@@ -90,7 +90,7 @@ export default function ThankYouPage() {
             })),
             deliveryMethod: deliveryDetails?.deliveryMethod === 'store-pickup' ? 'STORE_PICKUP' : 'DELIVERY',
             deliveryAddress: deliveryDetails?.deliveryMethod === 'store-pickup'
-              ? `Store Pickup at ${deliveryDetails.selectedStore === 'hatton-garden' ? 'BRM Metals - Hatton Garden, 88 Hatton Garden, London EC1N 8PN' : 'BRM Metals'}`
+              ? `Store Pickup at ${deliveryDetails.selectedStore === 'hatton-garden' ? 'Titan Forge Metals - Hatton Garden, 88 Hatton Garden, London EC1N 8PN' : 'Titan Forge Metals'}`
               : `Delivery to ${deliveryDetails?.userPostcode || 'your address'}`,
             paymentMethod: 'BANK_TRANSFER',
             transactionReference: fallbackOrder?.transactionRef || transactionRef || 'Pending',
@@ -178,7 +178,7 @@ export default function ThankYouPage() {
               items: orderItems,
               deliveryMethod: deliveryDetails?.deliveryMethod === 'store-pickup' ? 'STORE_PICKUP' : 'DELIVERY',
               deliveryAddress: deliveryDetails?.deliveryMethod === 'store-pickup'
-                ? `Store Pickup at ${deliveryDetails.selectedStore === 'hatton-garden' ? 'BRM Metals - Hatton Garden' : 'BRM Metals'}`
+                ? `Store Pickup at ${deliveryDetails.selectedStore === 'hatton-garden' ? 'Titan Forge Metals - Hatton Garden' : 'Titan Forge Metals'}`
                 : `Delivery to ${deliveryDetails?.userPostcode || 'your address'}`,
               paymentMethod: 'BANK_TRANSFER',
               transactionReference: transactionRef || 'Pending',
@@ -218,7 +218,7 @@ export default function ThankYouPage() {
     // Create a simple receipt from order details
     if (orderDetails) {
       const receiptContent = `
-BRM METALS - ORDER RECEIPT
+TITAN FORGE METALS - ORDER RECEIPT
 ==========================
 Order Number: ${orderDetails.orderNumber}
 Date: ${new Date(orderDetails.date).toLocaleDateString('en-GB')}
@@ -236,7 +236,7 @@ Transaction Ref: ${orderDetails.transactionReference}
 
 Delivery: ${orderDetails.deliveryAddress}
 
-Thank you for choosing BRM Metals!
+Thank you for choosing Titan Forge Metals!
       `;
       
       const blob = new Blob([receiptContent], { type: 'text/plain' });
@@ -259,8 +259,8 @@ Thank you for choosing BRM Metals!
     if (navigator.share && orderDetails) {
       try {
         await navigator.share({
-          title: `BRM Metals Order: ${orderDetails.orderNumber}`,
-          text: `I just placed an order with BRM Metals! Order: ${orderDetails.orderNumber} for ${formatCurrency(orderDetails.totalAmount)}`,
+          title: `Titan Forge Metals Order: ${orderDetails.orderNumber}`,
+          text: `I just placed an order with Titan Forge Metals! Order: ${orderDetails.orderNumber} for ${formatCurrency(orderDetails.totalAmount)}`,
           url: window.location.href,
         });
       } catch (error) {
@@ -269,7 +269,7 @@ Thank you for choosing BRM Metals!
     } else {
       // Fallback: copy to clipboard
       navigator.clipboard.writeText(
-        `BRM Metals Order: ${orderDetails?.orderNumber}\n` +
+        `Titan Forge Metals Order: ${orderDetails?.orderNumber}\n` +
         `Total: ${formatCurrency(orderDetails?.totalAmount || 0)}\n` +
         `View at: ${window.location.href}`
       );
@@ -547,7 +547,7 @@ Thank you for choosing BRM Metals!
                       <Mail className="w-5 h-5 text-amber-300 flex-shrink-0 mt-0.5" />
                       <div>
                         <p className="font-semibold">Email Support</p>
-                        <p className="text-emerald-200 text-sm">admin@brmmetals.co.uk</p>
+                        <p className="text-emerald-200 text-sm">admin@titanforgemetals.co.uk</p>
                       </div>
                     </div>
 
@@ -619,7 +619,7 @@ Thank you for choosing BRM Metals!
             </div>
             
             <p className="text-emerald-600 mt-6">
-              Thank you for choosing BRM Metals. We value your trust in us.
+              Thank you for choosing Titan Forge Metals. We value your trust in us.
             </p>
           </div>
         </div>

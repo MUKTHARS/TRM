@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Buy Jewellery | BRM Metals',
-  description: 'Buy fine jewellery from BRM Metals.',
+  title: 'Buy Jewellery | Titan Forge Metals',
+  description: 'Buy fine jewellery from Titan Forge Metals.',
 };
 
 export default function BuyJewelleryPage() {

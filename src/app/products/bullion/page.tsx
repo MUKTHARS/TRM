@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Buy Bullion | BRM Metals',
-  description: 'Buy gold and silver bullion from BRM Metals.',
+  title: 'Buy Bullion | Titan Forge Metals',
+  description: 'Buy gold and silver bullion from Titan Forge Metals.',
 };
 
 export default function BuyBullionPage() {

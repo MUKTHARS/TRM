@@ -53,7 +53,7 @@ export default function SellTermsPage() {
               </span>
             </h1>
             <p className="text-xl text-white leading-relaxed max-w-3xl mx-auto">
-              These Terms and Conditions explain how customers may sell precious metals to BRM Metals Ltd through our services. Please read them carefully before submitting or sending any items to us. By using our services or sending metals for valuation or sale, you agree to be bound by these Terms and Conditions.
+              These Terms and Conditions explain how customers may sell precious metals to Titan Forge Metals Ltd through our services. Please read them carefully before submitting or sending any items to us. By using our services or sending metals for valuation or sale, you agree to be bound by these Terms and Conditions.
             </p>
           </div>
         </div>
@@ -141,13 +141,13 @@ export default function SellTermsPage() {
               {openSections.section1 && (
                 <div className="px-8 pb-8 space-y-3">
                   <p className="text-emerald-800 leading-relaxed">
-                    BRM Metals Ltd is a precious metals dealer located in Hatton Garden, London, the UK's historic jewellery and bullion trading district.
+                    Titan Forge Metals Ltd is a precious metals dealer located in Hatton Garden, London, the UK's historic jewellery and bullion trading district.
                   </p>
                   <p className="text-emerald-800 leading-relaxed">
                     Our services include the purchase of precious metals from individuals and businesses through in-person transactions or secure postal services.
                   </p>
                   <p className="text-emerald-800 leading-relaxed">
-                    These terms apply to all precious metal sales conducted with BRM Metals Ltd through our website, by post, or at our trading premises.
+                    These terms apply to all precious metal sales conducted with Titan Forge Metals Ltd through our website, by post, or at our trading premises.
                   </p>
                 </div>
               )}
@@ -171,7 +171,7 @@ export default function SellTermsPage() {
 
                 {openSections.section2 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p>By selling metals to BRM Metals Ltd, you confirm that:</p>
+                    <p>By selling metals to Titan Forge Metals Ltd, you confirm that:</p>
                     <ul className="space-y-2 ml-8 list-disc mt-2">
                       <li>You are 18 years of age or older.</li>
                       <li>You have the legal authority to enter into a binding agreement.</li>
@@ -229,7 +229,7 @@ export default function SellTermsPage() {
 
                 {openSections.section4 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p>Customers may send their items to BRM Metals Ltd using one of the following methods:</p>
+                    <p>Customers may send their items to Titan Forge Metals Ltd using one of the following methods:</p>
                     <p><span className="font-semibold">4.1 In-Person Visit</span> — Customers are welcome to bring their items directly to our trading office in Hatton Garden for immediate evaluation.</p>
                     <p><span className="font-semibold">4.2 Postal Service</span> — Items may also be sent to us securely using postal or courier services. If you are sending items by post, it is your responsibility to ensure that: the parcel is securely packaged; the correct address is used; the parcel includes your reference details or enquiry number; and adequate insurance and tracking are obtained. For high-value items we strongly recommend using a tracked and insured delivery service such as Royal Mail Special Delivery.</p>
                     <p><span className="font-semibold">4.3 Parcel Condition</span> — We reserve the right to refuse or report parcels that appear to have been tampered with, damaged, or opened during transit.</p>
@@ -339,7 +339,7 @@ export default function SellTermsPage() {
 
                 {openSections.section8 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p>You remain the legal owner of your metals until you accept our purchase offer and payment has been processed. Once a sale is completed, ownership of the metal transfers to BRM Metals Ltd.</p>
+                    <p>You remain the legal owner of your metals until you accept our purchase offer and payment has been processed. Once a sale is completed, ownership of the metal transfers to Titan Forge Metals Ltd.</p>
                     <p>If your items are returned to you, responsibility transfers back to you once the parcel is handed over to the delivery carrier.</p>
                   </div>
                 )}
@@ -363,7 +363,7 @@ export default function SellTermsPage() {
                 {openSections.section9 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
                     <p>Customers sending metals by post should ensure that their parcel is fully insured for the value of its contents.</p>
-                    <p>BRM Metals Ltd cannot be held responsible for:</p>
+                    <p>Titan Forge Metals Ltd cannot be held responsible for:</p>
                     <ul className="space-y-2 ml-8 list-disc">
                       <li>parcels lost during transit to our premises</li>
                       <li>damage caused before the parcel reaches us</li>
@@ -391,7 +391,7 @@ export default function SellTermsPage() {
 
                 {openSections.section10 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p>BRM Metals Ltd purchases the following metals:</p>
+                    <p>Titan Forge Metals Ltd purchases the following metals:</p>
                     <ul className="space-y-2 ml-8 list-disc">
                       <li>Gold</li>
                       <li>Silver</li>
@@ -420,7 +420,7 @@ export default function SellTermsPage() {
 
                 {openSections.section11 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p>Any personal information provided to BRM Metals Ltd will be handled in accordance with UK data protection laws. Your information will only be used for: processing your transaction, communicating with you regarding your items, and completing payment.</p>
+                    <p>Any personal information provided to Titan Forge Metals Ltd will be handled in accordance with UK data protection laws. Your information will only be used for: processing your transaction, communicating with you regarding your items, and completing payment.</p>
                     <p>We do not sell or share customer data with third parties except where legally required.</p>
                   </div>
                 )}
@@ -443,7 +443,7 @@ export default function SellTermsPage() {
 
                 {openSections.section12 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p>Our services are intended for private individuals and standard consumer transactions. To the fullest extent permitted by law, BRM Metals Ltd will not be liable for indirect or consequential losses, including loss of profit, business interruption, or opportunity.</p>
+                    <p>Our services are intended for private individuals and standard consumer transactions. To the fullest extent permitted by law, Titan Forge Metals Ltd will not be liable for indirect or consequential losses, including loss of profit, business interruption, or opportunity.</p>
                     <p>Nothing in these terms affects your statutory rights under UK consumer protection law.</p>
                   </div>
                 )}
@@ -482,7 +482,7 @@ export default function SellTermsPage() {
                   If you have any questions about our selling terms and conditions, please contact us:
                 </p>
                 <p className="text-emerald-800">
-                  <strong>Email:</strong> <a href="mailto:admin@brmmetals.co.uk" className="text-amber-600 hover:underline">admin@brmmetals.co.uk</a><br />
+                  <strong>Email:</strong> <a href="mailto:admin@titanforgemetals.co.uk" className="text-amber-600 hover:underline">admin@titanforgemetals.co.uk</a><br />
                   <strong>Address:</strong> 1st Floor, Suite 8A, 34-35 Hatton Garden, London EC1N 8DX
                 </p>
               </div>

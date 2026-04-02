@@ -13,14 +13,14 @@ export const API_URL = API_BASE_URL;
 // Application URLs
 export const APP_URL = 
   process.env.NEXT_PUBLIC_APP_URL || 
-  'https://dev.brmmetals.co.uk';
+  'https://dev.titanforgemetals.co.uk';
 
 // Contact Information
 export const CONTACT_INFO = {
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'admin@brmmetals.co.uk',
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'admin@titanforgemetals.co.uk',
   //phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '+44-000-0000',
-  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'admin@brmmetals.co.uk',
-  noreplyEmail: process.env.NEXT_PUBLIC_NOREPLY_EMAIL || 'admin@brmmetals.co.uk',
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'admin@titanforgemetals.co.uk',
+  noreplyEmail: process.env.NEXT_PUBLIC_NOREPLY_EMAIL || 'admin@titanforgemetals.co.uk',
 };
 
 // Currency Configuration

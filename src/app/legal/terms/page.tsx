@@ -46,7 +46,7 @@ export default function TermsOfServicePage() {
                 <h2 className="text-2xl font-bold text-emerald-900 m-0">Our Customer Guarantee</h2>
               </div>
               <p className="text-emerald-800 leading-relaxed mb-3">
-                At BRM Metals Ltd, our priority is to provide a reliable and transparent service so our customers can buy and sell precious metals with confidence. We aim to make every transaction simple and secure.
+                At Titan Forge Metals Ltd, our priority is to provide a reliable and transparent service so our customers can buy and sell precious metals with confidence. We aim to make every transaction simple and secure.
               </p>
               <p className="text-emerald-800 leading-relaxed m-0">
                 If you are not completely satisfied with a purchased item, we offer a straightforward return policy. Except for earrings (which cannot be returned for hygiene reasons), items purchased from us may be returned or exchanged within 28 days of the purchase date, provided they remain unused and in their original condition.
@@ -62,7 +62,7 @@ export default function TermsOfServicePage() {
                     <h3 className="text-2xl font-bold text-emerald-900">Purchase Terms</h3>
                   </div>
                   <p className="text-emerald-700 mb-6">
-                    Terms and conditions for purchasing precious metals from BRM Metals. Including ordering, delivery, 
+                    Terms and conditions for purchasing precious metals from Titan Forge Metals. Including ordering, delivery, 
                     payment, and returns policies.
                   </p>
                   <div className="flex items-center text-amber-600 group-hover:text-amber-700 font-semibold">
@@ -79,7 +79,7 @@ export default function TermsOfServicePage() {
                     <h3 className="text-2xl font-bold text-emerald-900">Selling Terms</h3>
                   </div>
                   <p className="text-emerald-700 mb-6">
-                    Terms and conditions for selling precious metals to BRM Metals. Including valuation, shipping,
+                    Terms and conditions for selling precious metals to Titan Forge Metals. Including valuation, shipping,
                     payment, and processing policies.
                   </p>
                   <div className="flex items-center text-amber-600 group-hover:text-amber-700 font-semibold">
@@ -91,15 +91,15 @@ export default function TermsOfServicePage() {
             </div>
 
             <div className="space-y-12">
-              {/* 1. About BRM Metals Ltd */}
+              {/* 1. About Titan Forge Metals Ltd */}
               <div>
                 <h2 className="text-3xl font-bold text-emerald-900 mb-6 flex items-center">
                   <Scale className="w-8 h-8 text-amber-500 mr-3" />
-                  1. About BRM Metals Ltd
+                  1. About Titan Forge Metals Ltd
                 </h2>
                 <div className="bg-white rounded-xl p-6 border border-emerald-100 space-y-3">
                   <p className="text-emerald-800 leading-relaxed">
-                    BRM Metals Ltd is a precious metals trading business based in Hatton Garden, London — the UK's well-known jewellery and gold trading district.
+                    Titan Forge Metals Ltd is a precious metals trading business based in Hatton Garden, London — the UK's well-known jewellery and gold trading district.
                   </p>
                   <p className="text-emerald-800 leading-relaxed">Our company specialises in buying and selling precious metals including:</p>
                   <ul className="space-y-2 ml-6">
@@ -111,7 +111,7 @@ export default function TermsOfServicePage() {
                     ))}
                   </ul>
                   <p className="text-emerald-800 leading-relaxed">
-                    These Terms and Conditions apply to all services and products provided through our business and website. References to "BRM Metals", "we", "us", or "our" refer to BRM Metals Ltd.
+                    These Terms and Conditions apply to all services and products provided through our business and website. References to "Titan Forge Metals", "we", "us", or "our" refer to Titan Forge Metals Ltd.
                   </p>
                   <p className="text-emerald-800 leading-relaxed">
                     For enquiries regarding our services, customers may contact us directly via our website or email.
@@ -126,12 +126,12 @@ export default function TermsOfServicePage() {
                   2. Forming a Contract
                 </h2>
                 <div className="bg-white rounded-xl p-6 border border-emerald-100 space-y-3">
-                  <p><span className="font-semibold">2.1 Order Placement</span> — When you place an order through our website or with our team, you are submitting an offer to purchase goods from BRM Metals Ltd.</p>
+                  <p><span className="font-semibold">2.1 Order Placement</span> — When you place an order through our website or with our team, you are submitting an offer to purchase goods from Titan Forge Metals Ltd.</p>
                   <p><span className="font-semibold">2.2 Order Confirmation</span> — Once your order has been received, we will send confirmation that your order request has been recorded. A binding contract will only be formed once payment has been successfully received and the order is accepted by us.</p>
                   <p><span className="font-semibold">2.3 Availability &amp; Pricing</span> — In rare situations where an item is unavailable or an incorrect price has been listed, we reserve the right to cancel or amend the order. Customers will be notified as soon as possible in such cases.</p>
                   <p><span className="font-semibold">2.4 Information Accuracy</span> — While we make every effort to ensure accuracy, all descriptions, prices, and information are provided in good faith and may occasionally be subject to minor variation.</p>
                   <p><span className="font-semibold">2.5 Governing Law</span> — All contracts and transactions are governed by the laws of England and Wales.</p>
-                  <p><span className="font-semibold">2.6 Acceptance of Terms</span> — By placing an order with BRM Metals Ltd, you confirm that you have read and accepted these Terms and Conditions along with our Privacy Policy and Website Terms of Use.</p>
+                  <p><span className="font-semibold">2.6 Acceptance of Terms</span> — By placing an order with Titan Forge Metals Ltd, you confirm that you have read and accepted these Terms and Conditions along with our Privacy Policy and Website Terms of Use.</p>
                 </div>
               </div>
 
@@ -163,7 +163,7 @@ export default function TermsOfServicePage() {
                   <p><span className="font-semibold">4.1 Consumer Returns</span> — Our returns policy applies only to individual customers and may not apply to business purchases.</p>
                   <p><span className="font-semibold">4.2 Return Period</span> — Customers may return eligible items within 14 days from the date of dispatch. Returned items must be: unused, in original condition, and returned with all original packaging and documentation.</p>
                   <p><span className="font-semibold">4.3 Return Shipping</span> — Where applicable, we may provide a prepaid return label. Items should be securely packaged and proof of postage should be retained. If customers choose to use their own shipping method, they are responsible for any costs and should ensure the parcel is fully insured during transit.</p>
-                  <p><span className="font-semibold">4.4 Return Address</span> — Returned goods should be sent to the BRM Metals Ltd return address provided at the time of return request.</p>
+                  <p><span className="font-semibold">4.4 Return Address</span> — Returned goods should be sent to the Titan Forge Metals Ltd return address provided at the time of return request.</p>
                   <p><span className="font-semibold">4.5 Refund Processing</span> — Once the returned item has been received and inspected, refunds will be issued promptly using the original payment method.</p>
                 </div>
               </div>

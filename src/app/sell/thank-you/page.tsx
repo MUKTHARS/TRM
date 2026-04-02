@@ -87,7 +87,7 @@ export default function SellThankYouPage() {
               <p className="text-sm text-gray-500">
                 Questions?{' '}
                 <a 
-                  href="mailto:support@brmmetals.com" 
+                  href="mailto:support@titanforgemetals.com" 
                   className="text-emerald-600 hover:text-emerald-700 font-medium hover:underline"
                 >
                   Contact Support

@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Live Silver Price Today in GBP | BRM Metals',
-  description: 'Track the live silver price in GBP per gram, troy ounce and kilogram. Real-time silver spot prices from BRM Metals, London.',
+  title: 'Live Silver Price Today in GBP | Titan Forge Metals',
+  description: 'Track the live silver price in GBP per gram, troy ounce and kilogram. Real-time silver spot prices from Titan Forge Metals, London.',
 };
 
 export default function SilverPriceChartsPage() {

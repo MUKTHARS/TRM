@@ -4,7 +4,7 @@ import { Award, Shield, CheckCircle, Info, BookOpen, ArrowRight, Star } from 'lu
 import MainLayout from '@/components/layout/main-layout';
 
 export const metadata = {
-  title: 'Hallmark & Assay Guide | BRM Metals',
+  title: 'Hallmark & Assay Guide | Titan Forge Metals',
   description: 'Learn how to read UK hallmarks, understand assay offices, and verify the authenticity and fineness of precious metals.',
 };
 
@@ -103,7 +103,7 @@ export default function HallmarkAssayGuidePage() {
                 The hallmark guarantees that the metal has been independently tested and confirmed to meet the stated standard of fineness (purity). Items sold as gold, silver, platinum or palladium in the UK <strong>must</strong> be hallmarked if they exceed the minimum weight threshold.
               </p>
               <p className="text-emerald-700 text-lg leading-relaxed">
-                At BRM Metals, we inspect hallmarks on every item we buy. Understanding your hallmarks helps you know exactly what you own and what it is worth.
+                At Titan Forge Metals, we inspect hallmarks on every item we buy. Understanding your hallmarks helps you know exactly what you own and what it is worth.
               </p>
             </div>
             <div className="bg-emerald-50 rounded-2xl p-8 border border-emerald-100">
@@ -261,7 +261,7 @@ export default function HallmarkAssayGuidePage() {
             <div className="bg-emerald-900 rounded-2xl p-10 text-white">
               <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
                 <Shield className="w-7 h-7 text-amber-400" />
-                How BRM Metals Uses Hallmarks
+                How Titan Forge Metals Uses Hallmarks
               </h3>
               <div className="space-y-5">
                 {[
@@ -284,7 +284,7 @@ export default function HallmarkAssayGuidePage() {
                 Not all precious metal items carry a hallmark — particularly older antique pieces, items made before hallmarking was required, or metals from overseas that follow different standards.
               </p>
               <p className="text-emerald-700 text-lg leading-relaxed mb-6">
-                BRM Metals uses professional XRF analysis and acid testing to independently verify the metal content of any item, with or without a hallmark. You will always receive a fair offer based on the actual precious metal content.
+                Titan Forge Metals uses professional XRF analysis and acid testing to independently verify the metal content of any item, with or without a hallmark. You will always receive a fair offer based on the actual precious metal content.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
@@ -338,7 +338,7 @@ export default function HallmarkAssayGuidePage() {
           <BookOpen className="w-12 h-12 text-amber-400 mx-auto mb-6" />
           <h2 className="text-4xl font-bold mb-4">Ready to Sell Your Precious Metals?</h2>
           <p className="text-emerald-200 text-xl mb-8">
-            Whether your items are hallmarked or not, BRM Metals provides professional testing and fair valuations every time.
+            Whether your items are hallmarked or not, Titan Forge Metals provides professional testing and fair valuations every time.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link

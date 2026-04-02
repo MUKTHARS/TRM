@@ -134,7 +134,7 @@ export default function BuyingScrapPage() {
             </h1>
             
             <p className="text-xl text-white/90 mb-8 leading-relaxed max-w-2xl">
-              BRM Metals offers a professional, confidential service for selling your precious metal scrap. 
+              Titan Forge Metals offers a professional, confidential service for selling your precious metal scrap. 
               Our experienced team provides accurate valuations and immediate payment.
             </p>
           </div>
@@ -256,7 +256,7 @@ export default function BuyingScrapPage() {
       <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-12 text-center">
-            Why Sell to BRM Metals?
+            Why Sell to Titan Forge Metals?
           </h2>
           
           <div className="grid md:grid-cols-3 gap-8">
@@ -311,7 +311,7 @@ export default function BuyingScrapPage() {
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5">
               <Mail className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-white font-bold mb-2">Email</h4>
-              <p className="text-emerald-200">admin@brmmetals.co.uk</p>
+              <p className="text-emerald-200">admin@titanforgemetals.co.uk</p>
             </div>
             
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">

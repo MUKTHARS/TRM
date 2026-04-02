@@ -156,7 +156,7 @@ export default function SellingBarsPage() {
             </h1>
             
             <p className="text-2xl text-white/90 mb-8 leading-relaxed max-w-2xl">
-              BRM Metals is a leading buyer of investment bars from 1g to 400oz. 
+              Titan Forge Metals is a leading buyer of investment bars from 1g to 400oz. 
               We offer competitive rates for all major brands with immediate settlement.
             </p>
             
@@ -177,7 +177,7 @@ export default function SellingBarsPage() {
               <span className="block font-bold text-gray-800 mt-2">We Make It Transparent</span>
             </h2>
             <p className="text-xl text-gray-600">
-              At BRM Metals, we provide a transparent and professional service for traders who want to sell scrap gold bars.
+              At Titan Forge Metals, we provide a transparent and professional service for traders who want to sell scrap gold bars.
               No guesswork, no hidden fees. Just precise scientific analysis and fair market pricing.
             </p>
           </div>
@@ -297,7 +297,7 @@ export default function SellingBarsPage() {
 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
               <Mail className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-sm text-white font-bold mb-2">Email Us</h4>
-              <p className="text-base text-emerald-200">trading@brmmetals.com</p>
+              <p className="text-base text-emerald-200">trading@titanforgemetals.com</p>
               {/* <p className="text-emerald-300 text-base mt-2">24hr response guaranteed</p> */}
             </div>
           </div>

@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Buy Gold Royal Mint Collection | BRM Metals',
-  description: 'Buy gold coins from The Royal Mint collection at BRM Metals.',
+  title: 'Buy Gold Royal Mint Collection | Titan Forge Metals',
+  description: 'Buy gold coins from The Royal Mint collection at Titan Forge Metals.',
 };
 
 export default function BuyGoldRoyalMintCollectionPage() {

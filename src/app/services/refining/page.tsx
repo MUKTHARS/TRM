@@ -92,7 +92,7 @@ export default function RefiningPage() {
         </h1>
         
         <p className="text-xl text-emerald-100 mb-8 leading-relaxed">
-          BRM Metals operates one of the UK&apos;s largest and most technologically advanced precious metal refineries, 
+          Titan Forge Metals operates one of the UK&apos;s largest and most technologically advanced precious metal refineries, 
           with an international reputation for integrity and professionalism.
         </p>
         
@@ -182,7 +182,7 @@ export default function RefiningPage() {
 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
               <Mail className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-white font-bold text-lg mb-2">Email Inquiry</h4>
-              <p className="text-emerald-200">refining@brmmetals.com</p>
+              <p className="text-emerald-200">refining@titanforgemetals.com</p>
             </div>
             
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
@@ -204,7 +204,7 @@ export default function RefiningPage() {
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-8">
-            Why Choose BRM Metals Refinery?
+            Why Choose Titan Forge Metals Refinery?
           </h2>
           
           <div className="grid md:grid-cols-2 gap-8">
@@ -349,7 +349,7 @@ export default function RefiningPage() {
 //               </h1>
               
 //               <p className="text-xl text-emerald-100 mb-8 leading-relaxed">
-//                 BRM Metals operates one of the UK&apos;s largest and most technologically advanced precious metal refineries, 
+//                 Titan Forge Metals operates one of the UK&apos;s largest and most technologically advanced precious metal refineries, 
 //                 with an international reputation for integrity and professionalism.
 //               </p>
               
@@ -467,7 +467,7 @@ export default function RefiningPage() {
 //             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
 //               <Mail className="w-10 h-10 text-gold-300 mx-auto mb-4" />
 //               <h4 className="text-white font-bold text-lg mb-2">Email Inquiry</h4>
-//               <p className="text-emerald-200">refining@brmmetals.com</p>
+//               <p className="text-emerald-200">refining@titanforgemetals.com</p>
 //             </div>
             
 //             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">

@@ -16,6 +16,6 @@ export default function robots(): MetadataRoute.Robots {
                 ],
             },
         ],
-        sitemap: 'https://brmmetals.co.uk/sitemap.xml',
+        sitemap: 'https://titanforgemetals.co.uk/sitemap.xml',
     };
 }

@@ -341,7 +341,7 @@ export default function ShippingMethodPage() {
             How would you like to send your items? - Step 2 of 2
           </h1>
           <p className="text-emerald-100">
-            Choose your preferred shipping method with BRM Metals
+            Choose your preferred shipping method with Titan Forge Metals
           </p>
           
           {/* Progress bar */}
@@ -720,7 +720,7 @@ export default function ShippingMethodPage() {
                   <div className="bg-white rounded-xl shadow-lg border border-emerald-100 p-6">
                     <h2 className="text-xl font-bold text-emerald-900 mb-6 flex items-center">
                       <Building className="w-5 h-5 mr-2 text-emerald-600" />
-                      Visit Our BRM Metals Office
+                      Visit Our Titan Forge Metals Office
                     </h2>
 
                     <div className="space-y-4">
@@ -730,7 +730,7 @@ export default function ShippingMethodPage() {
                           Office Address
                         </h3>
                         <div className="text-emerald-700">
-                          <p className="font-medium">BRM Metals Ltd</p>
+                          <p className="font-medium">Titan Forge Metals Ltd</p>
                           
                           <p>London </p>
                           <p className="mt-2">
@@ -849,7 +849,7 @@ export default function ShippingMethodPage() {
 
                 {/* Final Notice */}
                 <div className="text-center text-sm text-gray-600">
-                  <p>By submitting, you agree to BRM Metals' <a href="/legal/terms/sell" className="text-emerald-600 hover:underline">Terms & Conditions</a> and confirm that you are the legal owner of these items.</p>
+                  <p>By submitting, you agree to Titan Forge Metals' <a href="/legal/terms/sell" className="text-emerald-600 hover:underline">Terms & Conditions</a> and confirm that you are the legal owner of these items.</p>
                 </div>
               </form>
             </div>

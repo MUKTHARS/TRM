@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/saple.ai/**)",
+      "Read(//c/src/itdude/**)",
+      "Bash(npx tsc:*)"
+    ]
+  }
+}

@@ -1,0 +1,1139 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User Management Models
+model Role {
+  id          String    @id @default(uuid())
+  name        RoleName  @unique
+  description String?
+  permissions Json      @default("{}")
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  createdBy   String?   @map("created_by")
+  updatedBy   String?   @map("updated_by")
+  deletedAt   DateTime? @map("deleted_at")
+
+  // Relationships
+  users User[]
+
+  @@map("roles")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  customerId    String?   @unique @map("customer_id")
+  passwordHash  String    @map("password_hash")
+  firstName     String    @map("first_name")
+  lastName      String    @map("last_name")
+  phoneNumber   String?   @map("phone_number")
+  dateOfBirth   DateTime? @map("date_of_birth")
+  emailVerified Boolean   @default(false) @map("email_verified")
+  isActive      Boolean   @default(true) @map("is_active")
+  profileImage  String?   @map("profile_image")
+  lastLoginAt   DateTime? @map("last_login_at")
+  roleId        String    @map("role_id")
+  otpCode       String?   @map("otp_code")
+  otpExpiresAt  DateTime? @map("otp_expires_at")
+  otpAttempts   Int       @default(0) @map("otp_attempts")
+
+  // KYC Fields
+  kycStatus          KYCStatus @default(PENDING) @map("kyc_status")
+  kycVerifiedAt      DateTime? @map("kyc_verified_at")
+  kycVerifiedBy      String?   @map("kyc_verified_by")
+  kycRejectionReason String?   @map("kyc_rejection_reason")
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  createdBy String?   @map("created_by")
+  updatedBy String?   @map("updated_by")
+  deletedAt DateTime? @map("deleted_at")
+
+  // Relationships
+  role              Role               @relation(fields: [roleId], references: [id])
+  addresses         Address[]
+  orders            Order[]
+  sellOrders        SellOrder[]
+  shoppingCarts     ShoppingCart[]
+  refreshTokens     RefreshToken[]
+  documents         UserDocument[]
+  metalHoldings     UserMetalHolding[]
+  metalTransactions MetalTransaction[]
+  refiningQuotes    RefiningQuote[]
+  refiningOrders    RefiningOrder[]
+  communications    Communication[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  token     String    @unique
+  userId    String    @map("user_id")
+  expiresAt DateTime  @map("expires_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  createdBy String?   @map("created_by")
+  updatedBy String?   @map("updated_by")
+  deletedAt DateTime? @map("deleted_at")
+
+  // Relationships
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String   @map("user_id")
+  email     String
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([token])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String   @map("user_id")
+  email     String
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([token])
+  @@map("email_verification_tokens")
+}
+
+model InventoryReservation {
+  id            String   @id @default(uuid())
+  reservationId String   @unique @map("reservation_id")
+  productId     String   @map("product_id")
+  quantity      Int
+  expiresAt     DateTime @map("expires_at")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@index([reservationId])
+  @@index([expiresAt])
+  @@map("inventory_reservations")
+}
+
+// KYC Document Model
+model UserDocument {
+  id              String         @id @default(uuid())
+  userId          String         @map("user_id")
+  documentType    DocumentType   @map("document_type")
+  documentUrl     String         @map("document_url")
+  fileName        String         @map("file_name")
+  fileSize        Int            @map("file_size")
+  mimeType        String         @map("mime_type")
+  status          DocumentStatus @default(PENDING)
+  rejectionReason String?        @map("rejection_reason")
+  reviewedBy      String?        @map("reviewed_by")
+  reviewedAt      DateTime?      @map("reviewed_at")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+  deletedAt       DateTime?      @map("deleted_at")
+
+  // Relationships
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@map("user_documents")
+}
+
+// Product Catalog Models
+model Product {
+  id               String    @id @default(uuid())
+  name             String
+  description      String?
+  shortDescription String?   @map("short_description")
+  sku              String    @unique
+  price            Decimal   @db.Decimal(10, 2)
+  weight           Decimal?  @db.Decimal(10, 4)
+  purity           String?
+  metalType        MetalType @map("metal_type")
+  categoryId       String    @map("category_id")
+  images           String[]  @default([])
+  isActive         Boolean   @default(true) @map("is_active")
+  isFeatured       Boolean   @default(false) @map("is_featured")
+  specifications   Json?     @map("specifications")
+
+  // Dynamic Pricing
+  pricingModel   PricingModel @default(SPOT_BASED) @map("pricing_model")
+  premiumPercent Decimal?     @map("premium_percent") @db.Decimal(5, 2)
+  basePrice      Decimal?     @map("base_price") @db.Decimal(10, 2)
+
+  metaTitle       String?   @map("meta_title")
+  metaDescription String?   @map("meta_description")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  createdBy       String?   @map("created_by")
+  updatedBy       String?   @map("updated_by")
+  deletedAt       DateTime? @map("deleted_at")
+
+  // Relationships
+  category   Category    @relation(fields: [categoryId], references: [id])
+  inventory  Inventory?
+  orderItems OrderItem[]
+  cartItems  CartItem[]
+
+  @@map("products")
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  slug        String    @unique
+  parentId    String?   @map("parent_id")
+  isActive    Boolean   @default(true) @map("is_active")
+  sortOrder   Int       @default(0) @map("sort_order")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  createdBy   String?   @map("created_by")
+  updatedBy   String?   @map("updated_by")
+  deletedAt   DateTime? @map("deleted_at")
+
+  // Relationships
+  parent   Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryHierarchy")
+  products Product[]
+
+  @@map("categories")
+}
+
+model Inventory {
+  id                String    @id @default(uuid())
+  productId         String    @unique @map("product_id")
+  quantity          Int       @default(0)
+  reservedQuantity  Int       @default(0) @map("reserved_quantity")
+  lowStockThreshold Int       @default(10) @map("low_stock_threshold")
+  weight            Decimal?  @db.Decimal(10, 4)
+  unit              String?   // g, oz, kg, ct
+  lastRestocked     DateTime? @map("last_restocked")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  createdBy         String?   @map("created_by")
+  updatedBy         String?   @map("updated_by")
+  deletedAt         DateTime? @map("deleted_at")
+
+  // Relationships
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("inventory")
+}
+
+// Order Management Models
+model Order {
+  id                String      @id @default(uuid())
+  userId            String      @map("user_id")
+  orderNumber       String      @unique @map("order_number")
+  status            OrderStatus @default(PENDING)
+  totalAmount       Decimal     @map("total_amount") @db.Decimal(10, 2)
+  subtotalAmount    Decimal     @map("subtotal_amount") @db.Decimal(10, 2)
+  taxAmount         Decimal     @map("tax_amount") @db.Decimal(10, 2)
+  shippingAmount    Decimal     @map("shipping_amount") @db.Decimal(10, 2)
+  discountAmount    Decimal     @default(0) @map("discount_amount") @db.Decimal(10, 2)
+  shippingAddressId String      @map("shipping_address_id")
+  billingAddressId  String      @map("billing_address_id")
+  notes             String?
+  createdAt         DateTime    @default(now()) @map("created_at")
+  updatedAt         DateTime    @updatedAt @map("updated_at")
+  createdBy         String?     @map("created_by")
+  updatedBy         String?     @map("updated_by")
+  deletedAt         DateTime?   @map("deleted_at")
+
+  // Relationships
+  user                User                 @relation(fields: [userId], references: [id])
+  shippingAddress     Address              @relation("ShippingAddress", fields: [shippingAddressId], references: [id])
+  billingAddress      Address              @relation("BillingAddress", fields: [billingAddressId], references: [id])
+  orderItems          OrderItem[]
+  paymentTransactions PaymentTransaction[]
+  shipments           Shipment[]
+  communications      Communication[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id         String    @id @default(uuid())
+  orderId    String    @map("order_id")
+  productId  String    @map("product_id")
+  quantity   Int
+  unitPrice  Decimal   @map("unit_price") @db.Decimal(10, 2)
+  totalPrice Decimal   @map("total_price") @db.Decimal(10, 2)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  createdBy  String?   @map("created_by")
+  updatedBy  String?   @map("updated_by")
+  deletedAt  DateTime? @map("deleted_at")
+
+  // Relationships
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@map("order_items")
+}
+
+// Sell Order Models
+model SellOrder {
+  id          String          @id @default(uuid())
+  userId      String          @map("user_id")
+  orderNumber String          @unique @map("order_number")
+  status      SellOrderStatus @default(PENDING)
+
+  // Metal Details
+  metalType       MetalType @map("metal_type")
+  totalWeight     Decimal   @map("total_weight") @db.Decimal(10, 4)
+  weightUnit      String    @map("weight_unit")
+  estimatedPurity String?   @map("estimated_purity")
+  actualPurity    String?   @map("actual_purity")
+
+  // Pricing
+  spotPriceAtQuote Decimal  @map("spot_price_at_quote") @db.Decimal(10, 4)
+  quotedPrice      Decimal  @map("quoted_price") @db.Decimal(10, 2)
+  finalPrice       Decimal? @map("final_price") @db.Decimal(10, 2)
+  priceDifference  Decimal? @map("price_difference") @db.Decimal(10, 2)
+
+  
+// Shipping - New fields
+shippingAddressId   String?   @unique @map("shipping_address_id")
+collectionAddressId String?   @unique @map("collection_address_id")
+shippingMethod      String?   @map("shipping_method")
+courierKitRequested Boolean   @default(false) @map("courier_kit_requested")
+collectionTime      String?   @map("collection_time")
+collectionNotes     String?   @map("collection_notes")
+
+  // Shipping tracking
+  trackingNumber String?   @map("tracking_number")
+  shippedAt      DateTime? @map("shipped_at")
+  receivedAt     DateTime? @map("received_at")
+
+  // Bank transfer fields
+  accountHolderName String? @map("account_holder_name")
+  accountNumber String? @map("account_number")
+  sortCode String? @map("sort_code")
+  bankName String? @map("bank_name")
+  paymentReference String? @map("payment_reference")
+  paymentDetailsEncrypted Boolean? @map("payment_details_encrypted")
+
+  // Assay/Verification
+  assayResult Json?     @map("assay_result")
+  assayedBy   String?   @map("assayed_by")
+  assayedAt   DateTime? @map("assayed_at")
+  images      String[]  @default([])
+
+  // Payment to Customer
+  paymentMethod PaymentMethod? @map("payment_method")
+  paymentStatus PaymentStatus  @default(PENDING)
+  paymentAmount Decimal?       @map("payment_amount") @db.Decimal(10, 2)
+  paidAt        DateTime?      @map("paid_at")
+
+  // Standard fields
+  notes     String?
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  createdBy String?   @map("created_by")
+  updatedBy String?   @map("updated_by")
+  deletedAt DateTime? @map("deleted_at")
+
+  // Relationships
+  user                User                 @relation(fields: [userId], references: [id])
+  items               SellOrderItem[]
+  paymentTransactions PaymentTransaction[]
+  shipments           Shipment[]
+  communications      Communication[]
+  shippingAddress     Address?             @relation("SellOrderShipping", fields: [shippingAddressId], references: [id])
+  collectionAddress   Address?             @relation("SellOrderCollection", fields: [collectionAddressId], references: [id])
+
+  @@index([userId, status])
+  @@index([status])
+  @@map("sell_orders")
+}
+
+model SellOrderItem {
+  id              String   @id @default(uuid())
+  sellOrderId     String   @map("sell_order_id")
+  description     String
+  weight          Decimal  @db.Decimal(10, 4)
+  estimatedPurity String?  @map("estimated_purity")
+  actualPurity    String?  @map("actual_purity")
+  images          String[] @default([])
+  notes           String?
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  // Relationships
+  sellOrder SellOrder @relation(fields: [sellOrderId], references: [id], onDelete: Cascade)
+
+  @@map("sell_order_items")
+}
+
+// Shopping Cart Models
+model ShoppingCart {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  createdBy String?   @map("created_by")
+  updatedBy String?   @map("updated_by")
+  deletedAt DateTime? @map("deleted_at")
+
+  // Relationships
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items CartItem[]
+
+  @@map("shopping_carts")
+}
+
+model CartItem {
+  id        String    @id @default(uuid())
+  cartId    String    @map("cart_id")
+  productId String    @map("product_id")
+  quantity  Int
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  createdBy String?   @map("created_by")
+  updatedBy String?   @map("updated_by")
+  deletedAt DateTime? @map("deleted_at")
+
+  // Relationships
+  cart    ShoppingCart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product Product      @relation(fields: [productId], references: [id])
+
+  @@unique([cartId, productId])
+  @@map("cart_items")
+}
+
+// Address Model
+model Address {
+  id           String      @id @default(uuid())
+  userId       String      @map("user_id")
+  type         AddressType @default(SHIPPING)
+  firstName    String      @map("first_name")
+  lastName     String      @map("last_name")
+  company      String?
+  addressLine1 String      @map("address_line_1")
+  addressLine2 String?     @map("address_line_2")
+  city         String
+  state        String
+  postalCode   String      @map("postal_code")
+  country      String
+  phoneNumber  String?     @map("phone_number")
+  isDefault    Boolean     @default(false) @map("is_default")
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+  createdBy    String?     @map("created_by")
+  updatedBy    String?     @map("updated_by")
+  deletedAt    DateTime?   @map("deleted_at")
+
+  // Relationships
+  user                   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shippingOrders         Order[]    @relation("ShippingAddress")
+  billingOrders          Order[]    @relation("BillingAddress")
+  sellOrderShipping      SellOrder? @relation("SellOrderShipping")
+  sellOrderCollection    SellOrder? @relation("SellOrderCollection")
+
+  @@map("addresses")
+}
+
+// Payment Models
+model PaymentTransaction {
+  id                   String         @id @default(uuid())
+  orderId              String?        @map("order_id")
+  sellOrderId          String?        @map("sell_order_id")
+  refiningOrderId      String?        @map("refining_order_id")
+  paymentMethod        PaymentMethod  @map("payment_method")
+  paymentGateway       PaymentGateway @map("payment_gateway")
+  transactionId        String?        @map("transaction_id")
+  gatewayTransactionId String?        @map("gateway_transaction_id")
+  amount               Decimal        @db.Decimal(10, 2)
+  currency             String         @default("USD")
+  status               PaymentStatus  @default(PENDING)
+  gatewayResponse      Json?          @map("gateway_response")
+  failureReason        String?        @map("failure_reason")
+  paymentProof         String?        @map("payment_proof")
+  processedAt          DateTime?      @map("processed_at")
+  createdAt            DateTime       @default(now()) @map("created_at")
+  updatedAt            DateTime       @updatedAt @map("updated_at")
+  createdBy            String?        @map("created_by")
+  updatedBy            String?        @map("updated_by")
+  deletedAt            DateTime?      @map("deleted_at")
+
+  // Relationships
+  order         Order?         @relation(fields: [orderId], references: [id])
+  sellOrder     SellOrder?     @relation(fields: [sellOrderId], references: [id])
+  refiningOrder RefiningOrder? @relation(fields: [refiningOrderId], references: [id])
+
+  @@map("payment_transactions")
+}
+
+// Refining Models
+model RefiningQuote {
+  id          String              @id @default(uuid())
+  userId      String              @map("user_id")
+  quoteNumber String              @unique @map("quote_number")
+  status      RefiningQuoteStatus @default(PENDING)
+
+  // Customer Info
+  customerName  String  @map("customer_name")
+  customerEmail String  @map("customer_email")
+  customerPhone String? @map("customer_phone")
+
+  // Metal Details
+  metalType       MetalType @map("metal_type")
+  estimatedWeight Decimal   @map("estimated_weight") @db.Decimal(10, 4)
+  weightUnit      String    @map("weight_unit")
+  estimatedPurity String    @map("estimated_purity")
+  description     String?
+  images          String[]  @default([])
+
+  // Quote Details
+  spotPrice      Decimal @map("spot_price") @db.Decimal(10, 4)
+  grossValue     Decimal @map("gross_value") @db.Decimal(10, 2)
+  processingFee  Decimal @map("processing_fee") @db.Decimal(10, 2)
+  netValue       Decimal @map("net_value") @db.Decimal(10, 2)
+  serviceType    String  @map("service_type")
+  processingTime String  @map("processing_time")
+
+  // Dates
+  expiresAt  DateTime  @map("expires_at")
+  acceptedAt DateTime? @map("accepted_at")
+
+  // Standard fields
+  preferredContactMethod String?   @map("preferred_contact_method")
+  urgency                String?
+  notes                  String?
+  createdAt              DateTime  @default(now()) @map("created_at")
+  updatedAt              DateTime  @updatedAt @map("updated_at")
+  createdBy              String?   @map("created_by")
+  updatedBy              String?   @map("updated_by")
+  deletedAt              DateTime? @map("deleted_at")
+
+  // Relationships
+  user           User            @relation(fields: [userId], references: [id])
+  refiningOrder  RefiningOrder?
+  communications Communication[]
+  items          RefiningQuoteItem[]
+
+  @@index([userId, status])
+  @@index([status])
+  @@map("refining_quotes")
+}
+
+model RefiningQuoteItem {
+  id              String        @id @default(uuid())
+  refiningQuoteId String        @map("refining_quote_id")
+  metalType       MetalType     @map("metal_type")
+  estimatedWeight Decimal       @map("estimated_weight") @db.Decimal(10, 4)
+  weightUnit      String        @map("weight_unit")
+  estimatedPurity String?       @map("estimated_purity")
+  description     String?
+  
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  refiningQuote   RefiningQuote @relation(fields: [refiningQuoteId], references: [id], onDelete: Cascade)
+
+  @@map("refining_quote_items")
+}
+
+model RefiningOrder {
+  id          String              @id @default(uuid())
+  quoteId     String              @unique @map("quote_id")
+  userId      String              @map("user_id")
+  orderNumber String              @unique @map("order_number")
+  status      RefiningOrderStatus @default(PENDING)
+
+  // Metal Details
+  metalType       MetalType @map("metal_type")
+  estimatedWeight Decimal   @map("estimated_weight") @db.Decimal(10, 4)
+  actualWeight    Decimal?  @map("actual_weight") @db.Decimal(10, 4)
+  estimatedPurity String    @map("estimated_purity")
+  actualPurity    String?   @map("actual_purity")
+
+  // Shipping
+  trackingNumber String?   @map("tracking_number")
+  shippedAt      DateTime? @map("shipped_at")
+  receivedAt     DateTime? @map("received_at")
+
+  // Processing
+  processingStartedAt   DateTime? @map("processing_started_at")
+  processingCompletedAt DateTime? @map("processing_completed_at")
+  assayResult           Json?     @map("assay_result")
+
+  // Final Pricing
+  finalGrossValue    Decimal? @map("final_gross_value") @db.Decimal(10, 2)
+  finalProcessingFee Decimal? @map("final_processing_fee") @db.Decimal(10, 2)
+  finalNetValue      Decimal? @map("final_net_value") @db.Decimal(10, 2)
+
+  // Payment
+  paymentMethod PaymentMethod? @map("payment_method")
+  paymentStatus PaymentStatus  @default(PENDING)
+  paymentAmount Decimal?       @map("payment_amount") @db.Decimal(10, 2)
+  paidAt        DateTime?      @map("paid_at")
+
+  // Standard fields
+  notes     String?
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  createdBy String?   @map("created_by")
+  updatedBy String?   @map("updated_by")
+  deletedAt DateTime? @map("deleted_at")
+
+  // Relationships
+  quote               RefiningQuote        @relation(fields: [quoteId], references: [id])
+  user                User                 @relation(fields: [userId], references: [id])
+  paymentTransactions PaymentTransaction[]
+  shipments           Shipment[]
+  communications      Communication[]
+  items               RefiningOrderItem[]
+
+  @@index([userId, status])
+  @@index([status])
+  @@map("refining_orders")
+}
+
+model RefiningOrderItem {
+  id              String        @id @default(uuid())
+  refiningOrderId String        @map("refining_order_id")
+  metalType       MetalType     @map("metal_type")
+  estimatedWeight Decimal       @map("estimated_weight") @db.Decimal(10, 4)
+  weightUnit      String        @map("weight_unit")
+  estimatedPurity String?       @map("estimated_purity")
+  description     String?
+  
+  // Actuals
+  actualWeight    Decimal?  @map("actual_weight") @db.Decimal(10, 4)
+  actualPurity    String?   @map("actual_purity")
+  
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  refiningOrder   RefiningOrder @relation(fields: [refiningOrderId], references: [id], onDelete: Cascade)
+
+  @@map("refining_order_items")
+}
+
+// User Metal Holdings
+model UserMetalHolding {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  metalType MetalType @map("metal_type")
+
+  // Holdings
+  totalWeight   Decimal @map("total_weight") @db.Decimal(10, 4)
+  weightUnit    String  @default("oz") @map("weight_unit")
+  averagePurity String? @map("average_purity")
+
+  // Value tracking
+  averagePurchasePrice Decimal? @map("average_purchase_price") @db.Decimal(10, 4)
+  currentValue         Decimal  @map("current_value") @db.Decimal(10, 2)
+  lastUpdated          DateTime @default(now()) @map("last_updated")
+
+  // Standard fields
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relationships
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions MetalTransaction[]
+
+  @@unique([userId, metalType])
+  @@index([userId])
+  @@map("user_metal_holdings")
+}
+
+model MetalTransaction {
+  id              String               @id @default(uuid())
+  holdingId       String               @map("holding_id")
+  userId          String               @map("user_id")
+  transactionType MetalTransactionType @map("transaction_type")
+
+  // Transaction details
+  orderId         String? @map("order_id")
+  sellOrderId     String? @map("sell_order_id")
+  refiningOrderId String? @map("refining_order_id")
+  weight          Decimal @db.Decimal(10, 4)
+  weightUnit      String  @map("weight_unit")
+  price           Decimal @db.Decimal(10, 2)
+  purity          String?
+
+  // Standard fields
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relationships
+  holding UserMetalHolding @relation(fields: [holdingId], references: [id], onDelete: Cascade)
+  user    User             @relation(fields: [userId], references: [id])
+
+  @@index([userId, transactionType])
+  @@index([holdingId])
+  @@map("metal_transactions")
+}
+
+// Shipping Model
+model Shipment {
+  id              String  @id @default(uuid())
+  orderId         String? @map("order_id")
+  sellOrderId     String? @map("sell_order_id")
+  refiningOrderId String? @map("refining_order_id")
+
+  carrier        String
+  trackingNumber String  @unique @map("tracking_number")
+  serviceType    String? @map("service_type")
+
+  status            ShipmentStatus @default(PENDING)
+  shippedAt         DateTime?      @map("shipped_at")
+  estimatedDelivery DateTime?      @map("estimated_delivery")
+  deliveredAt       DateTime?      @map("delivered_at")
+
+  // Address
+  fromAddress Json @map("from_address")
+  toAddress   Json @map("to_address")
+
+  // Insurance
+  insuredValue      Decimal? @map("insured_value") @db.Decimal(10, 2)
+  insuranceProvider String?  @map("insurance_provider")
+
+  // Standard fields
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relationships
+  order         Order?         @relation(fields: [orderId], references: [id])
+  sellOrder     SellOrder?     @relation(fields: [sellOrderId], references: [id])
+  refiningOrder RefiningOrder? @relation(fields: [refiningOrderId], references: [id])
+
+  @@index([trackingNumber])
+  @@index([status])
+  @@map("shipments")
+}
+
+// Pricing Models
+model PriceData {
+  id        String    @id @default(uuid())
+  metalType MetalType @map("metal_type")
+  price     Decimal   @db.Decimal(10, 4)
+  currency  String    @default("USD")
+  unit      String    @default("oz")
+  source    String
+  timestamp DateTime
+  createdAt DateTime  @default(now()) @map("created_at")
+  createdBy String?   @map("created_by")
+  updatedBy String?   @map("updated_by")
+  deletedAt DateTime? @map("deleted_at")
+
+  // Relationships
+  history PriceDataHistory[]
+
+  @@index([metalType, timestamp])
+  @@index([timestamp])
+  @@map("price_data")
+}
+
+model PriceDataHistory {
+  id          String    @id @default(uuid())
+  priceDataId String?   @map("price_data_id")
+  metalType   MetalType @map("metal_type")
+  price       Decimal   @db.Decimal(10, 4)
+  currency    String    @default("USD")
+  unit        String    @default("oz")
+  source      String
+  timestamp   DateTime
+  createdAt   DateTime  @default(now()) @map("created_at")
+  archivedAt  DateTime  @default(now()) @map("archived_at")
+
+  // Relationships
+  priceData PriceData? @relation(fields: [priceDataId], references: [id], onDelete: SetNull)
+
+  @@index([metalType, timestamp])
+  @@index([timestamp])
+  @@index([archivedAt])
+  @@map("price_data_history")
+}
+
+// Content Management Models
+model Content {
+  id              String        @id @default(uuid())
+  title           String
+  slug            String        @unique
+  content         String
+  excerpt         String?
+  type            ContentType
+  status          ContentStatus @default(DRAFT)
+  authorId        String        @map("author_id")
+  featuredImage   String?       @map("featured_image")
+  metaTitle       String?       @map("meta_title")
+  metaDescription String?       @map("meta_description")
+  publishedAt     DateTime?     @map("published_at")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  createdBy       String?       @map("created_by")
+  updatedBy       String?       @map("updated_by")
+  deletedAt       DateTime?     @map("deleted_at")
+
+  @@map("content")
+}
+
+// Enums
+// Audit Log Model
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  action    String
+  resource  String
+  ip        String?
+  userAgent String?
+  details   Json     @default("{}")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("audit_logs")
+}
+
+// Communication Tracking Model
+model Communication {
+  id                String               @id @default(uuid())
+  userId            String?              @map("user_id")
+  communicationType CommunicationType    @map("communication_type")
+  channel           CommunicationChannel @map("channel")
+
+  // Recipient Information
+  recipientEmail String? @map("recipient_email")
+  recipientPhone String? @map("recipient_phone")
+  recipientName  String? @map("recipient_name")
+
+  // Message Details
+  subject      String? // For emails
+  message      String // SMS body or email body
+  templateId   String? @map("template_id") // Template used if any
+  templateData Json?   @map("template_data") // Template variables
+
+  // Status Tracking
+  status        CommunicationStatus @default(PENDING)
+  statusMessage String?             @map("status_message") // Error message if failed
+  sentAt        DateTime?           @map("sent_at")
+  deliveredAt   DateTime?           @map("delivered_at")
+  readAt        DateTime?           @map("read_at") // For emails
+  failedAt      DateTime?           @map("failed_at")
+
+  // Provider Details
+  provider          String? // SMS/Email service provider (Twilio, SendGrid, etc.)
+  providerMessageId String? @map("provider_message_id") // External provider ID
+  providerResponse  Json?   @map("provider_response") // Full provider response
+
+  // Related Entities (optional - for tracking what triggered the communication)
+  orderId         String? @map("order_id")
+  sellOrderId     String? @map("sell_order_id")
+  refiningOrderId String? @map("refining_order_id")
+  refiningQuoteId String? @map("refining_quote_id")
+
+  // Communication Purpose
+  purpose  CommunicationPurpose @map("purpose")
+  category String? // e.g., "order_confirmation", "kyc_verification", "quote_ready"
+
+  // Retry Information
+  retryCount  Int       @default(0) @map("retry_count")
+  maxRetries  Int       @default(3) @map("max_retries")
+  nextRetryAt DateTime? @map("next_retry_at")
+
+  // Standard fields
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  createdBy String?   @map("created_by")
+  updatedBy String?   @map("updated_by")
+  deletedAt DateTime? @map("deleted_at")
+
+  // Relationships
+  user          User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  order         Order?         @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  sellOrder     SellOrder?     @relation(fields: [sellOrderId], references: [id], onDelete: SetNull)
+  refiningOrder RefiningOrder? @relation(fields: [refiningOrderId], references: [id], onDelete: SetNull)
+  refiningQuote RefiningQuote? @relation(fields: [refiningQuoteId], references: [id], onDelete: SetNull)
+
+  @@index([userId, status])
+  @@index([status])
+  @@index([communicationType, channel])
+  @@index([purpose])
+  @@index([createdAt])
+  @@index([providerMessageId])
+  @@map("communications")
+}
+
+// Settings Model
+model Setting {
+  id        String    @id @default(uuid())
+  key       String    @unique
+  value     String
+  category  String    @default("general") // e.g., "email", "sms", "payment", "general"
+  dataType  String    @default("string") // "string", "number", "boolean", "json"
+  description String?
+  isEncrypted Boolean @default(false) @map("is_encrypted") // For sensitive data like passwords
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  createdBy String?   @map("created_by")
+  updatedBy String?   @map("updated_by")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@index([category])
+  @@index([key])
+  @@map("settings")
+}
+
+// Sell pricing configuration per asset type
+model SellPricingConfig {
+  id                 String    @id @default(uuid())
+  assetType          AssetType @unique @map("asset_type")
+  sellEnabled        Boolean   @default(false) @map("sell_enabled")
+  marketValuePercent Decimal   @default(100) @map("market_value_percent") @db.Decimal(5, 2)
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+  updatedBy          String?   @map("updated_by")
+
+  @@map("sell_pricing_config")
+}
+
+enum AssetType {
+  GOLD_JEWELLERY
+  GOLD_COINS
+  GOLD_BARS
+  SILVER_JEWELLERY
+  SILVER_COINS
+  SILVER_BARS
+  PLATINUM
+  PALLADIUM
+}
+
+enum RoleName {
+  GUEST
+  CUSTOMER
+  ADMIN
+  STAFF
+  MANAGER
+}
+
+enum MetalType {
+  GOLD
+  SILVER
+  PLATINUM
+  PALLADIUM
+  COPPER
+  OTHER
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum AddressType {
+  SHIPPING
+  BILLING
+  BOTH
+}
+
+enum PaymentMethod {
+  CREDIT_CARD
+  DEBIT_CARD
+  PAYPAL
+  BANK_TRANSFER
+  CRYPTOCURRENCY
+}
+
+enum PaymentGateway {
+  STRIPE
+  PAYPAL
+  SQUARE
+  WORLDPAY
+  MANUAL
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum ContentType {
+  BLOG
+  NEWS
+  EDUCATIONAL
+  PAGE
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// KYC Enums
+enum KYCStatus {
+  PENDING
+  UNDER_REVIEW
+  VERIFIED
+  REJECTED
+  NOT_APPLICABLE  // For admin, staff, manager roles
+}
+
+enum DocumentType {
+  ID_PROOF
+  ADDRESS_PROOF
+  BANK_STATEMENT
+  TAX_DOCUMENT
+  OTHER
+}
+
+enum DocumentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+// Sell Order Enums
+enum SellOrderStatus {
+  PENDING
+  QUOTE_ACCEPTED
+  SHIPPED
+  RECEIVED
+  ASSAY_IN_PROGRESS
+  ASSAY_COMPLETED
+  PRICE_ADJUSTED
+  APPROVED
+  PAYMENT_PENDING
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+// Refining Enums
+enum RefiningQuoteStatus {
+  PENDING
+  ACCEPTED
+  EXPIRED
+  CANCELLED
+}
+
+enum RefiningOrderStatus {
+  PENDING
+  SHIPPED
+  RECEIVED
+  PROCESSING
+  ASSAY_IN_PROGRESS
+  ASSAY_COMPLETED
+  READY_FOR_PAYMENT
+  PAYMENT_PENDING
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+// Metal Transaction Enums
+enum MetalTransactionType {
+  PURCHASE
+  SALE
+  REFINING
+  REFUND
+  ADJUSTMENT
+}
+
+// Shipment Enums
+enum ShipmentStatus {
+  PENDING
+  LABEL_CREATED
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  FAILED
+  RETURNED
+}
+
+// Pricing Model Enums
+enum PricingModel {
+  FIXED
+  SPOT_BASED
+  DYNAMIC
+}
+
+// Communication Enums
+enum CommunicationType {
+  TRANSACTIONAL
+  MARKETING
+  NOTIFICATION
+  ALERT
+  VERIFICATION
+}
+
+enum CommunicationChannel {
+  EMAIL
+  SMS
+  PUSH
+}
+
+enum CommunicationStatus {
+  PENDING
+  SENT
+  DELIVERED
+  FAILED
+  BOUNCED
+  REJECTED
+  READ
+}
+
+enum CommunicationPurpose {
+  ORDER_CONFIRMATION
+  ORDER_SHIPPED
+  ORDER_DELIVERED
+  ORDER_CANCELLED
+  PAYMENT_RECEIVED
+  PAYMENT_FAILED
+  SELL_QUOTE_READY
+  SELL_ORDER_RECEIVED
+  SELL_ASSAY_COMPLETED
+  SELL_PAYMENT_SENT
+  REFINING_QUOTE_READY
+  REFINING_ORDER_RECEIVED
+  REFINING_PROCESSING_COMPLETE
+  REFINING_PAYMENT_SENT
+  KYC_VERIFICATION_REQUEST
+  KYC_VERIFIED
+  KYC_REJECTED
+  PASSWORD_RESET
+  EMAIL_VERIFICATION
+  ACCOUNT_CREATED
+  PRICE_ALERT
+  LOW_STOCK_ALERT
+  GENERAL_NOTIFICATION
+}
+
+model BuyPricingConfig {
+  id                 String    @id @default(uuid())
+  assetType          AssetType @unique @map("asset_type")
+  buyEnabled         Boolean   @default(false) @map("buy_enabled")
+  marketValuePercent Decimal   @default(100) @map("market_value_percent") @db.Decimal(5, 2)
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+  updatedBy          String?   @map("updated_by")
+
+  @@map("buy_pricing_config")
+}

@@ -135,7 +135,7 @@ export default function ExchangePage() {
             
             <p className="text-2xl text-white/90 mb-8 leading-relaxed max-w-2xl">
               Exchange your precious metals between different forms, purities, and types. 
-              BRM Metals offers competitive exchange rates with full refining services included.
+              Titan Forge Metals offers competitive exchange rates with full refining services included.
             </p>
           </div>
         </div>
@@ -258,7 +258,7 @@ export default function ExchangePage() {
 
           {/* Benefits Section */}
           <div className="bg-white rounded-3xl p-10 shadow-xl border border-stone-100">
-            <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Why Exchange with BRM Metals?</h3>
+            <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Why Exchange with Titan Forge Metals?</h3>
             <div className="grid md:grid-cols-3 gap-4 mb-8">
               {benefits.map((benefit, index) => (
                 <div key={index} className="flex items-center p-4 bg-stone-50 rounded-xl">
@@ -302,7 +302,7 @@ export default function ExchangePage() {
 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
               <Mail className="w-10 h-10 text-gold-300 mx-auto mb-4" />
               <h4 className="text-white font-bold mb-2">Email</h4>
-              <p className="text-emerald-200">exchange@brmmetals.com</p>
+              <p className="text-emerald-200">exchange@titanforgemetals.com</p>
             </div>
             
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">

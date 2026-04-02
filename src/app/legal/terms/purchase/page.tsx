@@ -51,7 +51,7 @@ const toggleSection = (section: keyof typeof openSections) => {
               </span>
             </h1>
             <p className="text-xl text-white leading-relaxed max-w-3xl mx-auto">
-              These Terms and Conditions apply to customers purchasing precious metals from BRM Metals Ltd through our website, by telephone, or at our premises. By placing an order with BRM Metals Ltd, you confirm that you have read and accepted these terms.
+              These Terms and Conditions apply to customers purchasing precious metals from Titan Forge Metals Ltd through our website, by telephone, or at our premises. By placing an order with Titan Forge Metals Ltd, you confirm that you have read and accepted these terms.
             </p>
           </div>
         </div>
@@ -117,7 +117,7 @@ const toggleSection = (section: keyof typeof openSections) => {
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="prose prose-lg max-w-none">
-            {/* 1. About BRM Metals Ltd */}
+            {/* 1. About Titan Forge Metals Ltd */}
             <div className="bg-gradient-to-r from-emerald-50 to-white rounded-2xl mb-8 border border-emerald-100 overflow-hidden">
               <div
                 className="flex items-center justify-between p-8 cursor-pointer hover:bg-emerald-100/50 transition-colors"
@@ -125,7 +125,7 @@ const toggleSection = (section: keyof typeof openSections) => {
               >
                 <div className="flex items-center">
                   <Scale className="w-8 h-8 text-amber-500 mr-3" />
-                  <h2 className="text-2xl font-bold text-emerald-900 m-0">1. About BRM Metals Ltd</h2>
+                  <h2 className="text-2xl font-bold text-emerald-900 m-0">1. About Titan Forge Metals Ltd</h2>
                 </div>
                 <div className="text-amber-500">
                   {openSections.section1 ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
@@ -135,7 +135,7 @@ const toggleSection = (section: keyof typeof openSections) => {
               {openSections.section1 && (
                 <div className="px-8 pb-8 space-y-3">
                   <p className="text-emerald-800 leading-relaxed">
-                    BRM Metals Ltd is a precious metals dealer based in Hatton Garden, London. Our business specialises in the buying and selling of precious metals including:
+                    Titan Forge Metals Ltd is a precious metals dealer based in Hatton Garden, London. Our business specialises in the buying and selling of precious metals including:
                   </p>
                   <ul className="space-y-1 ml-6 list-disc text-emerald-800">
                     <li>Gold</li>
@@ -171,11 +171,11 @@ const toggleSection = (section: keyof typeof openSections) => {
 
                 {openSections.section2 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p><span className="font-semibold">2.1 Order Submission</span> — When you place an order with BRM Metals Ltd, you are submitting a request to purchase goods. An order becomes legally binding only once it has been reviewed and accepted by our team.</p>
-                    <p><span className="font-semibold">2.2 Order Confirmation</span> — After submitting an order, you will receive confirmation that your order has been received. A contract between you and BRM Metals Ltd is formed only when the order has been accepted and dispatched.</p>
+                    <p><span className="font-semibold">2.1 Order Submission</span> — When you place an order with Titan Forge Metals Ltd, you are submitting a request to purchase goods. An order becomes legally binding only once it has been reviewed and accepted by our team.</p>
+                    <p><span className="font-semibold">2.2 Order Confirmation</span> — After submitting an order, you will receive confirmation that your order has been received. A contract between you and Titan Forge Metals Ltd is formed only when the order has been accepted and dispatched.</p>
                     <p><span className="font-semibold">2.3 Pricing Errors</span> — In rare situations where a product price is incorrect due to technical or administrative errors, we reserve the right to cancel the order and provide a full refund.</p>
                     <p><span className="font-semibold">2.4 Product Images and Descriptions</span> — Images displayed on our website are provided for illustration purposes only. While we aim to ensure accuracy, slight variations may occur in appearance or packaging.</p>
-                    <p><span className="font-semibold">2.5 Order Refusal</span> — BRM Metals Ltd reserves the right to decline or cancel any order at our discretion where necessary.</p>
+                    <p><span className="font-semibold">2.5 Order Refusal</span> — Titan Forge Metals Ltd reserves the right to decline or cancel any order at our discretion where necessary.</p>
                     <p><span className="font-semibold">2.6 Applicable Law</span> — All purchase agreements are governed by the laws of England and Wales.</p>
                   </div>
                 )}
@@ -204,7 +204,7 @@ const toggleSection = (section: keyof typeof openSections) => {
                       <li>prices may change without notice</li>
                       <li>orders must be paid promptly to secure the quoted price</li>
                     </ul>
-                    <p>If an order cannot be completed due to market movement or payment issues, BRM Metals Ltd reserves the right to cancel the transaction.</p>
+                    <p>If an order cannot be completed due to market movement or payment issues, Titan Forge Metals Ltd reserves the right to cancel the transaction.</p>
                   </div>
                 )}
               </div>
@@ -226,7 +226,7 @@ const toggleSection = (section: keyof typeof openSections) => {
 
                 {openSections.section4 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p>To comply with UK financial regulations, BRM Metals Ltd may request identity verification documents before completing certain transactions. Customers may be required to provide:</p>
+                    <p>To comply with UK financial regulations, Titan Forge Metals Ltd may request identity verification documents before completing certain transactions. Customers may be required to provide:</p>
                     <ul className="space-y-2 ml-8 list-disc">
                       <li>a valid government-issued ID</li>
                       <li>proof of address</li>
@@ -282,7 +282,7 @@ const toggleSection = (section: keyof typeof openSections) => {
                     <p><span className="font-semibold">6.3 Multiple Shipments</span> — Orders containing multiple items may be delivered in separate packages if required.</p>
                     <p><span className="font-semibold">6.4 Delivery Locations</span> — We currently deliver to mainland Great Britain and Northern Ireland. Unfortunately, we are unable to deliver to the Channel Islands.</p>
                     <p><span className="font-semibold">6.5 Delivery Address</span> — Goods will be delivered to the address provided when placing the order. Customers are responsible for ensuring that someone is available to receive the delivery safely.</p>
-                    <p><span className="font-semibold">6.6 Responsibility for Deliveries</span> — BRM Metals Ltd cannot accept responsibility for deliveries made to shared accommodation, workplaces, PO boxes, or redirected addresses once they have been confirmed as delivered by the courier.</p>
+                    <p><span className="font-semibold">6.6 Responsibility for Deliveries</span> — Titan Forge Metals Ltd cannot accept responsibility for deliveries made to shared accommodation, workplaces, PO boxes, or redirected addresses once they have been confirmed as delivered by the courier.</p>
                     <p><span className="font-semibold">6.7 Checking Your Order</span> — Please check your items upon delivery. If any items are missing, damaged, or incorrect, you must notify us within 7 days of receiving your order.</p>
                     <p><span className="font-semibold">6.8 Delays Beyond Our Control</span> — Occasionally deliveries may be delayed due to circumstances beyond our control such as severe weather, transport disruptions, accidents, or supplier issues. While we will do our best to resolve the situation quickly, we cannot be held responsible for delays caused by such events.</p>
                   </div>
@@ -307,7 +307,7 @@ const toggleSection = (section: keyof typeof openSections) => {
                 {openSections.section7 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
                     <p>Due to the nature of precious metals trading, prices fluctuate based on financial markets. For this reason, purchases of bullion products may be exempt from standard cancellation rights under UK distance selling regulations.</p>
-                    <p>If a customer requests cancellation after placing an order, BRM Metals Ltd may apply a cancellation fee to cover administrative costs and potential market losses resulting from price changes.</p>
+                    <p>If a customer requests cancellation after placing an order, Titan Forge Metals Ltd may apply a cancellation fee to cover administrative costs and potential market losses resulting from price changes.</p>
                   </div>
                 )}
               </div>
@@ -379,7 +379,7 @@ const toggleSection = (section: keyof typeof openSections) => {
 
                 {openSections.section10 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
-                    <p>BRM Metals Ltd will not be responsible for indirect losses such as:</p>
+                    <p>Titan Forge Metals Ltd will not be responsible for indirect losses such as:</p>
                     <ul className="space-y-2 ml-8 list-disc">
                       <li>loss of profits</li>
                       <li>business interruption</li>
@@ -408,8 +408,8 @@ const toggleSection = (section: keyof typeof openSections) => {
                 {openSections.section11 && (
                   <div className="p-6 border-t border-emerald-100 space-y-3">
                     <p>The information provided on our website is intended for general guidance only. While we aim to keep all product information accurate and up to date, we cannot guarantee that all information will always be completely accurate or current.</p>
-                    <p>BRM Metals Ltd reserves the right to update, modify, or remove website content at any time without prior notice.</p>
-                    <p>Links to third-party websites are provided for convenience only, and BRM Metals Ltd accepts no responsibility for the content or policies of external websites.</p>
+                    <p>Titan Forge Metals Ltd reserves the right to update, modify, or remove website content at any time without prior notice.</p>
+                    <p>Links to third-party websites are provided for convenience only, and Titan Forge Metals Ltd accepts no responsibility for the content or policies of external websites.</p>
                   </div>
                 )}
               </div>
@@ -424,7 +424,7 @@ const toggleSection = (section: keyof typeof openSections) => {
                   If you have any questions about our purchase terms and conditions, please contact us:
                 </p>
                 <p className="text-emerald-800">
-                  <strong>Email:</strong> <a href="mailto:admin@brmmetals.co.uk" className="text-amber-600 hover:underline">admin@brmmetals.co.uk</a><br />
+                  <strong>Email:</strong> <a href="mailto:admin@titanforgemetals.co.uk" className="text-amber-600 hover:underline">admin@titanforgemetals.co.uk</a><br />
                   <strong>Phone:</strong> Monday to Friday, 9am–4pm<br />
                   <strong>Address:</strong> 1st Floor, Suite 8A, 34-35 Hatton Garden, London EC1N 8DX
                 </p>

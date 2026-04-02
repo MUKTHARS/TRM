@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Buy Gold Bars | BRM Metals',
-  description: 'Buy gold bars of all sizes from BRM Metals.',
+  title: 'Buy Gold Bars | Titan Forge Metals',
+  description: 'Buy gold bars of all sizes from Titan Forge Metals.',
 };
 
 export default function BuyGoldBarsPage() {

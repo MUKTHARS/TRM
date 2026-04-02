@@ -79,7 +79,7 @@ export default function CheckoutPage() {
   const storeLocations = [
     {
       id: 'hatton-garden',
-      name: 'BRM Metals - Hatton Garden',
+      name: 'Titan Forge Metals - Hatton Garden',
       address: '88 Hatton Garden, London EC1N 8PN',
       hours: 'Mon-Fri: 9am-5:30pm, Sat: 10am-4pm',
       phone: '020 7405 1234'
@@ -390,7 +390,7 @@ const handleContinueToPayment = async () => {
       : `Delivery to ${userPostcode || 'saved address'}`;
     const postalCode = deliveryMethod === 'store-pickup' ? (storeData?.id === 'hatton-garden' ? 'EC1N 8PN' : '') : (userPostcode || '');
     const deliveryNotes = deliveryMethod === 'store-pickup'
-      ? `Store Pickup - ${storeData?.name ?? 'BRM Metals'}`
+      ? `Store Pickup - ${storeData?.name ?? 'Titan Forge Metals'}`
       : `Delivery to postal code: ${userPostcode}`;
 
     let orderIdToUse: string;
@@ -641,7 +641,7 @@ const handleContinueToPayment = async () => {
             <CheckCircle className="w-16 h-16 text-amber-500 mx-auto mb-4" />
             <h1 className="text-3xl font-bold text-emerald-900 mb-2">Purchase Complete!</h1>
             <p className="text-emerald-700 mb-8">
-              Thank you for your purchase at BRM Metals. Your order has been received and is being processed.
+              Thank you for your purchase at Titan Forge Metals. Your order has been received and is being processed.
             </p>
 
             <div className="bg-white rounded-lg shadow-sm border border-emerald-100 p-6 mb-8">
@@ -761,7 +761,7 @@ const handleContinueToPayment = async () => {
                           <h3 className="font-semibold text-emerald-900">Store Pickup</h3>
                           {/* <span className="text-amber-600 font-semibold">FREE</span> */}
                         </div>
-                        <p className="text-sm text-emerald-700 mb-3">Collect from one of our BRM Metals stores</p>
+                        <p className="text-sm text-emerald-700 mb-3">Collect from one of our Titan Forge Metals stores</p>
                         
                         {deliveryMethod === 'store-pickup' && (
                           <div className="mt-3">
@@ -927,7 +927,7 @@ const handleContinueToPayment = async () => {
                 {paymentMethod === PaymentMethod.BANK_TRANSFER ? (
                   <div className="space-y-6 animate-in fade-in">
                     <div className="bg-blue-50 border border-blue-100 rounded-lg p-6">
-                      <h4 className="font-semibold text-blue-900 mb-3 text-lg">BRM Metals Bank Details</h4>
+                      <h4 className="font-semibold text-blue-900 mb-3 text-lg">Titan Forge Metals Bank Details</h4>
                       <div className="space-y-2">
                         <div className="flex justify-between">
                           <span className="text-blue-800 font-medium">Bank Name:</span>
@@ -935,7 +935,7 @@ const handleContinueToPayment = async () => {
                         </div>
                         <div className="flex justify-between">
                           <span className="text-blue-800 font-medium">Account Name:</span>
-                          <span className="text-blue-900">BRM METALS</span>
+                          <span className="text-blue-900">TITAN FORGE METALS</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-blue-800 font-medium">Sort Code:</span>
@@ -1105,7 +1105,7 @@ const handleContinueToPayment = async () => {
 
             {/* Security Features */}
             <div className="mt-6 bg-white rounded-lg shadow-sm border border-emerald-100 p-6">
-              <h3 className="text-lg font-semibold text-emerald-900 mb-4">Why Choose BRM Metals?</h3>
+              <h3 className="text-lg font-semibold text-emerald-900 mb-4">Why Choose Titan Forge Metals?</h3>
               <div className="space-y-3">
                 <div className="flex items-center text-sm text-emerald-700">
                   <Shield className="w-4 h-4 mr-2 text-amber-500" />

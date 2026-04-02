@@ -71,7 +71,7 @@ export default function ContactPage() {
               <span className="text-white block mb-2 drop-shadow-lg">Contact Us</span>
             </h1>
             <p className="text-lg md:text-xl text-emerald-100 max-w-3xl mx-auto leading-relaxed">
-              If you would like to sell your precious metals, enquire about our services, or speak with our team, please feel free to contact BRM Metals. We are always happy to assist customers, traders, and investors with their precious metal needs.
+              If you would like to sell your precious metals, enquire about our services, or speak with our team, please feel free to contact Titan Forge Metals. We are always happy to assist customers, traders, and investors with their precious metal needs.
             </p>
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function ContactPage() {
               {
                 icon: Mail,
                 title: 'Email',
-                primary: 'admin@brmmetals.co.uk'
+                primary: 'admin@titanforgemetals.co.uk'
               },
               {
                 icon: Phone,

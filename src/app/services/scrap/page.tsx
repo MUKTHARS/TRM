@@ -249,7 +249,7 @@ export default function ScrapPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-4xl font-bold text-emerald-900 mb-8">
-                Why Choose BRM Metals for Scrap?
+                Why Choose Titan Forge Metals for Scrap?
               </h2>
               
               <div className="grid grid-cols-2 gap-4">
@@ -657,7 +657,7 @@ export default function ScrapPage() {
 //           <div className="grid lg:grid-cols-2 gap-12 items-center">
 //             <div>
 //               <h2 className="text-4xl font-bold text-emerald-900 mb-8">
-//                 Why Choose BRM Metals for Scrap?
+//                 Why Choose Titan Forge Metals for Scrap?
 //               </h2>
               
 //               <div className="grid grid-cols-2 gap-4">

@@ -180,14 +180,14 @@ const helpItems: HelpItem[] = [
   {
     id: 'store-location',
     question: 'Where is your store located?',
-    answer: 'BRM Metals, London. Nearest tube: Chancery Lane or Farringdon (7 min walk). Parking available at NCP Saffron Hill. Open Monday-Friday, 9am-5pm.',
+    answer: 'Titan Forge Metals, London. Nearest tube: Chancery Lane or Farringdon (7 min walk). Parking available at NCP Saffron Hill. Open Monday-Friday, 9am-5pm.',
     category: 'general',
     icon: <MapPin className="w-5 h-5" />
   },
   {
     id: 'contact-options',
     question: 'How can I contact you for help?',
-    answer: 'Phone: 0207 404 4000 (business hours) • Email: support@brmmetals.com • In-person: Visit our London showroom • Online: Use our contact form with 24-hour response guarantee.',
+    answer: 'Phone: 0207 404 4000 (business hours) • Email: support@titanforgemetals.com • In-person: Visit our London showroom • Online: Use our contact form with 24-hour response guarantee.',
     category: 'general',
     icon: <Phone className="w-5 h-5" />
   },
@@ -535,7 +535,7 @@ export default function HelpAdvicePage() {
                 <Mail className="w-6 h-6 text-emerald-600" />
               </div>
               <h3 className="font-bold text-emerald-900 mb-4 text-lg">Email Us</h3>
-              <p className="text-emerald-800 font-bold text-lg">admin@brmmetals.com</p>
+              <p className="text-emerald-800 font-bold text-lg">admin@titanforgemetals.com</p>
             </div>
 
             <div className="bg-white rounded-xl p-8 text-center border border-emerald-100 shadow-sm">
@@ -543,7 +543,7 @@ export default function HelpAdvicePage() {
                 <MapPin className="w-6 h-6 text-emerald-600" />
               </div>
               <h3 className="font-bold text-emerald-900 mb-2 text-lg">Visit Us</h3>
-              <p className="text-emerald-600 text-sm mb-2">BRM Metals, Suite 8A, 1st Floor, 34-35 Hatton Gardens,London, EC1N 8DX</p>
+              <p className="text-emerald-600 text-sm mb-2">Titan Forge Metals, Suite 8A, 1st Floor, 34-35 Hatton Gardens,London, EC1N 8DX</p>
               <p className="text-emerald-800 font-bold text-sm">Monday-Friday, 9am-5pm</p>
             </div>
           </div>
@@ -635,7 +635,7 @@ export default function HelpAdvicePage() {
                 "name": "Where is your store located?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "BRM Metals, Suite 8A, 1st Floor, 34-35 Hatton Gardens, London, EC1N 8DX. Nearest tube: Chancery Lane or Farringdon (7 min walk). Open Monday-Friday, 9am-5pm."
+                  "text": "Titan Forge Metals, Suite 8A, 1st Floor, 34-35 Hatton Gardens, London, EC1N 8DX. Nearest tube: Chancery Lane or Farringdon (7 min walk). Open Monday-Friday, 9am-5pm."
                 }
               },
               {
@@ -655,7 +655,7 @@ export default function HelpAdvicePage() {
       <section className="py-16 bg-gradient-to-r from-emerald-100 to-emerald-100 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl text-emerald-900 font-bold mb-6">
-            Start Your Journey with BRM Metals
+            Start Your Journey with Titan Forge Metals
           </h2>
           <p className="text-xl text-emerald-900 mb-8 max-w-2xl mx-auto leading-relaxed">
             Whether you're buying or selling, we're here to provide expert guidance and the best value in precious metals.

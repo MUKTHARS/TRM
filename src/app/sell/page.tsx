@@ -377,7 +377,7 @@ export default function SellEstimate() {
                         <div className="max-w-3xl">
                             {/* Main Heading */}
                             <h1 className="text-5xl md:text-6xl lg:text-5xl font-bold mb-8 text-white drop-shadow-lg leading-tight">
-                                Sell Gold with BRM Metals – Trusted UK Gold Buyers
+                                Sell Gold with Titan Forge Metals – Trusted UK Gold Buyers
                             </h1>
 
                             {/* Subheading */}
@@ -406,12 +406,12 @@ export default function SellEstimate() {
                 </div>
             </section>
 
-            {/* Why Sell to BRM Metals - Full Width */}
+            {/* Why Sell to Titan Forge Metals - Full Width */}
             <section className="py-20 bg-emerald-50">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
                     <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <h2 className="text-4xl md:text-4xl font-bold text-emerald-900 mb-12">
-                            Why Sell to BRM Metals?
+                            Why Sell to Titan Forge Metals?
                         </h2>
 
                         <p className="text-xl text-emerald-900 leading-relaxed mb-16 max-w-4xl">
@@ -963,7 +963,7 @@ export default function SellEstimate() {
                                         </p>
 
                                         <p className="leading-relaxed">
-                                            All items are processed under CCTV surveillance at our secure facility in BRM Metals, London's renowned jewellery district. If you choose not to use our insured prepaid gold packs, we strongly recommend Royal Mail Special Delivery to ensure your items remain fully insured and trackable throughout transit.
+                                            All items are processed under CCTV surveillance at our secure facility in Titan Forge Metals, London's renowned jewellery district. If you choose not to use our insured prepaid gold packs, we strongly recommend Royal Mail Special Delivery to ensure your items remain fully insured and trackable throughout transit.
                                         </p>
 
                                         <p className="leading-relaxed font-bold text-xl">
@@ -985,7 +985,7 @@ export default function SellEstimate() {
                                     </p>
 
                                     <p className="leading-relaxed">
-                                        For customers selling larger quantities, including gold coins and bars, you're welcome to visit our BRM Metals store in London. No appointment is required, and our experienced team will provide a professional, secure, and transparent valuation.
+                                        For customers selling larger quantities, including gold coins and bars, you're welcome to visit our Titan Forge Metals store in London. No appointment is required, and our experienced team will provide a professional, secure, and transparent valuation.
                                     </p>
                                 </div>
                             </div>

@@ -1,0 +1,12 @@
+model AuditLog {
+  id          String    @id @default(uuid())
+  userId      String?   @map("user_id")
+  action      String
+  resource    String
+  ip          String?
+  userAgent   String?
+  details     Json      @default("{}")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("audit_logs")
+}

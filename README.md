@@ -1,6 +1,6 @@
 # BRM Metal Frontend 
 
-A modern, responsive frontend application for BRM Metals built with Next.js 14, React 18, and TypeScript. This application provides a comprehensive e-commerce experience for precious metals trading with real-time pricing, product catalog, shopping cart, and user authentication.
+A modern, responsive frontend application for Titan Forge Metals built with Next.js 14, React 18, and TypeScript. This application provides a comprehensive e-commerce experience for precious metals trading with real-time pricing, product catalog, shopping cart, and user authentication.
 
 ## 🚀 Tech Stack
 
@@ -110,9 +110,9 @@ frontend/
 3. **Set up environment variables**:
    Create a `.env.local` file in the `frontend` directory:
    ```env
-   NEXT_PUBLIC_API_URL=https://dev.brmmetals.co.uk/api/v1
+   NEXT_PUBLIC_API_URL=https://dev.titanforgemetals.co.uk/api/v1
    NEXT_PUBLIC_APP_URL=http://localhost:3002
-   NEXT_PUBLIC_APP_NAME=BRM Metals
+   NEXT_PUBLIC_APP_NAME=Titan Forge Metals
    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
    ```
 
@@ -317,7 +317,7 @@ The frontend is automatically deployed to AWS EC2 using GitHub Actions:
 
 ## 📄 License
 
-This project is part of BRM Metals.
+This project is part of Titan Forge Metals.
 
 ---
 

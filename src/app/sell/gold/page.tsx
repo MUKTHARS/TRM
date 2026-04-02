@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Sell Gold Online | BRM Metals',
+  title: 'Sell Gold Online | Titan Forge Metals',
   description: 'Sell your gold online quickly and securely. Get instant quotes and fast payments.',
 };
 

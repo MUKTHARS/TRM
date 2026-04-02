@@ -9,14 +9,14 @@ const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
   title: {
-    default: 'BRM Metals | Buy & Sell Gold, Silver & Precious Metals in London',
-    template: '%s | BRM Metals',
+    default: 'Titan Forge Metals | Buy & Sell Gold, Silver & Precious Metals in London',
+    template: '%s | Titan Forge Metals',
   },
-  description: "BRM Metals offers competitive prices for gold, silver, and platinum. Buy bullion coins & bars or sell your precious metals with instant valuations. Based in London's Hatton Garden.",
+  description: "Titan Forge Metals offers competitive prices for gold, silver, and platinum. Buy bullion coins & bars or sell your precious metals with instant valuations. Based in London's Hatton Garden.",
   keywords: ['gold buyer london', 'sell gold london', 'buy gold bars', 'gold price today', 'precious metals london', 'hatton garden gold', 'metals', 'gold', 'silver', 'platinum', 'trading', 'investment', 'brm metal'],
-  authors: [{ name: 'BRM Metals' }],
-  creator: 'BRM Metals',
-  publisher: 'BRM Metals',
+  authors: [{ name: 'Titan Forge Metals' }],
+  creator: 'Titan Forge Metals',
+  publisher: 'Titan Forge Metals',
   formatDetection: {
     email: false,
     address: false,
@@ -33,15 +33,15 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: process.env.NEXT_PUBLIC_APP_URL,
-    siteName: 'BRM Metals',
-    title: 'BRM Metals',
+    siteName: 'Titan Forge Metals',
+    title: 'Titan Forge Metals',
     description: 'Professional metals trading platform with real-time pricing and secure transactions',
     images: [
       {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'BRM Metals',
+        alt: 'Titan Forge Metals',
       },
     ],
   },
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: process.env.NEXT_PUBLIC_TWITTER_HANDLE,
     creator: process.env.NEXT_PUBLIC_TWITTER_HANDLE,
-    title: 'BRM Metals',
+    title: 'Titan Forge Metals',
     description: 'Professional metals trading platform with real-time pricing and secure transactions',
     images: ['/images/twitter-image.jpg'],
   },
@@ -106,7 +106,7 @@ export default function RootLayout({
         {/* Fonts are loaded via next/font/google — no external font link tags needed */}
 
         {/* Add meta tags for PWA */}
-        <meta name="application-name" content="BRM Metals" />
+        <meta name="application-name" content="Titan Forge Metals" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="BRM Metal" />
@@ -189,10 +189,10 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": ["Organization", "LocalBusiness", "JewelryStore"],
-              "@id": "https://brmmetals.co.uk/#organization",
-              "name": "BRM Metals",
-              "url": "https://brmmetals.co.uk",
-              "logo": "https://brmmetals.co.uk/favicon.svg",
+              "@id": "https://titanforgemetals.co.uk/#organization",
+              "name": "Titan Forge Metals",
+              "url": "https://titanforgemetals.co.uk",
+              "logo": "https://titanforgemetals.co.uk/favicon.svg",
               "description": "London's trusted precious metals dealer. Buy and sell gold, silver, platinum and palladium at competitive prices.",
               "address": {
                 "@type": "PostalAddress",
@@ -208,7 +208,7 @@ export default function RootLayout({
                 "longitude": -0.1087
               },
               "telephone": "+44-20-0000-0000",
-              "email": "admin@brmmetals.co.uk",
+              "email": "admin@titanforgemetals.co.uk",
               "openingHoursSpecification": [
                 {
                   "@type": "OpeningHoursSpecification",
@@ -218,7 +218,7 @@ export default function RootLayout({
                 }
               ],
               "sameAs": [
-                "https://brmmetals.co.uk"
+                "https://titanforgemetals.co.uk"
               ],
               "priceRange": "££"
             }),

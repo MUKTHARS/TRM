@@ -4,8 +4,8 @@ import { Truck, Shield, Clock, Package, CheckCircle, AlertCircle, ArrowRight, Ph
 import MainLayout from '@/components/layout/main-layout';
 
 export const metadata = {
-  title: 'Delivery Information — Royal Mail Special Delivery | BRM Metals',
-  description: 'How BRM Metals ships your precious metals orders using Royal Mail Special Delivery Guaranteed — fully insured, tracked, and next-day delivery.',
+  title: 'Delivery Information — Royal Mail Special Delivery | Titan Forge Metals',
+  description: 'How Titan Forge Metals ships your precious metals orders using Royal Mail Special Delivery Guaranteed — fully insured, tracked, and next-day delivery.',
 };
 
 const deliverySteps = [
@@ -37,12 +37,12 @@ const deliverySteps = [
 
 const faqs = [
   {
-    q: 'Why does BRM Metals use Royal Mail Special Delivery?',
+    q: 'Why does Titan Forge Metals use Royal Mail Special Delivery?',
     a: "Royal Mail Special Delivery Guaranteed® is the UK's most trusted tracked and insured postal service for high-value items. It provides next working day delivery by 1pm, end-to-end tracking, and built-in compensation cover. Every parcel is signed for on delivery, creating a verified chain of custody.",
   },
   {
     q: 'Is my order insured during transit?',
-    a: "Yes. Royal Mail Special Delivery Guaranteed® includes up to £750 of compensation as standard. For higher-value orders, BRM Metals purchases additional declared value cover through Royal Mail to ensure your full order value is protected during transit.",
+    a: "Yes. Royal Mail Special Delivery Guaranteed® includes up to £750 of compensation as standard. For higher-value orders, Titan Forge Metals purchases additional declared value cover through Royal Mail to ensure your full order value is protected during transit.",
   },
   {
     q: 'What are the delivery timeframes?',
@@ -62,11 +62,11 @@ const faqs = [
   },
   {
     q: 'What happens if my parcel arrives damaged or is lost?',
-    a: "Please contact BRM Metals immediately at accounts@brmmetals.co.uk. We will raise a claim with Royal Mail on your behalf. All our shipments are fully insured, so you will not be left out of pocket. Do not discard any packaging — it may be required as evidence.",
+    a: "Please contact Titan Forge Metals immediately at accounts@titanforgemetals.co.uk. We will raise a claim with Royal Mail on your behalf. All our shipments are fully insured, so you will not be left out of pocket. Do not discard any packaging — it may be required as evidence.",
   },
   {
     q: 'Do you offer international shipping?',
-    a: "Currently, BRM Metals ships within the UK only. We use Royal Mail Special Delivery Guaranteed® exclusively for domestic shipments. Please contact us if you have a specific enquiry regarding international delivery.",
+    a: "Currently, Titan Forge Metals ships within the UK only. We use Royal Mail Special Delivery Guaranteed® exclusively for domestic shipments. Please contact us if you have a specific enquiry regarding international delivery.",
   },
 ];
 
@@ -88,7 +88,7 @@ export default function DeliveryPage() {
               <span className="text-amber-300 font-semibold uppercase tracking-wider text-sm">Secure &amp; Insured Shipping</span>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-              How BRM Metals Delivers Your Order
+              How Titan Forge Metals Delivers Your Order
             </h1>
             <p className="text-xl text-emerald-100 leading-relaxed">
               Every order is shipped using Royal Mail Special Delivery Guaranteed® — the UK's most trusted tracked and insured service for high-value parcels.
@@ -148,10 +148,10 @@ export default function DeliveryPage() {
               <Shield className="w-12 h-12 text-amber-400 mb-6" />
               <h3 className="text-2xl font-bold mb-4">Your Order is Fully Insured</h3>
               <p className="text-emerald-200 leading-relaxed mb-4">
-                Royal Mail Special Delivery Guaranteed® includes up to £750 of compensation as standard. For orders above this value, BRM Metals purchases additional declared value cover to ensure <strong className="text-white">your entire order is insured at full value</strong> during transit.
+                Royal Mail Special Delivery Guaranteed® includes up to £750 of compensation as standard. For orders above this value, Titan Forge Metals purchases additional declared value cover to ensure <strong className="text-white">your entire order is insured at full value</strong> during transit.
               </p>
               <p className="text-emerald-200 leading-relaxed">
-                In the unlikely event of loss or damage, BRM Metals handles the entire claims process with Royal Mail on your behalf. You will not be left out of pocket.
+                In the unlikely event of loss or damage, Titan Forge Metals handles the entire claims process with Royal Mail on your behalf. You will not be left out of pocket.
               </p>
             </div>
           </div>
@@ -213,7 +213,7 @@ export default function DeliveryPage() {
             <div>
               <h2 className="text-4xl font-bold text-emerald-900 mb-6">Safe, Discreet and Secure</h2>
               <p className="text-emerald-700 text-lg leading-relaxed mb-4">
-                We take the security of your delivery seriously. All outbound parcels from BRM Metals are packaged in plain, unmarked boxes to ensure no external indication of the contents.
+                We take the security of your delivery seriously. All outbound parcels from Titan Forge Metals are packaged in plain, unmarked boxes to ensure no external indication of the contents.
               </p>
               <p className="text-emerald-700 text-lg leading-relaxed mb-6">
                 Our packaging process is carried out in our secure premises and is designed to comply fully with Royal Mail's handling requirements for high-value items under their Special Delivery service.
@@ -301,11 +301,11 @@ export default function DeliveryPage() {
               Contact Us
             </Link>
             <a
-              href="mailto:accounts@brmmetals.co.uk"
+              href="mailto:accounts@titanforgemetals.co.uk"
               className="inline-flex items-center justify-center gap-2 border-2 border-emerald-200 hover:border-emerald-300 text-emerald-700 font-bold px-6 py-3 rounded-xl transition-colors"
             >
               <Mail className="w-5 h-5" />
-              accounts@brmmetals.co.uk
+              accounts@titanforgemetals.co.uk
             </a>
           </div>
         </div>
@@ -320,7 +320,7 @@ export default function DeliveryPage() {
           <Truck className="w-12 h-12 text-amber-400 mx-auto mb-6" />
           <h2 className="text-4xl font-bold mb-4">Shop with Confidence</h2>
           <p className="text-emerald-200 text-xl mb-8">
-            Every BRM Metals order is packed securely and shipped with full tracking and insurance. Your metals arrive safely — guaranteed.
+            Every Titan Forge Metals order is packed securely and shipped with full tracking and insurance. Your metals arrive safely — guaranteed.
           </p>
           <Link
             href="/products"

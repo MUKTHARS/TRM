@@ -1,0 +1,97 @@
+name: CI/CD Backend Deploy to AWS EC2
+# This workflow deploys the backend to AWS EC2 on main branch merge.
+
+# DISABLED: Waiting for billing fix or self-hosted runner setup
+on:
+  # Manual trigger - available once billing is fixed
+  workflow_dispatch:
+  
+  # Auto-trigger DISABLED to prevent billing errors
+  # Uncomment after fixing billing OR setting up self-hosted runner
+  # push:
+  #   branches:
+  #     - dev
+  #   paths:
+  #     - 'src/**'
+  #     - 'prisma/**'
+  #     - 'scripts/**'
+  #     - 'package.json'
+  #     - 'package-lock.json'
+  #     - '.env.dev'
+  #     - '.env.example'
+  #     - '!**.md'
+  #     - '!.github/**'
+
+# Cancel old runs when new push happens (saves minutes)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+
+
+      - name: Select environment file
+        run: |
+          if [ -f .env.dev ]; then
+            cp .env.dev .env
+          else
+            cp .env.example .env
+          fi
+
+      # Use npm ci for clean, reliable install
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build backend
+        run: npm run build
+
+      # Clean up old directory before deploying
+      - name: Cleanup EC2 directory
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.AWS_EC2_HOST }}
+          username: ${{ secrets.AWS_EC2_USER }}
+          key: ${{ secrets.AWS_EC2_SSH_KEY }}
+          script: |
+            sudo rm -rf /home/ubuntu/brm_metal_backend || true
+            sudo mkdir -p /home/ubuntu/brm_metal_backend
+            sudo chown -R ubuntu:ubuntu /home/ubuntu/brm_metal_backend
+
+      # Copy build, package.json, prisma, scripts, and .env to EC2 (exclude node_modules)
+      - name: Copy files to EC2 via SSH
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.AWS_EC2_HOST }}
+          username: ${{ secrets.AWS_EC2_USER }}
+          key: ${{ secrets.AWS_EC2_SSH_KEY }}
+          source: "dist,package.json,package-lock.json,prisma,scripts,.env"
+          target: "/home/ubuntu/brm_metal_backend"
+
+      # Restart backend service with PM2 (ensure PM2 is installed on EC2)
+      - name: Restart backend service on EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.AWS_EC2_HOST }}
+          username: ${{ secrets.AWS_EC2_USER }}
+          key: ${{ secrets.AWS_EC2_SSH_KEY }}
+          script: |
+            cd /home/ubuntu/brm_metal_backend
+            npm ci --omit=dev
+            npx prisma generate
+            npx prisma migrate deploy
+            npm install -D tsx
+            chmod +x scripts/post-deploy.sh
+            ./scripts/post-deploy.sh
+            pm2 reload brm-backend || pm2 start dist/server.js --name brm-backend
+            pm2 save

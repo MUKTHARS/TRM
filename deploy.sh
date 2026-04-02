@@ -175,7 +175,7 @@ healthcheck() {
     
     # Try to connect to the service (adjust port as needed)
     if command -v curl &> /dev/null; then
-        if timeout 5 curl -s https://dev.brmmetals.co.uk > /dev/null 2>&1; then
+        if timeout 5 curl -s https://dev.titanforgemetals.co.uk > /dev/null 2>&1; then
             log "✅ Health check passed"
             return 0
         else

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Sell Your Gold & Precious Metals | BRM Metals London",
-  description: "Get the best price for your gold, silver, platinum and jewellery. Free valuations, instant payment and transparent pricing at BRM Metals, Hatton Garden.",
+  title: "Sell Your Gold & Precious Metals | Titan Forge Metals London",
+  description: "Get the best price for your gold, silver, platinum and jewellery. Free valuations, instant payment and transparent pricing at Titan Forge Metals, Hatton Garden.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -20,13 +20,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://brmmetals.co.uk"
+                "item": "https://titanforgemetals.co.uk"
               },
               {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Sell Precious Metals",
-                "item": "https://brmmetals.co.uk/sell"
+                "item": "https://titanforgemetals.co.uk/sell"
               }
             ]
           })
