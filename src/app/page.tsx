@@ -453,234 +453,156 @@ export default function HomePage() {
                     </div>
                 </section>
 
-{/* ── REDESIGNED WHY TRUST BRM SECTION ── */}
-{/* A more authentic, human-centered trust section */}
+{/* ── WHY TRUST BRM SECTION ── */}
 <section className="py-24 bg-[#faf8f6] relative overflow-hidden">
     <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-            {/* Left Column - Narrative */}
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left Column */}
             <div>
                 <div className="flex items-center gap-3 mb-6">
                     <span className="h-px w-8 bg-[#c0392b]" />
                     <span className="text-[#c0392b] text-xs font-semibold tracking-[0.3em] uppercase font-['Inter',system-ui,sans-serif]">
-                        Real People, Real Trust
+                        Why Choose Us
                     </span>
                 </div>
                 
                 <h2 className="text-4xl md:text-5xl font-light text-[#111111] leading-[1.2] mb-6 font-['Playfair_Display',Georgia,serif]">
-                    We don't just trade metals. 
-                    <span className="block font-semibold text-[#c0392b] mt-2">We build relationships.</span>
+                    Trusted by investors 
+                    <span className="block font-semibold text-[#c0392b] mt-2">across the UK</span>
                 </h2>
                 
-                <p className="text-[#111111]/65 text-base leading-relaxed mb-8 font-['Inter',system-ui,sans-serif]">
-                    Behind every transaction is a real person. Whether you're selling inherited jewellery, 
-                    investing your savings, or a business refining scrap — we treat you like family, 
-                    not a number on a spreadsheet.
+                <p className="text-[#111111]/60 text-base leading-relaxed mb-8 font-['Inter',system-ui,sans-serif]">
+                    Combining decades of expertise with transparent practices to deliver exceptional value and peace of mind.
                 </p>
 
-                {/* Human-centric trust signals */}
-                <div className="space-y-5 mb-10">
-                    <div className="flex gap-4">
-                        <div className="flex-shrink-0 mt-1">
-                            <div className="w-5 h-5 rounded-full bg-[#c0392b]/10 flex items-center justify-center">
-                                <CheckCircle className="w-3 h-3 text-[#c0392b]" />
-                            </div>
-                        </div>
+                {/* Trust signals - condensed */}
+                <div className="space-y-4 mb-10">
+                    <div className="flex gap-3">
+                        <CheckCircle className="w-5 h-5 text-[#c0392b] flex-shrink-0 mt-0.5" />
                         <div>
-                            <h4 className="font-medium text-[#111111] text-sm mb-1 font-['Inter',system-ui,sans-serif]">No robots, no automated responses</h4>
-                            <p className="text-[#111111]/45 text-sm leading-relaxed font-['Inter',system-ui,sans-serif]">Speak directly with our precious metals specialists — real people who understand your needs.</p>
+                            <h4 className="font-medium text-[#111111] text-sm mb-1 font-['Inter',system-ui,sans-serif]">Same-day payments</h4>
+                            <p className="text-[#111111]/45 text-sm font-['Inter',system-ui,sans-serif]">Bank transfer on the same day we verify your gold.</p>
                         </div>
                     </div>
                     
-                    <div className="flex gap-4">
-                        <div className="flex-shrink-0 mt-1">
-                            <div className="w-5 h-5 rounded-full bg-[#c0392b]/10 flex items-center justify-center">
-                                <CheckCircle className="w-3 h-3 text-[#c0392b]" />
-                            </div>
-                        </div>
+                    <div className="flex gap-3">
+                        <CheckCircle className="w-5 h-5 text-[#c0392b] flex-shrink-0 mt-0.5" />
                         <div>
-                            <h4 className="font-medium text-[#111111] text-sm mb-1 font-['Inter',system-ui,sans-serif]">What you see is what you get</h4>
-                            <p className="text-[#111111]/45 text-sm leading-relaxed font-['Inter',system-ui,sans-serif]">No hidden fees, no volume-based pricing tricks. Just honest, transparent valuations every time.</p>
+                            <h4 className="font-medium text-[#111111] text-sm mb-1 font-['Inter',system-ui,sans-serif]">No hidden fees</h4>
+                            <p className="text-[#111111]/45 text-sm font-['Inter',system-ui,sans-serif]">Transparent pricing with no commission or volume tricks.</p>
                         </div>
                     </div>
                     
-                    <div className="flex gap-4">
-                        <div className="flex-shrink-0 mt-1">
-                            <div className="w-5 h-5 rounded-full bg-[#c0392b]/10 flex items-center justify-center">
-                                <CheckCircle className="w-3 h-3 text-[#c0392b]" />
-                            </div>
-                        </div>
+                    <div className="flex gap-3">
+                        <CheckCircle className="w-5 h-5 text-[#c0392b] flex-shrink-0 mt-0.5" />
                         <div>
-                            <h4 className="font-medium text-[#111111] text-sm mb-1 font-['Inter',system-ui,sans-serif]">We've been where you are</h4>
-                            <p className="text-[#111111]/45 text-sm leading-relaxed font-['Inter',system-ui,sans-serif]">Founded by investors, for investors. We know the anxiety of selling gold — and we've built our process to put you at ease.</p>
+                            <h4 className="font-medium text-[#111111] text-sm mb-1 font-['Inter',system-ui,sans-serif]">Real specialists</h4>
+                            <p className="text-[#111111]/45 text-sm font-['Inter',system-ui,sans-serif]">Speak directly with experts who understand your needs.</p>
                         </div>
-                    </div>
-                </div>
-
-                {/* Live trust indicator */}
-                <div className="inline-flex items-center gap-3 bg-white px-5 py-3 shadow-sm border border-[#e8e3dc]">
-                    <div className="flex -space-x-2">
-                        {[0, 1, 2].map((_, i) => (
-                            <div key={i} className="w-7 h-7 rounded-full bg-[#c0392b]/20 border-2 border-white flex items-center justify-center">
-                                <span className="text-[10px] font-bold text-[#c0392b]">✓</span>
-                            </div>
-                        ))}
-                    </div>
-                    <div>
-                        <p className="text-xs text-[#111111]/60 font-['Inter',system-ui,sans-serif]">
-                            <span className="font-semibold text-[#111111]">1,284+</span> verified sellers this month
-                        </p>
                     </div>
                 </div>
             </div>
 
-            {/* Right Column - Real Stories / Social Proof */}
-            <div className="space-y-8">
-                {/* Testimonial highlight */}
-                <div className="bg-white p-8 border-l-4 border-[#c0392b] shadow-sm">
-                    <div className="flex gap-1 mb-4">
-                        {[...Array(5)].map((_, i) => (
-                            <Star key={i} className="w-4 h-4 fill-[#c0392b] text-[#c0392b]" />
-                        ))}
-                    </div>
-                    <p className="text-[#111111]/75 text-base leading-relaxed mb-5 italic font-['Playfair_Display',Georgia,serif]">
-                        "I was nervous about selling my late mother's jewellery. The team at BRM walked me through everything, 
-                        gave me a fair price, and I had the money the same day. Genuinely caring people."
-                    </p>
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-[#fdf0ed] flex items-center justify-center">
-                            <span className="text-[#c0392b] font-semibold text-sm font-['Inter',system-ui,sans-serif]">MP</span>
-                        </div>
-                        <div>
-                            <p className="font-medium text-[#111111] text-sm font-['Inter',system-ui,sans-serif]">Margaret P.</p>
-                            <p className="text-[#111111]/40 text-xs font-['Inter',system-ui,sans-serif]">Verified Seller · Trustpilot</p>
-                        </div>
-                    </div>
+            {/* Right Column - Stats */}
+            <div className="grid grid-cols-2 gap-6">
+                <div className="border-b border-[#e8e3dc] pb-4">
+                    <p className="text-3xl font-light text-[#c0392b] mb-1 font-['Playfair_Display',Georgia,serif]">28+</p>
+                    <p className="text-xs text-[#111111]/50 uppercase tracking-wide font-['Inter',system-ui,sans-serif]">Years experience</p>
                 </div>
-
-                {/* Key stats - presented as simple facts, not flashy cards */}
-                <div className="grid grid-cols-2 gap-6">
-                    <div className="border-b border-[#e8e3dc] pb-4">
-                        <p className="text-3xl font-light text-[#c0392b] mb-1 font-['Playfair_Display',Georgia,serif]">28</p>
-                        <p className="text-xs text-[#111111]/50 uppercase tracking-wide font-['Inter',system-ui,sans-serif]">Years in business</p>
-                        <p className="text-xs text-[#111111]/35 mt-1 font-['Inter',system-ui,sans-serif]">Est. 1996</p>
-                    </div>
-                    <div className="border-b border-[#e8e3dc] pb-4">
-                        <p className="text-3xl font-light text-[#c0392b] mb-1 font-['Playfair_Display',Georgia,serif]">50k+</p>
-                        <p className="text-xs text-[#111111]/50 uppercase tracking-wide font-['Inter',system-ui,sans-serif]">Customers served</p>
-                        <p className="text-xs text-[#111111]/35 mt-1 font-['Inter',system-ui,sans-serif]">And counting</p>
-                    </div>
-                    <div className="border-b border-[#e8e3dc] pb-4">
-                        <p className="text-3xl font-light text-[#c0392b] mb-1 font-['Playfair_Display',Georgia,serif]">£2B+</p>
-                        <p className="text-xs text-[#111111]/50 uppercase tracking-wide font-['Inter',system-ui,sans-serif]">Metals traded</p>
-                        <p className="text-xs text-[#111111]/35 mt-1 font-['Inter',system-ui,sans-serif]">100% transparent</p>
-                    </div>
-                    <div className="border-b border-[#e8e3dc] pb-4">
-                        <p className="text-3xl font-light text-[#c0392b] mb-1 font-['Playfair_Display',Georgia,serif]">5★</p>
-                        <p className="text-xs text-[#111111]/50 uppercase tracking-wide font-['Inter',system-ui,sans-serif]">Trustpilot rating</p>
-                        <p className="text-xs text-[#111111]/35 mt-1 font-['Inter',system-ui,sans-serif]">Verified reviews</p>
-                    </div>
+                <div className="border-b border-[#e8e3dc] pb-4">
+                    <p className="text-3xl font-light text-[#c0392b] mb-1 font-['Playfair_Display',Georgia,serif]">50k+</p>
+                    <p className="text-xs text-[#111111]/50 uppercase tracking-wide font-['Inter',system-ui,sans-serif]">Happy customers</p>
                 </div>
-
-                {/* Trust badge row */}
-                <div className="flex flex-wrap gap-4 pt-4">
-                    <div className="flex items-center gap-2">
-                        <Shield className="w-4 h-4 text-[#c0392b]" />
-                        <span className="text-xs text-[#111111]/55 font-['Inter',system-ui,sans-serif]">FCA registered</span>
-                    </div>
-                    <div className="w-px h-4 bg-[#e8e3dc]" />
-                    <div className="flex items-center gap-2">
-                        <Lock className="w-4 h-4 text-[#c0392b]" />
-                        <span className="text-xs text-[#111111]/55 font-['Inter',system-ui,sans-serif]">SSL secure</span>
-                    </div>
-                    <div className="w-px h-4 bg-[#e8e3dc]" />
-                    <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-[#c0392b]" />
-                        <span className="text-xs text-[#111111]/55 font-['Inter',system-ui,sans-serif]">Same-day payments</span>
-                    </div>
+                <div className="border-b border-[#e8e3dc] pb-4">
+                    <p className="text-3xl font-light text-[#c0392b] mb-1 font-['Playfair_Display',Georgia,serif]">£2B+</p>
+                    <p className="text-xs text-[#111111]/50 uppercase tracking-wide font-['Inter',system-ui,sans-serif]">Metals traded</p>
+                </div>
+                <div className="border-b border-[#e8e3dc] pb-4">
+                    <p className="text-3xl font-light text-[#c0392b] mb-1 font-['Playfair_Display',Georgia,serif]">5★</p>
+                    <p className="text-xs text-[#111111]/50 uppercase tracking-wide font-['Inter',system-ui,sans-serif]">Trustpilot rating</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-                {/* ── SERVICES ── */}
-                <section className="py-28 bg-[#f4f1ee]">
-                    <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16">
-                        <div className="flex items-end justify-between mb-16">
-                            <div>
-                                <div className="flex items-center gap-3 mb-5">
-                                    <span className="h-px w-8 bg-[#c0392b]" />
-                                    <span className="text-[#c0392b] text-xs font-semibold tracking-[0.3em] uppercase" style={sans}>What We Offer</span>
-                                </div>
-                                <h2 className="text-5xl lg:text-6xl font-light text-[#111111] leading-[1.1]" style={serif}>
-                                    Our <em className="not-italic font-semibold">Services</em>
-                                </h2>
-                            </div>
-                            <Link href="/services" className="hidden md:flex items-center gap-2 text-sm text-[#111111]/40 hover:text-[#c0392b] transition-colors tracking-wide group" style={sans}>
-                                View all services
-                                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                            </Link>
-                        </div>
+{/* ── SERVICES ── */}
+<section className="py-28 bg-[#f4f1ee]">
+    <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16">
+        <div className="flex items-end justify-between mb-16">
+            <div>
+                <div className="flex items-center gap-3 mb-5">
+                    <span className="h-px w-8 bg-[#c0392b]" />
+                    <span className="text-[#c0392b] text-xs font-semibold tracking-[0.3em] uppercase" style={sans}>What We Offer</span>
+                </div>
+                <h2 className="text-5xl lg:text-6xl font-light text-[#111111] leading-[1.1]" style={serif}>
+                    Our <em className="not-italic font-semibold">Services</em>
+                </h2>
+            </div>
+            <Link href="/services" className="hidden md:flex items-center gap-2 text-sm text-[#111111]/40 hover:text-[#c0392b] transition-colors tracking-wide group" style={sans}>
+                View all services
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
+        </div>
 
-                        <div className="grid md:grid-cols-3 gap-0 border border-[#e0dbd5]">
-                            {[
-                                {
-                                    image: scrapImage, number: '01',
-                                    title: 'Buying Scrap\nGold / Silver',
-                                    desc: 'Top prices for scrap gold and silver in any form — jewellery, dental, industrial. Instant valuation, same-day bank transfer.',
-                                    features: ['Best prices guaranteed', 'Free valuation service', 'Same-day bank transfer'],
-                                    href: '/sell', cta: 'Sell Scrap Now'
-                                },
-                                {
-                                    image: barsImage, number: '02',
-                                    title: 'Selling\nBars',
-                                    desc: 'Premium prices for gold, silver, and platinum bars of all sizes and brands. Certification welcomed. Professional, fast service.',
-                                    features: ['All bar sizes accepted', 'LBMA-approved refineries', 'Immediate settlement'],
-                                    href: '/sell', cta: 'Sell Your Bars'
-                                },
-                                {
-                                    image: exchangeImage, number: '03',
-                                    title: 'Exchange\nServices',
-                                    desc: 'Convert grains to bars or bars to grains. Optimise your holdings with professional exchange at competitive rates.',
-                                    features: ['Grains to bars conversion', 'Bars to grains exchange', 'Competitive rates'],
-                                    href: '/services', cta: 'Learn About Exchange'
-                                }
-                            ].map((service, index) => (
-                                <div key={index} className="group flex flex-col border-r border-[#e0dbd5] last:border-r-0 bg-white hover:bg-[#111111] transition-colors duration-500 overflow-hidden">
-                                    <div className="relative h-52 overflow-hidden">
-                                        <Image src={service.image} alt={service.title} fill className="object-cover group-hover:scale-105 transition-transform duration-700 grayscale group-hover:grayscale-0" />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent group-hover:from-[#111111]/80 transition-colors duration-500" />
-                                        <span className="absolute bottom-4 left-6 text-6xl font-light text-[#111111]/8 group-hover:text-white/8 transition-colors duration-500 leading-none select-none" style={serif}>
-                                            {service.number}
-                                        </span>
-                                    </div>
-                                    <div className="p-8 flex flex-col flex-1">
-                                        <h3 className="text-3xl font-light text-[#111111] group-hover:text-white leading-tight mb-4 transition-colors duration-500 whitespace-pre-line" style={serif}>
-                                            {service.title}
-                                        </h3>
-                                        <p className="text-[#111111]/52 group-hover:text-white/42 text-sm leading-relaxed mb-6 transition-colors duration-500" style={sans}>
-                                            {service.desc}
-                                        </p>
-                                        <ul className="space-y-2 mb-8">
-                                            {service.features.map((f, i) => (
-                                                <li key={i} className="flex items-center gap-2 text-xs text-[#111111]/42 group-hover:text-white/32 transition-colors duration-500" style={sans}>
-                                                    <span className="w-1 h-1 rounded-full bg-[#c0392b] flex-shrink-0" />
-                                                    {f}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                        <Link href={service.href} className="mt-auto">
-                                            <button className="w-full border border-[#c0392b] text-[#c0392b] text-xs font-semibold tracking-widest uppercase py-4 hover:bg-[#c0392b] hover:text-white transition-all duration-300" style={sans}>
-                                                {service.cta}
-                                            </button>
-                                        </Link>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
+        <div className="grid md:grid-cols-3 gap-0 border border-[#e0dbd5]">
+            {[
+                {
+                    image: scrapImage, number: '01',
+                    title: 'Buying Scrap\nGold / Silver',
+                    desc: 'Top prices for scrap gold and silver in any form — jewellery, dental, industrial. Instant valuation, same-day bank transfer.',
+                    features: ['Best prices guaranteed', 'Free valuation service', 'Same-day bank transfer'],
+                    href: '/sell', cta: 'Sell Scrap Now'
+                },
+                {
+                    image: barsImage, number: '02',
+                    title: 'Selling\nBars',
+                    desc: 'Premium prices for gold, silver, and platinum bars of all sizes and brands. Certification welcomed. Professional, fast service.',
+                    features: ['All bar sizes accepted', 'LBMA-approved refineries', 'Immediate settlement'],
+                    href: '/sell', cta: 'Sell Your Bars'
+                },
+                {
+                    image: exchangeImage, number: '03',
+                    title: 'Exchange\nServices',
+                    desc: 'Convert grains to bars or bars to grains. Optimise your holdings with professional exchange at competitive rates.',
+                    features: ['Grains to bars conversion', 'Bars to grains exchange', 'Competitive rates'],
+                    href: '/services', cta: 'Learn About Exchange'
+                }
+            ].map((service, index) => (
+                <div key={index} className="group flex flex-col border-r border-[#e0dbd5] last:border-r-0 bg-white hover:bg-[#111111] transition-colors duration-500 overflow-hidden">
+                    <div className="relative h-52 overflow-hidden">
+                        <Image src={service.image} alt={service.title} fill className="object-cover group-hover:scale-105 transition-transform duration-700 grayscale group-hover:grayscale-0" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent group-hover:from-[#111111]/80 transition-colors duration-500" />
+                        <span className="absolute bottom-4 left-6 text-6xl font-light text-[#111111]/8 group-hover:text-white/20 transition-colors duration-500 leading-none select-none" style={serif}>
+                            {service.number}
+                        </span>
                     </div>
-                </section>
+                    <div className="p-8 flex flex-col flex-1">
+                        <h3 className="text-3xl font-light text-[#111111] group-hover:text-white leading-tight mb-4 transition-colors duration-500 whitespace-pre-line" style={serif}>
+                            {service.title}
+                        </h3>
+                        <p className="text-[#111111]/52 group-hover:text-white/70 text-sm leading-relaxed mb-6 transition-colors duration-500" style={sans}>
+                            {service.desc}
+                        </p>
+                        <ul className="space-y-2 mb-8">
+                            {service.features.map((f, i) => (
+                                <li key={i} className="flex items-center gap-2 text-xs text-[#111111]/42 group-hover:text-white/60 transition-colors duration-500" style={sans}>
+                                    <span className="w-1 h-1 rounded-full bg-[#c0392b] group-hover:bg-[#e05252] transition-colors duration-500 flex-shrink-0" />
+                                    {f}
+                                </li>
+                            ))}
+                        </ul>
+                        <Link href={service.href} className="mt-auto">
+                            <button className="w-full border border-[#c0392b] text-[#c0392b] group-hover:bg-[#c0392b] group-hover:text-white transition-all duration-300 text-xs font-semibold tracking-widest uppercase py-4" style={sans}>
+                                {service.cta}
+                            </button>
+                        </Link>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
 
 {/* ── PRODUCT SHOWCASE ── */}
 <section className="py-28 bg-white">
@@ -917,48 +839,48 @@ export default function HomePage() {
                     </section>
                 )}
 
-                {/* ── TESTIMONIALS ── */}
-                <section className="py-28 bg-white" id="reviews">
-                    <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16">
-                        <div className="mb-16">
-                            <div className="flex items-center gap-3 mb-5">
-                                <span className="h-px w-8 bg-[#c0392b]" />
-                                <span className="text-[#c0392b] text-xs font-semibold tracking-[0.3em] uppercase" style={sans}>Testimonials</span>
-                            </div>
-                            <h2 className="text-5xl lg:text-6xl font-light text-[#111111] leading-[1.1]" style={serif}>
-                                What Our <em className="not-italic font-semibold">Clients Say</em>
-                            </h2>
-                        </div>
+{/* ── TESTIMONIALS ── */}
+<section className="py-28 bg-white" id="reviews">
+    <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16">
+        <div className="mb-16">
+            <div className="flex items-center gap-3 mb-5">
+                <span className="h-px w-8 bg-[#c0392b]" />
+                <span className="text-[#c0392b] text-xs font-semibold tracking-[0.3em] uppercase" style={sans}>Testimonials</span>
+            </div>
+            <h2 className="text-5xl lg:text-6xl font-light text-[#111111] leading-[1.1]" style={serif}>
+                What Our <em className="not-italic font-semibold">Clients Say</em>
+            </h2>
+        </div>
 
-                        <div className="grid md:grid-cols-3 gap-0 border border-[#e8e3dc]">
-                            {[
-                                { name: 'Sarah Johnson',   role: 'Investment Advisor', content: "BRM Metal has transformed how I manage my clients' precious metals portfolios. The platform is intuitive and the pricing is always competitive.", rating: 5 },
-                                { name: 'Michael Chen',    role: 'Private Investor',   content: "I've been trading with BRM Metal for over 5 years. Their customer service is exceptional and I always get the best prices.",                  rating: 5 },
-                                { name: 'Emily Rodriguez', role: 'Portfolio Manager',  content: "The real-time pricing and secure transactions make BRM Metal my go-to platform for all precious metals trading.",                             rating: 5 }
-                            ].map((testimonial, index) => (
-                                <div key={index} className="border-r border-[#e8e3dc] last:border-r-0 p-10 group hover:bg-[#111111] transition-colors duration-500">
-                                    <div className="flex gap-0.5 mb-8">
-                                        {[...Array(testimonial.rating)].map((_, i) => (
-                                            <Star key={i} className="w-3.5 h-3.5 text-[#c0392b] fill-current" />
-                                        ))}
-                                    </div>
-                                    <p className="text-xl font-light text-[#111111] group-hover:text-white/78 leading-relaxed mb-10 italic transition-colors duration-500" style={serif}>
-                                        "{testimonial.content}"
-                                    </p>
-                                    <div className="flex items-center gap-4 pt-6 border-t border-[#e8e3dc] group-hover:border-white/10 transition-colors duration-500">
-                                        <div className="w-8 h-8 bg-[#c0392b] flex items-center justify-center flex-shrink-0">
-                                            <span className="text-white text-xs font-bold" style={sans}>{testimonial.name.charAt(0)}</span>
-                                        </div>
-                                        <div>
-                                            <div className="font-semibold text-[#111111] group-hover:text-white text-sm transition-colors duration-500" style={sans}>{testimonial.name}</div>
-                                            <div className="text-xs text-[#111111]/38 group-hover:text-white/28 transition-colors duration-500" style={sans}>{testimonial.role}</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
+        <div className="grid md:grid-cols-3 gap-0 border border-[#e8e3dc]">
+            {[
+                { name: 'Sarah Johnson',   role: 'Investment Advisor', content: "BRM Metal has transformed how I manage my clients' precious metals portfolios. The platform is intuitive and the pricing is always competitive.", rating: 5 },
+                { name: 'Michael Chen',    role: 'Private Investor',   content: "I've been trading with BRM Metal for over 5 years. Their customer service is exceptional and I always get the best prices.",                  rating: 5 },
+                { name: 'Emily Rodriguez', role: 'Portfolio Manager',  content: "The real-time pricing and secure transactions make BRM Metal my go-to platform for all precious metals trading.",                             rating: 5 }
+            ].map((testimonial, index) => (
+                <div key={index} className="border-r border-[#e8e3dc] last:border-r-0 p-10 group hover:bg-[#111111] transition-colors duration-500">
+                    <div className="flex gap-0.5 mb-8">
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                            <Star key={i} className="w-3.5 h-3.5 text-[#c0392b] fill-current group-hover:text-[#e05252] group-hover:fill-[#e05252] transition-colors duration-500" />
+                        ))}
+                    </div>
+                    <p className="text-xl font-light text-[#111111] group-hover:text-white/80 leading-relaxed mb-10 italic transition-colors duration-500" style={serif}>
+                        "{testimonial.content}"
+                    </p>
+                    <div className="flex items-center gap-4 pt-6 border-t border-[#e8e3dc] group-hover:border-white/10 transition-colors duration-500">
+                        <div className="w-8 h-8 bg-[#c0392b] group-hover:bg-[#e05252] flex items-center justify-center flex-shrink-0 transition-colors duration-500">
+                            <span className="text-white text-xs font-bold" style={sans}>{testimonial.name.charAt(0)}</span>
+                        </div>
+                        <div>
+                            <div className="font-semibold text-[#111111] group-hover:text-white text-sm transition-colors duration-500" style={sans}>{testimonial.name}</div>
+                            <div className="text-xs text-[#111111]/38 group-hover:text-white/50 transition-colors duration-500" style={sans}>{testimonial.role}</div>
                         </div>
                     </div>
-                </section>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
 
                 {/* ── FOOTER CTA ── */}
                 <section className="py-28 bg-[#0d0d0d] relative overflow-hidden">

@@ -68,22 +68,19 @@ export function Footer() {
     <footer className="bg-[#0d0d0d] text-white relative" style={sans}>
 
       {/* ── FEATURE STRIP ── */}
-      <div className="border-b border-white/6">
-        <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0">
-            {features.map((feature, i) => (
-              <div
-                key={feature.title}
-                className={`flex items-start gap-5 group py-6 lg:py-0 lg:px-8 ${i !== 0 ? 'lg:border-l border-white/6' : ''} ${i !== 3 ? 'border-b lg:border-b-0 border-white/6' : ''}`}
-              >
-                <div className="flex-shrink-0 w-10 h-10 border border-[#c0392b]/30 flex items-center justify-center text-[#e05252] group-hover:bg-[#c0392b]/10 transition-colors duration-300">
+      <div className="border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {features.map((feature) => (
+              <div key={feature.title} className="flex items-start gap-4 group">
+                <div className="flex-shrink-0 w-10 h-10 border border-white/20 flex items-center justify-center text-white group-hover:bg-white/10 transition-all duration-300">
                   <feature.icon className="w-4.5 h-4.5" style={{ width: '18px', height: '18px' }} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white mb-1 group-hover:text-[#e05252] transition-colors duration-300">
+                  <h3 className="text-sm font-semibold text-white mb-1">
                     {feature.title}
                   </h3>
-                  <p className="text-xs text-white/38 leading-relaxed">{feature.description}</p>
+                  <p className="text-xs text-white/70 leading-relaxed">{feature.description}</p>
                 </div>
               </div>
             ))}
@@ -92,39 +89,33 @@ export function Footer() {
       </div>
 
       {/* ── MAIN GRID ── */}
-      <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16 py-20">
+      <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 lg:gap-8">
 
           {/* Brand column */}
           <div className="lg:col-span-2">
             {/* Logo */}
-            <div className="mb-8">
+            <div className="mb-6">
               <Image
                 src={logoImage}
                 alt="Titan Forge Metals London"
-                width={140}
-                height={140}
-                className="h-28 w-28 object-contain opacity-90 hover:opacity-100 transition-opacity duration-300"
+                width={120}
+                height={120}
+                className="h-24 w-24 object-contain brightness-0 invert opacity-80 hover:opacity-100 transition-opacity duration-300"
               />
             </div>
 
-            {/* Label */}
-            <div className="flex items-center gap-3 mb-4">
-              <span className="h-px w-6 bg-[#c0392b]" />
-              <span className="text-[#e05252] text-[10px] font-semibold tracking-[0.3em] uppercase">London, UK</span>
-            </div>
-
-            <p className="text-white/40 text-sm leading-relaxed mb-10 max-w-xs">
-              More than a trading platform — Titan Forge Metals is your trusted partner in precious metals. We combine transparency, security, and real expertise to help you invest with confidence.
+            <p className="text-white/70 text-sm leading-relaxed mb-8 max-w-xs" style={sans}>
+              More than a trading platform — Titan Forge Metals is your trusted partner in precious metals.
             </p>
 
             {/* Contact */}
-            <div className="space-y-4">
+            <div className="space-y-3">
               <div className="flex items-center gap-3 group">
-                <div className="flex-shrink-0 w-9 h-9 border border-white/8 flex items-center justify-center text-[#e05252] group-hover:border-[#c0392b]/40 group-hover:bg-[#c0392b]/8 transition-all duration-300">
-                  <Mail style={{ width: '15px', height: '15px' }} />
+                <div className="flex-shrink-0 w-8 h-8 border border-white/20 flex items-center justify-center text-white group-hover:bg-white/10 transition-all duration-300">
+                  <Mail style={{ width: '14px', height: '14px' }} />
                 </div>
-                <span className="text-white/45 text-xs group-hover:text-white/70 transition-colors duration-300">
+                <span className="text-white/70 text-xs group-hover:text-white transition-colors duration-300">
                   {CONTACT_INFO.email}
                 </span>
               </div>
@@ -135,10 +126,10 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-start gap-3 group"
               >
-                <div className="flex-shrink-0 w-9 h-9 border border-white/8 flex items-center justify-center text-[#e05252] group-hover:border-[#c0392b]/40 group-hover:bg-[#c0392b]/8 transition-all duration-300 mt-0.5">
-                  <MapPin style={{ width: '15px', height: '15px' }} />
+                <div className="flex-shrink-0 w-8 h-8 border border-white/20 flex items-center justify-center text-white group-hover:bg-white/10 transition-all duration-300 mt-0.5">
+                  <MapPin style={{ width: '14px', height: '14px' }} />
                 </div>
-                <span className="text-[#e05252]/70 text-xs leading-relaxed group-hover:text-[#e05252] transition-colors duration-300 underline underline-offset-2 decoration-[#c0392b]/30">
+                <span className="text-white/70 text-xs leading-relaxed group-hover:text-white transition-colors duration-300">
                   1st floor suite 8A, 34–35 Hatton Garden,<br />London EC1N 8DX
                 </span>
               </a>
@@ -147,18 +138,16 @@ export function Footer() {
 
           {/* Products */}
           <div>
-            <h3 className="text-xs font-semibold tracking-[0.25em] uppercase text-white mb-6 relative" style={serif}>
+            <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-white mb-5" style={serif}>
               Products
-              <span className="absolute -bottom-3 left-0 h-px w-6 bg-[#c0392b]" />
             </h3>
-            <ul className="space-y-3 mt-2">
+            <ul className="space-y-2">
               {footerLinks.products.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-white/38 hover:text-white text-xs flex items-center gap-2 group transition-colors duration-300 py-0.5"
+                    className="text-white/70 hover:text-white text-xs transition-colors duration-300"
                   >
-                    <span className="w-px h-3 bg-[#c0392b]/0 group-hover:bg-[#c0392b] transition-all duration-300 flex-shrink-0" />
                     {link.name}
                   </Link>
                 </li>
@@ -167,20 +156,18 @@ export function Footer() {
           </div>
 
           {/* Services + Education stacked */}
-          <div className="space-y-10">
+          <div className="space-y-8">
             <div>
-              <h3 className="text-xs font-semibold tracking-[0.25em] uppercase text-white mb-6 relative" style={serif}>
+              <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-white mb-5" style={serif}>
                 Services
-                <span className="absolute -bottom-3 left-0 h-px w-6 bg-[#c0392b]" />
               </h3>
-              <ul className="space-y-3 mt-2">
+              <ul className="space-y-2">
                 {footerLinks.services.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-white/38 hover:text-white text-xs flex items-center gap-2 group transition-colors duration-300 py-0.5"
+                      className="text-white/70 hover:text-white text-xs transition-colors duration-300"
                     >
-                      <span className="w-px h-3 bg-[#c0392b]/0 group-hover:bg-[#c0392b] transition-all duration-300 flex-shrink-0" />
                       {link.name}
                     </Link>
                   </li>
@@ -189,18 +176,16 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold tracking-[0.25em] uppercase text-white mb-6 relative" style={serif}>
+              <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-white mb-5" style={serif}>
                 Education
-                <span className="absolute -bottom-3 left-0 h-px w-6 bg-[#c0392b]" />
               </h3>
-              <ul className="space-y-3 mt-2">
+              <ul className="space-y-2">
                 {footerLinks.education.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-white/38 hover:text-white text-xs flex items-center gap-2 group transition-colors duration-300 py-0.5"
+                      className="text-white/70 hover:text-white text-xs transition-colors duration-300"
                     >
-                      <span className="w-px h-3 bg-[#c0392b]/0 group-hover:bg-[#c0392b] transition-all duration-300 flex-shrink-0" />
                       {link.name}
                     </Link>
                   </li>
@@ -211,18 +196,16 @@ export function Footer() {
 
           {/* Company */}
           <div>
-            <h3 className="text-xs font-semibold tracking-[0.25em] uppercase text-white mb-6 relative" style={serif}>
+            <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-white mb-5" style={serif}>
               Company
-              <span className="absolute -bottom-3 left-0 h-px w-6 bg-[#c0392b]" />
             </h3>
-            <ul className="space-y-3 mt-2 mb-10">
+            <ul className="space-y-2 mb-8">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-white/38 hover:text-white text-xs flex items-center gap-2 group transition-colors duration-300 py-0.5"
+                    className="text-white/70 hover:text-white text-xs transition-colors duration-300"
                   >
-                    <span className="w-px h-3 bg-[#c0392b]/0 group-hover:bg-[#c0392b] transition-all duration-300 flex-shrink-0" />
                     {link.name}
                   </Link>
                 </li>
@@ -231,7 +214,7 @@ export function Footer() {
 
             {/* Social */}
             <div>
-              <h4 className="text-[10px] font-semibold tracking-[0.25em] uppercase text-white/50 mb-4">Follow Us</h4>
+              <h4 className="text-[10px] font-semibold tracking-[0.2em] uppercase text-white mb-3">Follow Us</h4>
               <div className="flex gap-2">
                 {[
                   { icon: Facebook,  label: 'Facebook' },
@@ -244,9 +227,9 @@ export function Footer() {
                     href="#"
                     aria-label={label}
                     title={`Follow us on ${label}`}
-                    className="w-9 h-9 border border-white/8 flex items-center justify-center text-white/30 hover:text-[#e05252] hover:border-[#c0392b]/40 hover:bg-[#c0392b]/8 transition-all duration-300"
+                    className="w-8 h-8 border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-all duration-300"
                   >
-                    <Icon style={{ width: '14px', height: '14px' }} />
+                    <Icon style={{ width: '13px', height: '13px' }} />
                   </a>
                 ))}
               </div>
@@ -255,22 +238,21 @@ export function Footer() {
 
           {/* Newsletter column */}
           <div>
-            <h3 className="text-xs font-semibold tracking-[0.25em] uppercase text-white mb-6 relative" style={serif}>
+            <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-white mb-5" style={serif}>
               Stay Updated
-              <span className="absolute -bottom-3 left-0 h-px w-6 bg-[#c0392b]" />
             </h3>
-            <p className="text-white/35 text-xs leading-relaxed mb-5 mt-2">
-              Market insights, price alerts, and exclusive offers — delivered to your inbox.
+            <p className="text-white/70 text-xs leading-relaxed mb-4" style={sans}>
+              Market insights, price alerts, and exclusive offers.
             </p>
             <div className="flex flex-col gap-2">
               <input
                 type="email"
                 placeholder="Your email address"
-                className="w-full bg-white/4 border border-white/8 text-white/70 placeholder-white/20 text-xs px-4 py-3 focus:outline-none focus:border-[#c0392b]/50 focus:bg-white/6 transition-all duration-300"
+                className="w-full bg-white/5 border border-white/20 text-white placeholder-white/30 text-xs px-3 py-2.5 focus:outline-none focus:border-white/40 focus:bg-white/10 transition-all duration-300"
                 style={sans}
               />
               <button
-                className="w-full bg-[#c0392b] hover:bg-[#a93226] text-white text-xs font-semibold tracking-widest uppercase py-3 transition-all duration-300 flex items-center justify-center gap-2 group"
+                className="w-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium py-2.5 transition-all duration-300 flex items-center justify-center gap-2 group"
                 style={sans}
               >
                 Subscribe
@@ -286,25 +268,24 @@ export function Footer() {
       </div>
 
       {/* ── BOTTOM BAR ── */}
-      <div className="border-t border-white/6">
-        <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16 py-7">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16 py-6">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-3">
 
-            <p className="text-white/25 text-xs">
+            <p className="text-white/60 text-xs" style={sans}>
               © {currentYear}{' '}
-              <span className="text-white/50 font-medium" style={serif}>Titan Forge Metals</span>.{' '}
+              <span className="text-white" style={serif}>Titan Forge Metals</span>.{' '}
               All rights reserved.
             </p>
 
-            <div className="flex flex-wrap justify-center md:justify-end gap-x-7 gap-y-2">
+            <div className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2">
               {footerLinks.legal.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-white/25 hover:text-white/60 text-xs relative group transition-colors duration-300"
+                  className="text-white/60 hover:text-white text-xs transition-colors duration-300"
                 >
                   {link.name}
-                  <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-[#c0392b] group-hover:w-full transition-all duration-400" />
                 </Link>
               ))}
             </div>
@@ -316,7 +297,6 @@ export function Footer() {
     </footer>
   );
 }
-
 
 
 
